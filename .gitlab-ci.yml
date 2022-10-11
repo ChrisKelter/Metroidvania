@@ -1,0 +1,21 @@
+build:
+  image: gcc
+  before_script:
+    - apt-get update -yq
+    - apt-get install -yq cmake
+  script:
+    - cmake -B build
+    - cmake --build build
+  artifacts:
+    expose_as: team_3_binary
+    paths: [ build/cpp_metroidvania ]
+    expire_in: 1 day
+
+package:
+  image: bitnami/git
+  needs: [build]
+  script: git archive --prefix=team_3_assignment/ --format=zip HEAD > team_3_assignment.zip
+  artifacts:
+    expose_as: team_3_assignment
+    paths: [ team_3_assignment.zip ]
+    expire_in: 1 day
