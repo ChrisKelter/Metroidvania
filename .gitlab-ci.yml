@@ -3,6 +3,7 @@ build:
   before_script:
     - apt-get update -yq
     - apt-get install -yq cmake
+    - apt-get install -yq libsdl2-dev
   script:
     - cmake -B build
     - cmake --build build
