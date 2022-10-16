@@ -14,7 +14,7 @@ build:
 
 package:
   image: bitnami/git
-  needs: [build]
+  needs: [ build ]
   script: git archive --prefix=team_3_assignment/ --format=zip HEAD > team_3_assignment.zip
   artifacts:
     expose_as: team_3_assignment
