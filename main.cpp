@@ -6,9 +6,7 @@ int main()
 {
 	sf::RenderWindow window(sf::VideoMode(640, 480), "Hello SFML");
 	sf::RectangleShape rectangle(sf::Vector2f(64, 48));
-	std::cout << "Shape origin: " << rectangle.getOrigin().x << ", " << rectangle.getOrigin().y << std::endl;
 	rectangle.setPosition(40, 20);
-	std::cout << "Shape origin: " << rectangle.getOrigin().x << ", " << rectangle.getOrigin().y << std::endl;
 	rectangle.setFillColor(sf::Color::Green);
 	window.draw(rectangle);
 	window.display();
