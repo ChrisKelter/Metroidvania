@@ -8,22 +8,38 @@ int main()
     sf::RectangleShape rectangle(sf::Vector2f(64, 48));
     rectangle.setPosition(40, 20);
     rectangle.setFillColor(sf::Color::Green);
-    window.draw(rectangle);
-    window.display();
+
+    window.setFramerateLimit(60);
+    window.setVerticalSyncEnabled(true);
 
     while (window.isOpen()) {
         sf::Event event{};
         while (window.pollEvent(event)) {
-            if (event.type == sf::Event::Closed)
+            switch (event.type) {
+            case sf::Event::Closed: {
                 window.close();
-            if (event.type == sf::Event::MouseButtonPressed) {
-                std::cout << "Mouse button pressed" << std::endl;
-
-                bool inside =
-                    rectangle.getGlobalBounds().contains((float)event.mouseButton.x, (float)event.mouseButton.y);
-                std::cout << "Inside: " << inside << std::endl;
+                break;
+            }
+            case sf::Event::Resized: {
+                sf::FloatRect visibleArea(0, 0, (float)event.size.width, (float)event.size.height);
+                window.setView(sf::View(visibleArea));
+                break;
+            }
+            case sf::Event::MouseMoved: {
+                rectangle.setPosition((float)event.mouseMove.x - rectangle.getSize().x / 2,
+                                      (float)event.mouseMove.y - rectangle.getSize().y / 2);
+                break;
+            }
+            default:
+                break;
             }
         }
+
+        window.clear();
+
+        window.draw(rectangle);
+
+        window.display();
     }
     return EXIT_SUCCESS;
 }
