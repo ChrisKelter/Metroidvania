@@ -9,7 +9,7 @@ int main()
     
     // Loading texture from file 
     sf::Texture texture;
-    if (!texture.loadFromFile("resources/graphics/cat_small.png")) {
+    if (!texture.loadFromFile("../resources/graphics/cat_small.png")) {
         std::cout << "Error loading image" << std::endl;
         return EXIT_FAILURE;
     } else {
