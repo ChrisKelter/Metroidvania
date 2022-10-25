@@ -4,14 +4,18 @@ project(cpp_metroidvania)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
-set(CMAKE_BUILD_TYPE Release)
-add_compile_options(-Wall -Wextra -Werror)
+# release as default release mode if unspecified otherwise
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
 
+add_compile_options(-Wall -Wextra -Werror -O3)
 find_package(SFML 2.5
         COMPONENTS
         system window graphics audio
         REQUIRED)
 
-add_executable(cpp_metroidvania main.cpp)
+add_executable(cpp_metroidvania main.cpp
+        ecs/ECS.h ecs/ECS.ipp)
 
 target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio)
