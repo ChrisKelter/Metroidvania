@@ -47,7 +47,6 @@ class System {
     T &getComponent(EntityId id);
 };
 
-
 class ECS {
   public:
     EntityId createEntity();
@@ -72,6 +71,5 @@ class ECS {
     std::unordered_map<ComponentType, std::shared_ptr<IComponentSet>> componentSets;
     std::vector<std::shared_ptr<System>> systems{};
 };
-
 } // namespace ecs
 #include "ECS.ipp"

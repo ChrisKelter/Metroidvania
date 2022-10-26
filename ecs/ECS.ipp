@@ -34,24 +34,13 @@ T &System::getComponent(EntityId id)
     return static_cast<ComponentSet<T> *>(componentSets[getComponentType<T>()].get())->get(id);
 }
 
-EntityId ECS::createEntity()
-{
-    auto id = nextId++;
-    entities[id] = {};
-    std::cout << "Created entity " << id << std::endl;
-    return id;
-}
+
 template <typename T>
 void ECS::registerComponent()
 {
     componentSets[getComponentType<T>()] = std::make_shared<ComponentSet<T>>();
 }
-bool ECS::satisfiesRequirements(const std::unordered_set<ComponentType> &components,
-                                const std::unordered_set<ComponentType> &requiredComponents)
-{
-    return std::all_of(requiredComponents.begin(), requiredComponents.end(),
-                       [&components](ComponentType componentType) { return components.contains(componentType); });
-}
+
 template <typename T>
 void ECS::addComponent(EntityId entityId, T &&component)
 {
@@ -72,6 +61,7 @@ void ECS::addComponent(EntityId entityId, T &&component)
         }
     }
 }
+
 template <class T, typename... R>
 std::shared_ptr<T> ECS::createSystem()
 {
@@ -93,40 +83,5 @@ std::shared_ptr<T> ECS::createSystem()
     systems.push_back(system);
     return std::static_pointer_cast<T>(system);
 }
-void ECS::removeEntity(EntityId i)
-{
-    std::cout << "Removing entity " << i << std::endl;
-    std::cout << "entitycount: " << entities.size() << std::endl;
-    std::cout << "componentCounts: " << componentSets.size() << std::endl;
-    for (const auto &[key, val] : componentSets) {
-        std::cout << "componentCount " << key << " : " << val->size() << std::endl;
-    }
-    std::cout << "systemCounts: " << systems.size() << std::endl;
-    for (const auto &system : systems) {
-        std::cout << "systemCount " << system->requiredComponents.size() << " : " << system->entities.size()
-                  << std::endl;
-    }
 
-    for (ComponentType type : entities[i]) {
-        componentSets[type]->erase(i);
-    }
-
-    for (const auto &system : systems) {
-        system->entities.erase(i);
-    }
-    entities.erase(i);
-
-    std::cout << "Removed entity " << i << std::endl;
-
-    std::cout << "entitycount: " << entities.size() << std::endl;
-    std::cout << "componentCounts: " << componentSets.size() << std::endl;
-    for (const auto &[key, val] : componentSets) {
-        std::cout << "componentCount " << key << " : " << val->size() << std::endl;
-    }
-    std::cout << "systemCounts: " << systems.size() << std::endl;
-    for (const auto &system : systems) {
-        std::cout << "systemCount " << system->requiredComponents.size() << " : " << system->entities.size()
-                  << std::endl;
-    }
-}
 } // namespace ecs
