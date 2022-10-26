@@ -47,10 +47,10 @@ void Application::createBall(sf::Vector2f position)
 
     ecs.addComponent(entity, Position{position});
     ecs.addComponent(entity, Velocity{sf::Vector2f{(float)velocityDist(gen), (float)velocityDist(gen)}});
-    auto circle = std::__1::make_shared<sf::CircleShape>((float)sizeDist(gen));
+    auto circle = std::make_shared<sf::CircleShape>((float)sizeDist(gen));
     circle->setFillColor(sf::Color(colorDist(gen), colorDist(gen), colorDist(gen)));
-    ecs.addComponent(entity, std::__1::forward<Drawable>(Drawable{circle}));
-    ecs.addComponent(entity, std::__1::forward<Collider>(Collider{circle}));
+    ecs.addComponent(entity, std::forward<Drawable>(Drawable{circle}));
+    ecs.addComponent(entity, std::forward<Collider>(Collider{circle}));
 }
 void Application::Run()
 {
