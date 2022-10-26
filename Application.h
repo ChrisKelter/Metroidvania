@@ -14,6 +14,7 @@
 #include <SFML/System.hpp>
 #include <iostream>
 #include <random>
+#include <memory>
 
 class Application {
   public:
