@@ -8,6 +8,7 @@
 #include <unordered_set>
 #include <vector>
 #include <memory>
+#include <algorithm>
 
 namespace ecs {
 using EntityId = std::size_t;
