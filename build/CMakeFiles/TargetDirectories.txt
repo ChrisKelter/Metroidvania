@@ -1,0 +1,3 @@
+/home/krissi/Documents/cpp-metroidvania/build/CMakeFiles/cpp_metroidvania.dir
+/home/krissi/Documents/cpp-metroidvania/build/CMakeFiles/edit_cache.dir
+/home/krissi/Documents/cpp-metroidvania/build/CMakeFiles/rebuild_cache.dir
