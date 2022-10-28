@@ -5,22 +5,23 @@
 int main()
 {
     sf::RenderWindow window(sf::VideoMode(640, 480), "Hello SFML");
-    
-    
-    // Loading texture from file 
+
+    // Loading texture from file
     sf::Texture texture;
-    if (!texture.loadFromFile("../resources/graphics/cat_small.png")) {
+    if (!texture.loadFromFile("../resources/graphics/Walk.png")) {
         std::cout << "Error loading image" << std::endl;
         return EXIT_FAILURE;
     } else {
         std::cout << "Image was loaded successfully" << std::endl;
     }
 
-    // Creating a sprite 
-    sf::Sprite sprite;
-    sprite.setTexture(texture);
-    window.draw(sprite); 
-    
+    // Creating a sprite
+    sf::IntRect rectSprite(0, 0, 48, 48);
+    sf::Sprite sprite(texture, rectSprite);
+    sf::Clock clock;
+
+    window.draw(sprite);
+
     window.display();
 
     while (window.isOpen()) {
@@ -32,6 +33,20 @@ int main()
                 std::cout << "Mouse button pressed" << std::endl;
             }
         }
+        if (clock.getElapsedTime().asSeconds() > 0.8f) {
+            if (rectSprite.left == 240) {
+                rectSprite.left = 0;
+            } else
+                rectSprite.left += 48;
+
+            sprite.setTextureRect(rectSprite);
+            clock.restart();
+        }
+
+        window.clear();
+        window.draw(sprite); 
+        window.display(); 
     }
+
     return EXIT_SUCCESS;
 }
