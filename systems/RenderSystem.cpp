@@ -7,11 +7,8 @@ void RenderSystem::update(sf::RenderWindow &window)
 {
     window.clear();
     for (auto entity : entities) {
-        auto &drawable = getComponent<Drawable>(entity);
-        auto &position = getComponent<Position>(entity);
-
-        drawable.sfShape->setPosition(position);
-        window.draw(*drawable.sfShape);
+        const auto drawable = getComponent<Drawable>(entity).drawable;
+        window.draw(*drawable);
     }
     window.display();
 }

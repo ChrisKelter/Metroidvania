@@ -18,6 +18,6 @@ find_package(SFML 2.5
 add_executable(cpp_metroidvania main.cpp
         ecs/ECS.h ecs/ECS.ipp
         components/components.h
-        systems/PositionSystem.cpp systems/PositionSystem.h ecs/ECS.cpp systems/BounceSystem.cpp systems/BounceSystem.h systems/RenderSystem.cpp systems/RenderSystem.h Application.cpp Application.h)
+        systems/PositionSystem.cpp systems/PositionSystem.h ecs/ECS.cpp systems/BounceSystem.cpp systems/BounceSystem.h systems/RenderSystem.cpp systems/RenderSystem.h Application.cpp Application.h systems/SpriteSystem.cpp systems/SpriteSystem.h)
 
 target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio)
