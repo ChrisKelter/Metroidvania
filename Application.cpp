@@ -16,14 +16,33 @@ Application::Application()
     ecs.registerComponent<Velocity>();
     ecs.registerComponent<Drawable>();
     ecs.registerComponent<Collider>();
+    ecs.registerComponent<AnimatedSprite>();
 
     positionSystem = ecs.createSystem<PositionSystem, Position, Velocity>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
+    spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite>();
     bounceSystem->Init();
     bounceSystem->SetBounds(sf::FloatRect(0, 0, (float)window.getSize().x, (float)window.getSize().y));
 
     renderSystem = ecs.createSystem<RenderSystem, Position, Drawable>();
     createBall();
+    createWalker();
+}
+void Application::createWalker()
+{
+    unsigned long walker = ecs.createEntity();
+    auto animatedSprite = AnimatedSprite{};
+    animatedSprite.texture.loadFromFile("../resources/graphics/Walk.png");
+    animatedSprite.width = 48;
+    animatedSprite.height = 48;
+    animatedSprite.frames = 6;
+
+    animatedSprite.sprite->setPosition(500, 200);
+    animatedSprite.sprite->setScale(8, 8);
+
+    ecs.addComponent(walker, AnimatedSprite{animatedSprite});
+    ecs.addComponent(walker, Position{animatedSprite.sprite});
+    ecs.addComponent(walker, Drawable{animatedSprite.sprite});
 }
 
 void Application::createBall()
@@ -45,10 +64,11 @@ void Application::createBall(sf::Vector2f position)
 
     auto entity = ecs.createEntity();
 
-    ecs.addComponent(entity, Position{position});
     ecs.addComponent(entity, Velocity{sf::Vector2f{(float)velocityDist(gen), (float)velocityDist(gen)}});
     auto circle = std::make_shared<sf::CircleShape>((float)sizeDist(gen));
     circle->setFillColor(sf::Color(colorDist(gen), colorDist(gen), colorDist(gen)));
+    circle->setPosition(position);
+    ecs.addComponent(entity, Position{circle});
     ecs.addComponent(entity, std::forward<Drawable>(Drawable{circle}));
     ecs.addComponent(entity, std::forward<Collider>(Collider{circle}));
 }
@@ -75,7 +95,7 @@ void Application::Run()
             case sf::Event::MouseButtonPressed: {
                 switch (event.mouseButton.button) {
                 case sf::Mouse::Left:
-                    createBall(sf::Vector2f{(float)event.mouseButton.x,(float) event.mouseButton.y});
+                    createBall(sf::Vector2f{(float)event.mouseButton.x, (float)event.mouseButton.y});
                     break;
                 default:
                     break;
@@ -88,6 +108,7 @@ void Application::Run()
         }
         bounceSystem->Update();
         positionSystem->update(dt);
+        spriteSystem->update(dt);
         renderSystem->update(window);
     }
 }

@@ -6,7 +6,8 @@
 void BounceSystem::Update()
 {
     for (auto const &entity : entities) {
-        auto &position = getComponent<Position>(entity);
+        auto &transformable = getComponent<Position>(entity).transformable;
+        auto position = transformable->getPosition();
         auto &velocity = getComponent<Velocity>(entity);
         auto collider = getComponent<Collider>(entity).sfShape;
 
@@ -44,5 +45,6 @@ void BounceSystem::Update()
             sound.setPosition(position.x, position.y, 0);
             sound.play();
         }
+        transformable->setPosition(position);
     }
 }
