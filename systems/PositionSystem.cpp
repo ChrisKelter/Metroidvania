@@ -8,8 +8,8 @@
 void PositionSystem::update(sf::Time dt)
 {
     for (auto entity : entities) {
-        auto &velocity = getComponent<Velocity>(entity);
-        auto &transformable = getComponent<Position>(entity).transformable;
+        const auto &velocity = getComponent<Velocity>(entity);
+        auto &transformable = getComponent<Position>(entity);
         auto position = transformable->getPosition();
         position += velocity * dt.asSeconds() * 10.0f;
         transformable->setPosition(position);

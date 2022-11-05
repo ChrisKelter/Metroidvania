@@ -3,6 +3,10 @@
 //
 #pragma once
 
+#include <utility>
+
+//#include "ECS.h"
+
 namespace ecs {
 template <typename T>
 void ComponentSet<T>::add(EntityId id, T &&component)
@@ -53,11 +57,9 @@ void ECS::addComponent(EntityId entityId, T &&component)
     set->add(entityId, std::forward<T>(component));
     std::cout << "Component set " << componentType << " now has " << set->size() << " components" << std::endl;
 
-    for (const auto &system : systems) {
-        if (satisfiesRequirements(entities[entityId], system->requiredComponents)) {
-            system->entities.insert(entityId);
-            std::cout << "System " << system->requiredComponents.size() << " now has " << system->entities.size()
-                      << " entities" << std::endl;
+    for (auto &system : systems) {
+        if (system->satisfiesRequirements(entities[entityId])) {
+            system->addEntity(entityId);
         }
     }
 }
@@ -66,21 +68,18 @@ template <class T, typename... R>
 std::shared_ptr<T> ECS::createSystem()
 {
     static_assert(std::is_base_of<System, T>::value, "T must inherit from System");
-    std::shared_ptr<System> system;
-    system = std::make_shared<T>();
-    system->requiredComponents = {getComponentType<R>()...};
+    auto system = systems.emplace_back(std::make_shared<T>());
 
-    for (const auto &component : system->requiredComponents) {
-        system->componentSets[component] = componentSets[component];
+    for (const auto required : {getComponentType<R>()...}) {
+        system->addRequiredComponent(required, componentSets[required]);
     }
 
-    for (auto [id, components] : entities) {
-        if (satisfiesRequirements(components, system->requiredComponents)) {
-            system->entities.insert(id);
+    for (auto [entity, components] : entities) {
+        if (system->satisfiesRequirements(components)) {
+            system->addEntity(entity);
         }
     }
 
-    systems.push_back(system);
     return std::static_pointer_cast<T>(system);
 }
 

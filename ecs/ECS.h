@@ -3,12 +3,12 @@
 //
 
 #pragma once
+#include <algorithm>
 #include <iostream>
+#include <memory>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
-#include <memory>
-#include <algorithm>
 
 namespace ecs {
 using EntityId = std::size_t;
@@ -24,40 +24,48 @@ class IComponentSet {
   public:
     virtual ~IComponentSet() = default;
     virtual void erase(EntityId id) = 0;
-    virtual size_t size() const = 0;
 };
 
 template <typename T>
 class ComponentSet : public IComponentSet {
-    std::unordered_map<EntityId, T> components{};
-
   public:
     void add(EntityId id, T &&component);
     void erase(EntityId id) override;
-    size_t size() const override;
+    size_t size() const;
     T &get(EntityId id);
+  private:
+    std::unordered_map<EntityId, T> components{};
 };
 
 class System {
   public:
     virtual ~System() = default;
-    std::unordered_set<ComponentType> requiredComponents{};
-    std::unordered_set<EntityId> entities{};
-    std::unordered_map<ComponentType, std::shared_ptr<IComponentSet>> componentSets;
 
     template <class T>
     T &getComponent(EntityId id);
+
+    void addRequiredComponent(ComponentType type, std::shared_ptr<IComponentSet> componentSet);
+
+    bool satisfiesRequirements(const std::unordered_set<ComponentType> &components) const;
+    void addEntity(EntityId entityId);
+
+    void removeEntity(EntityId entityId);
+
+  private:
+    std::unordered_set<ComponentType> requiredComponents{};
+
+  protected:
+    std::unordered_set<EntityId> entities{};
+    std::unordered_map<ComponentType, std::shared_ptr<IComponentSet>> componentSets;
 };
 
 class ECS {
   public:
     EntityId createEntity();
+    void deleteEntity(EntityId entity);
 
     template <typename T>
     void registerComponent();
-
-    static bool satisfiesRequirements(const std::unordered_set<ComponentType> &components,
-                                      const std::unordered_set<ComponentType> &requiredComponents);
 
     template <typename T>
     void addComponent(EntityId entityId, T &&component);
@@ -65,7 +73,6 @@ class ECS {
     template <class T, typename... R>
     std::shared_ptr<T> createSystem();
 
-    void removeEntity(EntityId i);
 
   private:
     EntityId nextId{};

@@ -11,19 +11,13 @@
 #include <SFML/System/Vector2.hpp>
 #include <memory>
 
-struct Position {
-    std::shared_ptr<sf::Transformable> transformable;
-};
+struct Position : std::shared_ptr<sf::Transformable> {};
 
 struct Velocity : public sf::Vector2f {};
 
-struct Drawable {
-    std::shared_ptr<sf::Drawable> drawable;
-};
+struct Drawable : std::shared_ptr<sf::Drawable> {};
 
-struct Collider {
-    std::shared_ptr<sf::Shape> sfShape;
-};
+struct Collider : std::shared_ptr<sf::Shape> {};
 
 struct AnimatedSprite {
     sf::Texture texture;
