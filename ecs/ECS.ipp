@@ -4,6 +4,7 @@
 #pragma once
 
 #include <utility>
+#include <cassert>
 
 //#include "ECS.h"
 
