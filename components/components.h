@@ -11,27 +11,42 @@
 #include <SFML/System/Vector2.hpp>
 #include <memory>
 
-struct Position {
-    std::shared_ptr<sf::Transformable> transformable;
-};
+struct Position : std::shared_ptr<sf::Transformable> {};
 
 struct Velocity : public sf::Vector2f {};
 
-struct Drawable {
-    std::shared_ptr<sf::Drawable> drawable;
-};
+struct Drawable : std::shared_ptr<sf::Drawable> {};
 
-struct Collider {
-    std::shared_ptr<sf::Shape> sfShape;
-};
+struct Collider : std::shared_ptr<sf::Shape> {};
 
 struct AnimatedSprite {
     sf::Texture texture;
     sf::Time totalTime = sf::Time::Zero;
-    sf::Time switchTime = sf::seconds(1.0 / 8);
-    std::shared_ptr<sf::Sprite> sprite = std::make_shared<sf::Sprite>();
     int frame = 0;
-    int frames;
+
+    std::shared_ptr<sf::Sprite> sprite;
     int width;
     int height;
+    int frames;
+    sf::Time switchTime = sf::seconds(1.0 / 8);
+
+    AnimatedSprite(const std::string &texturePath, int frames, sf::Time &&switchTime)
+        : frames(frames), switchTime(switchTime)
+    {
+        texture.loadFromFile(texturePath);
+        width = (int)texture.getSize().x / frames;
+        height = (int)texture.getSize().y;
+        sprite = std::make_shared<sf::Sprite>();
+        sprite->setTextureRect(sf::IntRect(0, 0, width, height));
+        sprite->setTexture(texture);
+    }
+
+    // move constructor
+    AnimatedSprite(AnimatedSprite &&other) noexcept
+        : texture(other.texture), totalTime(other.totalTime), frame(other.frame),
+          sprite(std::move(other.sprite)), width(other.width), height(other.height), frames(other.frames),
+          switchTime(other.switchTime)
+    {
+        sprite->setTexture(texture);
+    }
 };

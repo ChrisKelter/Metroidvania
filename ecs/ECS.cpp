@@ -12,47 +12,40 @@ EntityId ECS::createEntity()
     return id;
 }
 
-bool ECS::satisfiesRequirements(const std::unordered_set<ComponentType> &components,
-                                const std::unordered_set<ComponentType> &requiredComponents)
+void ECS::deleteEntity(EntityId entity)
 {
-    return std::all_of(requiredComponents.begin(), requiredComponents.end(),
-                       [&components](ComponentType componentType) { return components.contains(componentType); });
+    for (const auto &system : systems) {
+        system->removeEntity(entity);
+    }
+
+    for (const ComponentType &type : entities.at(entity)) {
+        componentSets[type]->erase(entity);
+    }
+
+    entities.erase(entity);
 }
 
-void ECS::removeEntity(EntityId i)
+void System::addRequiredComponent(const ComponentType &type, std::shared_ptr<IComponentSet> componentSet)
 {
-    std::cout << "Removing entity " << i << std::endl;
-    std::cout << "entitycount: " << entities.size() << std::endl;
-    std::cout << "componentCounts: " << componentSets.size() << std::endl;
-    for (const auto &[key, val] : componentSets) {
-        std::cout << "componentCount " << key << " : " << val->size() << std::endl;
-    }
-    std::cout << "systemCounts: " << systems.size() << std::endl;
-    for (const auto &system : systems) {
-        std::cout << "systemCount " << system->requiredComponents.size() << " : " << system->entities.size()
-                  << std::endl;
-    }
-
-    for (ComponentType type : entities[i]) {
-        componentSets[type]->erase(i);
-    }
-
-    for (const auto &system : systems) {
-        system->entities.erase(i);
-    }
-    entities.erase(i);
-
-    std::cout << "Removed entity " << i << std::endl;
-
-    std::cout << "entitycount: " << entities.size() << std::endl;
-    std::cout << "componentCounts: " << componentSets.size() << std::endl;
-    for (const auto &[key, val] : componentSets) {
-        std::cout << "componentCount " << key << " : " << val->size() << std::endl;
-    }
-    std::cout << "systemCounts: " << systems.size() << std::endl;
-    for (const auto &system : systems) {
-        std::cout << "systemCount " << system->requiredComponents.size() << " : " << system->entities.size()
-                  << std::endl;
-    }
+    requiredComponents.insert(type);
+    componentSets.insert(std::make_pair(type, std::move(componentSet)));
 }
+
+bool System::satisfiesRequirements(const std::unordered_set<ComponentType> &components) const
+{
+    return std::all_of(
+        requiredComponents.begin(), requiredComponents.end(),
+        [&components](const ComponentType &componentType) { return components.contains(componentType); });
+}
+
+void System::addEntity(EntityId entity)
+{
+    entities.insert(entity);
+}
+
+void System::removeEntity(EntityId entity)
+{
+    entities.erase(entity);
+}
+
 } // namespace ecs

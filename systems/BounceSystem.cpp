@@ -6,10 +6,10 @@
 void BounceSystem::Update()
 {
     for (auto const &entity : entities) {
-        auto &transformable = getComponent<Position>(entity).transformable;
+        auto &transformable = getComponent<Position>(entity);
         auto position = transformable->getPosition();
         auto &velocity = getComponent<Velocity>(entity);
-        auto collider = getComponent<Collider>(entity).sfShape;
+        const auto collider = getComponent<Collider>(entity);
 
         const sf::FloatRect &entityBounds = collider->getGlobalBounds();
 
