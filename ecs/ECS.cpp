@@ -18,23 +18,24 @@ void ECS::deleteEntity(EntityId entity)
         system->removeEntity(entity);
     }
 
-    for (ComponentType type : entities[entity]) {
+    for (const ComponentType &type : entities.at(entity)) {
         componentSets[type]->erase(entity);
     }
 
     entities.erase(entity);
 }
 
-void System::addRequiredComponent(ComponentType type, std::shared_ptr<IComponentSet> componentSet)
+void System::addRequiredComponent(const ComponentType &type, std::shared_ptr<IComponentSet> componentSet)
 {
     requiredComponents.insert(type);
-    componentSets[type] = std::move(componentSet);
+    componentSets.insert(std::make_pair(type, std::move(componentSet)));
 }
 
 bool System::satisfiesRequirements(const std::unordered_set<ComponentType> &components) const
 {
-    return std::all_of(requiredComponents.begin(), requiredComponents.end(),
-                       [&components](ComponentType componentType) { return components.contains(componentType); });
+    return std::all_of(
+        requiredComponents.begin(), requiredComponents.end(),
+        [&components](const ComponentType &componentType) { return components.contains(componentType); });
 }
 
 void System::addEntity(EntityId entity)

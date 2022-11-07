@@ -24,25 +24,22 @@ Application::Application()
     bounceSystem->Init();
     bounceSystem->SetBounds(sf::FloatRect(0, 0, (float)window.getSize().x, (float)window.getSize().y));
 
-    renderSystem = ecs.createSystem<RenderSystem, Position, Drawable>();
+    renderSystem = ecs.createSystem<RenderSystem, Drawable>();
     createBall();
     createWalker();
 }
 void Application::createWalker()
 {
     unsigned long walker = ecs.createEntity();
-    auto animatedSprite = AnimatedSprite{};
-    animatedSprite.texture.loadFromFile("../resources/graphics/Walk.png");
-    animatedSprite.width = 48;
-    animatedSprite.height = 48;
-    animatedSprite.frames = 6;
+    auto animatedSprite = AnimatedSprite("../resources/graphics/Walk.png", 6, sf::seconds(1.0/8));
 
     animatedSprite.sprite->setPosition(500, 200);
     animatedSprite.sprite->setScale(8, 8);
 
-    ecs.addComponent(walker, AnimatedSprite{animatedSprite});
     ecs.addComponent(walker, Position{animatedSprite.sprite});
     ecs.addComponent(walker, Drawable{animatedSprite.sprite});
+    ecs.addComponent(walker, std::move(animatedSprite));
+    ecs.addComponent(walker, Velocity{sf::Vector2f(10, 0)});
 }
 
 void Application::createBall()
@@ -58,7 +55,7 @@ void Application::createBall(sf::Vector2f position)
 {
     std::random_device rd;
     std::mt19937 gen(rd());
-    std::uniform_real_distribution<> velocityDist(10, 100);
+    std::uniform_real_distribution<> velocityDist(-100, 100);
     std::uniform_real_distribution<> sizeDist(5, 50);
     std::uniform_int_distribution<> colorDist(0, 255);
 
@@ -77,7 +74,7 @@ void Application::Run()
     sf::Clock clock;
     while (window.isOpen()) {
         auto dt = clock.restart();
-        std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
+//        std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
         sf::Event event{};
         while (window.pollEvent(event)) {
             switch (event.type) {
@@ -95,7 +92,9 @@ void Application::Run()
             case sf::Event::MouseButtonPressed: {
                 switch (event.mouseButton.button) {
                 case sf::Mouse::Left:
-                    createBall(sf::Vector2f{(float)event.mouseButton.x, (float)event.mouseButton.y});
+                    for (int i = 0; i < 1024; ++i) {
+                        createBall(sf::Vector2f{(float)event.mouseButton.x, (float)event.mouseButton.y});
+                    }
                     break;
                 default:
                     break;

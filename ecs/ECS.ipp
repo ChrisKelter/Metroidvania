@@ -11,7 +11,7 @@ namespace ecs {
 template <typename T>
 void ComponentSet<T>::add(EntityId id, T &&component)
 {
-    components[id] = component;
+    components.insert(std::make_pair(id, std::move(component)));
 }
 
 template <typename T>
@@ -29,36 +29,39 @@ size_t ComponentSet<T>::size() const
 template <typename T>
 T &ComponentSet<T>::get(EntityId id)
 {
-    return components[id];
+    return components.at(id);
 }
 
 template <class T>
 T &System::getComponent(EntityId id)
 {
-    return static_cast<ComponentSet<T> *>(componentSets[getComponentType<T>()].get())->get(id);
+    auto componentSet = std::static_pointer_cast<ComponentSet<T>>(componentSets.at(getComponentType<T>()));
+    T &t = componentSet->get(id);
+    return t;
 }
-
 
 template <typename T>
 void ECS::registerComponent()
 {
-    componentSets[getComponentType<T>()] = std::make_shared<ComponentSet<T>>();
+    componentSets.insert(std::make_pair(getComponentType<T>(), std::make_shared<ComponentSet<T>>()));
 }
 
 template <typename T>
 void ECS::addComponent(EntityId entityId, T &&component)
 {
-    auto componentType = getComponentType<T>();
-    std::cout << "Adding component " << componentType << " to entity " << entityId << std::endl;
-    entities[entityId].insert(componentType);
-    std::cout << "Entity " << entityId << " now has " << entities[entityId].size() << " components" << std::endl;
+    auto type = getComponentType<T>();
+    std::cout << "Adding component " << type << " to entity " << entityId << std::endl;
+    auto &componentTypes = entities.at(entityId);
+    componentTypes.insert(type);
+    std::cout << "Entity " << entityId << " now has " << componentTypes.size() << " components" << std::endl;
 
-    auto set = std::static_pointer_cast<ComponentSet<T>>(componentSets[componentType]);
+    assert(componentSets.find(type) != componentSets.end()); // Component must be registered first
+    auto set = std::static_pointer_cast<ComponentSet<T>>(componentSets.at(type));
     set->add(entityId, std::forward<T>(component));
-    std::cout << "Component set " << componentType << " now has " << set->size() << " components" << std::endl;
+    std::cout << "Component set " << type << " now has " << set->size() << " components" << std::endl;
 
     for (auto &system : systems) {
-        if (system->satisfiesRequirements(entities[entityId])) {
+        if (system->satisfiesRequirements(componentTypes)) {
             system->addEntity(entityId);
         }
     }
@@ -71,7 +74,7 @@ std::shared_ptr<T> ECS::createSystem()
     auto system = systems.emplace_back(std::make_shared<T>());
 
     for (const auto required : {getComponentType<R>()...}) {
-        system->addRequiredComponent(required, componentSets[required]);
+        system->addRequiredComponent(required, componentSets.at(required));
     }
 
     for (auto [entity, components] : entities) {
