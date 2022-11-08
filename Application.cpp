@@ -17,15 +17,21 @@ Application::Application()
     ecs.registerComponent<Drawable>();
     ecs.registerComponent<Collider>();
     ecs.registerComponent<AnimatedSprite>();
+    ecs.registerComponent<Gravity>();
+    ecs.registerComponent<Action>();
 
-    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity>();
+    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Gravity>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite>();
     bounceSystem->Init();
     bounceSystem->SetBounds(sf::FloatRect(0, 0, (float)window.getSize().x, (float)window.getSize().y));
 
     renderSystem = ecs.createSystem<RenderSystem, Drawable>();
-    createBall();
+
+    inputSystem = ecs.createSystem<InputSystem, Velocity, Gravity, Action>();
+    inputSystem->setPositionSystem(positionSystem);
+    inputSystem->setBounceSystem(bounceSystem);
+    //createBall();
     createWalker();
 }
 void Application::createWalker()
@@ -38,8 +44,11 @@ void Application::createWalker()
 
     ecs.addComponent(walker, Position{animatedSprite.sprite});
     ecs.addComponent(walker, Drawable{animatedSprite.sprite});
+    ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.sprite}));
     ecs.addComponent(walker, std::move(animatedSprite));
-    ecs.addComponent(walker, Velocity{sf::Vector2f(10, 0)});
+    ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
+    ecs.addComponent(walker, Gravity{sf::Vector2f{0,0}});
+    ecs.addComponent(walker, Action{Action::none});
 }
 
 void Application::createBall()
@@ -75,36 +84,7 @@ void Application::Run()
     while (window.isOpen()) {
         auto dt = clock.restart();
 //        std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
-        sf::Event event{};
-        while (window.pollEvent(event)) {
-            switch (event.type) {
-            case sf::Event::Closed: {
-                window.close();
-                break;
-            }
-            case sf::Event::Resized: {
-                sf::FloatRect visibleArea(0, 0, (float)event.size.width, (float)event.size.height);
-                window.setView(sf::View(visibleArea));
-                bounceSystem->SetBounds(visibleArea);
-                sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
-                break;
-            }
-            case sf::Event::MouseButtonPressed: {
-                switch (event.mouseButton.button) {
-                case sf::Mouse::Left:
-                    for (int i = 0; i < 1024; ++i) {
-                        createBall(sf::Vector2f{(float)event.mouseButton.x, (float)event.mouseButton.y});
-                    }
-                    break;
-                default:
-                    break;
-                }
-            }
-
-            default:
-                break;
-            }
-        }
+        inputSystem->update(window);
         bounceSystem->Update();
         positionSystem->update(dt);
         spriteSystem->update(dt);

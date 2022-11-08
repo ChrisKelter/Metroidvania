@@ -74,7 +74,6 @@ void InputSystem::moveRight(Move move)
 {
     for (auto entity : entities) {
         auto &velocity = getComponent<Velocity>(entity);
-        //auto &actionState = getComponent<ActionState>(entity);
 
         switch (move)
         {
@@ -93,11 +92,11 @@ void InputSystem::jump()
     for (auto entity : entities) {
         auto &velocity = getComponent<Velocity>(entity);
         auto gravity = getComponent<Gravity>(entity);
-        auto &actionState = getComponent<ActionState>(entity);
+        auto &action = getComponent<Action>(entity);
 
-        if (actionState.action != Action::jump && Util::equals(gravity.y, 0, 1)) {
+        if (action != Action::jump && gravity.y == 0) {
             velocity.y = -30; // has to be grater than gravity (=10)
-            actionState.action = Action::jump;
+            action = Action::jump;
         }
     }
 }

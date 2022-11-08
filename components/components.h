@@ -32,11 +32,11 @@ enum Action {
 };
 
 struct AnimatedSprite {
-    sf::Texture texture;
+    sf::Texture *texture = new sf::Texture();
     sf::Time totalTime = sf::Time::Zero;
     int frame = 0;
 
-    std::shared_ptr<sf::Sprite> sprite;
+    std::shared_ptr<sf::Shape> sprite;
     int width;
     int height;
     int frames;
@@ -45,11 +45,11 @@ struct AnimatedSprite {
     AnimatedSprite(const std::string &texturePath, int frames, sf::Time &&switchTime)
         : frames(frames), switchTime(switchTime)
     {
-        texture.loadFromFile(texturePath);
-        width = (int)texture.getSize().x / frames;
-        height = (int)texture.getSize().y;
-        sprite = std::make_shared<sf::Sprite>();
-        sprite->setTextureRect(sf::IntRect(0, 0, width, height));
+        (*texture).loadFromFile(texturePath);
+        width = (int)(*texture).getSize().x / frames;
+        height = (int)(*texture).getSize().y;
+        sprite = std::make_shared<sf::RectangleShape>(sf::Vector2f{static_cast<float>(width), static_cast<float>(height)});
+        //sprite->setTextureRect(sf::IntRect(0, 0, width, height));
         sprite->setTexture(texture);
     }
 

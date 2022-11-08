@@ -12,9 +12,8 @@ void CollisionSystem::update()
         return ;
     }
 
-    auto &player_position = getComponent<Position>(*player);
-    auto player_collider = getComponent<Collider>(*player);
-    auto &player_gravity = getComponent<Gravity>(*player);
+    auto playerCollider = getComponent<Collider>(*player);
+    auto &playerGravity = getComponent<Gravity>(*player);
     bool floorCollision = false;
 
 
@@ -29,7 +28,7 @@ void CollisionSystem::update()
 
         switch (collider.type) {
         case ColliderType::ground:
-            floorCollision = handle_floor_collision(collider, player_position, player_collider);
+            floorCollision = handleGroundCollision(collider, playerCollider);
             break ;
         case ::player:
             break;
@@ -41,9 +40,9 @@ void CollisionSystem::update()
     }
 
     if (floorCollision) {
-        player_gravity.y = 0;
+        playerGravity.y = 0;
     } else {
-        player_gravity.y = 10;
+        playerGravity.y = 10;
     }
 
 }
@@ -63,6 +62,7 @@ bool CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
     if (playerBounds.top +  playerBounds.height > groundBounds.top) {
         auto playerPosition = playerCollider->getPosition();
         playerPosition.y = groundBounds.top - playerBounds.height;
+        playerCollider->setPosition(playerPosition);
         return true;
     }
 
