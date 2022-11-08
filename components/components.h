@@ -11,13 +11,25 @@
 #include <SFML/System/Vector2.hpp>
 #include <memory>
 
+enum ColliderType {
+    player, wall, ceiling, ground
+};
+
 struct Position : std::shared_ptr<sf::Transformable> {};
 
 struct Velocity : public sf::Vector2f {};
 
+struct Gravity : public sf::Vector2f {};
+
 struct Drawable : std::shared_ptr<sf::Drawable> {};
 
-struct Collider : std::shared_ptr<sf::Shape> {};
+struct Collider : std::shared_ptr<sf::Shape> {
+    ColliderType type = ColliderType::ground;
+};
+
+enum Action {
+    moveLeft, moveRight, jump, none
+};
 
 struct AnimatedSprite {
     sf::Texture texture;
