@@ -12,6 +12,7 @@ class Util {
     static bool equals(float a, float b, float e);
     static bool smallerEquals(float a, float b, float e);
     static bool greaterEquals(float a, float b, float e);
+    static bool greater(float a, float b, float e);
 };
 
 

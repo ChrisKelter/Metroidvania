@@ -18,3 +18,8 @@ bool Util::greaterEquals(float a, float b, float e)
 {
     return a > b || equals(a, b, e);
 }
+
+bool Util::greater(float a, float b, float e)
+{
+    return a > (b + e);
+}

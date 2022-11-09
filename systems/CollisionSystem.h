@@ -13,7 +13,7 @@ class CollisionSystem : public ecs::System{
   public:
     void update();
   private:
-    bool handleGroundCollision(const Collider& groundCollider, const Collider& playerCollider);
+    void handleGroundCollision(const Collider& groundCollider, const Collider& playerCollider, Gravity &playerGravity);
 
 };
 

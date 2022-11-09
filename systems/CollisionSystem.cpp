@@ -14,8 +14,6 @@ void CollisionSystem::update()
 
     auto playerCollider = getComponent<Collider>(*player);
     auto &playerGravity = getComponent<Gravity>(*player);
-    bool floorCollision = false;
-
 
     for (auto const &entity : entities) {
         if (entity == *player)
@@ -28,7 +26,7 @@ void CollisionSystem::update()
 
         switch (collider.type) {
         case ColliderType::ground:
-            floorCollision = handleGroundCollision(collider, playerCollider);
+            handleGroundCollision(collider, playerCollider, playerGravity);
             break ;
         case ::player:
             break;
@@ -38,16 +36,8 @@ void CollisionSystem::update()
             break;
         }
     }
-
-    if (floorCollision) {
-        playerGravity.y = 0;
-    } else {
-        playerGravity.y = 10;
-    }
-
 }
-
-bool CollisionSystem::handleGroundCollision(const Collider &groundCollider, const Collider &playerCollider)
+void CollisionSystem::handleGroundCollision(const Collider &groundCollider, const Collider &playerCollider, Gravity &playerGravity)
 {
     auto playerBounds = playerCollider->getGlobalBounds();
     auto groundBounds = groundCollider->getGlobalBounds();
@@ -59,12 +49,21 @@ bool CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
     }*/
 
     // localize collision
-    if (Util::greaterEquals(playerBounds.top +  playerBounds.height, groundBounds.top, 0.1)) {
-        auto playerPosition = playerCollider->getPosition();
-        playerPosition.y = groundBounds.top - playerBounds.height;
-        playerCollider->setPosition(playerPosition);
-        return true;
+    if (Util::greaterEquals(playerBounds.top +  playerBounds.height, groundBounds.top, 1)) {
+        if (Util::greater(playerGravity.y, 0.0, 0.01)) {
+            // only set new position if gravity is greater than 0 (collision not previously detected)
+            auto playerPosition = playerCollider->getPosition();
+            playerPosition.y = groundBounds.top - playerBounds.height;
+            playerCollider->setPosition(playerPosition);
+            playerGravity.y = 0;
+        }
+
+        return ;
     }
 
-    return false;
+    else {
+        playerGravity.y = 10;
+    }
+
+    return ;
 }
