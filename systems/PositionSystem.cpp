@@ -12,18 +12,22 @@ void PositionSystem::update(sf::Time dt)
         auto &transformable = getComponent<Position>(entity);
         auto &action = getComponent<Action>(entity);
         auto position = transformable->getPosition();
+        auto collider = getComponent<Collider>(entity);
         position += (velocity + gravity) * dt.asSeconds() * 10.0f;
-        transformable->setPosition(position);
+
 
         auto scale = transformable->getScale();
 
         if (velocity.x > 0 && scale.x < 0) {
             scale.x *= -1;
+            position.x -= collider->getGlobalBounds().width;
         }
 
         else if (velocity.x < 0 && scale.x > 0) {
             scale.x *= -1;
+            position.x += collider->getGlobalBounds().width;
         }
+        transformable->setPosition(position);
         transformable->setScale(scale);
 
 

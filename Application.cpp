@@ -20,7 +20,7 @@ Application::Application()
     ecs.registerComponent<Gravity>();
     ecs.registerComponent<Action>();
 
-    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Gravity, Action>();
+    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Gravity, Action, Collider>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite>();
     bounceSystem->Init();
@@ -43,7 +43,7 @@ void Application::createWalker()
     auto animatedSprite = AnimatedSprite("../resources/graphics/Walk.png", 6, sf::seconds(1.0/8), sf::Vector2i{20,34}, sf::Vector2i{4, 0});
 
     animatedSprite.sprite->setPosition(500, 200);
-    animatedSprite.sprite->setScale(-1, 1);
+    animatedSprite.sprite->setScale(4, 4);
     animatedSprite.sprite->setOutlineThickness(0.1);
 
     ecs.addComponent(walker, Position{animatedSprite.sprite});
