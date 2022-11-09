@@ -15,6 +15,18 @@ void PositionSystem::update(sf::Time dt)
         position += (velocity + gravity) * dt.asSeconds() * 10.0f;
         transformable->setPosition(position);
 
+        auto scale = transformable->getScale();
+
+        if (velocity.x > 0 && scale.x < 0) {
+            scale.x *= -1;
+        }
+
+        else if (velocity.x < 0 && scale.x > 0) {
+            scale.x *= -1;
+        }
+        transformable->setScale(scale);
+
+
         if (action == Action::jump) {
             handleJump(velocity, action);
         }
