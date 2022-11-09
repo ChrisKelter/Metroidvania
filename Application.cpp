@@ -48,7 +48,7 @@ void Application::createWalker()
     ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.sprite}));
     ecs.addComponent(walker, std::move(animatedSprite));
     ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
-    ecs.addComponent(walker, Gravity{sf::Vector2f{0,0}});
+    ecs.addComponent(walker, Gravity{sf::Vector2f{0,10}});
     ecs.addComponent(walker, Action{Action::none});
 }
 
