@@ -20,7 +20,7 @@ Application::Application()
     ecs.registerComponent<Gravity>();
     ecs.registerComponent<Action>();
 
-    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Gravity>();
+    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Gravity, Action>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite>();
     bounceSystem->Init();
@@ -31,7 +31,10 @@ Application::Application()
     inputSystem = ecs.createSystem<InputSystem, Velocity, Gravity, Action>();
     inputSystem->setPositionSystem(positionSystem);
     inputSystem->setBounceSystem(bounceSystem);
+
+    collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity>();
     //createBall();
+    createFloor();
     createWalker();
 }
 void Application::createWalker()
@@ -45,7 +48,7 @@ void Application::createWalker()
 
     ecs.addComponent(walker, Position{animatedSprite.sprite});
     ecs.addComponent(walker, Drawable{animatedSprite.sprite});
-    ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.sprite}));
+    ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.sprite, ColliderType::player}));
     ecs.addComponent(walker, std::move(animatedSprite));
     ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
     ecs.addComponent(walker, Gravity{sf::Vector2f{0,10}});
@@ -88,7 +91,28 @@ void Application::Run()
         inputSystem->update(window);
         bounceSystem->Update();
         positionSystem->update(dt);
+        collisionSystem->update();
         spriteSystem->update(dt);
         renderSystem->update(window);
     }
 }
+
+void Application::createFloor()
+{
+    for (int i = 0; i < 25; i++) {
+        createFloor(sf::Vector2f{50*(float)i, 500});
+    }
+}
+
+void Application::createFloor(sf::Vector2f position)
+{
+    auto groundTile = std::make_shared<sf::RectangleShape>(sf::RectangleShape{sf::Vector2f{50,50}});
+    groundTile->setPosition(position);
+
+    auto entity = ecs.createEntity();
+    ecs.addComponent(entity, Position{groundTile});
+    ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
+    ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
+    ecs.addComponent(entity, std::forward<Gravity>(Gravity{sf::Vector2f{0,0}}));
+}
+

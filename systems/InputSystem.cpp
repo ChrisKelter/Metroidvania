@@ -3,6 +3,7 @@
 //
 
 #include "InputSystem.h"
+#include "../Util.h"
 
 void InputSystem::update(sf::RenderWindow &window)
 {
@@ -94,8 +95,8 @@ void InputSystem::jump()
         auto gravity = getComponent<Gravity>(entity);
         auto &action = getComponent<Action>(entity);
 
-        if (action != Action::jump && gravity.y == 0) {
-            velocity.y = -30; // has to be grater than gravity (=10)
+        if (action != Action::jump && Util::equals(gravity.y, 0, 1)) {
+            velocity.y = -25; // has to be grater than gravity (=10)
             action = Action::jump;
         }
     }

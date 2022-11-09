@@ -7,10 +7,11 @@
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "systems/BounceSystem.h"
+#include "systems/CollisionSystem.h"
+#include "systems/InputSystem.h"
 #include "systems/PositionSystem.h"
 #include "systems/RenderSystem.h"
 #include "systems/SpriteSystem.h"
-#include "systems/InputSystem.h"
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
@@ -30,8 +31,11 @@ class Application {
     std::shared_ptr<RenderSystem> renderSystem;
     std::shared_ptr<SpriteSystem> spriteSystem;
     std::shared_ptr<InputSystem> inputSystem;
+    std::shared_ptr<CollisionSystem> collisionSystem;
     void createBall();
     void createBall(sf::Vector2f vector2);
     void createWalker();
+    void createFloor();
+    void createFloor(sf::Vector2f position);
 };
 

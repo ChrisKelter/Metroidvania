@@ -24,6 +24,7 @@ add_executable(cpp_metroidvania main.cpp
         Application.cpp Application.h
         systems/InputSystem.cpp systems/InputSystem.h
         systems/CollisionSystem.cpp systems/CollisionSystem.h
+        Util.cpp Util.h
         systems/SpriteSystem.cpp systems/SpriteSystem.h)
 
 target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio)

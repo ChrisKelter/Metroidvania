@@ -59,7 +59,7 @@ bool CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
     }*/
 
     // localize collision
-    if (playerBounds.top +  playerBounds.height > groundBounds.top) {
+    if (Util::greaterEquals(playerBounds.top +  playerBounds.height, groundBounds.top, 0.1)) {
         auto playerPosition = playerCollider->getPosition();
         playerPosition.y = groundBounds.top - playerBounds.height;
         playerCollider->setPosition(playerPosition);
