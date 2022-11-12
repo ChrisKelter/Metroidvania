@@ -15,6 +15,9 @@ void SpriteSystem::update(sf::Time dt)
         else if (action == Action::none) {
             sprite.startAnimation(Animations::Idle);
         }
+        else if (action == Action::attack) {
+            sprite.startAnimation(Animations::Attack);
+        }
         sprite.update(dt);
     }
 }

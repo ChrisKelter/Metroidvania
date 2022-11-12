@@ -5,15 +5,18 @@
 #pragma once
 
 #include "TextureManager.h"
+#include "builder/EnemyBuilder.h"
 #include "builder/PlayerBuilder.h"
 #include "components/components.h"
 #include "ecs/ECS.h"
+#include "statemachine/StateMachine.h"
 #include "systems/BounceSystem.h"
 #include "systems/InputSystem.h"
 #include "systems/PhysicsSystem.h"
 #include "systems/PositionSystem.h"
 #include "systems/RenderSystem.h"
 #include "systems/SpriteSystem.h"
+#include "systems/StateSystem.h"
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
@@ -34,6 +37,7 @@ class Application {
     std::shared_ptr<SpriteSystem> spriteSystem;
     std::shared_ptr<InputSystem> inputSystem;
     std::shared_ptr<PhysicsSystem> physicsSystem;
+    std::shared_ptr<StateSystem> stateSystem;
     TextureManager textureManager{"../resources/graphics"};
     PlayerBuilder playerBuilder{ecs, textureManager};
     void createBall();
@@ -41,8 +45,6 @@ class Application {
     void createFloor();
     void createFloor(sf::Vector2f position);
 
-    unsigned long playerId;
+    ecs::EntityId playerId;
     std::vector<ecs::EntityId> floorTiles{};
-
 };
-

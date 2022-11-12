@@ -36,10 +36,21 @@ T &ComponentSet<T>::get(EntityId id)
 template <class T>
 T &System::getComponent(EntityId id)
 {
+    assert(std::find(requiredComponents.begin(), requiredComponents.end(), getComponentType<T>()) != requiredComponents.end());
+    auto &componentSet = componentSets.at(getComponentType<T>());
+    auto tSet = std::static_pointer_cast<ComponentSet<T>>(componentSet);
+    T &t = tSet->get(id);
+    return t;
+}
+
+template <class T>
+T &ECS::getComponent(EntityId id)
+{
     auto componentSet = std::static_pointer_cast<ComponentSet<T>>(componentSets.at(getComponentType<T>()));
     T &t = componentSet->get(id);
     return t;
 }
+
 
 template <typename T>
 void ECS::registerComponent()

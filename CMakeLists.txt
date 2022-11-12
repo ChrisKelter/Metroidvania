@@ -30,6 +30,9 @@ add_executable(cpp_metroidvania main.cpp
         TextureManager.cpp TextureManager.h
         builder/Builder.cpp builder/Builder.h
         builder/PlayerBuilder.cpp builder/PlayerBuilder.h
-        )
+        statemachine/StateMachine.h
+        systems/StateSystem.cpp systems/StateSystem.h
+        statemachine/EnemyStates.cpp statemachine/EnemyStates.h MathUtil.h
+        builder/EnemyBuilder.cpp builder/EnemyBuilder.h)
 
 target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio)
