@@ -45,7 +45,6 @@ void CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
     auto collision = localizeCollision(playerCollider, groundCollider, 15);
     auto playerPosition = playerCollider->getPosition();
     if (collision == CollisionLocation::top) {
-        std::cout << playerGravity.y << std::endl;
         // only set new position if gravity is greater than 0 (collision not previously detected)
         if (playerGravity.y > 0)
         {
@@ -152,22 +151,18 @@ CollisionLocation CollisionSystem::localizeCollision(const Collider &a, const Co
     bool leftIntersection = aGlobalBounds.intersects(bRight);
 
     if (topIntersection && !leftIntersection && !rightIntersection) {
-        std::cout << "collision top" << std::endl;
         return CollisionLocation::top;
     }
 
     else if (bottomIntersection && !leftIntersection && !rightIntersection) {
-        std::cout << "collision bottom" << std::endl;
         return CollisionLocation::bottom;
     }
 
     else if (leftIntersection) {
-        std::cout << "collision left" << std::endl;
         return CollisionLocation::left;
     }
 
     else if (rightIntersection) {
-        std::cout << "collision right" << std::endl;
         return CollisionLocation::right;
     }
 

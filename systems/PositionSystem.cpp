@@ -8,7 +8,7 @@ void PositionSystem::update(sf::Time dt)
 {
     for (auto entity : entities) {
         auto &velocity = getComponent<Velocity>(entity);
-        const auto &gravity = getComponent<Gravity>(entity);
+        auto &gravity = getComponent<Gravity>(entity);
         auto &transformable = getComponent<Position>(entity);
         auto &action = getComponent<Action>(entity);
         auto position = transformable->getPosition();
@@ -32,6 +32,7 @@ void PositionSystem::update(sf::Time dt)
 
 
         if (action == Action::jump) {
+            gravity.y = 10;
             handleJump(velocity, action);
         }
 
