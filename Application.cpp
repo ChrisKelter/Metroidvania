@@ -43,7 +43,7 @@ void Application::createWalker()
     auto animatedSprite = AnimatedSprite("../resources/graphics/Walk.png", 6, sf::seconds(1.0/8), sf::Vector2i{20,34}, sf::Vector2i{4, 0});
 
     animatedSprite.sprite->setPosition(500, 200);
-    animatedSprite.sprite->setScale(4, 4);
+    animatedSprite.sprite->setScale(8, 8);
     animatedSprite.sprite->setOutlineThickness(0.1);
 
     ecs.addComponent(walker, Position{animatedSprite.sprite});
@@ -99,9 +99,14 @@ void Application::Run()
 
 void Application::createFloor()
 {
-    for (int i = 0; i < 25; i++) {
+    for (int i = 0; i < 20; i++) {
         createFloor(sf::Vector2f{50*(float)i, 500});
     }
+
+    for (int i = 17; i < 30; i++) {
+        createFloor(sf::Vector2f{50*(float)i, 300});
+    }
+
 }
 
 void Application::createFloor(sf::Vector2f position)
