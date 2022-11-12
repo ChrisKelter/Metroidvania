@@ -107,6 +107,10 @@ void Application::createFloor()
         createFloor(sf::Vector2f{50*(float)i, 300});
     }
 
+    for (int i = 0; i < 5; i++) {
+        createFloor(sf::Vector2f{50*(float)i, 300});
+    }
+
 }
 
 void Application::createFloor(sf::Vector2f position)

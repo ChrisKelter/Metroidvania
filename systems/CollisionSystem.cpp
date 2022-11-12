@@ -72,7 +72,12 @@ void CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
     }
 
     else if (collision == CollisionLocation::left) {
+        std::cout << "x pos: " << playerPosition.x << " new pos: " << groundBounds.left + groundBounds.width << std::endl;
         playerPosition.x = groundBounds.left + groundBounds.width;
+        if (playerCollider->getScale().x < 0)
+        {
+            playerPosition.x += playerBounds.width;
+        }
         playerCollider->setPosition(playerPosition);
     }
 
