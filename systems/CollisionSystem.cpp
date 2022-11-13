@@ -14,6 +14,7 @@ void CollisionSystem::update()
 
     auto playerCollider = getComponent<Collider>(*player);
     auto &playerGravity = getComponent<Gravity>(*player);
+    auto &playerVelocity = getComponent<Velocity>(*player);
 
     for (auto const &entity : entities) {
         if (entity == *player)
@@ -26,7 +27,7 @@ void CollisionSystem::update()
 
         switch (collider.type) {
         case ColliderType::ground:
-            handleGroundCollision(collider, playerCollider, playerGravity);
+            handleGroundCollision(collider, playerCollider, playerGravity, playerVelocity);
             break ;
         case ::player:
             break;
@@ -37,7 +38,7 @@ void CollisionSystem::update()
         }
     }
 }
-void CollisionSystem::handleGroundCollision(const Collider &groundCollider, const Collider &playerCollider, Gravity &playerGravity)
+void CollisionSystem::handleGroundCollision(const Collider &groundCollider, const Collider &playerCollider, Gravity &playerGravity, Velocity &playerVelocity)
 {
     auto playerBounds = playerCollider->getGlobalBounds();
     auto groundBounds = groundCollider->getGlobalBounds();
@@ -46,99 +47,42 @@ void CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
     auto playerPosition = playerCollider->getPosition();
     if (collision == CollisionLocation::top) {
         // only set new position if gravity is greater than 0 (collision not previously detected)
-        if (playerGravity.y > 0)
+        if (playerGravity.y > 1)
         {
             playerPosition.y = groundBounds.top - playerBounds.height;
-            playerCollider->setPosition(playerPosition);
         }
-
         playerGravity.y = 0;
     }
 
     else {
-        if (playerGravity.y < 10) {
-            playerGravity.y += 0.001;
-        }
-
-        else {
-            playerGravity.y = 10;
-        }
+        playerGravity.y = playerGravity.y < 10 ? playerGravity.y + 0.001 : 10;
     }
 
+    // handle left, right and bottom collision
     if (collision == CollisionLocation::right) {
         playerPosition.x = groundBounds.left - playerBounds.width;
-        playerCollider->setPosition(playerPosition);
     }
 
     else if (collision == CollisionLocation::left) {
-        std::cout << "x pos: " << playerPosition.x << " new pos: " << groundBounds.left + groundBounds.width << std::endl;
         playerPosition.x = groundBounds.left + groundBounds.width;
         if (playerCollider->getScale().x < 0)
         {
             playerPosition.x += playerBounds.width;
         }
-        playerCollider->setPosition(playerPosition);
     }
 
     else if (collision == CollisionLocation::bottom) {
         playerPosition.y = groundBounds.top + groundBounds.height;
-        playerCollider->setPosition(playerPosition);
+        playerVelocity.y = 0;
     }
 
-    // if no collision detected finished
-    /*if (!playerBounds.intersects(groundBounds))
-    {
-        playerGravity.y = 10;
-        return ;
-    }*/
-
-    // localize collision
-    /*if (Util::greaterEquals(playerBounds.top +  playerBounds.height, groundBounds.top, 1)) {
-        if (Util::greater(playerGravity.y, 0.0, 0.01)) {
-            // only set new position if gravity is greater than 0 (collision not previously detected)
-            auto playerPosition = playerCollider->getPosition();
-            playerPosition.y = groundBounds.top - playerBounds.height;
-            playerCollider->setPosition(playerPosition);
-            playerGravity.y = 0;
-        }
-
-        return ;
-    }
-
-    else {
-        playerGravity.y = 10;
-    }*/
-
-    return ;
+    playerCollider->setPosition(playerPosition);
 }
 
 CollisionLocation CollisionSystem::localizeCollision(const Collider &a, const Collider &b, float offset)
 {
     auto aGlobalBounds = a->getGlobalBounds();
     auto bGlobalBounds = b->getGlobalBounds();
-
-    /*sf::FloatRect  aTopRect(aGlobalBounds.left, aGlobalBounds.top, aGlobalBounds.width, offset);
-    sf::FloatRect  aLeftRect(aGlobalBounds.left, aGlobalBounds.top, offset, aGlobalBounds.height);
-    sf::FloatRect  aRightRect(aGlobalBounds.left + aGlobalBounds.width - offset, aGlobalBounds.top, offset, aGlobalBounds.height);
-    sf::FloatRect  aBottomRect(aGlobalBounds.left, aGlobalBounds.top + aGlobalBounds.height - offset, aGlobalBounds.width, offset);
-
-    sf::FloatRect  bTopRect(bGlobalBounds.left, bGlobalBounds.top, bGlobalBounds.width, offset);
-    sf::FloatRect  bLeftRect(bGlobalBounds.left, bGlobalBounds.top, offset, bGlobalBounds.height);
-    sf::FloatRect  bRightRect(bGlobalBounds.left + bGlobalBounds.width - offset, bGlobalBounds.top, offset, bGlobalBounds.height);
-    sf::FloatRect  bBottomRect(bGlobalBounds.left, bGlobalBounds.top + bGlobalBounds.height - offset, bGlobalBounds.width, offset);
-
-
-    if (aBottomRect.intersects(bTopRect)) {
-        return true;
-    }
-
-    else if (aBottomRect.intersects(bTopRect) && aRightRect.intersects(bLeftRect)) {
-        return true;
-    }
-
-    else if (aBottomRect.intersects(bTopRect) && aLeftRect.intersects(bRightRect)) {
-        return true;
-    }*/
 
     sf::FloatRect bTop(bGlobalBounds.left, bGlobalBounds.top, bGlobalBounds.width, offset);
     sf::FloatRect bBottom(bGlobalBounds.left, bGlobalBounds.top + bGlobalBounds.height - offset, bGlobalBounds.width, offset);

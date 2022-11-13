@@ -21,7 +21,7 @@ class CollisionSystem : public ecs::System{
   public:
     void update();
   private:
-    void handleGroundCollision(const Collider& groundCollider, const Collider& playerCollider, Gravity &playerGravity);
+    void handleGroundCollision(const Collider& groundCollider, const Collider& playerCollider, Gravity &playerGravity, Velocity &playerVelocity);
     CollisionLocation localizeCollision(const Collider& a, const Collider& b, float offset);
     /*bool isLeftCollision(const Collider& a, const Collider& b);
     bool isRightCollision(const Collider& a, const Collider& b);

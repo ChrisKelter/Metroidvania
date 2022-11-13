@@ -32,7 +32,7 @@ Application::Application()
     inputSystem->setPositionSystem(positionSystem);
     inputSystem->setBounceSystem(bounceSystem);
 
-    collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity>();
+    collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity, Velocity>();
     //createBall();
     createFloor();
     createWalker();
@@ -123,5 +123,6 @@ void Application::createFloor(sf::Vector2f position)
     ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
     ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
     ecs.addComponent(entity, std::forward<Gravity>(Gravity{sf::Vector2f{0,0}}));
+    ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
 }
 
