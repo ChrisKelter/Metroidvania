@@ -99,7 +99,9 @@ void Application::Run()
 
 void Application::createFloor()
 {
-    for (int i = 0; i < 20; i++) {
+    createFloor(sf::Vector2f{50*13, 450});
+
+    for (int i = 0; i < 21; i++) {
         createFloor(sf::Vector2f{50*(float)i, 500});
     }
 
