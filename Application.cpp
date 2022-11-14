@@ -17,29 +17,42 @@ Application::Application()
     ecs.registerComponent<Drawable>();
     ecs.registerComponent<Collider>();
     ecs.registerComponent<AnimatedSprite>();
+    ecs.registerComponent<Gravity>();
+    ecs.registerComponent<Action>();
 
-    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity>();
+    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Gravity, Action, Collider>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite>();
     bounceSystem->Init();
     bounceSystem->SetBounds(sf::FloatRect(0, 0, (float)window.getSize().x, (float)window.getSize().y));
 
     renderSystem = ecs.createSystem<RenderSystem, Drawable>();
-    createBall();
+
+    inputSystem = ecs.createSystem<InputSystem, Velocity, Gravity, Action>();
+    inputSystem->setPositionSystem(positionSystem);
+    inputSystem->setBounceSystem(bounceSystem);
+
+    collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity, Velocity>();
+    //createBall();
+    createFloor();
     createWalker();
 }
 void Application::createWalker()
 {
     unsigned long walker = ecs.createEntity();
-    auto animatedSprite = AnimatedSprite("../resources/graphics/Walk.png", 6, sf::seconds(1.0/8));
+    auto animatedSprite = AnimatedSprite("../resources/graphics/Walk.png", 6, sf::seconds(1.0/8), sf::Vector2i{20,34}, sf::Vector2i{4, 0});
 
     animatedSprite.sprite->setPosition(500, 200);
-    animatedSprite.sprite->setScale(8, 8);
+    animatedSprite.sprite->setScale(4, 4);
+    animatedSprite.sprite->setOutlineThickness(0.1);
 
     ecs.addComponent(walker, Position{animatedSprite.sprite});
     ecs.addComponent(walker, Drawable{animatedSprite.sprite});
+    ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.sprite, ColliderType::player}));
     ecs.addComponent(walker, std::move(animatedSprite));
-    ecs.addComponent(walker, Velocity{sf::Vector2f(10, 0)});
+    ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
+    ecs.addComponent(walker, Gravity{sf::Vector2f{0,10}});
+    ecs.addComponent(walker, Action{Action::none});
 }
 
 void Application::createBall()
@@ -75,39 +88,43 @@ void Application::Run()
     while (window.isOpen()) {
         auto dt = clock.restart();
 //        std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
-        sf::Event event{};
-        while (window.pollEvent(event)) {
-            switch (event.type) {
-            case sf::Event::Closed: {
-                window.close();
-                break;
-            }
-            case sf::Event::Resized: {
-                sf::FloatRect visibleArea(0, 0, (float)event.size.width, (float)event.size.height);
-                window.setView(sf::View(visibleArea));
-                bounceSystem->SetBounds(visibleArea);
-                sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
-                break;
-            }
-            case sf::Event::MouseButtonPressed: {
-                switch (event.mouseButton.button) {
-                case sf::Mouse::Left:
-                    for (int i = 0; i < 1024; ++i) {
-                        createBall(sf::Vector2f{(float)event.mouseButton.x, (float)event.mouseButton.y});
-                    }
-                    break;
-                default:
-                    break;
-                }
-            }
-
-            default:
-                break;
-            }
-        }
+        inputSystem->update(window);
         bounceSystem->Update();
         positionSystem->update(dt);
+        collisionSystem->update();
         spriteSystem->update(dt);
         renderSystem->update(window);
     }
 }
+
+void Application::createFloor()
+{
+    createFloor(sf::Vector2f{50*13, 450});
+
+    for (int i = 0; i < 21; i++) {
+        createFloor(sf::Vector2f{50*(float)i, 500});
+    }
+
+    for (int i = 17; i < 30; i++) {
+        createFloor(sf::Vector2f{50*(float)i, 300});
+    }
+
+    for (int i = 0; i < 5; i++) {
+        createFloor(sf::Vector2f{50*(float)i, 300});
+    }
+
+}
+
+void Application::createFloor(sf::Vector2f position)
+{
+    auto groundTile = std::make_shared<sf::RectangleShape>(sf::RectangleShape{sf::Vector2f{50,50}});
+    groundTile->setPosition(position);
+
+    auto entity = ecs.createEntity();
+    ecs.addComponent(entity, Position{groundTile});
+    ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
+    ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
+    ecs.addComponent(entity, std::forward<Gravity>(Gravity{sf::Vector2f{0,0}}));
+    ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
+}
+

@@ -3,15 +3,53 @@
 //
 
 #include "PositionSystem.h"
-#include "../components/components.h"
 
 void PositionSystem::update(sf::Time dt)
 {
     for (auto entity : entities) {
-        const auto &velocity = getComponent<Velocity>(entity);
+        auto &velocity = getComponent<Velocity>(entity);
+        auto &gravity = getComponent<Gravity>(entity);
         auto &transformable = getComponent<Position>(entity);
+        auto &action = getComponent<Action>(entity);
         auto position = transformable->getPosition();
-        position += velocity * dt.asSeconds() * 10.0f;
+        auto collider = getComponent<Collider>(entity);
+        position += (velocity + gravity) * dt.asSeconds() * 10.0f;
+
+
+        auto scale = transformable->getScale();
+
+        if (velocity.x > 0 && scale.x < 0) {
+            scale.x *= -1;
+            position.x -= collider->getGlobalBounds().width;
+        }
+
+        else if (velocity.x < 0 && scale.x > 0) {
+            scale.x *= -1;
+            position.x += collider->getGlobalBounds().width;
+        }
         transformable->setPosition(position);
+        transformable->setScale(scale);
+
+
+        if (action == Action::jump) {
+            gravity.y = 10;
+            handleJump(velocity, action);
+        }
+
     }
+}
+
+void PositionSystem::handleJump(Velocity &velocity, Action &action)
+{
+    // velocity is negative: moving up
+    if (velocity.y < 0) {
+        velocity.y += 0.1;
+    }
+
+    // velocity is positive: stop moving up (let gravity do the rest)
+    else {
+        velocity.y = 0;
+        action = Action::none;
+    }
+
 }

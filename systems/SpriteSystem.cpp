@@ -14,7 +14,10 @@ void SpriteSystem::update(sf::Time dt)
             if (sprite.frame >= sprite.frames) {
                 sprite.frame = 0;
             }
-            const auto rect = sf::IntRect(sprite.frame * sprite.width, 0, sprite.width, sprite.height);
+            auto xPos = sprite.frame * sprite.shapeSize.x + sprite.frame * sprite.spaceBetween;
+            auto yPos = sprite.height - sprite.shapeSize.y;
+            const auto rect = sf::IntRect(xPos + sprite.textureOffset.x, yPos + sprite.textureOffset.y, sprite.shapeSize.x, sprite.shapeSize.y
+                                          );
             sprite.sprite->setTextureRect(rect);
         }
     }
