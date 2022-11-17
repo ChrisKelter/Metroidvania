@@ -12,7 +12,7 @@ class Tilemap {
         sf::Vector2f offset;
 
     private: 
-        getTextures(); 
+        //getTextures(); 
         std::string path_to_resources = "../resources/tilemap/"; 
         
 }; 
