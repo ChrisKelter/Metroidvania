@@ -10,10 +10,12 @@ if (NOT CMAKE_BUILD_TYPE)
 endif ()
 
 add_compile_options(-Wall -Wextra -Werror -O3)
+find_package(LDtkLoader)
 find_package(SFML 2.5
         COMPONENTS
         system window graphics audio
         REQUIRED)
+
 
 add_executable(cpp_metroidvania main.cpp
         ecs/ECS.h ecs/ECS.ipp ecs/ECS.cpp
@@ -25,6 +27,9 @@ add_executable(cpp_metroidvania main.cpp
         systems/InputSystem.cpp systems/InputSystem.h
         systems/CollisionSystem.cpp systems/CollisionSystem.h
         Util.cpp Util.h
-        systems/SpriteSystem.cpp systems/SpriteSystem.h)
+        systems/SpriteSystem.cpp systems/SpriteSystem.h
+        Tilemap.cpp Tilemap.h)
 
-target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio)
+target_link_libraries(cpp_metroidvania PRIVATE sfml-graphics sfml-window sfml-system sfml-audio)
+target_link_libraries(cpp_metroidvania PRIVATE LDtkLoader)
+
