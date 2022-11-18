@@ -8,7 +8,7 @@ void CollisionSystem::update()
     auto player = std::find_if(entities.begin(), entities.end(), [this](const ecs::EntityId & obj) {
         return getComponent<Collider>(obj).type == ColliderType::player;});
     if (player == entities.end()) {
-        std::cout << "Value not found\n";
+        // std::cout << "Value not found\n";
         return ;
     }
 

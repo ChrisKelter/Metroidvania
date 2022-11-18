@@ -34,9 +34,18 @@ Application::Application()
 
     collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity, Velocity>();
     //createBall();
-    createFloor();
-    createWalker();
+    //createFloor();
+    //createWalker();
+    createTilemap();
 }
+
+void Application::createTilemap()
+{
+    tilemap = std::make_shared<Tilemap>();
+    tilemap->parse();
+}
+
+
 void Application::createWalker()
 {
     unsigned long walker = ecs.createEntity();

@@ -30,6 +30,4 @@ add_executable(cpp_metroidvania main.cpp
         systems/SpriteSystem.cpp systems/SpriteSystem.h
         Tilemap.cpp Tilemap.h)
 
-target_link_libraries(cpp_metroidvania PRIVATE sfml-graphics sfml-window sfml-system sfml-audio)
-target_link_libraries(cpp_metroidvania PRIVATE LDtkLoader)
-
+target_link_libraries(cpp_metroidvania PRIVATE sfml-graphics sfml-window sfml-system sfml-audio LDtkLoader)

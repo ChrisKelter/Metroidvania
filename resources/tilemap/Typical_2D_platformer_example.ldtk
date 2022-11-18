@@ -3174,7 +3174,7 @@
 			"uid": 89,
 			"worldX": 352,
 			"worldY": -352,
-			"worldDepth": 0,
+			"Depth": 0,
 			"pxWid": 672,
 			"pxHei": 352,
 			"__bgColor": "#50506A",

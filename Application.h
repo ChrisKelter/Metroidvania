@@ -15,6 +15,7 @@
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
+#include "Tilemap.h"
 #include <iostream>
 #include <memory>
 #include <random>
@@ -32,10 +33,12 @@ class Application {
     std::shared_ptr<SpriteSystem> spriteSystem;
     std::shared_ptr<InputSystem> inputSystem;
     std::shared_ptr<CollisionSystem> collisionSystem;
+    std::shared_ptr<Tilemap> tilemap; 
     void createBall();
     void createBall(sf::Vector2f vector2);
     void createWalker();
     void createFloor();
     void createFloor(sf::Vector2f position);
+    void createTilemap();
 };
 
