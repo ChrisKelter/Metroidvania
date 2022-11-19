@@ -42,8 +42,27 @@ Application::Application()
 void Application::createTilemap()
 {
     tilemap = std::make_shared<Tilemap>();
-    tilemap->parse();
-}
+
+    ldtk::Project project; 
+    project.loadFromFile(tilemap->path_to_resources);
+
+    // get world 
+    const ldtk::World& world = project.getWorld(); 
+
+    // get level 
+    const ldtk::Level& level_0 = world.getLevel(0); 
+    std::cout << level_0.name << std::endl;
+    
+    // load the TileMap
+    Tilemap tilemap(level_0);
+
+    Tilemap::path = world.getFilePath().directory();
+
+    for (auto &layer : level_0.allLayers()) {
+        window.draw(layer);
+
+        }
+    }
 
 
 void Application::createWalker()

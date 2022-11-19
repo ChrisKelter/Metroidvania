@@ -1,3 +1,5 @@
+// Taken from github file examples of sfml loader
+
 #include <LDtkLoader/Project.hpp>
 #include <SFML/Graphics.hpp>
 #include <map>
@@ -5,40 +7,39 @@
 
 class Tilemap {
   public:
-    // static std::string path;
+    static std::string path;
+    std::string path_to_resources = "../resources/tilemap/Typical_2D_platformer_example.ldtk";
+    std::string path_to_graphics = "../resources/tilemap/";
+    void parse(); 
 
-    Tilemap();
-    void parse();
-
-    std::string filepath;
-    float scaleFactor;
-    sf::Vector2f offset;
-    // std::map<std::string, sf::Texture> t_data;
-    // static auto getTextures(const std::string& name)  -> sf::Texture&;
-
-    class TilemapTextures {
-        TilemapTextures() = default;
+    class Textures {
+        Textures() = default;
         std::map<std::string, sf::Texture> data;
-        static auto instance() -> TilemapTextures&;
-    public:
-        TilemapTextures(const TilemapTextures&) = delete;
-        static auto get(const std::string& name)  -> sf::Texture&;
+        static auto instance() -> Textures &;
+        
+
+      public:
+        Textures(const Textures &) = delete;
+        static auto get(const std::string &name) -> sf::Texture &;
     };
 
-    class TilemapLayer : public sf::Drawable {
-        TilemapLayer(const ldtk::Layer &layer);
-        void initLayer(ldtk::Layer& layer); 
-        sf::Texture* layer_tex; 
-        sf::VertexArray vertex_array;
-
-
+    class Layer : public sf::Drawable {
+        friend Tilemap;
+        Layer(const ldtk::Layer &layer, sf::RenderTexture &render_texture);
+        sf::Texture *m_tileset_texture;
+        sf::RenderTexture &m_render_texture;
+        sf::VertexArray m_vertex_array;
+        void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
     };
 
-    auto Tilemap::getLayer(const std::string& name) const -> const TilemapLayer&; 
+    Tilemap() = default;
+    explicit Tilemap(const ldtk::Level &level);
+    void load(const ldtk::Level &level);
+    auto getLayer(const std::string &name) const -> const Layer &;
 
-    private: 
-        std::string path_to_resources = "../resources/tilemap/Typical_2D_platformer_example.ldtk";
-        std::string path_to_graphics = "../resources/tilemap/";
-        std::map<std::string, TilemapLayer> map_layers;
-    
+
+  private:
+    mutable sf::RenderTexture m_render_texture;
+    std::map<std::string, Layer> m_layers;
+
 };

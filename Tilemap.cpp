@@ -1,47 +1,9 @@
+// Created by Modar Nasser on 13/06/2021.
+
 #include "Tilemap.h"
 
-Tilemap::Tilemap() {
-    scaleFactor = 1;
-}
-
-auto Tilemap::TilemapTextures::instance() -> TilemapTextures& {
-    static TilemapTextures instance;
-    return instance;
-}
-
-auto Tilemap::TilemapTextures::get(const std::string& name) -> sf::Texture& {
-    // TODO: replace path_to_graphics with path 
-    std::string path_to_graphics = "../resources/tilemap/";
-    auto& data = instance().data;
-    // checks if texture instance already exists, otherwise it is loaded 
-    if (data.count(name) == 0)
-        data[name].loadFromFile(path_to_graphics+name);
-    return instance().data.at(name);
-}
-
-
-void Tilemap::TilemapLayer::initLayer(ldtk::Layer& layer) {
-    layer_tex = &TilemapTextures::get(layer.getTileset().path);
-    vertex_array.setPrimitiveType(sf::PrimitiveType::Quads); 
-    // resize the vertex array to the size of the tile map 
-    vertex_array.resize(layer.allTiles().size() * 4); 
-
-    // now populate the vertex array with all the respective tiles 
-    // iterate through all tiles 
-    /*
-    for (const auto& tile : layer.allTiles()) {
-        for (unsigned int i=0; i < layer.allTiles().size().x; i++)
-    }
-    */
-}
-
-auto Tilemap::getLayer(const std::string& name) const -> const TilemapLayer& {
-    return map_layers.at(name);
-}
-
-
-void Tilemap::parse() {
-    // load project
+void Tilemap::parse()
+{
     ldtk::Project project; 
     project.loadFromFile(path_to_resources);
 
@@ -50,49 +12,86 @@ void Tilemap::parse() {
 
     // get level 
     const ldtk::Level& level_0 = world.getLevel(0); 
-    std::cout << level_0.name << std::endl; 
-
-    // get Layer
-    const Tilemap::TilemapLayer& layer_0 = getLayer("Wall_shadows"); 
-    // const ldtk::Layer& layer_0 = level_0.getLayer("Wall_shadows"); 
-    // TODO: get vectors with all layers 
-
-    //initLayer(layer_0); 
-
+    std::cout << level_0.name << std::endl;
     
+    // load the TileMap
+    Tilemap tilemap(level_0);
 
-    // retrieve the tiles of the layer 
-    /*
-    for (const auto& tile : layer_0.allTiles()) {
-        sf::Texture texture; 
-        sf::Sprite sprite; 
-        //auto tex_rect = tile.getTextureRect(); 
-        auto position = tile.getPosition(); 
-        texture.loadFromFile(path_to_graphics + layer_0.getTileset().path); 
-        std::cout << layer_0.getTileset().path << std::endl; 
-        sprite.setPosition(position.x, position.y);
-        sprite.setTexture(texture); 
-    
-    
+    for (auto &layer : level_0.allLayers()) {
+        window.draw(layer);
 
-
-                // todo: retrieve textures first, create vertex array to draw 
+        }
     }
-    */
-
-    
-
-  
-
-
 
 
     
-    
-    
-  
-    
-  
 
+auto Tilemap::Textures::instance() -> Textures &
+{
+    static Textures instance;
+    return instance;
+}
 
+auto Tilemap::Textures::get(const std::string &name) -> sf::Texture &
+{
+    auto &data = instance().data;
+    if (data.count(name) == 0)
+        data[name].loadFromFile(Tilemap::path + name);
+    return instance().data.at(name);
+}
+
+Tilemap::Layer::Layer(const ldtk::Layer &layer, sf::RenderTexture &render_texture) : m_render_texture(render_texture)
+{
+    m_tileset_texture = &Textures::get(layer.getTileset().path);
+    m_vertex_array.resize(layer.allTiles().size() * 4);
+    m_vertex_array.setPrimitiveType(sf::PrimitiveType::Quads);
+    int i = 0;
+    for (const auto &tile : layer.allTiles()) {
+        for (int j = 0; j < 4; ++j) {
+            m_vertex_array[i * 4 + j].position.x = tile.getVertices().at(j).pos.x;
+            m_vertex_array[i * 4 + j].position.y = tile.getVertices().at(j).pos.y;
+            m_vertex_array[i * 4 + j].texCoords.x = static_cast<float>(tile.getVertices().at(j).tex.x);
+            m_vertex_array[i * 4 + j].texCoords.y = static_cast<float>(tile.getVertices().at(j).tex.y);
+
+            /*
+            m_vertex_array[i*4+j].position.x = tile.vertices[j].pos.x;
+            m_vertex_array[i*4+j].position.y = tile.vertices[j].pos.y;
+            m_vertex_array[i*4+j].texCoords.x = static_cast<float>(tile.vertices[j].tex.x);
+            m_vertex_array[i*4+j].texCoords.y = static_cast<float>(tile.vertices[j].tex.y);
+            */
+        }
+        i++;
+    }
+}
+
+void Tilemap::Layer::draw(sf::RenderTarget &target, sf::RenderStates states) const
+{
+    states.texture = m_tileset_texture;
+    m_render_texture.clear(sf::Color::Transparent);
+    m_render_texture.draw(m_vertex_array, states);
+    m_render_texture.display();
+    target.draw(sf::Sprite(m_render_texture.getTexture()), states);
+}
+
+std::string Tilemap::path;
+
+Tilemap::Tilemap(const ldtk::Level &level)
+{
+    load(level);
+}
+
+void Tilemap::load(const ldtk::Level &level)
+{
+    m_layers.clear();
+    for (const auto &layer : level.allLayers()) {
+        if (layer.getType() == ldtk::LayerType::AutoLayer) {
+            m_layers.insert({layer.getName(), {layer, m_render_texture}});
+        }
+    }
+    m_render_texture.create(level.size.x, level.size.y);
+}
+
+auto Tilemap::getLayer(const std::string &name) const -> const Layer &
+{
+    return m_layers.at(name);
 }
