@@ -1,0 +1,10 @@
+//
+// Created by chris on 21.11.2022.
+//
+
+#ifndef CPP_METROIDVANIA_TEXTUREMANAGER_H
+#define CPP_METROIDVANIA_TEXTUREMANAGER_H
+
+class TextureManager {};
+
+#endif // CPP_METROIDVANIA_TEXTUREMANAGER_H
