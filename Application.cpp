@@ -35,13 +35,15 @@ Application::Application()
     collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity, Velocity>();
     //createBall();
     //createFloor();
-    //createWalker();
+    createWalker();
     createTilemap();
 }
+
 
 void Application::createTilemap()
 {
     tilemap = std::make_shared<Tilemap>();
+    Tilemap::path = "../resources/tilemap/"; 
 
     ldtk::Project project; 
     project.loadFromFile(tilemap->path_to_resources);
@@ -54,15 +56,34 @@ void Application::createTilemap()
     std::cout << level_0.name << std::endl;
     
     // load the TileMap
-    Tilemap tilemap(level_0);
+    //Tilemap tilemap(level_0);
+    tilemap->load(level_0); 
 
-    Tilemap::path = world.getFilePath().directory();
+      // get Entities layer from level_0
+    auto& entities_layer = level_0.getLayer("Entities");
 
-    for (auto &layer : level_0.allLayers()) {
-        window.draw(layer);
-
-        }
+    // retrieve collider entities from entities layer and store them in the vector
+    
+    for (ldtk::Entity& col : entities_layer.getEntitiesByName("Collisions")) {
+        tilemap->collisions.emplace_back(
+                (float)col.getPosition().x, (float)col.getPosition().y,
+                (float)col.getSize().x, (float)col.getSize().y
+        );
     }
+    
+    
+    for (auto &layer : level_0.allLayers()) {
+        std::string name = layer.getName(); 
+        std::cout << name << std::endl; 
+    
+    } 
+    //auto layer = std::make_shared<sf::Drawable>(level_0.getLayer("Wall_shadows")); 
+
+    //auto entity = ecs.createEntity();
+    //ecs.addComponent(entity, Drawable{layer}); 
+
+    
+}
 
 
 void Application::createWalker()
@@ -112,6 +133,11 @@ void Application::createBall(sf::Vector2f position)
 }
 void Application::Run()
 {
+    // create the camera view
+    sf::View view({0, 0, 400, 250});
+    view.zoom(0.55f);
+
+
     sf::Clock clock;
     while (window.isOpen()) {
         auto dt = clock.restart();
@@ -120,9 +146,22 @@ void Application::Run()
         bounceSystem->Update();
         positionSystem->update(dt);
         collisionSystem->update();
-        spriteSystem->update(dt);
-        renderSystem->update(window);
+        spriteSystem->update(dt); 
+        window.clear(); 
+        
+        // TODO: implement draw function for this?
+        tilemap->scaleFactor = std::max(window.getView().getSize().x / 1024, window.getView().getSize().y / 1024)*1.01;
+        tilemap->offset = {0, window.getView().getSize().y - 1024 * tilemap->scaleFactor};
+        window.draw(tilemap -> getLayer("Wall_shadows")); 
+        window.draw(tilemap -> getLayer("Bg_textures"));
+        window.draw(tilemap -> getLayer("Collisions")); 
+        renderSystem->update(window); 
+        
+    
+
+        
     }
+  
 }
 
 void Application::createFloor()

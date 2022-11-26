@@ -1,4 +1,4 @@
-// Taken from github file examples of sfml loader
+// Taken from github file examples of sfml loader and modified 
 
 #include <LDtkLoader/Project.hpp>
 #include <SFML/Graphics.hpp>
@@ -8,9 +8,14 @@
 class Tilemap {
   public:
     static std::string path;
+    std::vector<sf::FloatRect> collisions;
     std::string path_to_resources = "../resources/tilemap/Typical_2D_platformer_example.ldtk";
     std::string path_to_graphics = "../resources/tilemap/";
     void parse(); 
+    float scaleFactor;
+    sf::Vector2f offset;
+    Tilemap();
+
 
     class Textures {
         Textures() = default;
@@ -32,7 +37,6 @@ class Tilemap {
         void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
     };
 
-    Tilemap() = default;
     explicit Tilemap(const ldtk::Level &level);
     void load(const ldtk::Level &level);
     auto getLayer(const std::string &name) const -> const Layer &;

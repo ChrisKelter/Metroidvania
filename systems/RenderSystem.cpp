@@ -5,7 +5,7 @@
 #include "RenderSystem.h"
 void RenderSystem::update(sf::RenderWindow &window)
 {
-    window.clear();
+    //window.clear(); // KM: removed this to get tilemap to run 
     for (auto entity : entities) {
         const auto drawable = getComponent<Drawable>(entity);
         window.draw(*drawable);

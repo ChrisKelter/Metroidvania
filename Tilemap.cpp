@@ -1,30 +1,27 @@
-// Created by Modar Nasser on 13/06/2021.
+// Taken from github file examples of sfml loader and modified
 
 #include "Tilemap.h"
 
+
+Tilemap::Tilemap() {
+    scaleFactor = 1;
+}
+
 void Tilemap::parse()
 {
-    ldtk::Project project; 
+    ldtk::Project project;
     project.loadFromFile(path_to_resources);
 
-    // get world 
-    const ldtk::World& world = project.getWorld(); 
+    // get world
+    const ldtk::World &world = project.getWorld();
 
-    // get level 
-    const ldtk::Level& level_0 = world.getLevel(0); 
+    // get level
+    const ldtk::Level &level_0 = world.getLevel(0);
     std::cout << level_0.name << std::endl;
-    
+
     // load the TileMap
     Tilemap tilemap(level_0);
-
-    for (auto &layer : level_0.allLayers()) {
-        window.draw(layer);
-
-        }
-    }
-
-
-    
+}
 
 auto Tilemap::Textures::instance() -> Textures &
 {
@@ -35,8 +32,10 @@ auto Tilemap::Textures::instance() -> Textures &
 auto Tilemap::Textures::get(const std::string &name) -> sf::Texture &
 {
     auto &data = instance().data;
-    if (data.count(name) == 0)
+    if (data.count(name) == 0) {
+        std::cout << path << std::endl;
         data[name].loadFromFile(Tilemap::path + name);
+    }
     return instance().data.at(name);
 }
 
@@ -46,19 +45,14 @@ Tilemap::Layer::Layer(const ldtk::Layer &layer, sf::RenderTexture &render_textur
     m_vertex_array.resize(layer.allTiles().size() * 4);
     m_vertex_array.setPrimitiveType(sf::PrimitiveType::Quads);
     int i = 0;
+    
+
     for (const auto &tile : layer.allTiles()) {
         for (int j = 0; j < 4; ++j) {
             m_vertex_array[i * 4 + j].position.x = tile.getVertices().at(j).pos.x;
             m_vertex_array[i * 4 + j].position.y = tile.getVertices().at(j).pos.y;
             m_vertex_array[i * 4 + j].texCoords.x = static_cast<float>(tile.getVertices().at(j).tex.x);
             m_vertex_array[i * 4 + j].texCoords.y = static_cast<float>(tile.getVertices().at(j).tex.y);
-
-            /*
-            m_vertex_array[i*4+j].position.x = tile.vertices[j].pos.x;
-            m_vertex_array[i*4+j].position.y = tile.vertices[j].pos.y;
-            m_vertex_array[i*4+j].texCoords.x = static_cast<float>(tile.vertices[j].tex.x);
-            m_vertex_array[i*4+j].texCoords.y = static_cast<float>(tile.vertices[j].tex.y);
-            */
         }
         i++;
     }
@@ -84,7 +78,7 @@ void Tilemap::load(const ldtk::Level &level)
 {
     m_layers.clear();
     for (const auto &layer : level.allLayers()) {
-        if (layer.getType() == ldtk::LayerType::AutoLayer) {
+        if (layer.getType() == ldtk::LayerType::AutoLayer || layer.getType() == ldtk::LayerType::IntGrid) {
             m_layers.insert({layer.getName(), {layer, m_render_texture}});
         }
     }
