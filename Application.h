@@ -39,6 +39,6 @@ class Application {
     void createWalker();
     void createFloor();
     void createFloor(sf::Vector2f position);
-    void createTilemap();
+    void createTilemap(int level);
 };
 

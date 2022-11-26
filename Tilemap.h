@@ -45,5 +45,5 @@ class Tilemap {
   private:
     mutable sf::RenderTexture m_render_texture;
     std::map<std::string, Layer> m_layers;
-
+    std::map<std::string, ldtk::Level> m_levels; 
 };

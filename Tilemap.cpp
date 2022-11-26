@@ -85,6 +85,7 @@ void Tilemap::load(const ldtk::Level &level)
     m_render_texture.create(level.size.x, level.size.y);
 }
 
+
 auto Tilemap::getLayer(const std::string &name) const -> const Layer &
 {
     return m_layers.at(name);
