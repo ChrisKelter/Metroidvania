@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include "TextureManager.h"
+#include "builder/PlayerBuilder.h"
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "systems/BounceSystem.h"
@@ -32,6 +34,8 @@ class Application {
     std::shared_ptr<SpriteSystem> spriteSystem;
     std::shared_ptr<InputSystem> inputSystem;
     std::shared_ptr<CollisionSystem> collisionSystem;
+    TextureManager textureManager{"../resources/graphics"};
+    PlayerBuilder playerBuilder{ecs, textureManager};
     void createBall();
     void createBall(sf::Vector2f vector2);
     void createWalker();

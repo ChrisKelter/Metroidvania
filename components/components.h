@@ -33,7 +33,7 @@ enum Action {
 };
 
 struct AnimatedSprite {
-    sf::Texture *texture = new sf::Texture();
+    std::shared_ptr<sf::Texture> texture;
     sf::Time totalTime = sf::Time::Zero;
     int frame = 0;
 
@@ -46,18 +46,17 @@ struct AnimatedSprite {
     int frames;
     sf::Time switchTime = sf::seconds(1.0 / 8);
 
-    AnimatedSprite(const std::string &texturePath, int frames, sf::Time &&switchTime, sf::Vector2i size, sf::Vector2i textureOffset = {})
-        : textureOffset(textureOffset), frames(frames), switchTime(switchTime)
+    AnimatedSprite(std::shared_ptr<sf::Texture> _texture, int frames, sf::Time &&switchTime, sf::Vector2i size, sf::Vector2i textureOffset = {})
+        : texture(_texture), textureOffset(textureOffset), frames(frames), switchTime(switchTime)
     {
         shapeSize = size;
-        (*texture).loadFromFile(texturePath);
         width = (int)(*texture).getSize().x / frames;
         height = (int)(*texture).getSize().y;
         spaceBetween = ((int)(*texture).getSize().x - shapeSize.x * frames) / frames;   // space between steps
         std::cout << width << " " << height << "  " << spaceBetween << std::endl;
         sprite = std::make_shared<sf::RectangleShape>(sf::Vector2f{shapeSize});
         sprite->setTextureRect(sf::IntRect(textureOffset.x, height - shapeSize.y + textureOffset.y, shapeSize.x, shapeSize.y));
-        sprite->setTexture(texture);
+        sprite->setTexture(texture.get());
     }
 
     // move constructor
@@ -66,6 +65,6 @@ struct AnimatedSprite {
           shapeSize(other.shapeSize), textureOffset(other.textureOffset), spaceBetween(other.spaceBetween), width(other.width),
           height(other.height), frames(other.frames), switchTime(other.switchTime)
     {
-        sprite->setTexture(texture);
+        sprite->setTexture(texture.get());
     }
 };

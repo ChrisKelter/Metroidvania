@@ -33,13 +33,14 @@ Application::Application()
     inputSystem->setBounceSystem(bounceSystem);
 
     collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity, Velocity>();
+    playerBuilder.build();
     //createBall();
     createFloor();
-    createWalker();
+    //createWalker();
 }
 void Application::createWalker()
 {
-    unsigned long walker = ecs.createEntity();
+    /*unsigned long walker = ecs.createEntity();
     auto animatedSprite = AnimatedSprite("../resources/graphics/Walk.png", 6, sf::seconds(1.0/8), sf::Vector2i{20,34}, sf::Vector2i{4, 0});
 
     animatedSprite.sprite->setPosition(500, 200);
@@ -52,7 +53,7 @@ void Application::createWalker()
     ecs.addComponent(walker, std::move(animatedSprite));
     ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
     ecs.addComponent(walker, Gravity{sf::Vector2f{0,10}});
-    ecs.addComponent(walker, Action{Action::none});
+    ecs.addComponent(walker, Action{Action::none});*/
 }
 
 void Application::createBall()

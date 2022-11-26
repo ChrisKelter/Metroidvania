@@ -27,6 +27,8 @@ add_executable(cpp_metroidvania main.cpp
         Util.cpp Util.h
         systems/SpriteSystem.cpp systems/SpriteSystem.h
         TextureManager.cpp TextureManager.h
+        builder/Builder.cpp builder/Builder.h
+        builder/PlayerBuilder.cpp builder/PlayerBuilder.h
         )
 
 target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio)
