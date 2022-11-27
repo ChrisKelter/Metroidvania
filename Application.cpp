@@ -21,7 +21,7 @@ Application::Application()
     ecs.registerComponent<Physics>();
     ecs.registerComponent<CollisionState>();
 
-    physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics>();
+    physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action>();
 
     positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();

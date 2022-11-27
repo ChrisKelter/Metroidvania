@@ -54,7 +54,7 @@ void CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
 
     else {
         auto dt = lastUpdate - collisionState.lastGroundCollision;
-        if (collisionState.groundCollision && dt.asSeconds() > 1.0f) {
+        if (collisionState.groundCollision && dt.asSeconds() > 0.5) {
             collisionState.groundCollision = false;
         }
     }

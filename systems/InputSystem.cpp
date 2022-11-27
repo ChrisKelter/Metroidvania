@@ -108,8 +108,20 @@ void InputSystem::jump(unsigned long playerId)
     auto collisionState = getComponent<CollisionState>(playerId);
     std::cout << "Collision state: " << collisionState.groundCollision << std::endl;
 
-    if (action != Action::jump && collisionState.groundCollision) {
+    if (!isJumping(action) && collisionState.groundCollision) {
+        std::cout << action << std::endl;
         physics.force.y = -1.0f * physics.movingForce.y;
         action = Action::jump;
     }
+}
+
+bool InputSystem::isJumping(Action action)
+{
+    if (action == Action::jump)
+        return true;
+    if (action == Action::jumpLeft)
+        return true;
+    if (action == Action::jumpRight)
+        return true;
+    return false;
 }

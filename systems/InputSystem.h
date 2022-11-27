@@ -34,7 +34,7 @@ class InputSystem : public ecs::System {
     void moveLeft(Move move, unsigned long  playerId);
     void moveRight(Move move, unsigned long playerId);
     void jump(unsigned long playerId);
-
+    bool isJumping(Action action);
 
 };
 

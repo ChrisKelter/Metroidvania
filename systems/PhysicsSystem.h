@@ -14,6 +14,8 @@
 class PhysicsSystem : public ecs::System {
   public:
     void update(sf::Time dt);
+  private:
+    void updateAction(Action &action, Physics physics);
 };
 
 #endif // CPP_METROIDVANIA_PHYSICSSYSTEM_H
