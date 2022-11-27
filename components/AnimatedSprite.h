@@ -24,7 +24,7 @@ class AnimationTexture {
   private:
     std::shared_ptr<sf::Texture> texture{};
     sf::Time duration = sf::Time::Zero;
-    std::vector<sf::Vector2i> positions{};    // top/left position (width from shape)
+    std::vector<sf::Vector2i> positions{};    // top/moveLeft position (width from shape)
     sf::Time switchTime{};
   public:
     AnimationTexture() = default;

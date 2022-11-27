@@ -10,9 +10,7 @@
 #include "../Util.h"
 
 enum CollisionLocation {
-    top,
-    left,
-    right,
+    top, left, right,
     bottom,
     no
 };

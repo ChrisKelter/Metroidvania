@@ -17,14 +17,13 @@ Application::Application()
     ecs.registerComponent<Drawable>();
     ecs.registerComponent<Collider>();
     ecs.registerComponent<AnimatedSprite>();
-    ecs.registerComponent<Gravity>();
     ecs.registerComponent<Action>();
     ecs.registerComponent<Physics>();
     ecs.registerComponent<CollisionState>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics>();
 
-    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Gravity, Action, Collider>();
+    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite>();
     bounceSystem->Init();
@@ -32,11 +31,11 @@ Application::Application()
 
     renderSystem = ecs.createSystem<RenderSystem, Drawable>();
 
-    inputSystem = ecs.createSystem<InputSystem, Velocity, Gravity, Action, Physics, CollisionState>();
+    inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
     inputSystem->setPositionSystem(positionSystem);
     inputSystem->setBounceSystem(bounceSystem);
 
-    collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity, Velocity, CollisionState>();
+    collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Velocity, CollisionState>();
     playerId = playerBuilder.build();
     //createBall();
     createFloor();
@@ -78,7 +77,7 @@ void Application::Run()
         auto time = clock.getElapsedTime();
         auto dt = time - lastUpdate;
 //        std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
-        inputSystem->update2(window, playerId);
+        inputSystem->update(window, playerId);
         physicsSystem->update(dt);
         bounceSystem->Update();
         positionSystem->update2(dt);
@@ -116,7 +115,6 @@ void Application::createFloor(sf::Vector2f position)
     ecs.addComponent(entity, Position{groundTile});
     ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
     ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
-    ecs.addComponent(entity, std::forward<Gravity>(Gravity{sf::Vector2f{0,0}}));
     ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
     ecs.addComponent(entity, CollisionState{});
 }

@@ -59,14 +59,14 @@ void CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
         }
     }
 
-    // handle left, right and bottom collision
+    // handle moveLeft, moveRight and bottom collision
     if (collision == CollisionLocation::right) {
         playerPosition.x = groundBounds.left - playerBounds.width;
     }
 
     else if (collision == CollisionLocation::left) {
         playerPosition.x = groundBounds.left + groundBounds.width;
-        // if player walking to the left the width of the player needs to be added because of mirroring
+        // if player walking to the moveLeft the width of the player needs to be added because of mirroring
         if (playerCollider->getScale().x < 0)
         {
             playerPosition.x += playerBounds.width;
@@ -83,7 +83,7 @@ void CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
 }
 
 /**
- * Determines the location of an collision. The location can be: no, left, right, top or bottom
+ * Determines the location of an collision. The location can be: no, moveLeft, moveRight, top or bottom
  * @param a entity (eg. player)
  * @param b entity (eg. ground)
  * @param offset max. overlap of an entity
@@ -119,12 +119,12 @@ CollisionLocation CollisionSystem::localizeCollision(const Collider &a, const Co
         return CollisionLocation::bottom;
     }
 
-    // collision to the left exists
+    // collision to the moveLeft exists
     else if (leftIntersection) {
         return CollisionLocation::left;
     }
 
-    // collision to the right exists
+    // collision to the moveRight exists
     else if (rightIntersection) {
         return CollisionLocation::right;
     }
