@@ -29,14 +29,24 @@ void AnimatedSprite::addTexture(Animations animation, AnimationTexture &&animati
 
 void AnimatedSprite::startAnimation(Animations animation)
 {
+    if (animation == currentAnimation || animation == Animations::noAnimation) {
+        return ;
+    }
+
     totalTime = sf::Time::Zero;
     currentTexture = textures.at(animation);
     currentFrame = 0;
     shape->setTexture(currentTexture.getTexture().get());
+    currentAnimation = animation;
 }
 
 void AnimatedSprite::update(sf::Time dt)
 {
+    if (currentAnimation == Animations::noAnimation) {
+        return ;
+    }
+
+
     totalTime += dt;
     if (totalTime >= currentTexture.getSwitchTime()) {
         totalTime -= currentTexture.getSwitchTime();

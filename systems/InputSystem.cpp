@@ -68,7 +68,7 @@ void InputSystem::moveLeft(Move move, unsigned long playerId)
         break ;
     case Move::stop:
         physics.force.x = 0;
-        if (action == Action::jump) {
+        if (action == Action::jumpLeft) {
             action = Action::jump;
         } else {
             action = Action::none;
@@ -92,7 +92,7 @@ void InputSystem::moveRight(Move move, unsigned long playerId)
         break ;
     case Move::stop:
         physics.force.x = 0;
-        if (action == Action::jump) {
+        if (action == Action::jumpRight) {
             action = Action::jump;
         } else {
             action = Action::none;
@@ -108,7 +108,7 @@ void InputSystem::jump(unsigned long playerId)
     auto collisionState = getComponent<CollisionState>(playerId);
     std::cout << "Collision state: " << collisionState.groundCollision << std::endl;
 
-    if (collisionState.groundCollision) {
+    if (action != Action::jump && collisionState.groundCollision) {
         physics.force.y = -1.0f * physics.movingForce.y;
         action = Action::jump;
     }

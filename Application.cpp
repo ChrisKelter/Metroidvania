@@ -25,7 +25,7 @@ Application::Application()
 
     positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
-    spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite>();
+    spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
     bounceSystem->Init();
     bounceSystem->SetBounds(sf::FloatRect(0, 0, (float)window.getSize().x, (float)window.getSize().y));
 

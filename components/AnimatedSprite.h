@@ -16,7 +16,8 @@
 
 enum Animations {
     Idle,
-    Walk
+    Walk,
+    noAnimation
 };
 
 
@@ -41,6 +42,7 @@ class AnimatedSprite {
     std::map<Animations, AnimationTexture> textures{};
     sf::Time totalTime = sf::Time::Zero;
     AnimationTexture currentTexture{};
+    Animations currentAnimation = Animations::noAnimation;
     int currentFrame = 0;
     sf::Vector2i shapeSize{};
 
@@ -50,6 +52,7 @@ class AnimatedSprite {
     void startAnimation(Animations animation);
     void addTexture(Animations animations, AnimationTexture &&animationTexture);
     void update(sf::Time dt);
+    Animations getAnimation() { return currentAnimation;};
 };
 
 #endif // CPP_METROIDVANIA_ANIMATEDSPRITE_H

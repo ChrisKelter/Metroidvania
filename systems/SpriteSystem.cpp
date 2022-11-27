@@ -7,7 +7,14 @@ void SpriteSystem::update(sf::Time dt)
 {
     for (auto entity : entities) {
         auto &sprite = getComponent<AnimatedSprite>(entity);
+        auto action = getComponent<Action>(entity);
+        if (action == Action::moveLeft || action == Action::moveRight) {
+            sprite.startAnimation(Animations::Walk);
+        }
 
+        else if (action == Action::none) {
+            sprite.startAnimation(Animations::Idle);
+        }
         sprite.update(dt);
     }
 }
