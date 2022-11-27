@@ -24,7 +24,6 @@ add_executable(cpp_metroidvania main.cpp
         systems/RenderSystem.cpp systems/RenderSystem.h
         Application.cpp Application.h
         systems/InputSystem.cpp systems/InputSystem.h
-        systems/CollisionSystem.cpp systems/CollisionSystem.h
         Util.cpp Util.h
         systems/SpriteSystem.cpp systems/SpriteSystem.h
         systems/PhysicsSystem.cpp systems/PhysicsSystem.h

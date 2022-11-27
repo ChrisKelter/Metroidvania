@@ -72,17 +72,14 @@ void Application::Run()
     sf::Clock clock;
     sf::Time lastUpdate{};
     while (window.isOpen()) {
-        //auto dt = clock.restart();
-        auto time = clock.getElapsedTime();
-        auto dt = time - lastUpdate;
-//        std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
+        auto dt = clock.restart();
+        // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
         inputSystem->update(window, playerId);
         physicsSystem->update(dt);
         bounceSystem->Update();
         positionSystem->update2(dt, floorTiles);
         spriteSystem->update(dt);
         renderSystem->update(window);
-        lastUpdate = time;
     }
 }
 

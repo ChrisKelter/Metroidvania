@@ -38,6 +38,5 @@ struct Physics {
 };
 
 struct CollisionState {
-    sf::Time lastGroundCollision{};
     bool groundCollision = false;
 };

@@ -9,7 +9,6 @@
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "systems/BounceSystem.h"
-#include "systems/CollisionSystem.h"
 #include "systems/InputSystem.h"
 #include "systems/PhysicsSystem.h"
 #include "systems/PositionSystem.h"
