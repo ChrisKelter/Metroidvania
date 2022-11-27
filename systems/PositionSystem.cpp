@@ -4,8 +4,7 @@
 
 #include "PositionSystem.h"
 
-
-void PositionSystem::update2(sf::Time dt)
+void PositionSystem::update(sf::Time dt)
 {
     for (auto entity : entities) {
         auto velocity = getComponent<Velocity>(entity);

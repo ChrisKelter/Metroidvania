@@ -80,7 +80,7 @@ void Application::Run()
         inputSystem->update(window, playerId);
         physicsSystem->update(dt);
         bounceSystem->Update();
-        positionSystem->update2(dt);
+        positionSystem->update(dt);
         collisionSystem->update(time);
         spriteSystem->update(dt);
         renderSystem->update(window);
