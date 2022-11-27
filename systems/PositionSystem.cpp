@@ -8,7 +8,7 @@
 void PositionSystem::update2(sf::Time dt)
 {
     for (auto entity : entities) {
-        auto &velocity = getComponent<Velocity>(entity);
+        auto velocity = getComponent<Velocity>(entity);
         auto &transformable = getComponent<Position>(entity);
         auto position = transformable->getPosition();
         auto collider = getComponent<Collider>(entity);
