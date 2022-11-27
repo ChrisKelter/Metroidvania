@@ -35,7 +35,6 @@ Application::Application()
     inputSystem->setPositionSystem(positionSystem);
     inputSystem->setBounceSystem(bounceSystem);
 
-    collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Velocity, CollisionState>();
     playerId = playerBuilder.build();
     //createBall();
     createFloor();
@@ -81,7 +80,6 @@ void Application::Run()
         physicsSystem->update(dt);
         bounceSystem->Update();
         positionSystem->update2(dt, floorTiles);
-        //collisionSystem->update(time);
         spriteSystem->update(dt);
         renderSystem->update(window);
         lastUpdate = time;

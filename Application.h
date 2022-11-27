@@ -34,7 +34,6 @@ class Application {
     std::shared_ptr<RenderSystem> renderSystem;
     std::shared_ptr<SpriteSystem> spriteSystem;
     std::shared_ptr<InputSystem> inputSystem;
-    std::shared_ptr<CollisionSystem> collisionSystem;
     std::shared_ptr<PhysicsSystem> physicsSystem;
     TextureManager textureManager{"../resources/graphics"};
     PlayerBuilder playerBuilder{ecs, textureManager};
