@@ -9,6 +9,7 @@
 class PositionSystem : public ecs::System {
   public:
     void update(sf::Time dt);
+    void update2(sf::Time df);
   private:
     void handleJump(Velocity &velocity, Action &action);
 };

@@ -26,6 +26,7 @@ add_executable(cpp_metroidvania main.cpp
         systems/CollisionSystem.cpp systems/CollisionSystem.h
         Util.cpp Util.h
         systems/SpriteSystem.cpp systems/SpriteSystem.h
+        systems/PhysicsSystem.cpp systems/PhysicsSystem.h
         TextureManager.cpp TextureManager.h
         builder/Builder.cpp builder/Builder.h
         builder/PlayerBuilder.cpp builder/PlayerBuilder.h

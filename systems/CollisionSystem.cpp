@@ -3,7 +3,7 @@
 //
 
 #include "CollisionSystem.h"
-void CollisionSystem::update()
+void CollisionSystem::update(sf::Time lastUpdate)
 {
     auto player = std::find_if(entities.begin(), entities.end(), [this](const ecs::EntityId & obj) {
         return getComponent<Collider>(obj).type == ColliderType::player;});
@@ -13,8 +13,7 @@ void CollisionSystem::update()
     }
 
     auto playerCollider = getComponent<Collider>(*player);
-    auto &playerGravity = getComponent<Gravity>(*player);
-    auto &playerVelocity = getComponent<Velocity>(*player);
+    auto &playerCollisionSate = getComponent<CollisionState>(*player);
 
     for (auto const &entity : entities) {
         if (entity == *player)
@@ -27,7 +26,7 @@ void CollisionSystem::update()
 
         switch (collider.type) {
         case ColliderType::ground:
-            handleGroundCollision(collider, playerCollider, playerGravity, playerVelocity);
+            handleGroundCollision(collider, playerCollider, playerCollisionSate, lastUpdate);
             break ;
         case ::player:
             break;
@@ -38,7 +37,7 @@ void CollisionSystem::update()
         }
     }
 }
-void CollisionSystem::handleGroundCollision(const Collider &groundCollider, const Collider &playerCollider, Gravity &playerGravity, Velocity &playerVelocity)
+void CollisionSystem::handleGroundCollision(const Collider &groundCollider, const Collider &playerCollider, CollisionState &collisionState, sf::Time lastUpdate)
 {
     auto playerBounds = playerCollider->getGlobalBounds();
     auto groundBounds = groundCollider->getGlobalBounds();
@@ -48,17 +47,16 @@ void CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
 
     // handle collision
     if (collision == CollisionLocation::top) {
-        // only set new position if gravity is greater than 1 (collision not previously detected)
-        if (playerGravity.y > 1)
-        {
-            playerPosition.y = groundBounds.top - playerBounds.height;
-        }
-        playerGravity.y = 0;
+        playerPosition.y = groundBounds.top - playerBounds.height;
+        collisionState.groundCollision = true;
+        collisionState.lastGroundCollision = lastUpdate;
     }
 
     else {
-        // add small amount of gravity if no collision detected
-        playerGravity.y = playerGravity.y < 10 ? playerGravity.y + 0.001 : 10;
+        auto dt = lastUpdate - collisionState.lastGroundCollision;
+        if (collisionState.groundCollision && dt.asSeconds() > 1.0f) {
+            collisionState.groundCollision = false;
+        }
     }
 
     // handle left, right and bottom collision
@@ -75,10 +73,10 @@ void CollisionSystem::handleGroundCollision(const Collider &groundCollider, cons
         }
     }
 
-    // if collision to the bottom the velocity need to be set to 0 in case of a jump
+    // if collision to the bottom
     else if (collision == CollisionLocation::bottom) {
         playerPosition.y = groundBounds.top + groundBounds.height;
-        playerVelocity.y = 0;
+        // TODO: set jump force on y to 0
     }
 
     playerCollider->setPosition(playerPosition);

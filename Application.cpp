@@ -19,6 +19,10 @@ Application::Application()
     ecs.registerComponent<AnimatedSprite>();
     ecs.registerComponent<Gravity>();
     ecs.registerComponent<Action>();
+    ecs.registerComponent<Physics>();
+    ecs.registerComponent<CollisionState>();
+
+    physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics>();
 
     positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Gravity, Action, Collider>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
@@ -28,32 +32,14 @@ Application::Application()
 
     renderSystem = ecs.createSystem<RenderSystem, Drawable>();
 
-    inputSystem = ecs.createSystem<InputSystem, Velocity, Gravity, Action>();
+    inputSystem = ecs.createSystem<InputSystem, Velocity, Gravity, Action, Physics, CollisionState>();
     inputSystem->setPositionSystem(positionSystem);
     inputSystem->setBounceSystem(bounceSystem);
 
-    collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity, Velocity>();
-    playerBuilder.build();
+    collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity, Velocity, CollisionState>();
+    playerId = playerBuilder.build();
     //createBall();
     createFloor();
-    //createWalker();
-}
-void Application::createWalker()
-{
-    /*unsigned long walker = ecs.createEntity();
-    auto animatedSprite = AnimatedSprite("../resources/graphics/Walk.png", 6, sf::seconds(1.0/8), sf::Vector2i{20,34}, sf::Vector2i{4, 0});
-
-    animatedSprite.sprite->setPosition(500, 200);
-    animatedSprite.sprite->setScale(4, 4);
-    animatedSprite.sprite->setOutlineThickness(0.1);
-
-    ecs.addComponent(walker, Position{animatedSprite.sprite});
-    ecs.addComponent(walker, Drawable{animatedSprite.sprite});
-    ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.sprite, ColliderType::player}));
-    ecs.addComponent(walker, std::move(animatedSprite));
-    ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
-    ecs.addComponent(walker, Gravity{sf::Vector2f{0,10}});
-    ecs.addComponent(walker, Action{Action::none});*/
 }
 
 void Application::createBall()
@@ -86,15 +72,20 @@ void Application::createBall(sf::Vector2f position)
 void Application::Run()
 {
     sf::Clock clock;
+    sf::Time lastUpdate{};
     while (window.isOpen()) {
-        auto dt = clock.restart();
+        //auto dt = clock.restart();
+        auto time = clock.getElapsedTime();
+        auto dt = time - lastUpdate;
 //        std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
-        inputSystem->update(window);
+        inputSystem->update2(window, playerId);
+        physicsSystem->update(dt);
         bounceSystem->Update();
-        positionSystem->update(dt);
-        collisionSystem->update();
+        positionSystem->update2(dt);
+        collisionSystem->update(time);
         spriteSystem->update(dt);
         renderSystem->update(window);
+        lastUpdate = time;
     }
 }
 
@@ -127,5 +118,6 @@ void Application::createFloor(sf::Vector2f position)
     ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
     ecs.addComponent(entity, std::forward<Gravity>(Gravity{sf::Vector2f{0,0}}));
     ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
+    ecs.addComponent(entity, CollisionState{});
 }
 

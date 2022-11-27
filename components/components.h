@@ -11,6 +11,7 @@
 #include <SFML/System/Vector2.hpp>
 #include <memory>
 #include <iostream>
+#include <utility>
 
 enum ColliderType {
     player, wall, ceiling, ground
@@ -32,6 +33,18 @@ enum Action {
     moveLeft, moveRight, jump, none
 };
 
+struct Physics {
+    float mass = 0.0;
+    sf::Vector2f force{0,0};
+    sf::Vector2f movingForce{0,0};
+    sf::Vector2f acceleration{0,0};
+};
+
+struct CollisionState {
+    sf::Time lastGroundCollision{};
+    bool groundCollision = false;
+};
+
 struct AnimatedSprite {
     std::shared_ptr<sf::Texture> texture;
     sf::Time totalTime = sf::Time::Zero;
@@ -47,7 +60,7 @@ struct AnimatedSprite {
     sf::Time switchTime = sf::seconds(1.0 / 8);
 
     AnimatedSprite(std::shared_ptr<sf::Texture> _texture, int frames, sf::Time &&switchTime, sf::Vector2i size, sf::Vector2i textureOffset = {})
-        : texture(_texture), textureOffset(textureOffset), frames(frames), switchTime(switchTime)
+        : texture(std::move(_texture)), textureOffset(textureOffset), frames(frames), switchTime(switchTime)
     {
         shapeSize = size;
         width = (int)(*texture).getSize().x / frames;

@@ -16,6 +16,7 @@ unsigned long PlayerBuilder::build()
     animatedSprite.sprite->setPosition(500, 200);
     animatedSprite.sprite->setScale(4, 4);
 
+
     _ecs.addComponent(walker, Position{animatedSprite.sprite});
     _ecs.addComponent(walker, Drawable{animatedSprite.sprite});
     _ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.sprite, ColliderType::player}));
@@ -23,5 +24,7 @@ unsigned long PlayerBuilder::build()
     _ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
     _ecs.addComponent(walker, Gravity{sf::Vector2f{0,10}});
     _ecs.addComponent(walker, Action{Action::none});
+    _ecs.addComponent(walker, Physics{80.0f, sf::Vector2f{0,0}, sf::Vector2f{2000, 2000}, sf::Vector2f{0, 0.2}});
+    _ecs.addComponent(walker, CollisionState{});
     return walker;
 }

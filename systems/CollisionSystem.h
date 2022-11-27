@@ -19,13 +19,10 @@ enum CollisionLocation {
 
 class CollisionSystem : public ecs::System{
   public:
-    void update();
+    void update(sf::Time lastUpdate);
   private:
-    void handleGroundCollision(const Collider& groundCollider, const Collider& playerCollider, Gravity &playerGravity, Velocity &playerVelocity);
+    void handleGroundCollision(const Collider& groundCollider, const Collider& playerCollider, CollisionState &collisionState, sf::Time lastUpdate);
     CollisionLocation localizeCollision(const Collider& a, const Collider& b, float offset);
-    /*bool isLeftCollision(const Collider& a, const Collider& b);
-    bool isRightCollision(const Collider& a, const Collider& b);
-    bool isBottomCollision(const Collider& a, const Collider& b);*/
 };
 
 #endif // CPP_METROIDVANIA_COLLISIONSYSTEM_H
