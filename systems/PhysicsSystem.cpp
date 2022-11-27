@@ -24,7 +24,6 @@ void PhysicsSystem::update(sf::Time dt)
         if (physics.force.y < 0) {
             float fB = physics.acceleration.y * physics.mass;
             physics.force.y = std::min(physics.force.y + fB, 0.0f); // new force after iteration
-            std::cout << "f y: " << physics.force.y << std::endl;
         }
 
     }

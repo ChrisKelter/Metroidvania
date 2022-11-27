@@ -9,15 +9,24 @@ PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Bu
 unsigned long PlayerBuilder::build()
 {
     unsigned long walker = _ecs.createEntity();
-    auto texture = _textureManager.loadTexture("Walk.png");
-    auto animationTexture = AnimationTexture{
-        texture,
+    auto walk = _textureManager.loadTexture("Walk.png");
+    auto walkAnimation = AnimationTexture{
+        walk,
         sf::milliseconds(500),
         std::vector<sf::Vector2i>{{4,13},{52,13},{99,13},{147,13},{195,13},{243,13}}
     };
 
+    auto idle = _textureManager.loadTexture("Idle2.png");
+    auto idleAnimation = AnimationTexture{
+        idle,
+        sf::milliseconds(1000),
+        std::vector<sf::Vector2i>{{3,13},{51,13},{99,13},{147,13},{195,13},{243,13}}
+    };
+
+
     auto animatedSprite = AnimatedSprite{sf::Vector2i{21,35}};
-    animatedSprite.addTexture(Animations::Walk, std::move(animationTexture));
+    animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
+    animatedSprite.addTexture(Animations::Idle, std::move(idleAnimation));
     animatedSprite.startAnimation(Animations::Walk);
 
     //auto animatedSprite = AnimatedSprite(walkTexture, 6, sf::seconds(1.0/8), sf::Vector2i{20,34}, sf::Vector2i{4, 0});
