@@ -23,7 +23,7 @@ Application::Application()
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action>();
 
-    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider>();
+    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
     bounceSystem->Init();
@@ -80,8 +80,8 @@ void Application::Run()
         inputSystem->update(window, playerId);
         physicsSystem->update(dt);
         bounceSystem->Update();
-        positionSystem->update(dt);
-        collisionSystem->update(time);
+        positionSystem->update2(dt, floorTiles);
+        //collisionSystem->update(time);
         spriteSystem->update(dt);
         renderSystem->update(window);
         lastUpdate = time;
@@ -117,5 +117,6 @@ void Application::createFloor(sf::Vector2f position)
     ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
     ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
     ecs.addComponent(entity, CollisionState{});
+    floorTiles.push_back(entity);
 }
 

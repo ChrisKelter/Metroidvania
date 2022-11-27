@@ -44,6 +44,7 @@ class Application {
     void createFloor(sf::Vector2f position);
 
     unsigned long playerId;
+    std::vector<ecs::EntityId> floorTiles{};
 
 };
 
