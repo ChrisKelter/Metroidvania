@@ -1,5 +1,4 @@
-// Taken from github file examples of sfml loader and modified 
-
+// Taken from github file examples of ldtk loader and modified 
 #include <LDtkLoader/Project.hpp>
 #include <SFML/Graphics.hpp>
 #include <map>
