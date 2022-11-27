@@ -18,6 +18,7 @@ find_package(SFML 2.5
 add_executable(cpp_metroidvania main.cpp
         ecs/ECS.h ecs/ECS.ipp ecs/ECS.cpp
         components/components.h
+        components/AnimatedSprite.cpp components/AnimatedSprite.h
         systems/PositionSystem.cpp systems/PositionSystem.h
         systems/BounceSystem.cpp systems/BounceSystem.h
         systems/RenderSystem.cpp systems/RenderSystem.h

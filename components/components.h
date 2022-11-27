@@ -44,7 +44,7 @@ struct CollisionState {
     sf::Time lastGroundCollision{};
     bool groundCollision = false;
 };
-
+/*
 struct AnimatedSprite {
     std::shared_ptr<sf::Texture> texture;
     sf::Time totalTime = sf::Time::Zero;
@@ -81,3 +81,4 @@ struct AnimatedSprite {
         sprite->setTexture(texture.get());
     }
 };
+*/

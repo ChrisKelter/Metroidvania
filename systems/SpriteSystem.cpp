@@ -7,7 +7,7 @@ void SpriteSystem::update(sf::Time dt)
 {
     for (auto entity : entities) {
         auto &sprite = getComponent<AnimatedSprite>(entity);
-        sprite.totalTime += dt;
+        /*sprite.totalTime += dt;
         if (sprite.totalTime >= sprite.switchTime) {
             sprite.totalTime -= sprite.switchTime;
             sprite.frame++;
@@ -19,6 +19,8 @@ void SpriteSystem::update(sf::Time dt)
             const auto rect = sf::IntRect(xPos + sprite.textureOffset.x, yPos + sprite.textureOffset.y, sprite.shapeSize.x, sprite.shapeSize.y
                                           );
             sprite.sprite->setTextureRect(rect);
-        }
+        }*/
+
+        sprite.update(dt);
     }
 }

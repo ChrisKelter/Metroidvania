@@ -7,6 +7,7 @@
 
 #include "../TextureManager.h"
 #include "../components/components.h"
+#include "../components/AnimatedSprite.h"
 #include "Builder.h"
 
 class PlayerBuilder : public Builder {
