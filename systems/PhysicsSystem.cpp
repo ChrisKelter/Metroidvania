@@ -34,24 +34,6 @@ void PhysicsSystem::update(sf::Time dt)
         }
 
 
-
-
-
-        /*
-        // gravity
-        float fG = physics.mass * 9.81f;
-
-        // v of jump
-        float fJ = std::min(physics.force.y + fG, 100*fG); // max fall down force
-        velocity.y = (fJ / physics.mass) * dt.asSeconds() * 1000.0f;
-
-        // breaking force
-        if (!collisionState.groundCollision) {
-            std::cout << "physic coll" << std::endl;
-            //float fB = physics.acceleration.y * physics.mass;
-            physics.force.y = std::min(physics.force.y + fG, 1000.0f); // new force after iteration
-        }*/
-
         //update action in case of jumps
         updateAction(action, physics);
     }
