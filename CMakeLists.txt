@@ -18,13 +18,18 @@ find_package(SFML 2.5
 add_executable(cpp_metroidvania main.cpp
         ecs/ECS.h ecs/ECS.ipp ecs/ECS.cpp
         components/components.h
+        components/AnimatedSprite.cpp components/AnimatedSprite.h
         systems/PositionSystem.cpp systems/PositionSystem.h
         systems/BounceSystem.cpp systems/BounceSystem.h
         systems/RenderSystem.cpp systems/RenderSystem.h
         Application.cpp Application.h
         systems/InputSystem.cpp systems/InputSystem.h
-        systems/CollisionSystem.cpp systems/CollisionSystem.h
         Util.cpp Util.h
-        systems/SpriteSystem.cpp systems/SpriteSystem.h)
+        systems/SpriteSystem.cpp systems/SpriteSystem.h
+        systems/PhysicsSystem.cpp systems/PhysicsSystem.h
+        TextureManager.cpp TextureManager.h
+        builder/Builder.cpp builder/Builder.h
+        builder/PlayerBuilder.cpp builder/PlayerBuilder.h
+        )
 
 target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio)

@@ -7,6 +7,7 @@
 #include "../ecs/ECS.h"
 #include <SFML/System/Time.hpp>
 #include "../components/components.h"
+#include "../components/AnimatedSprite.h"
 
 class SpriteSystem : public ecs::System {
   public:
