@@ -79,6 +79,7 @@ void PositionSystem::handleCollision(const Collider& playerCollider, const std::
         // collision on Y
         if (playerYCollider.intersects(tileCollider->getGlobalBounds())) {
             deltaPosition.y = 0;
+            std::cout << "col y" << std::endl;
         }
 
         // collision on X

@@ -40,7 +40,7 @@ unsigned long PlayerBuilder::build()
     _ecs.addComponent(walker, std::move(animatedSprite));
     _ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
     _ecs.addComponent(walker, Action{Action::none});
-    _ecs.addComponent(walker, Physics{80.0f, sf::Vector2f{0,0}, sf::Vector2f{2000, 2000}, sf::Vector2f{0, 0.3}});
+    _ecs.addComponent(walker, Physics{80.0f, sf::Vector2f{0,0}, sf::Vector2f{2000, 1500}, sf::milliseconds(100)});
     _ecs.addComponent(walker, CollisionState{});
     return walker;
 }

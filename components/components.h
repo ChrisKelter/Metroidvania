@@ -34,7 +34,8 @@ struct Physics {
     float mass = 0.0;
     sf::Vector2f force{0,0};
     sf::Vector2f movingForce{0,0};
-    sf::Vector2f acceleration{0,0};
+    sf::Time jumpForceDuration = sf::Time::Zero;
+    sf::Time jumpCurrentForceDuration = sf::Time::Zero;
 };
 
 struct CollisionState {

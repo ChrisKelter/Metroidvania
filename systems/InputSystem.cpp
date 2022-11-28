@@ -105,10 +105,12 @@ void InputSystem::jump(unsigned long playerId)
 {
     auto &physics = getComponent<Physics>(playerId);
     auto &action = getComponent<Action>(playerId);
+    //auto &velocity = getComponent<Velocity>(playerId);
     auto collisionState = getComponent<CollisionState>(playerId);
 
     if (!isJumping(action) && collisionState.groundCollision) {
         physics.force.y = -1.0f * physics.movingForce.y;
+        physics.jumpCurrentForceDuration = sf::Time::Zero;
         action = Action::jump;
     }
 }
