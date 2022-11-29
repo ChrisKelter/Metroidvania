@@ -16,7 +16,7 @@ float square(float x)
 
 float distance(const sf::Vector2f &a, const sf::Vector2f &b)
 {
-    return std::sqrtf(square(a.x - b.x) + square(a.y - b.y));
+    return std::sqrt(square(a.x - b.x) + square(a.y - b.y));
 }
 
 sf::Vector2f center(const sf::FloatRect &rect)

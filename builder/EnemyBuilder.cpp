@@ -29,6 +29,7 @@ ecs::EntityId EnemyBuilder::build(ecs::EntityId target)
         AnimationTexture{attackTexture, sf::seconds(1),
                          std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
 
+    // TODO: Attack animation is bigger than the others, looks cut of beacuse of single fixed size
     auto animatedSprite = AnimatedSprite{sf::Vector2i{21, 35}};
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
     animatedSprite.addTexture(Animations::Idle, std::move(idleAnimation));
