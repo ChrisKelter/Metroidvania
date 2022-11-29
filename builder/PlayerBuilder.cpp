@@ -6,9 +6,9 @@
 
 PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), _textureManager(textureManager) { }
 
-unsigned long PlayerBuilder::build()
+ecs::EntityId PlayerBuilder::build()
 {
-    unsigned long walker = _ecs.createEntity();
+    ecs::EntityId walker = _ecs.createEntity();
     auto walk = _textureManager.loadTexture("Walk.png");
     auto walkAnimation = AnimationTexture{
         walk,
