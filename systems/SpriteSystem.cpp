@@ -12,10 +12,11 @@ void SpriteSystem::update(sf::Time dt)
             sprite.startAnimation(Animations::Walk);
         }
 
-        else if (action == Action::none) {
+        else if (action == Action::run) {
+            sprite.startAnimation(Animations::Run);
+        } else if (action == Action::none) {
             sprite.startAnimation(Animations::Idle);
-        }
-        else if (action == Action::attack) {
+        } else if (action == Action::attack) {
             sprite.startAnimation(Animations::Attack);
         }
         sprite.update(dt);

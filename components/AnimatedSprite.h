@@ -18,6 +18,7 @@ enum class Animations {
     Idle,
     Walk,
     Attack,
+    Run,
     noAnimation
 };
 

@@ -8,7 +8,7 @@
 #include "Builder.h"
 class EnemyBuilder : public Builder {
   public:
-    ecs::EntityId build(ecs::EntityId target);
+    ecs::EntityId build(ecs::EntityId target, sf::Vector2f position);
     EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager);
 
   private:

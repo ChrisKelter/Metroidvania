@@ -27,7 +27,7 @@ struct Collider : std::shared_ptr<sf::Shape> {
     ColliderType type = ColliderType::ground;
 };
 
-enum Action { moveLeft, moveRight, jump, jumpLeft, jumpRight, none, attack
+enum Action { moveLeft, moveRight, jump, jumpLeft, jumpRight, none, attack, run
 };
 
 
@@ -57,7 +57,7 @@ struct Health {
 };
 
 struct Patrol {
-    float visionRange = 400;
+    float visionRange = 300;
     float speed = 20;
     sf::Time totalTime = sf::Time::Zero;
     sf::Time switchTime = sf::seconds(3);
@@ -65,6 +65,6 @@ struct Patrol {
 };
 
 struct Chase {
-    float speed = 40;
+    float speed = 80;
     float range = 500;
 };

@@ -45,8 +45,9 @@ Application::Application()
 
     playerId = playerBuilder.build();
     EnemyBuilder enemyBuilder{ecs, textureManager};
-    enemyBuilder.build(playerId);
-    //createBall();
+    enemyBuilder.build(playerId, sf::Vector2f(100, 100));
+    enemyBuilder.build(playerId, sf::Vector2f(900, 20));
+
     createFloor();
 }
 

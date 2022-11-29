@@ -11,13 +11,18 @@ EnemyBuilder::EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Buil
 {
 }
 
-ecs::EntityId EnemyBuilder::build(ecs::EntityId target)
+ecs::EntityId EnemyBuilder::build(ecs::EntityId target, sf::Vector2f position)
 {
     const ecs::EntityId enemy = _ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("enemy_1/Walk.png");
     auto walkAnimation =
         AnimationTexture{walkTexture, sf::seconds(1),
                          std::vector<sf::Vector2i>{{4, 13}, {52, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
+
+    auto runAnimation =
+        AnimationTexture{walkTexture, sf::seconds(0.7),
+                         std::vector<sf::Vector2i>{{4, 13}, {52, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
+
 
     auto idleTexture = textureManager.loadTexture("enemy_1/Idle.png");
     auto idleAnimation =
@@ -34,9 +39,11 @@ ecs::EntityId EnemyBuilder::build(ecs::EntityId target)
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
     animatedSprite.addTexture(Animations::Idle, std::move(idleAnimation));
     animatedSprite.addTexture(Animations::Attack, std::move(attackAnimation));
+    animatedSprite.addTexture(Animations::Run, std::move(runAnimation));
+
     animatedSprite.startAnimation(Animations::Attack);
 
-    animatedSprite.shape->setPosition(100, 100);
+    animatedSprite.shape->setPosition(position);
     animatedSprite.shape->setScale(4, 4);
 
     _ecs.addComponent(enemy, StateMachine(new PatrolState(target, enemy)));

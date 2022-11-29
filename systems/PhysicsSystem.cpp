@@ -56,6 +56,7 @@ void PhysicsSystem::updateAction(Action &action, Physics physics)
         case Action::moveLeft:
         case Action::attack:
         case Action::none:
+        case Action::run:
             break ;
         }
     }

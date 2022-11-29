@@ -35,7 +35,7 @@ std::unique_ptr<State> PatrolState::update(const StateSystem &system, sf::Time d
 
 std::unique_ptr<State> ChaseState::update(const StateSystem &system, sf::Time dt __attribute__((unused)))
 {
-    system.findComponent<Action>(enemy) = Action::moveRight;
+    system.findComponent<Action>(enemy) = Action::run;
 
     const auto &enemyCollider = system.findComponent<Collider>(enemy);
     const auto &targetCollider = system.findComponent<Collider>(target);
