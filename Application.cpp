@@ -10,7 +10,8 @@ Application::Application()
     window.setVerticalSyncEnabled(true);
     window.setActive(true);
 
-    sf::View gameView{sf::Vector2f{0, 0}, sf::Vector2f{800, 600}};
+    sf::View gameView{{0,0}, static_cast<sf::Vector2f>(window.getSize())};
+    gameView.rotate(5);
     window.setView(gameView);
 
     sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
@@ -80,7 +81,7 @@ void Application::Run()
         inputSystem->update(window, playerId);
         physicsSystem->update(dt);
         bounceSystem->Update();
-        positionSystem->update2(dt, floorTiles);
+        positionSystem->update2(dt, floorTiles, window);
         spriteSystem->update(dt);
         renderSystem->update(window);
     }

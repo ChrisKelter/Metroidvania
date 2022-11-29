@@ -30,7 +30,7 @@ void PositionSystem::update(sf::Time dt)
     }
 }
 
-void PositionSystem::update2(sf::Time dt, std::vector<unsigned long> tiles)
+void PositionSystem::update2(sf::Time dt, std::vector<unsigned long> tiles, sf::RenderWindow &window)
 {
     for (auto entity : entities) {
         auto velocity = getComponent<Velocity>(entity);
@@ -47,6 +47,7 @@ void PositionSystem::update2(sf::Time dt, std::vector<unsigned long> tiles)
 
         position.x += deltaPosition.x;
         position.y += deltaPosition.y;
+        moveCamera(window, deltaPosition);
 
 
         auto scale = transformable->getScale();
@@ -87,4 +88,28 @@ void PositionSystem::handleCollision(const Collider& playerCollider, const std::
             deltaPosition.x = 0;
         }
     }
+}
+
+void PositionSystem::moveCamera(sf::RenderWindow &window, sf::Vector2f deltaPosition)
+{
+    // TODO: PositionSystem should get TileMap with global Bounds: right now set here
+    sf::FloatRect globalBounds{0,0, 1500, 1000};
+
+    sf::View view = window.getView();
+    auto oldCenter = view.getCenter();
+    auto newCenterX = oldCenter.x + deltaPosition.x;
+    auto newCenterY = oldCenter.y + deltaPosition.y;
+    auto maxDistanceToBound = view.getSize() / (float )2;
+
+    std::cout << newCenterX << " : " << newCenterY << std::endl;
+
+    if (newCenterX + maxDistanceToBound.x > globalBounds.width || newCenterX - maxDistanceToBound.x < 0) {
+        deltaPosition.x = 0;
+    }
+    if (newCenterY - maxDistanceToBound.y > globalBounds.height || newCenterY - maxDistanceToBound.y < 0) {
+        deltaPosition.y = 0;
+    }
+
+    view.move(deltaPosition);
+    window.setView(view);
 }
