@@ -16,17 +16,17 @@ ecs::EntityId EnemyBuilder::build(ecs::EntityId target)
     const ecs::EntityId enemy = _ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("enemy_1/Walk.png");
     auto walkAnimation =
-        AnimationTexture{walkTexture, sf::milliseconds(500),
+        AnimationTexture{walkTexture, sf::seconds(1),
                          std::vector<sf::Vector2i>{{4, 13}, {52, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
 
     auto idleTexture = textureManager.loadTexture("enemy_1/Idle.png");
     auto idleAnimation =
-        AnimationTexture{idleTexture, sf::milliseconds(1000),
+        AnimationTexture{idleTexture, sf::seconds(1),
                          std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}, {147, 13}}};
 
     auto attackTexture = textureManager.loadTexture("enemy_1/Attack.png");
     auto attackAnimation =
-        AnimationTexture{attackTexture, sf::milliseconds(1000),
+        AnimationTexture{attackTexture, sf::seconds(1),
                          std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
 
     auto animatedSprite = AnimatedSprite{sf::Vector2i{21, 35}};

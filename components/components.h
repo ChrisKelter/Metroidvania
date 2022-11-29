@@ -65,6 +65,6 @@ struct Patrol {
 };
 
 struct Chase {
-    float speed = 30;
+    float speed = 40;
     float range = 500;
 };
