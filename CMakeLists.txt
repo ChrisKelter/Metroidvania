@@ -45,7 +45,8 @@ add_executable(cpp_metroidvania main.cpp
         systems/StateSystem.cpp systems/StateSystem.h
         statemachine/EnemyStates.cpp statemachine/EnemyStates.h MathUtil.h
         builder/EnemyBuilder.cpp builder/EnemyBuilder.h
-        Tilemap.cpp Tilemap.h)
+        Tilemap.cpp Tilemap.h
+        Tilemap2.cpp Tilemap2.h)
 
 add_dependencies(cpp_metroidvania LDtkLoader)
 
