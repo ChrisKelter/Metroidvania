@@ -9,9 +9,14 @@
 #include <cmath>
 
 namespace MathUtil {
+float square(float x)
+{
+    return x * x;
+}
+
 float distance(const sf::Vector2f &a, const sf::Vector2f &b)
 {
-    return std::sqrtf(std::powf(a.x - b.x, 2) + std::powf(a.y - b.y, 2));
+    return std::sqrtf(square(a.x - b.x) + square(a.y - b.y));
 }
 
 sf::Vector2f center(const sf::FloatRect &rect)
@@ -41,8 +46,8 @@ bool intersects(const sf::CircleShape &circle, const sf::FloatRect &rect)
     auto distanceX = circleCenter.x - closestX;
     auto distanceY = circleCenter.y - closestY;
 
-    auto distanceSquared = std::powf(distanceX,2) + std::powf(distanceY,2);
-    return distanceSquared < std::powf(circle.getRadius(), 2);
+    auto distanceSquared = square(distanceX) + square(distanceY);
+    return distanceSquared < square(circle.getRadius());
 }
 
 } // namespace MathUtil
