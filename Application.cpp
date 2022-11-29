@@ -33,72 +33,61 @@ Application::Application()
     inputSystem->setBounceSystem(bounceSystem);
 
     collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity, Velocity>();
-    //createBall();
-    //createFloor();
+    // createBall();
+    // createFloor();
     createWalker();
-    int currentLevel = 0; 
+    int currentLevel = 0;
     createTilemap(currentLevel);
-    
 }
-
 
 void Application::createTilemap(int currentLevel)
 {
     tilemap = std::make_shared<Tilemap>();
-    Tilemap::path = "../resources/tilemap/"; 
+    Tilemap::path = "../resources/tilemap/";
 
-    ldtk::Project project; 
-    // load project 
+    ldtk::Project project;
+    // load project
     project.loadFromFile(tilemap->path_to_resources);
 
-    //get world
-    const ldtk::World& world = project.getWorld(); 
+    // get world
+    const ldtk::World &world = project.getWorld();
 
-    // load the level 
-    const ldtk::Level& level = world.getLevel(currentLevel); 
+    // load the level
+    const ldtk::Level &level = world.getLevel(currentLevel);
     std::cout << level.name << std::endl;
-    
-    // load the TileMap
-    tilemap->load(level); 
 
-    // get Entities layer from current level 
-    auto& entities_layer = level.getLayer("Entities");
+    // load the TileMap
+    tilemap->load(level);
+
+    // get Entities layer from current level
+    const ldtk::Layer &entities_layer = level.getLayer("Entities");
 
     // retrieve collider entities from entities layer and store them in the vector collisions in the tilemap class
-    for (ldtk::Entity& col : entities_layer.getEntitiesByName("Collisions")) {
-        tilemap->collisions.emplace_back(
-                (float)col.getPosition().x, (float)col.getPosition().y,
-                (float)col.getSize().x, (float)col.getSize().y
-        );
+    for (ldtk::Entity &col : entities_layer.getEntitiesByName("Collisions")) {
+        tilemap->collisions.emplace_back((float)col.getPosition().x, (float)col.getPosition().y, (float)col.getSize().x,
+                                         (float)col.getSize().y);
     }
 
-    for (ldtk::Entity& door : entities_layer.getEntitiesByName("Door")) {
+    for (ldtk::Entity &door : entities_layer.getEntitiesByName("Door")) {
         if (door.hasSprite()) {
-            sf::Texture tex; 
-            tex.loadFromFile(tilemap->path+door.getTexturePath()); 
-            sf::Sprite sprite; 
-            sprite.setTexture(tex); 
+            sf::Texture tex;
+            tex.loadFromFile(tilemap->path + door.getTexturePath());
+            sf::Sprite sprite;
+            sprite.setTexture(tex);
         }
-
-        
-        
     }
-    
-    
-    for (auto &layer : level.allLayers()) {
-        std::string name = layer.getName(); 
-        std::cout << name << std::endl; 
-    
-    } 
+
+    for (const ldtk::Layer &layer : level.allLayers()) {
+        std::string name = layer.getName();
+        std::cout << name << std::endl;
+    }
 }
-
-
-
 
 void Application::createWalker()
 {
     unsigned long walker = ecs.createEntity();
-    auto animatedSprite = AnimatedSprite("../resources/graphics/Walk.png", 6, sf::seconds(1.0/8), sf::Vector2i{20,34}, sf::Vector2i{4, 0});
+    auto animatedSprite = AnimatedSprite("../resources/graphics/Walk.png", 6, sf::seconds(1.0 / 8),
+                                         sf::Vector2i{20, 34}, sf::Vector2i{4, 0});
 
     animatedSprite.sprite->setPosition(500, 200);
     animatedSprite.sprite->setScale(4, 4);
@@ -109,7 +98,7 @@ void Application::createWalker()
     ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.sprite, ColliderType::player}));
     ecs.addComponent(walker, std::move(animatedSprite));
     ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
-    ecs.addComponent(walker, Gravity{sf::Vector2f{0,10}});
+    ecs.addComponent(walker, Gravity{sf::Vector2f{0, 10}});
     ecs.addComponent(walker, Action{Action::none});
 }
 
@@ -142,66 +131,58 @@ void Application::createBall(sf::Vector2f position)
 }
 void Application::Run()
 {
-  
-    // create a view 
-    sf::View view({0, 0, 500, 300}); 
 
+    // create a view
+    sf::View view({0, 0, 500, 300});
 
     sf::Clock clock;
     while (window.isOpen()) {
         auto dt = clock.restart();
-//        std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
+        //        std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
         inputSystem->update(window);
         bounceSystem->Update();
         positionSystem->update(dt);
         collisionSystem->update();
-        spriteSystem->update(dt); 
-        window.clear(); 
+        spriteSystem->update(dt);
+        window.clear();
         window.setView(view);
-        
-        // TODO: implement draw function for this?
-        //tilemap->scaleFactor = std::max(window.getView().getSize().x / 1024, window.getView().getSize().y / 1024)*1.01;
-        //tilemap->offset = {0, window.getView().getSize().y - 1024 * tilemap->scaleFactor};
-        window.draw(tilemap -> getLayer("Wall_shadows")); 
-        window.draw(tilemap -> getLayer("Bg_textures"));
-        window.draw(tilemap -> getLayer("Collisions")); 
-        renderSystem->update(window); 
-        
-    
 
-        
+        // TODO: implement draw function for this?
+        // tilemap->scaleFactor = std::max(window.getView().getSize().x / 1024, window.getView().getSize().y /
+        // 1024)*1.01; tilemap->offset = {0, window.getView().getSize().y - 1024 * tilemap->scaleFactor};
+        window.draw(tilemap->getLayer("Wall_shadows"));
+        window.draw(tilemap->getLayer("Bg_textures"));
+        window.draw(tilemap->getLayer("Collisions"));
+        renderSystem->update(window);
     }
-  
 }
 
 void Application::createFloor()
 {
-    createFloor(sf::Vector2f{50*13, 450});
+    createFloor(sf::Vector2f{50 * 13, 450});
 
     for (int i = 0; i < 21; i++) {
-        createFloor(sf::Vector2f{50*(float)i, 500});
+        createFloor(sf::Vector2f{50 * (float)i, 500});
     }
 
     for (int i = 17; i < 30; i++) {
-        createFloor(sf::Vector2f{50*(float)i, 300});
+        createFloor(sf::Vector2f{50 * (float)i, 300});
     }
 
     for (int i = 0; i < 5; i++) {
-        createFloor(sf::Vector2f{50*(float)i, 300});
+        createFloor(sf::Vector2f{50 * (float)i, 300});
     }
-
 }
 
 void Application::createFloor(sf::Vector2f position)
 {
-    auto groundTile = std::make_shared<sf::RectangleShape>(sf::RectangleShape{sf::Vector2f{50,50}});
+    auto groundTile = std::make_shared<sf::RectangleShape>(sf::RectangleShape{sf::Vector2f{50, 50}});
     groundTile->setPosition(position);
 
     auto entity = ecs.createEntity();
     ecs.addComponent(entity, Position{groundTile});
     ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
     ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
-    ecs.addComponent(entity, std::forward<Gravity>(Gravity{sf::Vector2f{0,0}}));
-    ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
+    ecs.addComponent(entity, std::forward<Gravity>(Gravity{sf::Vector2f{0, 0}}));
+    ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f{0, 0}}));
 }
-

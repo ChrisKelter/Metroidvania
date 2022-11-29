@@ -23,13 +23,13 @@ void Tilemap::parse()
     Tilemap tilemap(level_0);
 }
 
-auto Tilemap::Textures::instance() -> Textures &
+Tilemap::Textures& Tilemap::Textures::instance()
 {
     static Textures instance;
     return instance;
 }
 
-auto Tilemap::Textures::get(const std::string &name) -> sf::Texture &
+sf::Texture& Tilemap::Textures::get(const std::string &name) 
 {
     auto &data = instance().data;
     if (data.count(name) == 0) {
@@ -47,7 +47,7 @@ Tilemap::Layer::Layer(const ldtk::Layer &layer, sf::RenderTexture &render_textur
     int i = 0;
     
 
-    for (const auto &tile : layer.allTiles()) {
+    for (const ldtk::Tile &tile : layer.allTiles()) {
         for (int j = 0; j < 4; ++j) {
             m_vertex_array[i * 4 + j].position.x = tile.getVertices().at(j).pos.x;
             m_vertex_array[i * 4 + j].position.y = tile.getVertices().at(j).pos.y;
@@ -77,7 +77,7 @@ Tilemap::Tilemap(const ldtk::Level &level)
 void Tilemap::load(const ldtk::Level &level)
 {
     m_layers.clear();
-    for (const auto &layer : level.allLayers()) {
+    for (const ldtk::Layer &layer : level.allLayers()) {
         if (layer.getType() == ldtk::LayerType::AutoLayer || layer.getType() == ldtk::LayerType::IntGrid) {
             m_layers.insert({layer.getName(), {layer, m_render_texture}});
         }
@@ -86,7 +86,7 @@ void Tilemap::load(const ldtk::Level &level)
 }
 
 
-auto Tilemap::getLayer(const std::string &name) const -> const Layer &
+const Tilemap::Layer& Tilemap::getLayer(const std::string &name) 
 {
     return m_layers.at(name);
 }

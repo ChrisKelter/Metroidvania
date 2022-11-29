@@ -19,12 +19,12 @@ class Tilemap {
     class Textures {
         Textures() = default;
         std::map<std::string, sf::Texture> data;
-        static auto instance() -> Textures &;
+        static Textures& instance();
         
 
       public:
         Textures(const Textures &) = delete;
-        static auto get(const std::string &name) -> sf::Texture &;
+        static sf::Texture& get(const std::string &name);
     };
 
     class Layer : public sf::Drawable {
@@ -38,7 +38,7 @@ class Tilemap {
 
     explicit Tilemap(const ldtk::Level &level);
     void load(const ldtk::Level &level);
-    auto getLayer(const std::string &name) const -> const Layer &;
+    const Layer& getLayer(const std::string &name);
 
 
   private:
