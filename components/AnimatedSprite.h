@@ -1,0 +1,60 @@
+//
+// Created by chris on 27.11.2022.
+//
+
+#ifndef CPP_METROIDVANIA_ANIMATEDSPRITE_H
+#define CPP_METROIDVANIA_ANIMATEDSPRITE_H
+
+#include <SFML/Graphics.hpp>
+#include <SFML/Graphics/Shape.hpp>
+#include <SFML/Graphics/Texture.hpp>
+#include <SFML/System/Time.hpp>
+#include <SFML/System/Vector2.hpp>
+#include <memory>
+#include <iostream>
+#include <utility>
+
+enum class Animations {
+    Idle,
+    Walk,
+    Attack,
+    Run,
+    noAnimation
+};
+
+
+class AnimationTexture {
+  private:
+    std::shared_ptr<sf::Texture> texture{};
+    sf::Time duration = sf::Time::Zero;
+    std::vector<sf::Vector2i> positions{};    // top/moveLeft position (width from shape)
+    sf::Time switchTime{};
+  public:
+    AnimationTexture() = default;
+    AnimationTexture(std::shared_ptr<sf::Texture> texture, sf::Time duration, std::vector<sf::Vector2i> positions);
+    AnimationTexture(std::shared_ptr<sf::Texture> texture, sf::Vector2i position);
+    sf::Time getSwitchTime() {return switchTime;};
+    std::shared_ptr<sf::Texture> getTexture() {return texture;};
+    sf::Vector2i getPosition(size_t n) {return positions.at(n);};
+    int getTotalFrames() {return (int)positions.size();};
+};
+
+class AnimatedSprite {
+  private:
+    std::map<Animations, AnimationTexture> textures{};
+    sf::Time totalTime = sf::Time::Zero;
+    AnimationTexture currentTexture{};
+    Animations currentAnimation = Animations::noAnimation;
+    int currentFrame = 0;
+    sf::Vector2i shapeSize{};
+
+  public:
+    std::shared_ptr<sf::Shape> shape{};
+    explicit AnimatedSprite(sf::Vector2i size);
+    void startAnimation(Animations animation);
+    void addTexture(Animations animations, AnimationTexture &&animationTexture);
+    void update(sf::Time dt);
+    Animations getAnimation() { return currentAnimation;};
+};
+
+#endif // CPP_METROIDVANIA_ANIMATEDSPRITE_H

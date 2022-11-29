@@ -17,29 +17,46 @@ Application::Application()
     ecs.registerComponent<Drawable>();
     ecs.registerComponent<Collider>();
     ecs.registerComponent<AnimatedSprite>();
-    ecs.registerComponent<Gravity>();
     ecs.registerComponent<Action>();
+    ecs.registerComponent<Physics>();
+    ecs.registerComponent<CollisionState>();
+    ecs.registerComponent<StateMachine>();
+    ecs.registerComponent<Patrol>();
+    ecs.registerComponent<Attack>();
+    ecs.registerComponent<Chase>();
+    ecs.registerComponent<Health>();
 
-    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Gravity, Action, Collider>();
+    physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
+
+    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
-    spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite>();
+    spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
     bounceSystem->Init();
     bounceSystem->SetBounds(sf::FloatRect(0, 0, (float)window.getSize().x, (float)window.getSize().y));
 
     renderSystem = ecs.createSystem<RenderSystem, Drawable>();
 
-    inputSystem = ecs.createSystem<InputSystem, Velocity, Gravity, Action>();
+    inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
     inputSystem->setPositionSystem(positionSystem);
     inputSystem->setBounceSystem(bounceSystem);
 
-    collisionSystem = ecs.createSystem<CollisionSystem, Position, Collider, Gravity, Velocity>();
-    // createBall();
-    // createFloor();
-    createWalker();
+    stateSystem = ecs.createSystem<StateSystem, StateMachine>();
+    stateSystem->setEcs(&ecs);
+
+    playerId = playerBuilder.build();
+    EnemyBuilder enemyBuilder{ecs, textureManager};
+    enemyBuilder.build(playerId, sf::Vector2f(100, 100));
+    enemyBuilder.build(playerId, sf::Vector2f(900, 20));
+
+    createFloor();
+
+    // add krissi start
     int currentLevel = 0;
     createTilemap(currentLevel);
+    // add krissi end
 }
 
+// add krissi start
 void Application::createTilemap(int currentLevel)
 {
     tilemap = std::make_shared<Tilemap>();
@@ -82,25 +99,7 @@ void Application::createTilemap(int currentLevel)
         std::cout << name << std::endl;
     }
 }
-
-void Application::createWalker()
-{
-    unsigned long walker = ecs.createEntity();
-    auto animatedSprite = AnimatedSprite("../resources/graphics/Walk.png", 6, sf::seconds(1.0 / 8),
-                                         sf::Vector2i{20, 34}, sf::Vector2i{4, 0});
-
-    animatedSprite.sprite->setPosition(500, 200);
-    animatedSprite.sprite->setScale(4, 4);
-    animatedSprite.sprite->setOutlineThickness(0.1);
-
-    ecs.addComponent(walker, Position{animatedSprite.sprite});
-    ecs.addComponent(walker, Drawable{animatedSprite.sprite});
-    ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.sprite, ColliderType::player}));
-    ecs.addComponent(walker, std::move(animatedSprite));
-    ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
-    ecs.addComponent(walker, Gravity{sf::Vector2f{0, 10}});
-    ecs.addComponent(walker, Action{Action::none});
-}
+// add krissi end
 
 void Application::createBall()
 {
@@ -136,14 +135,18 @@ void Application::Run()
     sf::View view({0, 0, 500, 300});
 
     sf::Clock clock;
+    sf::Time lastUpdate{};
     while (window.isOpen()) {
         auto dt = clock.restart();
-        //        std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
-        inputSystem->update(window);
+        // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
+        inputSystem->update(window, playerId);
+        physicsSystem->update(dt);
+        stateSystem->update(dt);
         bounceSystem->Update();
-        positionSystem->update(dt);
-        collisionSystem->update();
+        positionSystem->update2(dt, floorTiles);
         spriteSystem->update(dt);
+
+        // krissi add start
         window.clear();
         window.setView(view);
 
@@ -153,6 +156,8 @@ void Application::Run()
         window.draw(tilemap->getLayer("Wall_shadows"));
         window.draw(tilemap->getLayer("Bg_textures"));
         window.draw(tilemap->getLayer("Collisions"));
+
+        //krissi add end
         renderSystem->update(window);
     }
 }
@@ -183,6 +188,7 @@ void Application::createFloor(sf::Vector2f position)
     ecs.addComponent(entity, Position{groundTile});
     ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
     ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
-    ecs.addComponent(entity, std::forward<Gravity>(Gravity{sf::Vector2f{0, 0}}));
-    ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f{0, 0}}));
+    ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
+    ecs.addComponent(entity, CollisionState{});
+    floorTiles.push_back(entity);
 }

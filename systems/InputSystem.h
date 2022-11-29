@@ -12,6 +12,7 @@
 #include <SFML/System.hpp>
 #include "BounceSystem.h"
 #include "PositionSystem.h"
+#include "../components/AnimatedSprite.h"
 
 
 enum Move {
@@ -22,7 +23,7 @@ enum Move {
 
 class InputSystem : public ecs::System {
   public:
-    void update(sf::RenderWindow &window);
+    void update(sf::RenderWindow &window, ecs::EntityId playerId);
     void setBounceSystem(std::shared_ptr<BounceSystem> ptr) {this->bounceSystem = std::move(ptr); }
     void setPositionSystem(std::shared_ptr<PositionSystem> ptr) { positionSystem = std::move(ptr); }
 
@@ -30,10 +31,10 @@ class InputSystem : public ecs::System {
     std::shared_ptr<BounceSystem> bounceSystem;
     std::shared_ptr<PositionSystem> positionSystem;
     // methods
-    void moveLeft(Move move);
-    void moveRight(Move move);
-    void jump();
-
+    void moveLeft(Move move, ecs::EntityId  playerId);
+    void moveRight(Move move, ecs::EntityId playerId);
+    void jump(ecs::EntityId playerId);
+    static bool isJumping(Action action);
 
 };
 

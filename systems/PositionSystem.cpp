@@ -7,13 +7,11 @@
 void PositionSystem::update(sf::Time dt)
 {
     for (auto entity : entities) {
-        auto &velocity = getComponent<Velocity>(entity);
-        auto &gravity = getComponent<Gravity>(entity);
+        auto velocity = getComponent<Velocity>(entity);
         auto &transformable = getComponent<Position>(entity);
-        auto &action = getComponent<Action>(entity);
         auto position = transformable->getPosition();
         auto collider = getComponent<Collider>(entity);
-        position += (velocity + gravity) * dt.asSeconds() * 10.0f;
+        position += velocity * dt.asSeconds();
 
 
         auto scale = transformable->getScale();
@@ -29,27 +27,63 @@ void PositionSystem::update(sf::Time dt)
         }
         transformable->setPosition(position);
         transformable->setScale(scale);
-
-
-        if (action == Action::jump) {
-            gravity.y = 10;
-            handleJump(velocity, action);
-        }
-
     }
 }
 
-void PositionSystem::handleJump(Velocity &velocity, Action &action)
+void PositionSystem::update2(sf::Time dt, std::vector<ecs::EntityId> tiles)
 {
-    // velocity is negative: moving up
-    if (velocity.y < 0) {
-        velocity.y += 0.1;
-    }
+    for (auto entity : entities) {
+        auto velocity = getComponent<Velocity>(entity);
+        auto &transformable = getComponent<Position>(entity);
+        auto position = transformable->getPosition();
+        auto collider = getComponent<Collider>(entity);
+        auto &collisionState = getComponent<CollisionState>(entity);
+        //position += velocity * dt.asSeconds(); old version
 
-    // velocity is positive: stop moving up (let gravity do the rest)
-    else {
-        velocity.y = 0;
-        action = Action::none;
-    }
+        auto deltaPosition = velocity * dt.asSeconds();
+        handleCollision(collider, tiles, deltaPosition);
 
+        collisionState.groundCollision = deltaPosition.y == 0;
+
+        position.x += deltaPosition.x;
+        position.y += deltaPosition.y;
+
+
+        auto scale = transformable->getScale();
+
+        if (velocity.x > 0 && scale.x < 0) {
+            scale.x *= -1;
+            position.x -= collider->getGlobalBounds().width;
+        }
+
+        else if (velocity.x < 0 && scale.x > 0) {
+            scale.x *= -1;
+            position.x += collider->getGlobalBounds().width;
+        }
+        transformable->setPosition(position);
+        transformable->setScale(scale);
+    }
+}
+
+void PositionSystem::handleCollision(const Collider& playerCollider, const std::vector<ecs::EntityId>& tiles, sf::Vector2f &deltaPosition)
+{
+    auto playerXCollider = sf::FloatRect{playerCollider->getGlobalBounds()};
+    playerXCollider.left += deltaPosition.x;
+
+    auto playerYCollider = sf::FloatRect{playerCollider->getGlobalBounds()};
+    playerYCollider.top += deltaPosition.y;
+
+    for (auto tile : tiles) {
+        auto tileCollider = getComponent<Collider>(tile);
+
+        // collision on Y
+        if (playerYCollider.intersects(tileCollider->getGlobalBounds())) {
+            deltaPosition.y = 0;
+        }
+
+        // collision on X
+        if (playerXCollider.intersects(tileCollider->getGlobalBounds())) {
+            deltaPosition.x = 0;
+        }
+    }
 }
