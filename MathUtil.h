@@ -41,8 +41,8 @@ bool intersects(const sf::CircleShape &circle, const sf::FloatRect &rect)
     auto distanceX = circleCenter.x - closestX;
     auto distanceY = circleCenter.y - closestY;
 
-    auto distanceSquared = powf(distanceX,2) + powf(distanceY,2);
-    return distanceSquared < powf(circle.getRadius(), 2);
+    auto distanceSquared = std::powf(distanceX,2) + std::powf(distanceY,2);
+    return distanceSquared < std::powf(circle.getRadius(), 2);
 }
 
 } // namespace MathUtil
