@@ -5,10 +5,13 @@
 #include "Application.h"
 Application::Application()
 {
-    window.create(sf::VideoMode(1280, 720), "Hello SFML!");
+    window.create(sf::VideoMode(1280, 720), "SFML Game!");
     window.setFramerateLimit(90);
     window.setVerticalSyncEnabled(true);
     window.setActive(true);
+
+    sf::View gameView{sf::Vector2f{0, 0}, sf::Vector2f{800, 600}};
+    window.setView(gameView);
 
     sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
 
@@ -35,7 +38,7 @@ Application::Application()
     inputSystem->setPositionSystem(positionSystem);
     inputSystem->setBounceSystem(bounceSystem);
 
-    playerId = playerBuilder.build();
+    playerId = playerBuilder.build(sf::Vector2f{100, 100}, sf::Vector2f{4,4});
     //createBall();
     createFloor();
 }
