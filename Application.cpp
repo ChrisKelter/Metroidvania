@@ -20,6 +20,11 @@ Application::Application()
     ecs.registerComponent<Action>();
     ecs.registerComponent<Physics>();
     ecs.registerComponent<CollisionState>();
+    ecs.registerComponent<StateMachine>();
+    ecs.registerComponent<Patrol>();
+    ecs.registerComponent<Attack>();
+    ecs.registerComponent<Chase>();
+    ecs.registerComponent<Health>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
 
@@ -35,8 +40,14 @@ Application::Application()
     inputSystem->setPositionSystem(positionSystem);
     inputSystem->setBounceSystem(bounceSystem);
 
+    stateSystem = ecs.createSystem<StateSystem, StateMachine>();
+    stateSystem->setEcs(&ecs);
+
     playerId = playerBuilder.build();
-    //createBall();
+    EnemyBuilder enemyBuilder{ecs, textureManager};
+    enemyBuilder.build(playerId, sf::Vector2f(100, 100));
+    enemyBuilder.build(playerId, sf::Vector2f(900, 20));
+
     createFloor();
 }
 
@@ -76,6 +87,7 @@ void Application::Run()
         // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
         inputSystem->update(window, playerId);
         physicsSystem->update(dt);
+        stateSystem->update(dt);
         bounceSystem->Update();
         positionSystem->update2(dt, floorTiles);
         spriteSystem->update(dt);

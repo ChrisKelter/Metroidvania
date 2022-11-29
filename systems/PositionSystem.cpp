@@ -30,7 +30,7 @@ void PositionSystem::update(sf::Time dt)
     }
 }
 
-void PositionSystem::update2(sf::Time dt, std::vector<unsigned long> tiles)
+void PositionSystem::update2(sf::Time dt, std::vector<ecs::EntityId> tiles)
 {
     for (auto entity : entities) {
         auto velocity = getComponent<Velocity>(entity);
@@ -65,7 +65,7 @@ void PositionSystem::update2(sf::Time dt, std::vector<unsigned long> tiles)
     }
 }
 
-void PositionSystem::handleCollision(const Collider& playerCollider, const std::vector<unsigned long>& tiles, sf::Vector2f &deltaPosition)
+void PositionSystem::handleCollision(const Collider& playerCollider, const std::vector<ecs::EntityId>& tiles, sf::Vector2f &deltaPosition)
 {
     auto playerXCollider = sf::FloatRect{playerCollider->getGlobalBounds()};
     playerXCollider.left += deltaPosition.x;
@@ -79,7 +79,6 @@ void PositionSystem::handleCollision(const Collider& playerCollider, const std::
         // collision on Y
         if (playerYCollider.intersects(tileCollider->getGlobalBounds())) {
             deltaPosition.y = 0;
-            std::cout << "col y" << std::endl;
         }
 
         // collision on X

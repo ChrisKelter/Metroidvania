@@ -12,7 +12,7 @@
 
 class PlayerBuilder : public Builder {
   public:
-    unsigned long build();
+    ecs::EntityId build();
     PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager);
   private:
     TextureManager &_textureManager;

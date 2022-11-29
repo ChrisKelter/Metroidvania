@@ -6,9 +6,9 @@
 
 PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), _textureManager(textureManager) { }
 
-unsigned long PlayerBuilder::build()
+ecs::EntityId PlayerBuilder::build()
 {
-    unsigned long walker = _ecs.createEntity();
+    ecs::EntityId walker = _ecs.createEntity();
     auto walk = _textureManager.loadTexture("Walk.png");
     auto walkAnimation = AnimationTexture{
         walk,
@@ -42,5 +42,6 @@ unsigned long PlayerBuilder::build()
     _ecs.addComponent(walker, Action{Action::none});
     _ecs.addComponent(walker, Physics{80.0f, sf::Vector2f{0,0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
     _ecs.addComponent(walker, CollisionState{});
+    _ecs.addComponent(walker, Health{100});
     return walker;
 }
