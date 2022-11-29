@@ -67,6 +67,12 @@ std::unique_ptr<State> ChaseState::update(const StateSystem &system, sf::Time dt
         velocity.x = -chase.speed;
     }
 
+    // prevent spinning if the target is directly above or below the enemy
+    if (enemyCenter < targetCenter + 1 && enemyCenter > targetCenter - 1) {
+        velocity.x = 0;
+        system.findComponent<Action>(enemy) = Action::none;
+    }
+
     return std::make_unique<ChaseState>(*this);
 }
 
