@@ -11,7 +11,6 @@ Application::Application()
     window.setActive(true);
 
     sf::View gameView{{0,0}, static_cast<sf::Vector2f>(window.getSize())};
-    gameView.rotate(5);
     window.setView(gameView);
 
     sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
