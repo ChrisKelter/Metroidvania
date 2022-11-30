@@ -35,7 +35,6 @@ add_executable(cpp_metroidvania main.cpp
         systems/RenderSystem.cpp systems/RenderSystem.h
         Application.cpp Application.h
         systems/InputSystem.cpp systems/InputSystem.h
-        Util.cpp Util.h
         systems/SpriteSystem.cpp systems/SpriteSystem.h
         systems/PhysicsSystem.cpp systems/PhysicsSystem.h
         TextureManager.cpp TextureManager.h
@@ -46,8 +45,8 @@ add_executable(cpp_metroidvania main.cpp
         statemachine/EnemyStates.cpp statemachine/EnemyStates.h MathUtil.h
         builder/EnemyBuilder.cpp builder/EnemyBuilder.h
         Tilemap.cpp Tilemap.h
-        Tilemap2.cpp Tilemap2.h
-        builder/TileBuilder.cpp builder/TileBuilder.h)
+        builder/TileBuilder.cpp builder/TileBuilder.h
+        Game.cpp Game.h)
 
 add_dependencies(cpp_metroidvania LDtkLoader)
 

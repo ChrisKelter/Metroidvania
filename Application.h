@@ -4,9 +4,12 @@
 
 #pragma once
 
+#include "Game.h"
 #include "TextureManager.h"
+#include "Tilemap.h"
 #include "builder/EnemyBuilder.h"
 #include "builder/PlayerBuilder.h"
+#include "builder/TileBuilder.h"
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "statemachine/StateMachine.h"
@@ -20,12 +23,9 @@
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
-#include "Tilemap.h"
 #include <iostream>
 #include <memory>
 #include <random>
-#include "Tilemap2.h"
-#include "builder/TileBuilder.h"
 
 class Application {
   public:
@@ -41,15 +41,7 @@ class Application {
     std::shared_ptr<InputSystem> inputSystem;
     std::shared_ptr<PhysicsSystem> physicsSystem;
     std::shared_ptr<StateSystem> stateSystem;
-    TextureManager textureManager{"../resources"};
-    PlayerBuilder playerBuilder{ecs, textureManager};
-    std::shared_ptr<Tilemap> tilemap;
-    void createBall();
-    void createBall(sf::Vector2f vector2);
-    void createFloor();
-    void createFloor(sf::Vector2f position);
-    void createTilemap(int level);
+    std::unique_ptr<Game> game;
 
-    ecs::EntityId playerId;
     std::vector<ecs::EntityId> floorTiles{};
 };

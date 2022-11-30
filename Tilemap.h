@@ -1,48 +1,39 @@
-// Taken from github file examples of ldtk loader and modified 
-#include <LDtkLoader/Project.hpp>
-#include <SFML/Graphics.hpp>
-#include <map>
-#include <vector>
+//
+// Created by chris on 29.11.2022.
+//
+
+#ifndef CPP_METROIDVANIA_TILEMAP_H
+#define CPP_METROIDVANIA_TILEMAP_H
+
+#include "LDtkLoader/Project.hpp"
+#include <SFML/System/Vector2.hpp>
+#include <iostream>
+#include <string>
+#include <SFML/Graphics/Rect.hpp>
+
+struct TextureTile {
+    sf::Vector2f position;
+    sf::Vector2f size;
+    sf::IntRect textureRect;
+    std::string texture;
+    sf::Vector2<bool> flip;
+};
 
 class Tilemap {
-  public:
-    static std::string path;
-    std::vector<sf::FloatRect> collisions;
-    std::string path_to_resources = "../resources/tilemap/Typical_2D_platformer_example.ldtk";
-    std::string path_to_graphics = "../resources/tilemap/";
-    void parse(); 
-    float scaleFactor;
-    sf::Vector2f offset;
-    Tilemap();
-
-
-    class Textures {
-        Textures() = default;
-        std::map<std::string, sf::Texture> data;
-        static Textures& instance();
-        
-
-      public:
-        Textures(const Textures &) = delete;
-        static sf::Texture& get(const std::string &name);
-    };
-
-    class Layer : public sf::Drawable {
-        friend Tilemap;
-        Layer(const ldtk::Layer &layer, sf::RenderTexture &render_texture);
-        sf::Texture *m_tileset_texture;
-        sf::RenderTexture &m_render_texture;
-        sf::VertexArray m_vertex_array;
-        void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
-    };
-
-    explicit Tilemap(const ldtk::Level &level);
-    void load(const ldtk::Level &level);
-    const Layer& getLayer(const std::string &name);
-
-
   private:
-    mutable sf::RenderTexture m_render_texture;
-    std::map<std::string, Layer> m_layers;
-    std::map<std::string, ldtk::Level> m_levels; 
+    std::string _resourcesPath;
+    std::string _path;
+    std::string _projectFileName;
+    ldtk::Project _project{};
+    std::map<std::string, std::vector<TextureTile>> _textureTiles{};
+    sf::Vector2i _levelSize{};
+    int _level = 0;
+
+  public:
+    Tilemap(const std::string& resourcesPath, const std::string& path, const std::string& projectFileName);
+    void setLevel(int level);
+    std::map<std::string, std::vector<TextureTile>> getTextureTiles() {return _textureTiles;};
+    sf::Vector2i getLevelSize() {return _levelSize;};
 };
+
+#endif // CPP_METROIDVANIA_TILEMAP_H

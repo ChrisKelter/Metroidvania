@@ -6,7 +6,7 @@
 
 PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), _textureManager(textureManager) { }
 
-ecs::EntityId PlayerBuilder::build()
+ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1,1})
 {
     ecs::EntityId walker = _ecs.createEntity();
     auto walk = _textureManager.loadTexture("graphics/Walk.png");
@@ -30,8 +30,8 @@ ecs::EntityId PlayerBuilder::build()
 
     //auto animatedSprite = AnimatedSprite(walkTexture, 6, sf::seconds(1.0/8), sf::Vector2i{20,34}, sf::Vector2i{4, 0});
 
-    animatedSprite.shape->setPosition(500, 200);
-    animatedSprite.shape->setScale(4, 4);
+    animatedSprite.shape->setPosition(position);
+    animatedSprite.shape->setScale(scale);
 
 
     _ecs.addComponent(walker, Position{animatedSprite.shape});

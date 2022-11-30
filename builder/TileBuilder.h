@@ -6,10 +6,10 @@
 #define CPP_METROIDVANIA_TILEBUILDER_H
 
 #include "../TextureManager.h"
+#include "../Tilemap.h"
+#include "../components/components.h"
 #include "../ecs/ECS.h"
 #include "Builder.h"
-#include "../components/components.h"
-#include "../Tilemap2.h"
 
 class TileBuilder : public Builder {
   public:
