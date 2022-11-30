@@ -12,7 +12,7 @@
 
 class PlayerBuilder : public Builder {
   public:
-    ecs::EntityId build();
+    ecs::EntityId build(sf::Vector2f position, sf::Vector2f scale);
     PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager);
   private:
     TextureManager &_textureManager;

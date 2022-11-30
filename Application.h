@@ -4,9 +4,12 @@
 
 #pragma once
 
+#include "Game.h"
 #include "TextureManager.h"
+#include "Tilemap.h"
 #include "builder/EnemyBuilder.h"
 #include "builder/PlayerBuilder.h"
+#include "builder/TileBuilder.h"
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "statemachine/StateMachine.h"
@@ -38,13 +41,7 @@ class Application {
     std::shared_ptr<InputSystem> inputSystem;
     std::shared_ptr<PhysicsSystem> physicsSystem;
     std::shared_ptr<StateSystem> stateSystem;
-    TextureManager textureManager{"../resources/graphics"};
-    PlayerBuilder playerBuilder{ecs, textureManager};
-    void createBall();
-    void createBall(sf::Vector2f vector2);
-    void createFloor();
-    void createFloor(sf::Vector2f position);
+    std::unique_ptr<Game> game;
 
-    ecs::EntityId playerId;
     std::vector<ecs::EntityId> floorTiles{};
 };

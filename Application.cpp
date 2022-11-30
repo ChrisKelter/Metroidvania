@@ -43,87 +43,27 @@ Application::Application()
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
     stateSystem->setEcs(&ecs);
 
-    playerId = playerBuilder.build();
-    EnemyBuilder enemyBuilder{ecs, textureManager};
-    enemyBuilder.build(playerId, sf::Vector2f(100, 100));
-    enemyBuilder.build(playerId, sf::Vector2f(900, 20));
-
-    createFloor();
+    game = std::make_unique<Game>(ecs);
 }
 
-void Application::createBall()
-{
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_real_distribution<> positionXDist(0, window.getSize().x);
-    std::uniform_real_distribution<> positionYDist(0, window.getSize().y);
-    createBall(sf::Vector2f((float)positionXDist(gen), (float)positionYDist(gen)));
-}
-
-void Application::createBall(sf::Vector2f position)
-{
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_real_distribution<> velocityDist(-100, 100);
-    std::uniform_real_distribution<> sizeDist(5, 50);
-    std::uniform_int_distribution<> colorDist(0, 255);
-
-    auto entity = ecs.createEntity();
-
-    ecs.addComponent(entity, Velocity{sf::Vector2f{(float)velocityDist(gen), (float)velocityDist(gen)}});
-    auto circle = std::make_shared<sf::CircleShape>((float)sizeDist(gen));
-    circle->setFillColor(sf::Color(colorDist(gen), colorDist(gen), colorDist(gen)));
-    circle->setPosition(position);
-    ecs.addComponent(entity, Position{circle});
-    ecs.addComponent(entity, std::forward<Drawable>(Drawable{circle}));
-    ecs.addComponent(entity, std::forward<Collider>(Collider{circle}));
-}
 void Application::Run()
 {
+
+    // create a view
+    sf::View view({0, 0, 500, 300});
+
     sf::Clock clock;
     sf::Time lastUpdate{};
     while (window.isOpen()) {
         auto dt = clock.restart();
         // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
-        inputSystem->update(window, playerId);
+        inputSystem->update(window, game->getPlayer());
         physicsSystem->update(dt);
         stateSystem->update(dt);
         bounceSystem->Update();
-        positionSystem->update2(dt, floorTiles);
+        positionSystem->update2(dt, game->getColliders());
         spriteSystem->update(dt);
+
         renderSystem->update(window);
     }
 }
-
-void Application::createFloor()
-{
-    createFloor(sf::Vector2f{50*13, 450});
-
-    for (int i = 0; i < 21; i++) {
-        createFloor(sf::Vector2f{50*(float)i, 500});
-    }
-
-    for (int i = 17; i < 30; i++) {
-        createFloor(sf::Vector2f{50*(float)i, 300});
-    }
-
-    for (int i = 0; i < 5; i++) {
-        createFloor(sf::Vector2f{50*(float)i, 300});
-    }
-
-}
-
-void Application::createFloor(sf::Vector2f position)
-{
-    auto groundTile = std::make_shared<sf::RectangleShape>(sf::RectangleShape{sf::Vector2f{50,50}});
-    groundTile->setPosition(position);
-
-    auto entity = ecs.createEntity();
-    ecs.addComponent(entity, Position{groundTile});
-    ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
-    ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
-    ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
-    ecs.addComponent(entity, CollisionState{});
-    floorTiles.push_back(entity);
-}
-

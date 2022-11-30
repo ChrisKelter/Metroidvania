@@ -89,7 +89,9 @@ std::shared_ptr<T> ECS::createSystem()
         system->addRequiredComponent(required, componentSets.at(required));
     }
 
-    for (auto [entity, components] : entities) {
+    for (auto entity : entitiesVector) {
+        auto components = entities.at(entity);
+
         if (system->satisfiesRequirements(components)) {
             system->addEntity(entity);
         }

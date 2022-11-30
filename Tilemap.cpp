@@ -1,0 +1,40 @@
+//
+// Created by chris on 29.11.2022.
+//
+
+#include "Tilemap.h"
+Tilemap::Tilemap(const std::string& resourcesPath, const std::string& path, const std::string& projectFileName) : _resourcesPath(resourcesPath), _path(path), _projectFileName(projectFileName) {
+    // load _project
+    _project.loadFromFile(resourcesPath + "/" + path + "/" + projectFileName);
+}
+void Tilemap::setLevel(int level) {
+    _level = level;
+
+    // load world
+    const ldtk::World &world = _project.getWorld();
+
+    const ldtk::Level &currentLevel = world.getLevel(_level);
+    _levelSize = sf::Vector2i{currentLevel.size.x, currentLevel.size.y};
+
+    for (const ldtk::Layer &layer : currentLevel.allLayers()) {
+        if (!layer.hasTileset()) {
+            continue ;
+        }
+
+        for (const auto& tile : layer.allTiles()) {
+            TextureTile newTile{
+                sf::Vector2f{static_cast<float>(tile.getPosition().x), static_cast<float>(tile.getPosition().y)},
+                sf::Vector2f{static_cast<float>(tile.getTextureRect().width), static_cast<float>(tile.getTextureRect().height)},
+                sf::IntRect{tile.getTextureRect().x, tile.getTextureRect().y, tile.getTextureRect().width, tile.getTextureRect().height},
+                layer.hasTileset() ? _path + "/" + layer.getTileset().path : "",
+                sf::Vector2<bool>{tile.flipX, tile.flipY}
+            };
+
+            if (_textureTiles.contains(tile.layer->getName())) {
+                _textureTiles.at(tile.layer->getName()).push_back(newTile);
+            } else {
+                _textureTiles.insert(std::pair(tile.layer->getName(), std::vector<TextureTile>{newTile}));
+            }
+        }
+    }
+}
