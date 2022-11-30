@@ -8,7 +8,7 @@ EntityId ECS::createEntity()
 {
     auto id = nextId++;
     entities[id] = {};
-    fiEntities.push_back(id);
+    entitiesVector.push_back(id);
     std::cout << "Created entity " << id << std::endl;
     return id;
 }
@@ -24,7 +24,7 @@ void ECS::deleteEntity(EntityId entity)
     }
 
     entities.erase(entity);
-    fiEntities.erase(std::remove(fiEntities.begin(), fiEntities.end(), entity), fiEntities.end());
+    entitiesVector.erase(std::remove(entitiesVector.begin(), entitiesVector.end(), entity), entitiesVector.end());
 }
 
 void System::addRequiredComponent(const ComponentType &type, std::shared_ptr<IComponentSet> componentSet)

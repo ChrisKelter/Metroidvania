@@ -44,7 +44,7 @@ ecs::EntityId EnemyBuilder::build(ecs::EntityId target, sf::Vector2f position)
     animatedSprite.startAnimation(Animations::Attack);
 
     animatedSprite.shape->setPosition(position);
-    animatedSprite.shape->setScale(4, 4);
+    animatedSprite.shape->setScale(2, 2);
 
     _ecs.addComponent(enemy, StateMachine(new PatrolState(target, enemy)));
 
