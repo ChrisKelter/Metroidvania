@@ -43,12 +43,28 @@ Application::Application()
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
     stateSystem->setEcs(&ecs);
 
-    playerId = playerBuilder.build();
+
+
+
+    // start chris
+    TileBuilder tileBuilder{ecs, textureManager};
+    auto map2 = Tilemap2("../resources", "tilemap", "Typical_2D_platformer_example.ldtk");
+
+    auto wallShadows = map2.getTextureTiles().at("Wall_shadows");
+    tileBuilder.build(wallShadows, {2,2});
+
+    auto bgTextures = map2.getTextureTiles().at("Bg_textures");
+    tileBuilder.build(bgTextures, {2,2});
+
+    auto collisions = map2.getTextureTiles().at("Collisions");
+    tileBuilder.build(collisions, {2,2});
+
+    /*playerId = playerBuilder.build();
     EnemyBuilder enemyBuilder{ecs, textureManager};
     enemyBuilder.build(playerId, sf::Vector2f(100, 100));
-    enemyBuilder.build(playerId, sf::Vector2f(900, 20));
+    enemyBuilder.build(playerId, sf::Vector2f(900, 20));*/
 
-    createFloor();
+    //createFloor();
 
     // add krissi start
     int currentLevel = 0;
@@ -147,15 +163,15 @@ void Application::Run()
         spriteSystem->update(dt);
 
         // krissi add start
-        window.clear();
-        window.setView(view);
+        //window.clear();
+        //window.setView(view);
 
         // TODO: implement draw function for this?
         // tilemap->scaleFactor = std::max(window.getView().getSize().x / 1024, window.getView().getSize().y /
         // 1024)*1.01; tilemap->offset = {0, window.getView().getSize().y - 1024 * tilemap->scaleFactor};
-        window.draw(tilemap->getLayer("Wall_shadows"));
+        /*window.draw(tilemap->getLayer("Wall_shadows"));
         window.draw(tilemap->getLayer("Bg_textures"));
-        window.draw(tilemap->getLayer("Collisions"));
+        window.draw(tilemap->getLayer("Collisions"));*/
 
         //krissi add end
         renderSystem->update(window);

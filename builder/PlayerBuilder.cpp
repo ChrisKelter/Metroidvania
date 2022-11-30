@@ -9,13 +9,13 @@ PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Bu
 ecs::EntityId PlayerBuilder::build()
 {
     ecs::EntityId walker = _ecs.createEntity();
-    auto walk = _textureManager.loadTexture("Walk.png");
+    auto walk = _textureManager.loadTexture("graphics/Walk.png");
     auto walkAnimation = AnimationTexture{
         walk,
         sf::milliseconds(500),
         std::vector<sf::Vector2i>{{4,13},{52,13},{99,13},{147,13},{195,13},{243,13}}
     };
-    auto idle = _textureManager.loadTexture("Idle2.png");
+    auto idle = _textureManager.loadTexture("graphics/Idle2.png");
     auto idleAnimation = AnimationTexture{
         idle,
         sf::milliseconds(1000),

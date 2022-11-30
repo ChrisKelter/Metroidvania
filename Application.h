@@ -24,6 +24,8 @@
 #include <iostream>
 #include <memory>
 #include <random>
+#include "Tilemap2.h"
+#include "builder/TileBuilder.h"
 
 class Application {
   public:
@@ -39,7 +41,7 @@ class Application {
     std::shared_ptr<InputSystem> inputSystem;
     std::shared_ptr<PhysicsSystem> physicsSystem;
     std::shared_ptr<StateSystem> stateSystem;
-    TextureManager textureManager{"../resources/graphics"};
+    TextureManager textureManager{"../resources"};
     PlayerBuilder playerBuilder{ecs, textureManager};
     std::shared_ptr<Tilemap> tilemap;
     void createBall();

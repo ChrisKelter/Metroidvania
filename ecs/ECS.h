@@ -55,6 +55,7 @@ class System {
     std::unordered_set<ComponentType> requiredComponents{};
 
   protected:
+    std::vector<EntityId> fiEntities{};
     std::unordered_set<EntityId> entities{};
     std::unordered_map<ComponentType, std::shared_ptr<IComponentSet>> componentSets;
 };
@@ -78,6 +79,7 @@ class ECS {
 
   private:
     EntityId nextId{};
+    std::vector<EntityId> fiEntities{};
     std::unordered_map<EntityId, std::unordered_set<ComponentType>> entities;
     std::unordered_map<ComponentType, std::shared_ptr<IComponentSet>> componentSets;
     std::vector<std::shared_ptr<System>> systems{};

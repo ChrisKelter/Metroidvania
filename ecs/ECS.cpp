@@ -8,6 +8,7 @@ EntityId ECS::createEntity()
 {
     auto id = nextId++;
     entities[id] = {};
+    fiEntities.push_back(id);
     std::cout << "Created entity " << id << std::endl;
     return id;
 }
@@ -23,6 +24,7 @@ void ECS::deleteEntity(EntityId entity)
     }
 
     entities.erase(entity);
+    fiEntities.erase(std::remove(fiEntities.begin(), fiEntities.end(), entity), fiEntities.end());
 }
 
 void System::addRequiredComponent(const ComponentType &type, std::shared_ptr<IComponentSet> componentSet)
@@ -41,11 +43,13 @@ bool System::satisfiesRequirements(const std::unordered_set<ComponentType> &comp
 void System::addEntity(EntityId entity)
 {
     entities.insert(entity);
+    fiEntities.push_back(entity);
 }
 
 void System::removeEntity(EntityId entity)
 {
     entities.erase(entity);
+    fiEntities.erase(std::remove(fiEntities.begin(), fiEntities.end(), entity), fiEntities.end());
 }
 
 } // namespace ecs
