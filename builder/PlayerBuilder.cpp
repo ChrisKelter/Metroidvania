@@ -6,16 +6,16 @@
 
 PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), _textureManager(textureManager) { }
 
-unsigned long PlayerBuilder::build(sf::Vector2f position = sf::Vector2f{0,0}, sf::Vector2f scale = sf::Vector2f{1,1})
+ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1,1})
 {
-    unsigned long walker = _ecs.createEntity();
-    auto walk = _textureManager.loadTexture("Walk.png");
+    ecs::EntityId walker = _ecs.createEntity();
+    auto walk = _textureManager.loadTexture("graphics/Walk.png");
     auto walkAnimation = AnimationTexture{
         walk,
         sf::milliseconds(500),
         std::vector<sf::Vector2i>{{4,13},{52,13},{99,13},{147,13},{195,13},{243,13}}
     };
-    auto idle = _textureManager.loadTexture("Idle2.png");
+    auto idle = _textureManager.loadTexture("graphics/Idle2.png");
     auto idleAnimation = AnimationTexture{
         idle,
         sf::milliseconds(1000),
@@ -31,7 +31,7 @@ unsigned long PlayerBuilder::build(sf::Vector2f position = sf::Vector2f{0,0}, sf
     //auto animatedSprite = AnimatedSprite(walkTexture, 6, sf::seconds(1.0/8), sf::Vector2i{20,34}, sf::Vector2i{4, 0});
 
     animatedSprite.shape->setPosition(position);
-    animatedSprite.shape->setScale(scale.x, scale.y);
+    animatedSprite.shape->setScale(scale);
 
 
     _ecs.addComponent(walker, Position{animatedSprite.shape});
@@ -42,5 +42,6 @@ unsigned long PlayerBuilder::build(sf::Vector2f position = sf::Vector2f{0,0}, sf
     _ecs.addComponent(walker, Action{Action::none});
     _ecs.addComponent(walker, Physics{80.0f, sf::Vector2f{0,0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
     _ecs.addComponent(walker, CollisionState{});
+    _ecs.addComponent(walker, Health{100});
     return walker;
 }

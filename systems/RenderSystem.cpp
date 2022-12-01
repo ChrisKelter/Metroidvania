@@ -6,7 +6,7 @@
 void RenderSystem::update(sf::RenderWindow &window)
 {
     window.clear();
-    for (auto entity : entities) {
+    for (auto entity : fiEntities) {
         const auto drawable = getComponent<Drawable>(entity);
         window.draw(*drawable);
     }

@@ -4,7 +4,7 @@
 
 #include "InputSystem.h"
 
-void InputSystem::update(sf::RenderWindow &window, unsigned long playerId)
+void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId)
 {
     sf::Event event{};
     while (window.pollEvent(event)) {
@@ -53,7 +53,7 @@ void InputSystem::update(sf::RenderWindow &window, unsigned long playerId)
     }
 }
 
-void InputSystem::moveLeft(Move move, unsigned long playerId)
+void InputSystem::moveLeft(Move move, ecs::EntityId playerId)
 {
     auto &physics = getComponent<Physics>(playerId);
     auto &action = getComponent<Action>(playerId);
@@ -77,7 +77,7 @@ void InputSystem::moveLeft(Move move, unsigned long playerId)
     }
 }
 
-void InputSystem::moveRight(Move move, unsigned long playerId)
+void InputSystem::moveRight(Move move, ecs::EntityId playerId)
 {
     auto &physics = getComponent<Physics>(playerId);
     auto &action = getComponent<Action>(playerId);
@@ -101,7 +101,7 @@ void InputSystem::moveRight(Move move, unsigned long playerId)
     }
 }
 
-void InputSystem::jump(unsigned long playerId)
+void InputSystem::jump(ecs::EntityId playerId)
 {
     auto &physics = getComponent<Physics>(playerId);
     auto &action = getComponent<Action>(playerId);

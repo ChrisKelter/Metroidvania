@@ -14,9 +14,11 @@
 #include <iostream>
 #include <utility>
 
-enum Animations {
+enum class Animations {
     Idle,
     Walk,
+    Attack,
+    Run,
     noAnimation
 };
 
