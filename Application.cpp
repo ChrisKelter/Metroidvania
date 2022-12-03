@@ -5,15 +5,15 @@
 #include "Application.h"
 Application::Application()
 {
-    window.create(sf::VideoMode(500, 800), "SFML Game!");
+    window.create(sf::VideoMode(500, 500), "SFML Game!");
     window.setFramerateLimit(90);
-    window.setVerticalSyncEnabled(true);
+    //window.setVerticalSyncEnabled(true);
     window.setActive(true);
 
-    //sf::View gameView{{0,0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
-    //window.setView(gameView);
+    sf::View gameView{{0,0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
+    window.setView(gameView);
 
-    //sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
+    // TODO: remove? sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
 
     ecs.registerComponent<Position>();
     ecs.registerComponent<Velocity>();
@@ -33,16 +33,10 @@ Application::Application()
     cameraSystem = ecs.createSystem<CameraSystem, Collider>();
 
     positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
-    bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
-    bounceSystem->Init();
-    bounceSystem->SetBounds(sf::FloatRect(0, 0, (float)window.getSize().x, (float)window.getSize().y));
-
     renderSystem = ecs.createSystem<RenderSystem, Drawable, Position>();
 
     inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
-    inputSystem->setPositionSystem(positionSystem);
-    inputSystem->setBounceSystem(bounceSystem);
 
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
     stateSystem->setEcs(&ecs);
@@ -65,7 +59,6 @@ void Application::Run()
         inputSystem->update(window, game->getPlayer());
         physicsSystem->update(dt);
         stateSystem->update(dt);
-        bounceSystem->Update();
         positionSystem->update2(dt, game->getColliders());
         cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
         spriteSystem->update(dt);

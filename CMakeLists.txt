@@ -16,16 +16,12 @@ ExternalProject_Add(LDtkLoader
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${EXTERNAL_INSTALL_LOCATION}
 )
 
-
-
-
 add_compile_options(-Wall -Wextra -Werror -O3)
-
-
 
 include_directories(${EXTERNAL_INSTALL_LOCATION}/include)
 link_directories(${EXTERNAL_INSTALL_LOCATION}/lib)
 
+# add SFML for windows
 IF (WIN32)
   set(SFML_STATIC_LIBRARIES TRUE)
   set(SFML_DIR "${CMAKE_SOURCE_DIR}/include/SFML-2.5.1/lib/cmake/SFML")
@@ -42,7 +38,6 @@ add_executable(cpp_metroidvania main.cpp
         components/components.h
         components/AnimatedSprite.cpp components/AnimatedSprite.h
         systems/PositionSystem.cpp systems/PositionSystem.h
-        systems/BounceSystem.cpp systems/BounceSystem.h
         systems/RenderSystem.cpp systems/RenderSystem.h
         Application.cpp Application.h
         systems/InputSystem.cpp systems/InputSystem.h

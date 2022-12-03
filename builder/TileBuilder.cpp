@@ -55,6 +55,7 @@ ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, std::
     _ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
     _ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
     _ecs.addComponent(entity, CollisionState{});
+    std::cout << groundTile->getPosition().x << " : " << groundTile->getPosition().y << std::endl;
 
     return entity;
 }
