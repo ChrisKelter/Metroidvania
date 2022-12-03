@@ -3,7 +3,7 @@
 //
 
 #include "Tilemap.h"
-Tilemap::Tilemap(const std::string& resourcesPath, const std::string& path, const std::string& projectFileName) : _resourcesPath(resourcesPath), _path(path), _projectFileName(projectFileName) {
+Tilemap::Tilemap(const std::string& resourcesPath, const std::string& path, const std::string& projectFileName) : resourcesPath(resourcesPath), path(path), projectFileName(projectFileName) {
     // load _project
     project.loadFromFile(resourcesPath + "/" + path + "/" + projectFileName);
 }

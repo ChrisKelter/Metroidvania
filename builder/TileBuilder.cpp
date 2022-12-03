@@ -16,12 +16,12 @@ ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, sf::V
     groundTile->setScale(scale);
     groundTile->setTextureRect(sf::IntRect{0,0, static_cast<int>(size.x), static_cast<int>(size.y)});
 
-    auto entity = _ecs.createEntity();
-    _ecs.addComponent(entity, Position{groundTile});
-    _ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
-    _ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
-    _ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
-    _ecs.addComponent(entity, CollisionState{});
+    auto entity = ecs.createEntity();
+    ecs.addComponent(entity, Position{groundTile});
+    ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
+    ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
+    ecs.addComponent(entity, std::forward<Velocity>(Velocity{sf::Vector2f {0,0}}));
+    ecs.addComponent(entity, CollisionState{});
 
     return entity;
 }
@@ -49,10 +49,10 @@ ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, std::
 
     groundTile->setScale(scale);
 
-    auto entity = _ecs.createEntity();
-    _ecs.addComponent(entity, Position{groundTile});
-    _ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
-    _ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
+    auto entity = ecs.createEntity();
+    ecs.addComponent(entity, Position{groundTile});
+    ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
+    ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
     return entity;
 }
 

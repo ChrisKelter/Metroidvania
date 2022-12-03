@@ -13,7 +13,7 @@ EnemyBuilder::EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Buil
 
 ecs::EntityId EnemyBuilder::build(ecs::EntityId target, sf::Vector2f position)
 {
-    const ecs::EntityId enemy = _ecs.createEntity();
+    const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/enemy_1/Walk.png");
     auto walkAnimation =
         AnimationTexture{walkTexture, sf::seconds(1),
@@ -46,21 +46,21 @@ ecs::EntityId EnemyBuilder::build(ecs::EntityId target, sf::Vector2f position)
     animatedSprite.shape->setPosition(position);
     animatedSprite.shape->setScale(2, 2);
 
-    _ecs.addComponent(enemy, StateMachine(new PatrolState(target, enemy)));
+    ecs.addComponent(enemy, StateMachine(new PatrolState(target, enemy)));
 
-    _ecs.addComponent(enemy, Position{animatedSprite.shape});
-    _ecs.addComponent(enemy, Drawable{animatedSprite.shape});
-    _ecs.addComponent(enemy, Collider{animatedSprite.shape, ColliderType::player});
-    _ecs.addComponent(enemy, std::move(animatedSprite));
-    _ecs.addComponent(enemy, Velocity{sf::Vector2f(0, 0)});
-    _ecs.addComponent(enemy, Action{Action::none});
-    _ecs.addComponent(enemy, Physics{80.0f, sf::Vector2f{0, 0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
-    _ecs.addComponent(enemy, CollisionState{});
+    ecs.addComponent(enemy, Position{animatedSprite.shape});
+    ecs.addComponent(enemy, Drawable{animatedSprite.shape});
+    ecs.addComponent(enemy, Collider{animatedSprite.shape, ColliderType::player});
+    ecs.addComponent(enemy, std::move(animatedSprite));
+    ecs.addComponent(enemy, Velocity{sf::Vector2f(0, 0)});
+    ecs.addComponent(enemy, Action{Action::none});
+    ecs.addComponent(enemy, Physics{80.0f, sf::Vector2f{0, 0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
+    ecs.addComponent(enemy, CollisionState{});
 
-    _ecs.addComponent(enemy, Patrol{});
-    _ecs.addComponent(enemy, Attack{});
-    _ecs.addComponent(enemy, Chase{});
-    _ecs.addComponent(enemy, Health{});
+    ecs.addComponent(enemy, Patrol{});
+    ecs.addComponent(enemy, Attack{});
+    ecs.addComponent(enemy, Chase{});
+    ecs.addComponent(enemy, Health{});
 
     return enemy;
 }

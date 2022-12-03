@@ -8,7 +8,7 @@ PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Bu
 
 ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1,1})
 {
-    ecs::EntityId walker = _ecs.createEntity();
+    ecs::EntityId walker = ecs.createEntity();
     auto walk = _textureManager.loadTexture("graphics/Walk.png");
     auto walkAnimation = AnimationTexture{
         walk,
@@ -34,14 +34,14 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     animatedSprite.shape->setScale(scale);
 
 
-    _ecs.addComponent(walker, Position{animatedSprite.shape});
-    _ecs.addComponent(walker, Drawable{animatedSprite.shape});
-    _ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.shape, ColliderType::player}));
-    _ecs.addComponent(walker, std::move(animatedSprite));
-    _ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
-    _ecs.addComponent(walker, Action{Action::none});
-    _ecs.addComponent(walker, Physics{40.0f, sf::Vector2f{0,0}, sf::Vector2f{1000, 1000}, sf::milliseconds(100)});
-    _ecs.addComponent(walker, CollisionState{});
-    _ecs.addComponent(walker, Health{100});
+    ecs.addComponent(walker, Position{animatedSprite.shape});
+    ecs.addComponent(walker, Drawable{animatedSprite.shape});
+    ecs.addComponent(walker, std::forward<Collider>(Collider{animatedSprite.shape, ColliderType::player}));
+    ecs.addComponent(walker, std::move(animatedSprite));
+    ecs.addComponent(walker, Velocity{sf::Vector2f(0, 0)});
+    ecs.addComponent(walker, Action{Action::none});
+    ecs.addComponent(walker, Physics{40.0f, sf::Vector2f{0,0}, sf::Vector2f{1000, 1000}, sf::milliseconds(100)});
+    ecs.addComponent(walker, CollisionState{});
+    ecs.addComponent(walker, Health{100});
     return walker;
 }

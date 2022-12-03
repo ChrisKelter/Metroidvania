@@ -28,7 +28,7 @@ class Game {
 
   public:
     explicit Game(ecs::ECS &ecs);
-    void setPlayer(ecs::EntityId newPlayer) {newPlayer = player; };
+    void setPlayer(ecs::EntityId newPlayer) {player = newPlayer; };
     ecs::EntityId getPlayer() const {return player;}
     void addEnemy(ecs::EntityId enemy);
     void clearEnemies();
