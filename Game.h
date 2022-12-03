@@ -14,22 +14,22 @@
 
 class Game {
   private:
-    ecs::ECS &_ecs;
-    ecs::EntityId _player = -1;
+    ecs::ECS &ecs;
+    ecs::EntityId player = -1;
     sf::Vector2i levelSize{};
-    std::vector<ecs::EntityId> _tiles{};
-    std::vector<ecs::EntityId> _enemies{};
-    std::vector<ecs::EntityId> _colliders{};
+    std::vector<ecs::EntityId> tiles{};
+    std::vector<ecs::EntityId> enemies{};
+    std::vector<ecs::EntityId> colliders{};
     Tilemap _tileMap{"../resources", "tilemap", "Typical_2D_platformer_example.ldtk"};
     TextureManager textureManager{"../resources"};
-    PlayerBuilder playerBuilder{_ecs, textureManager};
-    TileBuilder tileBuilder{_ecs, textureManager};
-    EnemyBuilder enemyBuilder{_ecs, textureManager};
+    PlayerBuilder playerBuilder{ecs, textureManager};
+    TileBuilder tileBuilder{ecs, textureManager};
+    EnemyBuilder enemyBuilder{ecs, textureManager};
 
   public:
     explicit Game(ecs::ECS &ecs);
-    void setPlayer(ecs::EntityId player) {_player = player; };
-    ecs::EntityId getPlayer() const {return _player;}
+    void setPlayer(ecs::EntityId newPlayer) {newPlayer = player; };
+    ecs::EntityId getPlayer() const {return player;}
     void addEnemy(ecs::EntityId enemy);
     void clearEnemies();
     void removeEnemy(ecs::EntityId enemy);
@@ -37,11 +37,11 @@ class Game {
     void clearTiles();
     void addTile(ecs::EntityId tile);
     void addTiles(std::vector<ecs::EntityId> tiles);
-    std::vector<ecs::EntityId> getTiles() {return _tiles;};
+    std::vector<ecs::EntityId> getTiles() {return tiles;};
     void clearColliders();
     void addCollider(ecs::EntityId collider);
     void addColliders(std::vector<ecs::EntityId> colliders);
-    std::vector<ecs::EntityId> getColliders() {return _colliders;};
+    std::vector<ecs::EntityId> getColliders() {return colliders;};
 
     sf::Vector2i getLevelSize() {return levelSize; };
 

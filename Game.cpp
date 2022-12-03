@@ -4,43 +4,43 @@
 
 #include "Game.h"
 void Game::addEnemy(ecs::EntityId enemy) {
-    _enemies.push_back(enemy);
+    enemies.push_back(enemy);
 }
 void Game::clearEnemies() {
-    for (auto enemy : _enemies) {
-        _ecs.deleteEntity(enemy);
+    for (auto enemy : enemies) {
+        ecs.deleteEntity(enemy);
     }
-    _enemies.clear();
+    enemies.clear();
 }
 void Game::removeEnemy(ecs::EntityId enemy) {
-    _ecs.deleteEntity(enemy);
-    _enemies.erase(std::remove(_enemies.begin(), _enemies.end(), enemy), _enemies.end());
+    ecs.deleteEntity(enemy);
+    enemies.erase(std::remove(enemies.begin(), enemies.end(), enemy), enemies.end());
 }
 void Game::clearTiles() {
-    for (auto tile : _tiles) {
-        _ecs.deleteEntity(tile);
+    for (auto tile : tiles) {
+        ecs.deleteEntity(tile);
     }
-    _tiles.clear();
+    tiles.clear();
 }
 void Game::addTile(ecs::EntityId tile) {
-    _tiles.push_back(tile);
+    tiles.push_back(tile);
 }
-void Game::addTiles(std::vector<ecs::EntityId> tiles) {
-    _tiles.insert(_tiles.end(), tiles.begin(), tiles.end());
+void Game::addTiles(std::vector<ecs::EntityId> newTiles) {
+    tiles.insert(this->tiles.end(), newTiles.begin(), newTiles.end());
 }
 void Game::clearColliders() {
-    for (auto collider : _colliders) {
-        _ecs.deleteEntity(collider);
+    for (auto collider : colliders) {
+        ecs.deleteEntity(collider);
     }
-    _colliders.clear();
+    colliders.clear();
 }
 void Game::addCollider(ecs::EntityId collider) {
-    _colliders.push_back(collider);
+    this->colliders.push_back(collider);
 }
-void Game::addColliders(std::vector<ecs::EntityId> colliders) {
-    _colliders.insert(_colliders.end(), colliders.begin(), colliders.end());
+void Game::addColliders(std::vector<ecs::EntityId> newColliders) {
+    this->colliders.insert(this->colliders.end(), newColliders.begin(), newColliders.end());
 }
-Game::Game(ecs::ECS &ecs) : _ecs(ecs) {
+Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     // start with level0
     _tileMap.setLevel(0);
 
@@ -54,12 +54,12 @@ Game::Game(ecs::ECS &ecs) : _ecs(ecs) {
     addTiles(bgTextureTiles);
 
     auto collisions = _tileMap.getTextureTiles().at("Collisions");
-    auto colliders = tileBuilder.build(collisions, {2,2});
-    addColliders(colliders);
+    auto newColliders = tileBuilder.build(collisions, {2,2});
+    addColliders(newColliders);
 
-    _player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
-    enemyBuilder.build(_player, sf::Vector2f(430, 490));
-    enemyBuilder.build(_player, sf::Vector2f(900, 200));
+    player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
+    enemyBuilder.build(player, sf::Vector2f(430, 490));
+    enemyBuilder.build(player, sf::Vector2f(900, 200));
 
     levelSize = _tileMap.getLevelSize() * 2;
 }
