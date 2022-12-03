@@ -40,31 +40,6 @@ void CameraSystem::update(ecs::EntityId playerId, sf::Vector2i globalBounds, sf:
     newCenter.x = std::max(newCenter.x, (float )window.getSize().x / 2);
     newCenter.y = std::max(newCenter.y, (float )window.getSize().y / 2);
 
-    /*auto minGlobCords = minGlobalCords(viewSize);
-    auto maxGlobCords = maxGlobalCords(viewSize, static_cast<sf::Vector2f>(globalBounds));
-    newCenter.x = std::max(playerCenter.x, minGlobCords.x);
-    newCenter.x = std::min(playerCenter.x, maxGlobCords.x);
-
-    newCenter.y = std::max(playerCenter.y, minGlobCords.y);
-    newCenter.y = std::min(playerCenter.y, maxGlobCords.y);*/
-
-    //view.setCenter(toCenterCords(newCenter, static_cast<sf::Vector2f>(globalBounds)));
     view.setCenter(newCenter);
     window.setView(view);
-}
-sf::Vector2f CameraSystem::toCenterCords(sf::Vector2f cord, sf::Vector2f globalCord)
-{
-    cord.x -= globalCord.x / 2;
-    cord.y -= globalCord.y / 2;
-    return cord;
-}
-sf::Vector2f CameraSystem::minGlobalCords(sf::Vector2f viewCord)
-{
-    viewCord.x /= 2;
-    viewCord.y /= 2;
-    return viewCord;
-}
-sf::Vector2f CameraSystem::maxGlobalCords(sf::Vector2f viewCord, sf::Vector2f globalCords)
-{
-    return sf::Vector2f{globalCords.x - viewCord.x /2, globalCords.y - viewCord.y / 2};
 }

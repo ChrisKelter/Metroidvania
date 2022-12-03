@@ -5,7 +5,7 @@
 #include "Application.h"
 Application::Application()
 {
-    window.create(sf::VideoMode(500, 500), "SFML Game!");
+    window.create(sf::VideoMode(1000, 600), "SFML Game!");
     window.setFramerateLimit(90);
     //window.setVerticalSyncEnabled(true);
     window.setActive(true);
@@ -49,7 +49,6 @@ void Application::Run()
 
     // create a view
     //sf::View view({0, 0, 500, 300});
-    std::cout << "game size: " << game->getLevelSize().x << " : " << game->getLevelSize().y << std::endl;
 
     sf::Clock clock;
     sf::Time lastUpdate{};

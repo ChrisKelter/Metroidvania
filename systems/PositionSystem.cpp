@@ -4,7 +4,7 @@
 
 #include "PositionSystem.h"
 
-void PositionSystem::update2(sf::Time dt, std::vector<ecs::EntityId> tiles)
+void PositionSystem::update2(sf::Time dt, const std::vector<ecs::EntityId>& tiles)
 {
     for (auto entity : entities) {
         auto velocity = getComponent<Velocity>(entity);
@@ -12,7 +12,6 @@ void PositionSystem::update2(sf::Time dt, std::vector<ecs::EntityId> tiles)
         auto position = transformable->getPosition();
         auto collider = getComponent<Collider>(entity);
         auto &collisionState = getComponent<CollisionState>(entity);
-        //position += velocity * dt.asSeconds(); old version
 
         auto deltaPosition = velocity * dt.asSeconds();
         handleCollision(collider, tiles, deltaPosition);
