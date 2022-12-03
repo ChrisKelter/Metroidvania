@@ -58,8 +58,10 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     addColliders(newColliders);
 
     player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
-    enemyBuilder.build(player, sf::Vector2f(430, 490));
-    enemyBuilder.build(player, sf::Vector2f(900, 200));
+    auto enemy1 = enemyBuilder.build(player, sf::Vector2f(430, 490));
+    auto enemy2 = enemyBuilder.build(player, sf::Vector2f(900, 200));
+    addEnemy(enemy1);
+    addEnemy(enemy2);
 
     levelSize = _tileMap.getLevelSize() * 2;
 }

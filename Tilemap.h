@@ -21,19 +21,19 @@ struct TextureTile {
 
 class Tilemap {
   private:
-    std::string _resourcesPath;
-    std::string _path;
-    std::string _projectFileName;
-    ldtk::Project _project{};
-    std::map<std::string, std::vector<TextureTile>> _textureTiles{};
-    sf::Vector2i _levelSize{};
-    int _level = 0;
+    std::string resourcesPath;
+    std::string path;
+    std::string projectFileName;
+    ldtk::Project project{};
+    std::map<std::string, std::vector<TextureTile>> textureTiles{};
+    sf::Vector2i levelSize{};
+    int level = 0;
 
   public:
     Tilemap(const std::string& resourcesPath, const std::string& path, const std::string& projectFileName);
     void setLevel(int level);
-    std::map<std::string, std::vector<TextureTile>> getTextureTiles() {return _textureTiles;};
-    sf::Vector2i getLevelSize() {return _levelSize;};
+    std::map<std::string, std::vector<TextureTile>> getTextureTiles() {return textureTiles;};
+    sf::Vector2i getLevelSize() {return levelSize;};
 };
 
 #endif // CPP_METROIDVANIA_TILEMAP_H
