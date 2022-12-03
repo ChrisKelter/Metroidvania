@@ -6,12 +6,17 @@
 
 bool TextureManager::existTexture(std::string file)
 {
-    return textures.contains(file);
+    if (auto search = textures.find(file); search != textures.end())
+    {
+        return true;
+    }
+    return false;
+    // cpp 20: return textures.contains(file);
 }
 
 std::string TextureManager::getFullPath(std::string file)
 {
-    return  resourcesPath + std::filesystem::path::preferred_separator + file;
+    return  resourcesPath + "/" + file;
 }
 
 std::shared_ptr<sf::Texture> TextureManager::loadFromFile(std::string file)
@@ -29,7 +34,7 @@ std::shared_ptr<sf::Texture> TextureManager::getTexture(std::string file)
 
 std::shared_ptr<sf::Texture> TextureManager::loadTexture(std::string file)
 {
-    if (textures.contains(file)) {
+    if (existTexture(file)) {
         return textures.at(file);
     }
 

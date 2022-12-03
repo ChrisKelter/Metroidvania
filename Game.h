@@ -16,6 +16,7 @@ class Game {
   private:
     ecs::ECS &_ecs;
     ecs::EntityId _player = -1;
+    sf::Vector2i levelSize{};
     std::vector<ecs::EntityId> _tiles{};
     std::vector<ecs::EntityId> _enemies{};
     std::vector<ecs::EntityId> _colliders{};
@@ -41,6 +42,8 @@ class Game {
     void addCollider(ecs::EntityId collider);
     void addColliders(std::vector<ecs::EntityId> colliders);
     std::vector<ecs::EntityId> getColliders() {return _colliders;};
+
+    sf::Vector2i getLevelSize() {return levelSize; };
 
 };
 

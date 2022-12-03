@@ -30,7 +30,9 @@ void Tilemap::setLevel(int level) {
                 sf::Vector2<bool>{tile.flipX, tile.flipY}
             };
 
-            if (_textureTiles.contains(tile.layer->getName())) {
+
+
+            if (auto search = _textureTiles.find(tile.layer->getName()); search != _textureTiles.end()) {
                 _textureTiles.at(tile.layer->getName()).push_back(newTile);
             } else {
                 _textureTiles.insert(std::pair(tile.layer->getName(), std::vector<TextureTile>{newTile}));

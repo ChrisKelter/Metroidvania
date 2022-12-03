@@ -37,7 +37,13 @@ bool System::satisfiesRequirements(const std::unordered_set<ComponentType> &comp
 {
     return std::all_of(
         requiredComponents.begin(), requiredComponents.end(),
-        [&components](const ComponentType &componentType) { return components.contains(componentType); });
+        [&components](const ComponentType &componentType) {
+            if (auto search = components.find(componentType); search != components.end()) {
+                return true;
+            }
+            return false;
+            /* cpp 20: components.contains(componentType);*/
+        });
 }
 
 void System::addEntity(EntityId entity)

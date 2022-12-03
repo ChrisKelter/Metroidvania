@@ -24,7 +24,7 @@ AnimatedSprite::AnimatedSprite(sf::Vector2i size)
 
 void AnimatedSprite::addTexture(Animations animation, AnimationTexture &&animationTexture)
 {
-    textures.insert_or_assign(animation, animationTexture);
+    textures.insert(std::pair<Animations, AnimationTexture>(animation, animationTexture));
 }
 
 void AnimatedSprite::startAnimation(Animations animation)

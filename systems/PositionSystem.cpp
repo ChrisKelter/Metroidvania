@@ -4,32 +4,6 @@
 
 #include "PositionSystem.h"
 
-void PositionSystem::update(sf::Time dt)
-{
-    for (auto entity : entities) {
-        auto velocity = getComponent<Velocity>(entity);
-        auto &transformable = getComponent<Position>(entity);
-        auto position = transformable->getPosition();
-        auto collider = getComponent<Collider>(entity);
-        position += velocity * dt.asSeconds();
-
-
-        auto scale = transformable->getScale();
-
-        if (velocity.x > 0 && scale.x < 0) {
-            scale.x *= -1;
-            position.x -= collider->getGlobalBounds().width;
-        }
-
-        else if (velocity.x < 0 && scale.x > 0) {
-            scale.x *= -1;
-            position.x += collider->getGlobalBounds().width;
-        }
-        transformable->setPosition(position);
-        transformable->setScale(scale);
-    }
-}
-
 void PositionSystem::update2(sf::Time dt, std::vector<ecs::EntityId> tiles)
 {
     for (auto entity : entities) {
@@ -47,7 +21,6 @@ void PositionSystem::update2(sf::Time dt, std::vector<ecs::EntityId> tiles)
 
         position.x += deltaPosition.x;
         position.y += deltaPosition.y;
-        moveCamera(window, deltaPosition);
 
 
         auto scale = transformable->getScale();
@@ -89,26 +62,3 @@ void PositionSystem::handleCollision(const Collider& playerCollider, const std::
     }
 }
 
-void PositionSystem::moveCamera(sf::RenderWindow &window, sf::Vector2f deltaPosition)
-{
-    // TODO: PositionSystem should get TileMap with global Bounds: right now set here
-    sf::FloatRect globalBounds{0,0, 1500, 1000};
-
-    sf::View view = window.getView();
-    auto oldCenter = view.getCenter();
-    auto newCenterX = oldCenter.x + deltaPosition.x;
-    auto newCenterY = oldCenter.y + deltaPosition.y;
-    auto maxDistanceToBound = view.getSize() / (float )2;
-
-    std::cout << newCenterX << " : " << newCenterY << std::endl;
-
-    if (newCenterX + maxDistanceToBound.x > globalBounds.width || newCenterX - maxDistanceToBound.x < 0) {
-        deltaPosition.x = 0;
-    }
-    if (newCenterY - maxDistanceToBound.y > globalBounds.height || newCenterY - maxDistanceToBound.y < 0) {
-        deltaPosition.y = 0;
-    }
-
-    view.move(deltaPosition);
-    window.setView(view);
-}

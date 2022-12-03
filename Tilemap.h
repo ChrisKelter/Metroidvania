@@ -33,7 +33,7 @@ class Tilemap {
     Tilemap(const std::string& resourcesPath, const std::string& path, const std::string& projectFileName);
     void setLevel(int level);
     std::map<std::string, std::vector<TextureTile>> getTextureTiles() {return _textureTiles;};
-    sf::Vector2i getLevelSize() {return _levelSize;};
+    sf::Vector2i getLevelSize() {return _levelSize * 1;};
 };
 
 #endif // CPP_METROIDVANIA_TILEMAP_H

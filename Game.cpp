@@ -60,4 +60,6 @@ Game::Game(ecs::ECS &ecs) : _ecs(ecs) {
     _player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
     enemyBuilder.build(_player, sf::Vector2f(150, 100));
     enemyBuilder.build(_player, sf::Vector2f(900, 100));
+
+    levelSize = _tileMap.getLevelSize();
 }

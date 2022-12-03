@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
 project(cpp_metroidvania)
 include(ExternalProject)
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 set(EXTERNAL_INSTALL_LOCATION ${CMAKE_BINARY_DIR}/external)
+file(COPY resources DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
 
 # release as default release mode if unspecified otherwise
 if (NOT CMAKE_BUILD_TYPE)
@@ -15,16 +16,26 @@ ExternalProject_Add(LDtkLoader
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${EXTERNAL_INSTALL_LOCATION}
 )
 
-include_directories(${EXTERNAL_INSTALL_LOCATION}/include)
-link_directories(${EXTERNAL_INSTALL_LOCATION}/lib)
+
 
 
 add_compile_options(-Wall -Wextra -Werror -O3)
-find_package(SFML 2.5
-        COMPONENTS
-        system window graphics audio
-        REQUIRED)
 
+
+
+include_directories(${EXTERNAL_INSTALL_LOCATION}/include)
+link_directories(${EXTERNAL_INSTALL_LOCATION}/lib)
+
+IF (WIN32)
+  set(SFML_STATIC_LIBRARIES TRUE)
+  set(SFML_DIR "${CMAKE_SOURCE_DIR}/include/SFML-2.5.1/lib/cmake/SFML")
+  set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}/cmake_modules")
+  add_compile_options(-static -static-libstdc++)
+  find_package(SFML 2.5.1
+          COMPONENTS
+          system graphics audio network
+          REQUIRED)
+endif()
 
 add_executable(cpp_metroidvania main.cpp
         ecs/ECS.h ecs/ECS.ipp ecs/ECS.cpp
@@ -46,9 +57,19 @@ add_executable(cpp_metroidvania main.cpp
         builder/EnemyBuilder.cpp builder/EnemyBuilder.h
         Tilemap.cpp Tilemap.h
         builder/TileBuilder.cpp builder/TileBuilder.h
-        Game.cpp Game.h)
+        Game.cpp Game.h
+        systems/CameraSystem.h systems/CameraSystem.cpp)
+
+
 
 add_dependencies(cpp_metroidvania LDtkLoader)
 
-target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio
-        ${EXTERNAL_INSTALL_LOCATION}/lib/libLDtkLoader.a)
+target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio)
+if(EXISTS "${EXTERNAL_INSTALL_LOCATION}/lib/libLDtkLoader.a")
+  target_link_libraries(${PROJECT_NAME} ${EXTERNAL_INSTALL_LOCATION}/lib/libLDtkLoader.a)
+endif()
+
+if(SFML_FOUND)
+  include_directories(${SFML_INCLUDE_DIR})
+  target_link_libraries(${PROJECT_NAME} ${SFML_LIBRARIES} ${SFML_DEPENDENCIES})
+endif()

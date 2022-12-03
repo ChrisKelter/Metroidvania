@@ -15,7 +15,11 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId)
         }
         case sf::Event::Resized: {
             sf::FloatRect visibleArea(0, 0, (float)event.size.width, (float)event.size.height);
-            window.setView(sf::View(visibleArea));
+            auto view = window.getView();
+            view.setSize((float )event.size.width, (float )event.size.height);
+            window.setView(view);
+
+            //window.setView(sf::View(visibleArea));
             bounceSystem->SetBounds(visibleArea);
             sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
             break;

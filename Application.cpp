@@ -5,15 +5,15 @@
 #include "Application.h"
 Application::Application()
 {
-    window.create(sf::VideoMode(1280, 720), "SFML Game!");
+    window.create(sf::VideoMode(500, 800), "SFML Game!");
     window.setFramerateLimit(90);
     window.setVerticalSyncEnabled(true);
     window.setActive(true);
 
-    sf::View gameView{{0,0}, static_cast<sf::Vector2f>(window.getSize())};
-    window.setView(gameView);
+    //sf::View gameView{{0,0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
+    //window.setView(gameView);
 
-    sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
+    //sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
 
     ecs.registerComponent<Position>();
     ecs.registerComponent<Velocity>();
@@ -30,6 +30,7 @@ Application::Application()
     ecs.registerComponent<Health>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
+    cameraSystem = ecs.createSystem<CameraSystem, Collider>();
 
     positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
     bounceSystem = ecs.createSystem<BounceSystem, Position, Velocity, Collider>();
@@ -37,7 +38,7 @@ Application::Application()
     bounceSystem->Init();
     bounceSystem->SetBounds(sf::FloatRect(0, 0, (float)window.getSize().x, (float)window.getSize().y));
 
-    renderSystem = ecs.createSystem<RenderSystem, Drawable>();
+    renderSystem = ecs.createSystem<RenderSystem, Drawable, Position>();
 
     inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
     inputSystem->setPositionSystem(positionSystem);
@@ -53,7 +54,8 @@ void Application::Run()
 {
 
     // create a view
-    sf::View view({0, 0, 500, 300});
+    //sf::View view({0, 0, 500, 300});
+    std::cout << "game size: " << game->getLevelSize().x << " : " << game->getLevelSize().y << std::endl;
 
     sf::Clock clock;
     sf::Time lastUpdate{};
@@ -65,6 +67,7 @@ void Application::Run()
         stateSystem->update(dt);
         bounceSystem->Update();
         positionSystem->update2(dt, game->getColliders());
+        cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
         spriteSystem->update(dt);
         renderSystem->update(window);
     }
