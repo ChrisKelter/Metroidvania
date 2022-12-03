@@ -60,7 +60,7 @@ add_executable(cpp_metroidvania main.cpp
 add_dependencies(cpp_metroidvania LDtkLoader)
 
 target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio)
-if(EXISTS "${EXTERNAL_INSTALL_LOCATION}/lib/libLDtkLoader.a")
+if(NOT WIN32 OR EXISTS "${EXTERNAL_INSTALL_LOCATION}/lib/libLDtkLoader.a")
   target_link_libraries(${PROJECT_NAME} ${EXTERNAL_INSTALL_LOCATION}/lib/libLDtkLoader.a)
 endif()
 
