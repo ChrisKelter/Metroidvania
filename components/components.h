@@ -23,7 +23,7 @@ struct Velocity : public sf::Vector2f {};
 
 struct Drawable : std::shared_ptr<sf::Drawable> {};
 
-struct Collider : std::shared_ptr<sf::Shape> {
+struct Collider : std::shared_ptr<sf::Sprite> {
     ColliderType type = ColliderType::ground;
 };
 

@@ -49,7 +49,7 @@ class AnimatedSprite {
     sf::Vector2i shapeSize{};
 
   public:
-    std::shared_ptr<sf::Shape> shape{};
+    std::shared_ptr<sf::Sprite> shape{};
     explicit AnimatedSprite(sf::Vector2i size);
     void startAnimation(Animations animation);
     void addTexture(Animations animations, AnimationTexture &&animationTexture);

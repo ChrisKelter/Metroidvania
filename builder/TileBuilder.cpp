@@ -11,9 +11,10 @@ TileBuilder::TileBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builde
 
 ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, sf::Vector2f scale = {1,1})
 {
-    auto groundTile = std::make_shared<sf::RectangleShape>(sf::RectangleShape{size});
+    auto groundTile = std::make_shared<sf::Sprite>();
     groundTile->setPosition(position);
     groundTile->setScale(scale);
+    groundTile->setTextureRect(sf::IntRect{0,0, static_cast<int>(size.x), static_cast<int>(size.y)});
 
     auto entity = _ecs.createEntity();
     _ecs.addComponent(entity, Position{groundTile});
@@ -29,7 +30,7 @@ ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, std::
 
     auto tx = _textureManager.loadTexture(std::move(texture));
 
-    auto groundTile = std::make_shared<sf::RectangleShape>(sf::RectangleShape{size});
+    auto groundTile = std::make_shared<sf::Sprite>();
     if (flip.x) {
         scale.x *= -1;
         position.x += size.x;
@@ -43,7 +44,7 @@ ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, std::
     position.x *= fabs(scale.x);
     position.y *= fabs(scale.y);
     groundTile->setPosition(position);
-    groundTile->setTexture(tx.get());
+    groundTile->setTexture(*tx);
     groundTile->setTextureRect(textureRect);
 
     groundTile->setScale(scale);
