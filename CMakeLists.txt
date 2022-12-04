@@ -29,7 +29,12 @@ IF (WIN32)
   add_compile_options(-static -static-libstdc++)
   find_package(SFML 2.5.1
           COMPONENTS
-          system graphics audio network
+          system window graphics audio
+          REQUIRED)
+else()
+  find_package(SFML 2.5
+          COMPONENTS
+          system window graphics audio
           REQUIRED)
 endif()
 
