@@ -8,12 +8,7 @@ void RenderSystem::update(sf::RenderWindow &window)
     window.clear();
     for (auto entity : fiEntities) {
         const auto drawable = getComponent<Drawable>(entity);
-        const auto position = getComponent<Position>(entity);
-        //auto pos = position->getPosition();
-        //auto windowSize = window.getView().;
-        /*if (pos.x >= 0 && pos.x <= windowSize.x && pos.y >= 0 && pos.y <= windowSize.y) {
-            window.draw(*drawable); // TODO: maybe remove if
-        }*/
+        // TODO: maybe add check if drawable is inside view because SFML does not check it
         window.draw(*drawable);
     }
     window.display();
