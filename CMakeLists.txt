@@ -65,7 +65,8 @@ add_executable(cpp_metroidvania main.cpp
         systems/CameraSystem.h systems/CameraSystem.cpp
         systems/HudSystem.cpp systems/HudSystem.h
         components/HealthBar.cpp components/HealthBar.h
-        builder/HudBuilder.cpp builder/HudBuilder.h)
+        builder/HudBuilder.cpp builder/HudBuilder.h
+        systems/RespawnSystem.cpp systems/RespawnSystem.h)
 
 
 

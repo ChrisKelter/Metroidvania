@@ -19,6 +19,7 @@
 #include "systems/PhysicsSystem.h"
 #include "systems/PositionSystem.h"
 #include "systems/RenderSystem.h"
+#include "systems/RespawnSystem.h"
 #include "systems/SpriteSystem.h"
 #include "systems/StateSystem.h"
 #include <SFML/Audio.hpp>
@@ -43,5 +44,6 @@ class Application {
     std::shared_ptr<StateSystem> stateSystem;
     std::shared_ptr<CameraSystem> cameraSystem;
     std::shared_ptr<HudSystem> hudSystem;
+    std::shared_ptr<RespawnSystem> respawnSystem;
     std::unique_ptr<Game> game;
 };

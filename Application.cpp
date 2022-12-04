@@ -28,6 +28,7 @@ Application::Application()
     ecs.registerComponent<Attack>();
     ecs.registerComponent<Chase>();
     ecs.registerComponent<Health>();
+    ecs.registerComponent<RespawnPoint>();
     ecs.registerComponent<std::shared_ptr<HudElement>>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
@@ -43,6 +44,8 @@ Application::Application()
     stateSystem->setEcs(&ecs);
     hudSystem = ecs.createSystem<HudSystem, std::shared_ptr<HudElement>>();
     hudSystem->setEcs(&ecs);
+
+    respawnSystem = ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
 
     game = std::make_unique<Game>(ecs);
 }
@@ -61,6 +64,7 @@ void Application::Run()
         inputSystem->update(window, game->getPlayer());
         physicsSystem->update(dt);
         stateSystem->update(dt);
+        respawnSystem->update();
         positionSystem->update(dt, game->getColliders());
         cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
         spriteSystem->update(dt);

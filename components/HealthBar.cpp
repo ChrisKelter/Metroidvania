@@ -24,7 +24,7 @@ HealthBar::HealthBar(const ecs::EntityId player, const sf::Vector2f &position, c
 void HealthBar::update(HudSystem &hudSystem) {
     auto& health = hudSystem.findComponent<Health>(player);
 
-    float healthPercent = std::clamp(health.health / health.maxHealth, 0.f, 1.f);
+    float healthPercent = std::clamp(health.current / health.max, 0.f, 1.f);
     foreground.setSize(sf::Vector2f(healthPercent * background.getSize().x, background.getSize().y));
 }
 

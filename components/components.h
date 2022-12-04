@@ -52,8 +52,8 @@ struct Attack{
 };
 
 struct Health {
-    float health = 100;
-    float maxHealth = 100;
+    float current = 100;
+    float max = 100;
 };
 
 struct Patrol {
@@ -68,3 +68,5 @@ struct Chase {
     float speed = 80;
     float range = 500;
 };
+
+struct RespawnPoint : sf::Vector2f {};

@@ -102,9 +102,9 @@ std::unique_ptr<State> AttackState::update(const StateSystem &system, sf::Time d
     attack.currentCooldown = attack.cooldown;
 
     auto &targetHealth = system.findComponent<Health>(target);
-    targetHealth.health -= attack.damage;
-    std::cout << "Attacking -> Player health: " << targetHealth.health << std::endl;
-    if (targetHealth.health <= 0) {
+    targetHealth.current -= attack.damage;
+    std::cout << "Attacking -> Player current: " << targetHealth.current << std::endl;
+    if (targetHealth.current <= 0) {
         std::cout << "Player died" << std::endl;
         // game over
         //return std::make_unique<PatrolState>(target, enemy);
