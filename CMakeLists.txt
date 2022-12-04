@@ -14,12 +14,14 @@ endif ()
 ExternalProject_Add(LDtkLoader
     GIT_REPOSITORY https://github.com/Madour/LDtkLoader
     CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=${EXTERNAL_INSTALL_LOCATION}
+    BUILD_BYPRODUCTS ${EXTERNAL_INSTALL_LOCATION}/lib/libLDtkLoader.a
 )
+add_library(LDtkLoader_lib INTERFACE)
+target_link_libraries(LDtkLoader_lib INTERFACE ${EXTERNAL_INSTALL_LOCATION}/lib/libLDtkLoader.a)
+target_include_directories(LDtkLoader_lib INTERFACE ${EXTERNAL_INSTALL_LOCATION}/include)
 
 add_compile_options(-Wall -Wextra -Werror -O3)
 
-include_directories(${EXTERNAL_INSTALL_LOCATION}/include)
-link_directories(${EXTERNAL_INSTALL_LOCATION}/lib)
 
 # add SFML for windows
 IF (WIN32)
@@ -31,6 +33,7 @@ IF (WIN32)
           COMPONENTS
           system window graphics audio
           REQUIRED)
+# include SFML for mac and linux
 else()
   find_package(SFML 2.5
           COMPONENTS
@@ -64,12 +67,10 @@ add_executable(cpp_metroidvania main.cpp
 
 add_dependencies(cpp_metroidvania LDtkLoader)
 
-target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio)
-if(NOT WIN32 OR EXISTS "${EXTERNAL_INSTALL_LOCATION}/lib/libLDtkLoader.a")
-  target_link_libraries(${PROJECT_NAME} ${EXTERNAL_INSTALL_LOCATION}/lib/libLDtkLoader.a)
-endif()
+target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio LDtkLoader_lib)
 
-if(SFML_FOUND)
-  include_directories(${SFML_INCLUDE_DIR})
-  target_link_libraries(${PROJECT_NAME} ${SFML_LIBRARIES} ${SFML_DEPENDENCIES})
-endif()
+# right now not needed
+#if(SFML_FOUND)
+#  include_directories(${SFML_INCLUDE_DIR})
+#  target_link_libraries(${PROJECT_NAME} ${SFML_LIBRARIES} ${SFML_DEPENDENCIES})
+#endif()

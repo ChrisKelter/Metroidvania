@@ -58,7 +58,7 @@ void Application::Run()
         inputSystem->update(window, game->getPlayer());
         physicsSystem->update(dt);
         stateSystem->update(dt);
-        positionSystem->update2(dt, game->getColliders());
+        positionSystem->update(dt, game->getColliders());
         cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
         spriteSystem->update(dt);
         renderSystem->update(window);

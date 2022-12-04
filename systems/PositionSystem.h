@@ -8,7 +8,7 @@
 #include <SFML/System/Time.hpp>
 class PositionSystem : public ecs::System {
   public:
-    void update2(sf::Time dt, const std::vector<ecs::EntityId>& tiles);
+    void update(sf::Time dt, const std::vector<ecs::EntityId>& tiles);
   private:
     void handleCollision(const Collider& playerCollider, const std::vector<ecs::EntityId>& tiles, sf::Vector2f &deltaPosition);
 };
