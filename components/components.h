@@ -46,9 +46,9 @@ struct CollisionState {
 
 struct Attack{
     float damage = 10;
+    float range = 100;
     sf::Time cooldown = sf::seconds(1);
     sf::Time currentCooldown = sf::Time::Zero;
-    float range = 100;
 };
 
 struct Health {

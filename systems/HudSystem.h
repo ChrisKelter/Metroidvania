@@ -9,6 +9,10 @@
 #include <SFML/Graphics/Drawable.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
 
+/**
+ * Renders the hud by drawing all entities with a HudComponent
+ * onto a separate view on top of the normal view.
+ */
 class HudSystem : public ecs::System {
   ecs::ECS *ecs;
   sf::View view;

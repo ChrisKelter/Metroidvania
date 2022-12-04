@@ -46,7 +46,7 @@ Application::Application()
     hudSystem->setEcs(&ecs);
 
     respawnSystem = ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
-
+    boundsSystem = ecs.createSystem<BoundsSystem, Position, Health>();
     game = std::make_unique<Game>(ecs);
 }
 
@@ -66,6 +66,7 @@ void Application::Run()
         stateSystem->update(dt);
         respawnSystem->update();
         positionSystem->update(dt, game->getColliders());
+        boundsSystem->update(window);
         cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
         spriteSystem->update(dt);
         hudSystem->update();
