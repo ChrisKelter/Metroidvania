@@ -28,6 +28,7 @@ Application::Application()
     ecs.registerComponent<Attack>();
     ecs.registerComponent<Chase>();
     ecs.registerComponent<Health>();
+    ecs.registerComponent<std::shared_ptr<HudElement>>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
     cameraSystem = ecs.createSystem<CameraSystem, Collider>();
@@ -40,6 +41,8 @@ Application::Application()
 
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
     stateSystem->setEcs(&ecs);
+    hudSystem = ecs.createSystem<HudSystem, std::shared_ptr<HudElement>>();
+    hudSystem->setEcs(&ecs);
 
     game = std::make_unique<Game>(ecs);
 }
@@ -61,6 +64,11 @@ void Application::Run()
         positionSystem->update(dt, game->getColliders());
         cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
         spriteSystem->update(dt);
+        hudSystem->update();
+
+        window.clear();
         renderSystem->update(window);
+        hudSystem->render(window);
+        window.display();
     }
 }

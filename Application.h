@@ -14,6 +14,7 @@
 #include "ecs/ECS.h"
 #include "statemachine/StateMachine.h"
 #include "systems/CameraSystem.h"
+#include "systems/HudSystem.h"
 #include "systems/InputSystem.h"
 #include "systems/PhysicsSystem.h"
 #include "systems/PositionSystem.h"
@@ -41,5 +42,6 @@ class Application {
     std::shared_ptr<PhysicsSystem> physicsSystem;
     std::shared_ptr<StateSystem> stateSystem;
     std::shared_ptr<CameraSystem> cameraSystem;
+    std::shared_ptr<HudSystem> hudSystem;
     std::unique_ptr<Game> game;
 };
