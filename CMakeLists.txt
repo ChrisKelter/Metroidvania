@@ -4,6 +4,7 @@ include(ExternalProject)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 set(EXTERNAL_INSTALL_LOCATION ${CMAKE_BINARY_DIR}/external)
+# copy resources to build dir
 file(COPY resources DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
 
 # release as default release mode if unspecified otherwise
