@@ -13,7 +13,7 @@
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "statemachine/StateMachine.h"
-#include "systems/BounceSystem.h"
+#include "systems/CameraSystem.h"
 #include "systems/InputSystem.h"
 #include "systems/PhysicsSystem.h"
 #include "systems/PositionSystem.h"
@@ -35,13 +35,11 @@ class Application {
     sf::RenderWindow window{};
     ecs::ECS ecs;
     std::shared_ptr<PositionSystem> positionSystem;
-    std::shared_ptr<BounceSystem> bounceSystem;
     std::shared_ptr<RenderSystem> renderSystem;
     std::shared_ptr<SpriteSystem> spriteSystem;
     std::shared_ptr<InputSystem> inputSystem;
     std::shared_ptr<PhysicsSystem> physicsSystem;
     std::shared_ptr<StateSystem> stateSystem;
+    std::shared_ptr<CameraSystem> cameraSystem;
     std::unique_ptr<Game> game;
-
-    std::vector<ecs::EntityId> floorTiles{};
 };

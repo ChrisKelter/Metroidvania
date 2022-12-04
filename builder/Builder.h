@@ -9,7 +9,7 @@
 
 class Builder {
   protected:
-    ecs::ECS &_ecs;
+    ecs::ECS &ecs;
 
   public:
     explicit Builder(ecs::ECS &ecs);

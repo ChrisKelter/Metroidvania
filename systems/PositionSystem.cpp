@@ -4,33 +4,7 @@
 
 #include "PositionSystem.h"
 
-void PositionSystem::update(sf::Time dt)
-{
-    for (auto entity : entities) {
-        auto velocity = getComponent<Velocity>(entity);
-        auto &transformable = getComponent<Position>(entity);
-        auto position = transformable->getPosition();
-        auto collider = getComponent<Collider>(entity);
-        position += velocity * dt.asSeconds();
-
-
-        auto scale = transformable->getScale();
-
-        if (velocity.x > 0 && scale.x < 0) {
-            scale.x *= -1;
-            position.x -= collider->getGlobalBounds().width;
-        }
-
-        else if (velocity.x < 0 && scale.x > 0) {
-            scale.x *= -1;
-            position.x += collider->getGlobalBounds().width;
-        }
-        transformable->setPosition(position);
-        transformable->setScale(scale);
-    }
-}
-
-void PositionSystem::update2(sf::Time dt, std::vector<ecs::EntityId> tiles)
+void PositionSystem::update(sf::Time dt, const std::vector<ecs::EntityId>& tiles)
 {
     for (auto entity : entities) {
         auto velocity = getComponent<Velocity>(entity);
@@ -38,7 +12,6 @@ void PositionSystem::update2(sf::Time dt, std::vector<ecs::EntityId> tiles)
         auto position = transformable->getPosition();
         auto collider = getComponent<Collider>(entity);
         auto &collisionState = getComponent<CollisionState>(entity);
-        //position += velocity * dt.asSeconds(); old version
 
         auto deltaPosition = velocity * dt.asSeconds();
         handleCollision(collider, tiles, deltaPosition);
@@ -87,3 +60,4 @@ void PositionSystem::handleCollision(const Collider& playerCollider, const std::
         }
     }
 }
+

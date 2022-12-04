@@ -19,12 +19,12 @@ texture(std::move(texture)), duration(duration), positions(positions) {
 AnimatedSprite::AnimatedSprite(sf::Vector2i size)
 {
     shapeSize = size;
-    shape = std::make_shared<sf::RectangleShape>(sf::Vector2f{shapeSize});
+    shape = std::make_shared<sf::Sprite>();
 }
 
 void AnimatedSprite::addTexture(Animations animation, AnimationTexture &&animationTexture)
 {
-    textures.insert_or_assign(animation, animationTexture);
+    textures.insert(std::pair<Animations, AnimationTexture>(animation, animationTexture));
 }
 
 void AnimatedSprite::startAnimation(Animations animation)
@@ -36,7 +36,7 @@ void AnimatedSprite::startAnimation(Animations animation)
     totalTime = sf::Time::Zero;
     currentTexture = textures.at(animation);
     currentFrame = 0;
-    shape->setTexture(currentTexture.getTexture().get());
+    shape->setTexture(*currentTexture.getTexture());
     currentAnimation = animation;
 }
 

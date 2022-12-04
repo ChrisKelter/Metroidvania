@@ -4,4 +4,4 @@
 
 #include "Builder.h"
 
-Builder::Builder(ecs::ECS &ecs) : _ecs(ecs) {}
+Builder::Builder(ecs::ECS &ecs) : ecs(ecs) {}

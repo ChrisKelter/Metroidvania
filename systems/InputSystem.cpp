@@ -14,10 +14,10 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId)
             break;
         }
         case sf::Event::Resized: {
-            sf::FloatRect visibleArea(0, 0, (float)event.size.width, (float)event.size.height);
-            window.setView(sf::View(visibleArea));
-            bounceSystem->SetBounds(visibleArea);
-            sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
+            auto view = window.getView();
+            view.setSize((float )event.size.width, (float )event.size.height);
+            window.setView(view);
+            // TODO: remove? sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
             break;
         }
         case sf::Event::KeyPressed: {
