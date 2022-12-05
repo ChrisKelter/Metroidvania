@@ -14,20 +14,12 @@
  * onto a separate view on top of the normal view.
  */
 class HudSystem : public ecs::System {
-  ecs::ECS *ecs;
   sf::View view;
   public:
-    void setEcs(ecs::ECS *system){this->ecs = system;}
-    void update();
+    void update(ecs::ECS &ecs);
     void render(sf::RenderWindow &window);
-
-    template <class T>
-    T &findComponent( ecs::EntityId id) const
-    {
-        return ecs->getComponent<T>(id);
-    }
 };
 
 struct HudElement : public sf::Drawable {
-    virtual void update(HudSystem& hudSystem) = 0;
+    virtual void update(ecs::ECS& ecs) = 0;
 };

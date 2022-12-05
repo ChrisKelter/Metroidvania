@@ -43,7 +43,6 @@ Application::Application()
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
     stateSystem->setEcs(&ecs);
     hudSystem = ecs.createSystem<HudSystem, std::shared_ptr<HudElement>>();
-    hudSystem->setEcs(&ecs);
 
     respawnSystem = ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     boundsSystem = ecs.createSystem<BoundsSystem, Position, Health>();
@@ -69,7 +68,7 @@ void Application::Run()
         boundsSystem->update(window);
         cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
         spriteSystem->update(dt);
-        hudSystem->update();
+        hudSystem->update(ecs);
 
         window.clear();
         renderSystem->update(window);
