@@ -21,7 +21,7 @@ HealthBar::HealthBar(const ecs::EntityId player, const sf::Vector2f &position, c
     foreground.setFillColor(sf::Color::Green);
 }
 
-void HealthBar::update(ecs::ECS &ecs) {
+void HealthBar::update(const ecs::ECS &ecs) {
     auto& health = ecs.getComponent<Health>(player);
 
     float healthPercent = std::clamp(health.current / health.max, 0.f, 1.f);

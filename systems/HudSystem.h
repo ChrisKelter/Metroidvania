@@ -16,10 +16,10 @@
 class HudSystem : public ecs::System {
   sf::View view;
   public:
-    void update(ecs::ECS &ecs);
+    void update(const ecs::ECS &ecs);
     void render(sf::RenderWindow &window);
 };
 
 struct HudElement : public sf::Drawable {
-    virtual void update(ecs::ECS& ecs) = 0;
+    virtual void update(const ecs::ECS& ecs) = 0;
 };

@@ -15,5 +15,5 @@ class HealthBar : public HudElement {
   public:
     HealthBar(ecs::EntityId playerEntity, const sf::Vector2f &position, const sf::Vector2f &size);
     void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
-    void update(ecs::ECS &ecs) override;
+    void update(const ecs::ECS &ecs) override;
 };

@@ -76,7 +76,7 @@ class ECS{
     std::shared_ptr<T> createSystem();
 
     template <class T>
-    T &getComponent(EntityId id);
+    T &getComponent(EntityId id) const;
 
   private:
     EntityId nextId{};

@@ -14,7 +14,7 @@ void HudSystem::render(sf::RenderWindow &window)
     window.setView(currentView);
 }
 
-void HudSystem::update(ecs::ECS &ecs)
+void HudSystem::update(const ecs::ECS &ecs)
 {
     for (auto entity : entities) {
         auto &hudElement = getComponent<std::shared_ptr<HudElement>>(entity);

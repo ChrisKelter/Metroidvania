@@ -41,7 +41,6 @@ Application::Application()
     inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
 
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
-    stateSystem->setEcs(&ecs);
     hudSystem = ecs.createSystem<HudSystem, std::shared_ptr<HudElement>>();
 
     respawnSystem = ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
@@ -62,7 +61,7 @@ void Application::Run()
         // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
         inputSystem->update(window, game->getPlayer());
         physicsSystem->update(dt);
-        stateSystem->update(dt);
+        stateSystem->update(dt, ecs);
         respawnSystem->update();
         positionSystem->update(dt, game->getColliders());
         boundsSystem->update(window);
