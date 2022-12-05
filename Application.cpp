@@ -29,7 +29,7 @@ Application::Application()
     ecs.registerComponent<Chase>();
     ecs.registerComponent<Health>();
     ecs.registerComponent<RespawnPoint>();
-    ecs.registerComponent<std::shared_ptr<HudElement>>();
+    ecs.registerComponent<std::unique_ptr<HudElement>>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
     cameraSystem = ecs.createSystem<CameraSystem, Collider>();
@@ -41,7 +41,7 @@ Application::Application()
     inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
 
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
-    hudSystem = ecs.createSystem<HudSystem, std::shared_ptr<HudElement>>();
+    hudSystem = ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
 
     respawnSystem = ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     boundsSystem = ecs.createSystem<BoundsSystem, Position, Health>();
