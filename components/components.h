@@ -68,3 +68,8 @@ struct Chase {
     float speed = 80;
     float range = 500;
 };
+
+struct Menu {
+    sf::Time totalTime = sf::Time::Zero;
+};
+
