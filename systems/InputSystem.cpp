@@ -4,7 +4,7 @@
 
 #include "InputSystem.h"
 
-void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId)
+void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu)
 {
     sf::Event event{};
     while (window.pollEvent(event)) {
@@ -31,6 +31,8 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId)
             case sf::Keyboard::W:
                 jump(playerId);
                 break ;
+            case sf::Keyboard::Escape:
+                pauseGame(window, menu); 
             default:
                 break;
             }
@@ -51,6 +53,16 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId)
             break;
         }
     }
+}
+
+void InputSystem::pauseGame(sf::RenderWindow &window, ecs::EntityId menu) {
+    std::cout << "Game paused" << std::endl; 
+
+    auto &state = getComponent<CurrentState>(menu); 
+    state = CurrentState::paused; 
+ 
+    // dummy command to use the window parameter
+    window.getSize(); 
 }
 
 void InputSystem::moveLeft(Move move, ecs::EntityId playerId)

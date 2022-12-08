@@ -21,7 +21,7 @@ enum Move {
 
 class InputSystem : public ecs::System {
   public:
-    void update(sf::RenderWindow &window, ecs::EntityId playerId);
+    void update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu);
 
   private:
     // methods
@@ -29,6 +29,7 @@ class InputSystem : public ecs::System {
     void moveRight(Move move, ecs::EntityId playerId);
     void jump(ecs::EntityId playerId);
     static bool isJumping(Action action);
+    void pauseGame(sf::RenderWindow &window, ecs::EntityId menu); 
 
 };
 

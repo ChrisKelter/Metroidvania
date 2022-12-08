@@ -10,6 +10,7 @@
 #include "builder/EnemyBuilder.h"
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
+#include "builder/MenuBuilder.h"
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "statemachine/StateMachine.h"

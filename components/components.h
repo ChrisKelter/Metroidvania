@@ -69,7 +69,16 @@ struct Chase {
     float range = 500;
 };
 
-struct Menu {
+enum CurrentState{paused, playing};
+
+struct Pause {
     sf::Time totalTime = sf::Time::Zero;
 };
+
+struct Play {
+    sf::Time totalTime = sf::Time::Zero;
+};
+
+
+
 

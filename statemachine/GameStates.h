@@ -1,3 +1,7 @@
+//
+// Created by Kristina Magnussen on 07.12.2022
+//
+
 #pragma once
 #include "StateMachine.h"
 

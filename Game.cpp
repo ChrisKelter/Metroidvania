@@ -3,6 +3,7 @@
 //
 
 #include "Game.h"
+
 void Game::addEnemy(ecs::EntityId enemy) {
     enemies.push_back(enemy);
 }
@@ -58,6 +59,8 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     addColliders(newColliders);
 
     player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
+    auto menu = menuBuilder.build(); 
+    setMenu(menu); 
     auto enemy1 = enemyBuilder.build(player, sf::Vector2f(430, 490));
     auto enemy2 = enemyBuilder.build(player, sf::Vector2f(900, 200));
     addEnemy(enemy1);

@@ -55,6 +55,7 @@ add_executable(cpp_metroidvania main.cpp
         TextureManager.cpp TextureManager.h
         builder/Builder.cpp builder/Builder.h
         builder/PlayerBuilder.cpp builder/PlayerBuilder.h
+        builder/MenuBuilder.cpp builder/MenuBuilder.h
         statemachine/StateMachine.h
         systems/StateSystem.cpp systems/StateSystem.h
         statemachine/EnemyStates.cpp statemachine/EnemyStates.h MathUtil.h

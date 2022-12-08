@@ -28,6 +28,9 @@ Application::Application()
     ecs.registerComponent<Attack>();
     ecs.registerComponent<Chase>();
     ecs.registerComponent<Health>();
+    ecs.registerComponent<CurrentState>(); 
+    ecs.registerComponent<Play>();
+    ecs.registerComponent<Pause>(); 
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
     cameraSystem = ecs.createSystem<CameraSystem, Collider>();
@@ -36,12 +39,13 @@ Application::Application()
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
     renderSystem = ecs.createSystem<RenderSystem, Drawable, Position>();
 
-    inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
+    inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite, CurrentState>();
 
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
     stateSystem->setEcs(&ecs);
 
     game = std::make_unique<Game>(ecs);
+    
 }
 
 void Application::Run()
@@ -55,7 +59,7 @@ void Application::Run()
     while (window.isOpen()) {
         auto dt = clock.restart();
         // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
-        inputSystem->update(window, game->getPlayer());
+        inputSystem->update(window, game->getPlayer(), game->getMenu());
         physicsSystem->update(dt);
         stateSystem->update(dt);
         positionSystem->update(dt, game->getColliders());

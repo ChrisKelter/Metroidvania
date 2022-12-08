@@ -14,3 +14,4 @@ class EnemyBuilder : public Builder {
   private:
     TextureManager &textureManager;
 };
+
