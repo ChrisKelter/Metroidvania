@@ -7,10 +7,10 @@ Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
     window.setFramerateLimit(90);
-    //window.setVerticalSyncEnabled(true);
+    // window.setVerticalSyncEnabled(true);
     window.setActive(true);
 
-    sf::View gameView{{0,0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
+    sf::View gameView{{0, 0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
     window.setView(gameView);
 
     // TODO: remove? sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
@@ -52,7 +52,7 @@ void Application::Run()
 {
 
     // create a view
-    //sf::View view({0, 0, 500, 300});
+    // sf::View view({0, 0, 500, 300});
 
     sf::Clock clock;
     sf::Time lastUpdate{};
@@ -64,7 +64,7 @@ void Application::Run()
         stateSystem->update(dt, ecs);
         respawnSystem->update();
         positionSystem->update(dt, game->getColliders());
-        boundsSystem->update(window);
+        boundsSystem->update(static_cast<sf::Vector2f>(game->getLevelSize()));
         cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
         spriteSystem->update(dt);
         hudSystem->update(ecs);

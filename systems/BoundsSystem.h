@@ -14,5 +14,5 @@
  */
 class BoundsSystem : public ecs::System {
 public:
-    void update(const sf::RenderWindow &window);
+    void update(const sf::Vector2f bounds);
 };
