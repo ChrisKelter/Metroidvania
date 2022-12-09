@@ -60,6 +60,15 @@ void InputSystem::pauseGame(sf::RenderWindow &window, ecs::EntityId menu) {
 
     auto &state = getComponent<CurrentState>(menu); 
     state = CurrentState::paused; 
+
+    /*
+    sf::RectangleShape menuScreen; 
+    menuScreen.setFillColor(sf::Color(255, 255, 255, 150));
+	menuScreen.setSize({ 50.f, 50.f });
+    menuScreen.setPosition(220, 330); 
+    window.draw(menuScreen); 
+    window.display(); 
+    */
  
     // dummy command to use the window parameter
     window.getSize(); 

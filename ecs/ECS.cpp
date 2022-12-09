@@ -9,7 +9,7 @@ EntityId ECS::createEntity()
     auto id = nextId++;
     entities[id] = {};
     entitiesVector.push_back(id);
-    std::cout << "Created entity " << id << std::endl;
+    //std::cout << "Created entity " << id << std::endl;
     return id;
 }
 

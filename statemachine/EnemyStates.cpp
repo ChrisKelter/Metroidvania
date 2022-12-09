@@ -18,7 +18,7 @@ std::unique_ptr<State> PatrolState::update(const StateSystem &system, sf::Time d
     vision.setPosition(MathUtil::center(enemyBounds) - sf::Vector2f(patrol.visionRange, patrol.visionRange));
 
     if (MathUtil::intersects(vision, targetBounds)) {
-        std::cout << "Target in vision range -> Chasing" << std::endl;
+        //std::cout << "Target in vision range -> Chasing" << std::endl;
         return std::make_unique<ChaseState>(target, enemy);
     }
 
@@ -53,7 +53,7 @@ std::unique_ptr<State> ChaseState::update(const StateSystem &system, sf::Time dt
     const auto &chase = system.findComponent<Chase>(enemy);
     const auto chaseRange = chase.range;
     if (distanceToTarget > chaseRange) {
-        std::cout << "Distance " << distanceToTarget << " > " << chaseRange << " -> Patrolling" << std::endl;
+        //std::cout << "Distance " << distanceToTarget << " > " << chaseRange << " -> Patrolling" << std::endl;
         return std::make_unique<PatrolState>(target, enemy);
     }
 
@@ -86,7 +86,7 @@ std::unique_ptr<State> AttackState::update(const StateSystem &system, sf::Time d
     auto &attack = system.findComponent<Attack>(enemy);
 
     if (distanceToTarget > attack.range) {
-        std::cout << "Distance " << distanceToTarget << " > " << attack.range << " -> Chasing" << std::endl;
+        //std::cout << "Distance " << distanceToTarget << " > " << attack.range << " -> Chasing" << std::endl;
         return std::make_unique<ChaseState>(target, enemy);
     }
 
@@ -103,7 +103,7 @@ std::unique_ptr<State> AttackState::update(const StateSystem &system, sf::Time d
 
     auto &targetHealth = system.findComponent<Health>(target);
     targetHealth.health -= attack.damage;
-    std::cout << "Attacking -> Player health: " << targetHealth.health << std::endl;
+    //std::cout << "Attacking -> Player health: " << targetHealth.health << std::endl;
     if (targetHealth.health <= 0) {
         std::cout << "Player died" << std::endl;
         // game over

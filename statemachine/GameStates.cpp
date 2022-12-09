@@ -9,7 +9,7 @@ std::unique_ptr<State> PlayState::update(const StateSystem &system, sf::Time dt)
     auto &currentGameState = system.findComponent<CurrentState>(menu); 
     auto &state = system.findComponent<Play>(menu); 
     state.totalTime += dt;
-    std::cout<<"In PlayState" << std::endl; 
+    //std::cout<<"In PlayState" << std::endl; 
 
     if (currentGameState == CurrentState::paused) {
         return std::make_unique<PauseState>(menu);
