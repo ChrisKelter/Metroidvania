@@ -46,14 +46,14 @@ struct CollisionState {
 
 struct Attack{
     float damage = 10;
+    float range = 100;
     sf::Time cooldown = sf::seconds(1);
     sf::Time currentCooldown = sf::Time::Zero;
-    float range = 100;
 };
 
 struct Health {
-    float health = 100;
-    float maxHealth = 100;
+    float current = 100;
+    float max = 100;
 };
 
 struct Patrol {
@@ -68,3 +68,5 @@ struct Chase {
     float speed = 80;
     float range = 500;
 };
+
+struct RespawnPoint : sf::Vector2f {};

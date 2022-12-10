@@ -7,10 +7,10 @@ Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
     window.setFramerateLimit(90);
-    //window.setVerticalSyncEnabled(true);
+    // window.setVerticalSyncEnabled(true);
     window.setActive(true);
 
-    sf::View gameView{{0,0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
+    sf::View gameView{{0, 0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
     window.setView(gameView);
 
     // TODO: remove? sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
@@ -28,6 +28,8 @@ Application::Application()
     ecs.registerComponent<Attack>();
     ecs.registerComponent<Chase>();
     ecs.registerComponent<Health>();
+    ecs.registerComponent<RespawnPoint>();
+    ecs.registerComponent<std::unique_ptr<HudElement>>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
     cameraSystem = ecs.createSystem<CameraSystem, Collider>();
@@ -39,8 +41,10 @@ Application::Application()
     inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
 
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
-    stateSystem->setEcs(&ecs);
+    hudSystem = ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
 
+    respawnSystem = ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
+    boundsSystem = ecs.createSystem<BoundsSystem, Position, Health>();
     game = std::make_unique<Game>(ecs);
 }
 
@@ -48,7 +52,7 @@ void Application::Run()
 {
 
     // create a view
-    //sf::View view({0, 0, 500, 300});
+    // sf::View view({0, 0, 500, 300});
 
     sf::Clock clock;
     sf::Time lastUpdate{};
@@ -57,10 +61,17 @@ void Application::Run()
         // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
         inputSystem->update(window, game->getPlayer());
         physicsSystem->update(dt);
-        stateSystem->update(dt);
+        stateSystem->update(dt, ecs);
+        respawnSystem->update();
         positionSystem->update(dt, game->getColliders());
+        boundsSystem->update(static_cast<sf::Vector2f>(game->getLevelSize()));
         cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
         spriteSystem->update(dt);
+        hudSystem->update(ecs);
+
+        window.clear();
         renderSystem->update(window);
+        hudSystem->render(window);
+        window.display();
     }
 }

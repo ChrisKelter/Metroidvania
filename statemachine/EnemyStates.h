@@ -21,17 +21,17 @@ class EnemyState : public State {
 class AttackState : public EnemyState {
   public:
     using EnemyState::EnemyState;
-    std::unique_ptr<State> update(const StateSystem &system, sf::Time dt) override;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
 };
 
 class ChaseState : public EnemyState {
   public:
     using EnemyState::EnemyState;
-    std::unique_ptr<State> update(const StateSystem &system, sf::Time dt) override;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
 };
 
 class PatrolState : public EnemyState {
   public:
     using EnemyState::EnemyState;
-    std::unique_ptr<State> update(const StateSystem &system, sf::Time dt) override;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
 };
