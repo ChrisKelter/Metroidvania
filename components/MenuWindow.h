@@ -10,8 +10,11 @@
 class MenuWindow : public MenuElement {
   private:
     const ecs::EntityId menu;
-    sf::RectangleShape background;
-    sf::RectangleShape foreground;
+    sf::RectangleShape menuWindow;
+    /*
+    sf::Text button1;
+	  sf::Text button2;
+    */
 
   public:
     MenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size);

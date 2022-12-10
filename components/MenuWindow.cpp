@@ -4,31 +4,45 @@
 
 #include "MenuWindow.h"
 
+MenuWindow::MenuWindow(const ecs::EntityId menu, const sf::Vector2f &position, const sf::Vector2f &size) : menu(menu)
+{
 
-MenuWindow::MenuWindow(const ecs::EntityId menu, const sf::Vector2f &position, const sf::Vector2f &size) : menu(menu) {
-    const auto borderWidth = size.y / 4;
-    const auto innerSize = size - sf::Vector2f(borderWidth, borderWidth);
-    const auto innerPosition = position + sf::Vector2f(borderWidth, borderWidth);
+    menuWindow = sf::RectangleShape(size);
+    menuWindow.setFillColor(sf::Color::Transparent);
+    menuWindow.setSize(size);
+    menuWindow.setPosition(position);
 
-    background = sf::RectangleShape(innerSize);
-    background.setPosition(innerPosition);
-    background.setFillColor(sf::Color::Red);
-    background.setOutlineColor(sf::Color::Black);
-    background.setOutlineThickness(borderWidth);
-
-    foreground = sf::RectangleShape(innerSize);
-    foreground.setPosition(innerPosition);
-    foreground.setFillColor(sf::Color::Blue);
+    sf::Font font;
+    font.loadFromFile("../resources/fonts/UbuntuMono-Bold.ttf");
+    /*
+    button1.setFont(font);
+    button1.setCharacterSize(20);
+    button1.setString("Play");
+    button1.setPosition({130, 210});
+    button2.setFont(font);
+    button2.setCharacterSize(20);
+    button2.setString("Exit");
+    button2.setPosition({130, 230});
+    */
 }
 
-void MenuWindow::update(const ecs::ECS &ecs) {
-    auto& state = ecs.getComponent<CurrentState>(menu); 
-    std::cout << state << std::endl; 
-    foreground.setSize(sf::Vector2f(background.getSize().x, background.getSize().y));
+void MenuWindow::update(const ecs::ECS &ecs)
+{
+    auto &state = ecs.getComponent<CurrentState>(menu);
+    if (state == CurrentState::paused) {
+        menuWindow.setFillColor(sf::Color{55, 55, 55, 255});
+        /*
+        button1.setFillColor(sf::Color::White);
+        button2.setFillColor(sf::Color::White);
+        */
+    }
 }
 
-void MenuWindow::draw(sf::RenderTarget &target, sf::RenderStates states) const { 
-    target.draw(background, states);
-    target.draw(foreground, states);
+void MenuWindow::draw(sf::RenderTarget &target, sf::RenderStates states) const
+{
+    target.draw(menuWindow, states);
+    /*
+    target.draw(button1, states); 
+    target.draw(button2, states); 
+    */
 }
-
