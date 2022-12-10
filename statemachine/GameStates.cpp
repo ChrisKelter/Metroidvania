@@ -5,9 +5,9 @@
 #include "GameStates.h"
 
 
-std::unique_ptr<State> PlayState::update(const StateSystem &system, sf::Time dt) {
-    auto &currentGameState = system.findComponent<CurrentState>(menu); 
-    auto &state = system.findComponent<Play>(menu); 
+std::unique_ptr<State> PlayState::update(const ecs::ECS &ecs, sf::Time dt) {
+    auto &currentGameState = ecs.getComponent<CurrentState>(menu); 
+    auto &state = ecs.getComponent<Play>(menu); 
     state.totalTime += dt;
     //std::cout<<"In PlayState" << std::endl; 
 
@@ -17,9 +17,9 @@ std::unique_ptr<State> PlayState::update(const StateSystem &system, sf::Time dt)
     return std::make_unique<PlayState>(*this); 
 }
 
-std::unique_ptr<State> PauseState::update(const StateSystem &system, sf::Time dt) {
-    auto &currentGameState = system.findComponent<CurrentState>(menu); 
-    auto &state = system.findComponent<Pause>(menu); 
+std::unique_ptr<State> PauseState::update(const ecs::ECS &ecs, sf::Time dt) {
+    auto &currentGameState = ecs.getComponent<CurrentState>(menu); 
+    auto &state = ecs.getComponent<Pause>(menu); 
     state.totalTime += dt;
     std::cout<<"In PauseState" << std::endl; 
 

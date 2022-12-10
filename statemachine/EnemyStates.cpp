@@ -5,14 +5,15 @@
 #include "EnemyStates.h"
 #include "../MathUtil.h"
 
-std::unique_ptr<State> PatrolState::update(const StateSystem &system, sf::Time dt)
+std::unique_ptr<State> PatrolState::update(const ecs::ECS &ecs, sf::Time dt)
 {
-    system.findComponent<Action>(enemy) = Action::moveRight;
+    ecs.getComponent<Action>(enemy) = Action::moveRight;
 
-    const auto enemyBounds = system.findComponent<Collider>(enemy)->getGlobalBounds();
-    const auto targetBounds = system.findComponent<Collider>(target)->getGlobalBounds();
+    const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();
+    const auto targetBounds = ecs.getComponent<Collider>(target)->getGlobalBounds();
 
-    auto &patrol = system.findComponent<Patrol>(enemy);
+
+    auto &patrol = ecs.getComponent<Patrol>(enemy);
 
     auto vision = sf::CircleShape(patrol.visionRange);
     vision.setPosition(MathUtil::center(enemyBounds) - sf::Vector2f(patrol.visionRange, patrol.visionRange));
@@ -22,7 +23,7 @@ std::unique_ptr<State> PatrolState::update(const StateSystem &system, sf::Time d
         return std::make_unique<ChaseState>(target, enemy);
     }
 
-    auto &velocity = system.findComponent<Velocity>(enemy);
+    auto &velocity = ecs.getComponent<Velocity>(enemy);
     patrol.totalTime += dt;
     if (patrol.totalTime >= patrol.switchTime) {
         patrol.totalTime -= patrol.switchTime;
@@ -33,31 +34,31 @@ std::unique_ptr<State> PatrolState::update(const StateSystem &system, sf::Time d
     return std::make_unique<PatrolState>(*this);
 }
 
-std::unique_ptr<State> ChaseState::update(const StateSystem &system, sf::Time dt __attribute__((unused)))
+std::unique_ptr<State> ChaseState::update(const ecs::ECS & ecs, sf::Time dt __attribute__((unused)))
 {
-    system.findComponent<Action>(enemy) = Action::run;
+    ecs.getComponent<Action>(enemy) = Action::run;
 
-    const auto &enemyCollider = system.findComponent<Collider>(enemy);
-    const auto &targetCollider = system.findComponent<Collider>(target);
+    const auto &enemyCollider = ecs.getComponent<Collider>(enemy);
+    const auto &targetCollider = ecs.getComponent<Collider>(target);
     const auto enemyBounds = enemyCollider->getGlobalBounds();
     const auto targetBounds = targetCollider->getGlobalBounds();
     const auto distanceToTarget = MathUtil::distance(enemyBounds, targetBounds);
 
-    const auto attackRange = system.findComponent<Attack>(enemy).range;
+    const auto attackRange = ecs.getComponent<Attack>(enemy).range;
 
     if (distanceToTarget <= attackRange) {
         std::cout << "Distance " << distanceToTarget << " <= " << attackRange << " -> Attacking" << std::endl;
         return std::make_unique<AttackState>(target, enemy);
     }
 
-    const auto &chase = system.findComponent<Chase>(enemy);
+    const auto &chase = ecs.getComponent<Chase>(enemy);
     const auto chaseRange = chase.range;
     if (distanceToTarget > chaseRange) {
         //std::cout << "Distance " << distanceToTarget << " > " << chaseRange << " -> Patrolling" << std::endl;
         return std::make_unique<PatrolState>(target, enemy);
     }
 
-    auto &velocity = system.findComponent<Velocity>(enemy);
+    auto &velocity = ecs.getComponent<Velocity>(enemy);
     const auto enemyCenter = enemyBounds.left + enemyBounds.width / 2;
     const auto targetCenter = targetBounds.left + targetBounds.width / 2;
 
@@ -70,20 +71,20 @@ std::unique_ptr<State> ChaseState::update(const StateSystem &system, sf::Time dt
     // prevent spinning if the target is directly above or below the enemy
     if (enemyCenter < targetCenter + 1 && enemyCenter > targetCenter - 1) {
         velocity.x = 0;
-        system.findComponent<Action>(enemy) = Action::none;
+        ecs.getComponent<Action>(enemy) = Action::none;
     }
 
     return std::make_unique<ChaseState>(*this);
 }
 
-std::unique_ptr<State> AttackState::update(const StateSystem &system, sf::Time dt __attribute__((unused)))
+std::unique_ptr<State> AttackState::update(const ecs::ECS & ecs, sf::Time dt __attribute__((unused)))
 {
-    system.findComponent<Action>(enemy) = Action::attack;
+    ecs.getComponent<Action>(enemy) = Action::attack;
 
-    const auto enemyBounds = system.findComponent<Collider>(enemy)->getGlobalBounds();
-    const auto targetBounds = system.findComponent<Collider>(target)->getGlobalBounds();
+    const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();
+    const auto targetBounds = ecs.getComponent<Collider>(target)->getGlobalBounds();
     const auto distanceToTarget = MathUtil::distance(enemyBounds, targetBounds);
-    auto &attack = system.findComponent<Attack>(enemy);
+    auto &attack = ecs.getComponent<Attack>(enemy);
 
     if (distanceToTarget > attack.range) {
         //std::cout << "Distance " << distanceToTarget << " > " << attack.range << " -> Chasing" << std::endl;
@@ -91,7 +92,7 @@ std::unique_ptr<State> AttackState::update(const StateSystem &system, sf::Time d
     }
 
     // stop moving if we are in range
-    auto &velocity = system.findComponent<Velocity>(enemy);
+    auto &velocity = ecs.getComponent<Velocity>(enemy);
     velocity.x = 0;
 
     attack.currentCooldown -= dt;
@@ -101,7 +102,7 @@ std::unique_ptr<State> AttackState::update(const StateSystem &system, sf::Time d
 
     attack.currentCooldown = attack.cooldown;
 
-    auto &targetHealth = system.findComponent<Health>(target);
+    auto &targetHealth = ecs.getComponent<Health>(target);
     targetHealth.health -= attack.damage;
     //std::cout << "Attacking -> Player health: " << targetHealth.health << std::endl;
     if (targetHealth.health <= 0) {

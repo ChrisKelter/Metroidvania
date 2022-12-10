@@ -11,6 +11,9 @@
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
 #include "builder/MenuBuilder.h"
+#include "components/MenuWindow.h"
+#include "builder/MenuViewBuilder.h"
+#include "systems/MenuSystem.h"
 #include "ecs/ECS.h"
 
 class Game {
@@ -27,7 +30,7 @@ class Game {
     PlayerBuilder playerBuilder{ecs, textureManager};
     TileBuilder tileBuilder{ecs, textureManager};
     EnemyBuilder enemyBuilder{ecs, textureManager};
-    MenuBuilder menuBuilder{ecs, textureManager}; 
+    MenuBuilder menuBuilder{ecs}; 
 
   public:
     explicit Game(ecs::ECS &ecs);

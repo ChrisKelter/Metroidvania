@@ -9,15 +9,7 @@
 #include "../statemachine/StateMachine.h"
 
 class StateSystem : public ecs::System {
-    ecs::ECS *ecs;
+    public:
+      void update(const sf::Time dt, const ecs::ECS &ecs);
 
-  public:
-    void update(sf::Time dt);
-    void setEcs(ecs::ECS *system){this->ecs = system;}
-
-    template <class T>
-    T &findComponent( ecs::EntityId id) const
-    {
-        return ecs->getComponent<T>(id);
-    }
 };

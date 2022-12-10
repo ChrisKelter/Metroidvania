@@ -3,10 +3,10 @@
 //
 
 #include "StateSystem.h"
-void StateSystem::update(sf::Time dt)
+void StateSystem::update(const sf::Time dt, const ecs::ECS &ecs)
 {
     for (auto entity : entities) {
         auto &stateMachine = getComponent<StateMachine>(entity);
-        stateMachine.update(*this, dt);
+        stateMachine.update(ecs, dt);
     }
 }

@@ -6,15 +6,14 @@
 
 #include "Builder.h"
 #include <SFML/Graphics.hpp>
-#include "../TextureManager.h"
+#include "../components/components.h"
+#include "../components/MenuWindow.h"
 
 class MenuBuilder : public Builder {
   public:
-    ecs::EntityId build(sf::Vector2f position, sf::Vector2f scale);
-    MenuBuilder(ecs::ECS &ecs, TextureManager &textureManager);
+    ecs::EntityId build();
+    MenuBuilder(ecs::ECS &ecs);
 
-  private:
-    TextureManager &_textureManager;
 
 };
 

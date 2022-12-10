@@ -20,12 +20,12 @@ class GameState : public State {
 class PlayState : public GameState {
   public:
     using GameState::GameState;
-    std::unique_ptr<State> update(const StateSystem &system, sf::Time dt) override;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
 };
 
 class PauseState : public GameState {
   public:
     using GameState::GameState;
-    std::unique_ptr<State> update(const StateSystem &system, sf::Time dt) override;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
 };
 

@@ -44,7 +44,8 @@ T &System::getComponent(EntityId id)
 }
 
 template <class T>
-T &ECS::getComponent(EntityId id)
+T &ECS::getComponent(EntityId id) const
+
 {
     auto componentSet = std::static_pointer_cast<ComponentSet<T>>(componentSets.at(getComponentType<T>()));
     T &t = componentSet->get(id);

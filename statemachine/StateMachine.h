@@ -12,7 +12,7 @@ class StateMachine;
 class StateSystem;
 class State {
   public:
-    virtual std::unique_ptr<State> update(const StateSystem &system, sf::Time dt) = 0;
+    virtual std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) = 0;
     virtual ~State() = default;
 };
 
@@ -21,6 +21,6 @@ class StateMachine {
 
   public:
     explicit StateMachine(State *initialState) : currentState(initialState) {}
-    void update(const StateSystem &system, sf::Time dt) { currentState = currentState->update(system, dt); }
-    State *getState() { return currentState.get(); }
+    void update(const ecs::ECS &ecs, sf::Time dt) { currentState = currentState->update(ecs, dt); }
+
 };

@@ -44,7 +44,7 @@ class System {
     template <class T>
     T &getComponent(EntityId id);
 
-    void addRequiredComponent(const ComponentType& type, std::shared_ptr<IComponentSet> componentSet);
+    void addRequiredComponent(const ComponentType &type, std::shared_ptr<IComponentSet> componentSet);
 
     bool satisfiesRequirements(const std::unordered_set<ComponentType> &components) const;
     void addEntity(EntityId entityId);
@@ -75,7 +75,8 @@ class ECS {
     std::shared_ptr<T> createSystem();
 
     template <class T>
-    T &getComponent(EntityId id);
+    T &getComponent(EntityId id) const;
+
 
   private:
     EntityId nextId{};

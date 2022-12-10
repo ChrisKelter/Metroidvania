@@ -3,28 +3,35 @@
 //
 
 #include "MenuBuilder.h"
-#include "../components/components.h"
 #include "../statemachine/GameStates.h"
 
-MenuBuilder::MenuBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), _textureManager(textureManager) 
+MenuBuilder::MenuBuilder(ecs::ECS &ecs) : Builder(ecs)  
 {
 }
 
-ecs::EntityId MenuBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1,1}) {
-    
+ecs::EntityId MenuBuilder::build() {
+    ecs::EntityId menu = ecs.createEntity(); 
+    ecs.addComponent(menu, StateMachine(new PlayState(menu)));
+    ecs.addComponent(menu, CurrentState{CurrentState::playing}); 
+    ecs.addComponent(menu,Pause{});
+    ecs.addComponent(menu,Play{}); 
+
+
+    /*
     auto menuScreen = std::make_shared<sf::Sprite>(); 
     auto tx = _textureManager.loadTexture(std::move("graphics/menu_bg.png"));
     menuScreen->setColor(sf::Color(255, 255, 255));
     menuScreen->setTexture(*tx); 
     menuScreen->setPosition(position); 
     menuScreen->setScale(scale);
-    
+    */
     /*
     auto menuScreen = std::make_shared <sf::RectangleShape>();
     menuScreen->setFillColor(sf::Color(255, 255, 255, 150));
 	menuScreen->setSize({ 50.f, 50.f });
     menuScreen->setPosition(220, 330); 
     */
+    /*
     sf::Font font; 
     if (!font.loadFromFile("../resources/fonts/UbuntuMono-Bold.ttf"))
 	{
@@ -43,6 +50,8 @@ ecs::EntityId MenuBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1,1
     ecs.addComponent(menu,Pause{});
     ecs.addComponent(menu,Play{}); 
 
-    return menu;
+
+    */
+   return menu;
 }
 
