@@ -49,7 +49,6 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, bool 
                 break ;
             case sf::Keyboard::Tab:
                 debug = !debug;
-                std::cout << "Debug: " << debug << std::endl;
                 break;
             default:
                 break;
