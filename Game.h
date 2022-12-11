@@ -45,6 +45,7 @@ class Game {
 
     sf::Vector2i getLevelSize() {return levelSize; };
 
+    bool debug = false;
 };
 
 #endif // CPP_METROIDVANIA_GAME_H

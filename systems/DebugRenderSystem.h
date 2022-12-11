@@ -8,5 +8,5 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 class DebugRenderSystem : public ecs::System {
   public:
-    void update(sf::RenderWindow &window);
+    void update(sf::RenderWindow &window, bool debug);
 };

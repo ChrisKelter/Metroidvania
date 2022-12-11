@@ -62,7 +62,7 @@ void Application::Run()
         auto dt = clock.restart();
         // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
         ecs::EntityId player = game->getPlayer();
-        inputSystem->update(window, player);
+        inputSystem->update(window, player, game->debug);
         physicsSystem->update(dt);
         stateSystem->update(dt, ecs);
         attackSystem->update(player, ecs, dt);
@@ -75,7 +75,7 @@ void Application::Run()
 
         window.clear();
         renderSystem->update(window);
-        debugRenderSystem->update(window);
+        debugRenderSystem->update(window, game->debug);
         hudSystem->render(window);
         window.display();
     }

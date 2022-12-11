@@ -21,7 +21,7 @@ enum Move {
 
 class InputSystem : public ecs::System {
   public:
-    void update(sf::RenderWindow &window, ecs::EntityId playerId);
+    void update(sf::RenderWindow &window, ecs::EntityId playerId, bool& debug);
 
   private:
     // methods

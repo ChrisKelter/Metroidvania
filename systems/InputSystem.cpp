@@ -4,7 +4,7 @@
 
 #include "InputSystem.h"
 
-void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId)
+void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, bool & debug)
 {
     sf::Event event{};
     while (window.pollEvent(event)) {
@@ -47,6 +47,10 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId)
             case sf::Keyboard::D:
                 moveRight(Move::stop, playerId);
                 break ;
+            case sf::Keyboard::Tab:
+                debug = !debug;
+                std::cout << "Debug: " << debug << std::endl;
+                break;
             default:
                 break;
             }

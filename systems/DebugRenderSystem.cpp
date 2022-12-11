@@ -4,11 +4,14 @@
 
 #include "DebugRenderSystem.h"
 #include "../components/components.h"
-void DebugRenderSystem::update(sf::RenderWindow &window) {
-    for (const auto &item : entities){
+void DebugRenderSystem::update(sf::RenderWindow &window, bool debug)
+{
+    if (!debug)
+        return;
+
+    for (const auto &item : entities) {
         const auto collider = getComponent<Collider>(item);
         const auto bounds = collider->getGlobalBounds();
-
 
         sf::RectangleShape shape({bounds.width, bounds.height});
         shape.setPosition(bounds.left, bounds.top);
@@ -16,19 +19,18 @@ void DebugRenderSystem::update(sf::RenderWindow &window) {
         sf::Color color;
         switch (collider.type) {
         case ColliderType::player:
-            break;
-        case ColliderType::wall:
-            break;
-        case ColliderType::ceiling:
+            color = sf::Color::Red;
             break;
         case ColliderType::ground:
+            color = sf::Color::White;
             break;
-        case ColliderType::none:
+        default:
+            color = sf::Color::Magenta;
             break;
         }
 
         shape.setFillColor(sf::Color::Transparent);
-        shape.setOutlineColor(sf::Color::White);
+        shape.setOutlineColor(color);
         shape.setOutlineThickness(1);
         window.draw(shape);
     }
