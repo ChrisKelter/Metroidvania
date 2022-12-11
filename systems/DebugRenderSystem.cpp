@@ -11,8 +11,6 @@ void DebugRenderSystem::update(sf::RenderWindow &window, bool debug)
 
     for (const auto &item : entities) {
         const auto collider = getComponent<Collider>(item);
-        if(collider.type == ColliderType::none)
-            continue;
 
         const auto bounds = collider->getGlobalBounds();
 
@@ -30,7 +28,7 @@ void DebugRenderSystem::update(sf::RenderWindow &window, bool debug)
         case ColliderType::ladder:
             color = sf::Color::Green;
             break;
-        default:
+        case ColliderType::none:
             color = sf::Color::Magenta;
             break;
         }

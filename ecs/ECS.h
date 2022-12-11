@@ -33,6 +33,7 @@ class ComponentSet : public IComponentSet {
     void erase(EntityId id) override;
     size_t size() const;
     T &get(EntityId id);
+    bool contains(EntityId id) const;
 
   private:
     std::unordered_map<EntityId, T> components{};
@@ -77,6 +78,9 @@ class ECS{
 
     template <class T>
     T &getComponent(EntityId id) const;
+
+    template <class T>
+    bool hasComponent(EntityId id) const;
 
   private:
     EntityId nextId{};

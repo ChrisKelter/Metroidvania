@@ -52,7 +52,9 @@ ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, std::
     auto entity = ecs.createEntity();
     ecs.addComponent(entity, Position{groundTile});
     ecs.addComponent(entity, Drawable{groundTile});
-    ecs.addComponent(entity, Collider{groundTile, colliderType});
+    if(colliderType != ColliderType::none) {
+        ecs.addComponent(entity, Collider{groundTile, colliderType});
+    }
     return entity;
 }
 
