@@ -52,9 +52,7 @@ ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, std::
     auto entity = ecs.createEntity();
     ecs.addComponent(entity, Position{groundTile});
     ecs.addComponent(entity, Drawable{groundTile});
-    if(colliderType != ColliderType::none){
-        ecs.addComponent(entity, Collider{groundTile, colliderType});
-    }
+    ecs.addComponent(entity, Collider{groundTile, colliderType});
     return entity;
 }
 
@@ -63,11 +61,10 @@ ecs::EntityId TileBuilder::build(const TextureTile& tile, sf::Vector2f scale = s
     return build(tile.position, tile.size, tile.texture, tile.textureRect, tile.flip, scale);
 }
 
-std::vector<ecs::EntityId> TileBuilder::build(const std::vector<TextureTile>& tiles, sf::Vector2f scale, ColliderType colliderType) {
+std::vector<ecs::EntityId> TileBuilder::build(const std::vector<TextureTile>& tiles, sf::Vector2f scale) {
     std::vector<ecs::EntityId> tileIds{};
     for (const auto& tile : tiles) {
-        ;
-        tileIds.push_back(build(tile.position, tile.size, tile.texture, tile.textureRect, tile.flip, scale, colliderType));
+        tileIds.push_back(build(tile.position, tile.size, tile.texture, tile.textureRect, tile.flip, scale, tile.colliderType));
     }
     return tileIds;
 }

@@ -11,6 +11,9 @@ void DebugRenderSystem::update(sf::RenderWindow &window, bool debug)
 
     for (const auto &item : entities) {
         const auto collider = getComponent<Collider>(item);
+        if(collider.type == ColliderType::none)
+            continue;
+
         const auto bounds = collider->getGlobalBounds();
 
         sf::RectangleShape shape({bounds.width, bounds.height});
@@ -23,6 +26,9 @@ void DebugRenderSystem::update(sf::RenderWindow &window, bool debug)
             break;
         case ColliderType::ground:
             color = sf::Color::White;
+            break;
+        case ColliderType::ladder:
+            color = sf::Color::Green;
             break;
         default:
             color = sf::Color::Magenta;

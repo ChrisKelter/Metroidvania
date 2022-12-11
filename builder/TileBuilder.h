@@ -17,7 +17,7 @@ class TileBuilder : public Builder {
     ecs::EntityId build(sf::Vector2f position, sf::Vector2f size, sf::Vector2f scale);
     ecs::EntityId build(sf::Vector2f position, sf::Vector2f size, std::string texture, sf::IntRect textureRect, sf::Vector2<bool> flip, sf::Vector2f scale, ColliderType colliderType);
     ecs::EntityId build(const TextureTile& tile, sf::Vector2f scale);
-    std::vector<ecs::EntityId > build(const std::vector<TextureTile>& tiles, sf::Vector2f scale, ColliderType colliderType = ColliderType::none);
+    std::vector<ecs::EntityId > build(const std::vector<TextureTile>& tiles, sf::Vector2f scale);
   private:
     TextureManager &_textureManager;
 };

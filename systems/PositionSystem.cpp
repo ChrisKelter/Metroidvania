@@ -48,7 +48,8 @@ void PositionSystem::handleCollision(const Collider& playerCollider, const std::
 
     for (auto tile : tiles) {
         auto tileCollider = getComponent<Collider>(tile);
-
+        if(tileCollider.type != ColliderType::ground)
+                    continue;
         // collision on Y
         if (playerYCollider.intersects(tileCollider->getGlobalBounds())) {
             deltaPosition.y = 0;

@@ -60,7 +60,7 @@ void Application::Run()
     sf::Time lastUpdate{};
     while (window.isOpen()) {
         auto dt = clock.restart();
-        // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
+        // window.setTitle("FPS: " + std::to_string(static_cast<int>((1.f / dt.asSeconds()))));
         ecs::EntityId player = game->getPlayer();
         inputSystem->update(window, player, game->debug);
         physicsSystem->update(dt);
