@@ -31,8 +31,6 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
             case sf::Keyboard::W:
                 jump(playerId);
                 break ;
-            case sf::Keyboard::Escape:
-                pauseGame(window, menu); 
             default:
                 break;
             }
@@ -46,6 +44,8 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
             case sf::Keyboard::D:
                 moveRight(Move::stop, playerId);
                 break ;
+            case sf::Keyboard::Escape:
+                pauseGame(window, menu);
             default:
                 break;
             }
@@ -56,22 +56,22 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
 }
 
 void InputSystem::pauseGame(sf::RenderWindow &window, ecs::EntityId menu) {
-    std::cout << "Game paused" << std::endl; 
+    std::cout << "Game paused" << std::endl;
 
-    auto &state = getComponent<CurrentState>(menu); 
-    state = CurrentState::paused; 
+    auto &state = getComponent<CurrentState>(menu);
+    state = state == CurrentState::paused ? CurrentState::playing : CurrentState::paused;;
 
     /*
-    sf::RectangleShape menuScreen; 
+    sf::RectangleShape menuScreen;
     menuScreen.setFillColor(sf::Color(255, 255, 255, 150));
 	menuScreen.setSize({ 50.f, 50.f });
-    menuScreen.setPosition(220, 330); 
-    window.draw(menuScreen); 
-    window.display(); 
+    menuScreen.setPosition(220, 330);
+    window.draw(menuScreen);
+    window.display();
     */
- 
+
     // dummy command to use the window parameter
-    window.getSize(); 
+    window.getSize();
 }
 
 void InputSystem::moveLeft(Move move, ecs::EntityId playerId)

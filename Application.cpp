@@ -7,10 +7,10 @@ Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
     window.setFramerateLimit(90);
-    //window.setVerticalSyncEnabled(true);
+    // window.setVerticalSyncEnabled(true);
     window.setActive(true);
 
-    sf::View gameView{{0,0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
+    sf::View gameView{{0, 0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
     window.setView(gameView);
 
     // TODO: remove? sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
@@ -28,10 +28,10 @@ Application::Application()
     ecs.registerComponent<Attack>();
     ecs.registerComponent<Chase>();
     ecs.registerComponent<Health>();
-    ecs.registerComponent<CurrentState>(); 
-    ecs.registerComponent<MenuWindow>(); 
+    ecs.registerComponent<CurrentState>();
+    ecs.registerComponent<MenuWindow>();
     ecs.registerComponent<Play>();
-    ecs.registerComponent<Pause>(); 
+    ecs.registerComponent<Pause>();
     ecs.registerComponent<std::unique_ptr<MenuElement>>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
@@ -47,31 +47,40 @@ Application::Application()
     menuSystem = ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
 
     game = std::make_unique<Game>(ecs);
-    
 }
 
 void Application::Run()
 {
 
     // create a view
-    //sf::View view({0, 0, 500, 300});
+    // sf::View view({0, 0, 500, 300});
 
     sf::Clock clock;
     sf::Time lastUpdate{};
     while (window.isOpen()) {
         auto dt = clock.restart();
         // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
+
+        const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
+        if (isPaused){
+            // simple but inefficient way to pause the game
+            // TODO: only execute the systems that are needed in pause
+            dt = sf::Time::Zero;
+        }
+
+
         inputSystem->update(window, game->getPlayer(), game->getMenu());
         physicsSystem->update(dt);
         stateSystem->update(dt, ecs);
         positionSystem->update(dt, game->getColliders());
         cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
         spriteSystem->update(dt);
-        menuSystem->update(ecs); 
+        menuSystem->update(ecs);
 
-        window.clear(); 
+        window.clear();
         renderSystem->update(window);
-        menuSystem->render(window);
-        window.display(); 
+        if (isPaused)
+            menuSystem->render(window);
+        window.display();
     }
 }
