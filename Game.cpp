@@ -57,7 +57,7 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     addTiles(bgTextureTiles);
 
     auto collisions = _tileMap.getTextureTiles().at("Collisions");
-    auto newColliders = tileBuilder.build(collisions, {2,2});
+    auto newColliders = tileBuilder.build(collisions, {2,2}, ColliderType::ground);
     addColliders(newColliders);
 
     player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});

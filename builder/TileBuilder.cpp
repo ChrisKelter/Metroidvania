@@ -25,7 +25,7 @@ ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, sf::V
 
     return entity;
 }
-ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, std::string texture, sf::IntRect textureRect, sf::Vector2<bool> flip = {false, false}, sf::Vector2f scale = {1,1})
+ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, std::string texture, sf::IntRect textureRect, sf::Vector2<bool> flip = {false, false}, sf::Vector2f scale = {1,1}, ColliderType colliderType = ColliderType::none)
 {
 
     auto tx = _textureManager.loadTexture(std::move(texture));
@@ -51,8 +51,10 @@ ecs::EntityId TileBuilder::build(sf::Vector2f position, sf::Vector2f size, std::
 
     auto entity = ecs.createEntity();
     ecs.addComponent(entity, Position{groundTile});
-    ecs.addComponent(entity, std::forward<Drawable>(Drawable{groundTile}));
-    ecs.addComponent(entity, std::forward<Collider>(Collider{groundTile, ColliderType::ground}));
+    ecs.addComponent(entity, Drawable{groundTile});
+    if(colliderType != ColliderType::none){
+        ecs.addComponent(entity, Collider{groundTile, colliderType});
+    }
     return entity;
 }
 
@@ -61,11 +63,11 @@ ecs::EntityId TileBuilder::build(const TextureTile& tile, sf::Vector2f scale = s
     return build(tile.position, tile.size, tile.texture, tile.textureRect, tile.flip, scale);
 }
 
-std::vector<ecs::EntityId> TileBuilder::build(const std::vector<TextureTile>& tiles, sf::Vector2f scale) {
+std::vector<ecs::EntityId> TileBuilder::build(const std::vector<TextureTile>& tiles, sf::Vector2f scale, ColliderType colliderType) {
     std::vector<ecs::EntityId> tileIds{};
     for (const auto& tile : tiles) {
         ;
-        tileIds.push_back(build(tile.position, tile.size, tile.texture, tile.textureRect, tile.flip, scale));
+        tileIds.push_back(build(tile.position, tile.size, tile.texture, tile.textureRect, tile.flip, scale, colliderType));
     }
     return tileIds;
 }

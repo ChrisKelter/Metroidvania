@@ -14,7 +14,7 @@
 #include <utility>
 
 enum class ColliderType {
-    player, wall, ceiling, ground
+    player, wall, ceiling, ground, none
 };
 
 struct Position : std::shared_ptr<sf::Transformable> {};
