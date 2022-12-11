@@ -37,6 +37,7 @@ Application::Application()
     positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
     renderSystem = ecs.createSystem<RenderSystem, Drawable, Position>();
+    debugRenderSystem = ecs.createSystem<DebugRenderSystem, Collider>();
 
     inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
 
@@ -74,6 +75,7 @@ void Application::Run()
 
         window.clear();
         renderSystem->update(window);
+        debugRenderSystem->update(window);
         hudSystem->render(window);
         window.display();
     }
