@@ -30,6 +30,7 @@ class InputSystem : public ecs::System {
     void jump(ecs::EntityId playerId);
     static bool isJumping(Action action);
 
+    void attack(ecs::EntityId playerId);
 };
 
 #endif // CPP_METROIDVANIA_INPUTSYSTEM_H

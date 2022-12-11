@@ -7,7 +7,7 @@ Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
     window.setFramerateLimit(90);
-    // window.setVerticalSyncEnabled(true);
+    window.setVerticalSyncEnabled(true);
     window.setActive(true);
 
     sf::View gameView{{0, 0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
@@ -45,6 +45,7 @@ Application::Application()
 
     respawnSystem = ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     boundsSystem = ecs.createSystem<BoundsSystem, Position, Health>();
+    attackSystem = ecs.createSystem<AttackSystem, Collider, Health>();
     game = std::make_unique<Game>(ecs);
 }
 
@@ -59,13 +60,15 @@ void Application::Run()
     while (window.isOpen()) {
         auto dt = clock.restart();
         // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
-        inputSystem->update(window, game->getPlayer());
+        ecs::EntityId player = game->getPlayer();
+        inputSystem->update(window, player);
         physicsSystem->update(dt);
         stateSystem->update(dt, ecs);
+        attackSystem->update(player, ecs, dt);
         respawnSystem->update();
         positionSystem->update(dt, game->getColliders());
         boundsSystem->update(static_cast<sf::Vector2f>(game->getLevelSize()));
-        cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
+        cameraSystem->update(player, game->getLevelSize(), window);
         spriteSystem->update(dt);
         hudSystem->update(ecs);
 

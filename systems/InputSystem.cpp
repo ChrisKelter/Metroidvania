@@ -31,6 +31,9 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId)
             case sf::Keyboard::W:
                 jump(playerId);
                 break ;
+            case sf::Keyboard::Up:
+                attack(playerId);
+                break;
             default:
                 break;
             }
@@ -124,4 +127,8 @@ bool InputSystem::isJumping(Action action)
     if (action == Action::jumpRight)
         return true;
     return false;
+}
+
+void InputSystem::attack(ecs::EntityId playerId) {
+    getComponent<Action>(playerId) = Action::attack;
 }
