@@ -7,7 +7,7 @@ Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
     window.setFramerateLimit(90);
-    window.setVerticalSyncEnabled(true);
+
     window.setActive(true);
 
     sf::View gameView{{0, 0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
