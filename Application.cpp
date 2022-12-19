@@ -41,7 +41,8 @@ Application::Application()
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
     renderSystem = ecs.createSystem<RenderSystem, Drawable, Position>();
 
-    inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite, CurrentState>();
+    inputSystem =
+        ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite, CurrentState>();
 
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
     menuSystem = ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
@@ -62,25 +63,24 @@ void Application::Run()
         // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
 
         const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
-        if (isPaused){
-            // simple but inefficient way to pause the game
-            // TODO: only execute the systems that are needed in pause
-            dt = sf::Time::Zero;
-        }
-
-
-        inputSystem->update(window, game->getPlayer(), game->getMenu());
-        physicsSystem->update(dt);
-        stateSystem->update(dt, ecs);
-        positionSystem->update(dt, game->getColliders());
-        cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
-        spriteSystem->update(dt);
-        menuSystem->update(ecs);
-
-        window.clear();
-        renderSystem->update(window);
-        if (isPaused)
+        if (isPaused) {
+            inputSystem->update(window, game->getPlayer(), game->getMenu());
+            stateSystem->update(dt, ecs);
+            renderSystem->update(window);
             menuSystem->render(window);
-        window.display();
+            window.display();
+        } else {
+            inputSystem->update(window, game->getPlayer(), game->getMenu());
+            physicsSystem->update(dt);
+            stateSystem->update(dt, ecs);
+            positionSystem->update(dt, game->getColliders());
+            cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
+            spriteSystem->update(dt);
+            menuSystem->update(ecs);
+
+            window.clear();
+            renderSystem->update(window);
+            window.display();
+        }
     }
 }

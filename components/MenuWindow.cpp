@@ -4,13 +4,14 @@
 
 #include "MenuWindow.h"
 
-MenuWindow::MenuWindow(const ecs::EntityId menu, const sf::Vector2f &position, const sf::Vector2f &size) : menu(menu)
+MenuWindow::MenuWindow(const ecs::EntityId menu, const sf::Vector2f &position, const sf::Vector2f &size, const std::shared_ptr<sf::Texture> bgTexture) : menu(menu)
 {
 
     menuWindow = sf::RectangleShape(size);
     menuWindow.setFillColor(sf::Color::Transparent);
     menuWindow.setSize(size);
     menuWindow.setPosition(position);
+    menuWindow.setTexture(bgTexture.get()); 
 
     sf::Font font;
     font.loadFromFile("../resources/fonts/UbuntuMono-Bold.ttf");

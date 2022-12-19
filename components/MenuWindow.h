@@ -17,7 +17,7 @@ class MenuWindow : public MenuElement {
     */
 
   public:
-    MenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size);
+    MenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size, const std::shared_ptr<sf::Texture> bgTexture);
     void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
     void update(const ecs::ECS &ecs) override;
 };

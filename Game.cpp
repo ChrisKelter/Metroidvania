@@ -66,6 +66,5 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     menu = menuBuilder.build(); 
     
     levelSize = _tileMap.getLevelSize() * 2;
-    MenuViewBuilder menuViewBuilder(ecs); 
     menuViewBuilder.build(menu);
 }

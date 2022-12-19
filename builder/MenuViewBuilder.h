@@ -4,12 +4,15 @@
 
 #pragma once
 
+#include "../components/MenuWindow.h"
 #include "Builder.h"
 #include <SFML/System/Vector2.hpp>
-#include "../components/MenuWindow.h"
+#include "../TextureManager.h"
 
-class MenuViewBuilder :public Builder{
-public:
+class MenuViewBuilder : public Builder {
+  public:
     void build(ecs::EntityId menu);
-    MenuViewBuilder(ecs::ECS &ecs);
+    MenuViewBuilder(ecs::ECS &ecs, TextureManager &textureManager);
+  private:
+    TextureManager &textureManager;
 };
