@@ -79,6 +79,14 @@ struct Play {
     sf::Time totalTime = sf::Time::Zero;
 };
 
+struct MenuGraphical{
+    sf::Vector2f menuPosition{150, 230}; 
+    sf::Vector2f exitPosition{280, 530};
+    sf::Vector2f pausePosition{280, 370}; 
+    sf::Vector2f menuSize{600, 500}; 
+    sf::Vector2f buttonSize{200, 100}; 
+}; 
+
 
 
 

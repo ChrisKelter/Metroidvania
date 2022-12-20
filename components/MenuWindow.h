@@ -6,6 +6,7 @@
 
 #include "../ecs/ECS.h"
 #include "../systems/MenuSystem.h"
+#include "../components/components.h"
 
 class MenuWindow : public MenuElement {
   private:
@@ -13,8 +14,8 @@ class MenuWindow : public MenuElement {
     sf::RectangleShape menuWindow;
 
   public:
-    MenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
-               const std::shared_ptr<sf::Texture> bgTexture);
+    // TODO: should position and size be a const? Probably would have to be changed if Window is resized, so probably not?
+    MenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size, const std::shared_ptr<sf::Texture> bgTexture);
     void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
     void update(const ecs::ECS &ecs) override;
 }; 
@@ -29,6 +30,7 @@ class MenuButton : public MenuElement {
   */
 
   public:
+    // TODO: should position and size be a const? Probably would have to be changed if Window is resized, so probably not?
     MenuButton(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
                const std::shared_ptr<sf::Texture> bgTexture);
     void draw(sf::RenderTarget &target, sf::RenderStates states) const override;

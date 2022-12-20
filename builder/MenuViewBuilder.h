@@ -5,6 +5,8 @@
 #pragma once
 
 #include "../components/MenuWindow.h"
+#include "../components/components.h"
+#include "../ecs/ECS.h"
 #include "Builder.h"
 #include <SFML/System/Vector2.hpp>
 #include "../TextureManager.h"

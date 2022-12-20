@@ -4,21 +4,25 @@
 
 #include "MenuViewBuilder.h"
 
-MenuViewBuilder::MenuViewBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager) {}
+MenuViewBuilder::MenuViewBuilder(ecs::ECS &ecs, TextureManager &textureManager)
+    : Builder(ecs), textureManager(textureManager)
+{
+}
 
 void MenuViewBuilder::build(ecs::EntityId menu)
 {
     const auto bgTexture = textureManager.loadTexture("graphics/menu/Window.png");
-    const auto pauseTexture = textureManager.loadTexture("graphics/menu/Play_BTN.png"); 
-    const auto exitTexture = textureManager.loadTexture("graphics/menu/Exit_BTN.png"); 
+    const auto pauseTexture = textureManager.loadTexture("graphics/menu/Play_BTN_wide.png");
+    const auto exitTexture = textureManager.loadTexture("graphics/menu/Exit_BTN.png");
+    auto &menuGraphical = ecs.getComponent<MenuGraphical>(menu);
+
     std::unique_ptr<MenuElement> buttonPause =
-        std::make_unique<MenuButton>(menu, sf::Vector2f{280, 340}, sf::Vector2f{100, 100}, pauseTexture);
+        std::make_unique<MenuButton>(menu, menuGraphical.pausePosition, menuGraphical.buttonSize, pauseTexture);
     ecs.addComponent(ecs.createEntity(), std::move(buttonPause));
     std::unique_ptr<MenuElement> buttonExit =
-        std::make_unique<MenuButton>(menu, sf::Vector2f{280, 500}, sf::Vector2f{200, 100}, exitTexture);
+        std::make_unique<MenuButton>(menu, menuGraphical.exitPosition, menuGraphical.buttonSize, exitTexture);
     ecs.addComponent(ecs.createEntity(), std::move(buttonExit));
     std::unique_ptr<MenuElement> menuWindow =
-        std::make_unique<MenuWindow>(menu, sf::Vector2f{150, 230}, sf::Vector2f{600, 500}, bgTexture);
+        std::make_unique<MenuWindow>(menu, menuGraphical.menuPosition, menuGraphical.menuSize, bgTexture);
     ecs.addComponent(ecs.createEntity(), std::move(menuWindow));
-
 }
