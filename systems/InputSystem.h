@@ -29,7 +29,8 @@ class InputSystem : public ecs::System {
     void moveRight(Move move, ecs::EntityId playerId);
     void jump(ecs::EntityId playerId);
     static bool isJumping(Action action);
-    void pauseGame(sf::RenderWindow &window, ecs::EntityId menu); 
+    void pauseGame(ecs::EntityId menu); 
+    void clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord); 
 
 };
 

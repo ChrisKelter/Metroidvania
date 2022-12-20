@@ -30,6 +30,7 @@ Application::Application()
     ecs.registerComponent<Health>();
     ecs.registerComponent<CurrentState>();
     ecs.registerComponent<MenuWindow>();
+    ecs.registerComponent<MenuButton>();
     ecs.registerComponent<Play>();
     ecs.registerComponent<Pause>();
     ecs.registerComponent<std::unique_ptr<MenuElement>>();
