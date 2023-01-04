@@ -98,6 +98,8 @@ std::shared_ptr<T> ECS::createSystem()
     static_assert(std::is_base_of<System, T>::value, "T must inherit from System");
     auto system = systems.emplace_back(std::make_shared<T>());
 
+    (registerComponent<R>(),...);
+
     for (const auto required : {getComponentType<R>()...}) {
         system->addRequiredComponent(required, componentSets.at(required));
     }

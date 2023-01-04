@@ -15,21 +15,9 @@ Application::Application()
 
     // TODO: remove? sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
 
-    ecs.registerComponent<Position>();
-    ecs.registerComponent<Velocity>();
-    ecs.registerComponent<Drawable>();
-    ecs.registerComponent<Collider>();
-    ecs.registerComponent<AnimatedSprite>();
-    ecs.registerComponent<Action>();
-    ecs.registerComponent<Physics>();
-    ecs.registerComponent<CollisionState>();
-    ecs.registerComponent<StateMachine>();
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<Attack>();
     ecs.registerComponent<Chase>();
-    ecs.registerComponent<Health>();
-    ecs.registerComponent<RespawnPoint>();
-    ecs.registerComponent<std::unique_ptr<HudElement>>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
     cameraSystem = ecs.createSystem<CameraSystem, Collider>();
