@@ -10,9 +10,6 @@ Application::Application()
 
     window.setActive(true);
 
-    sf::View gameView{{0, 0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
-    window.setView(gameView);
-
     // TODO: remove? sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
 
     ecs.registerComponent<Patrol>();
