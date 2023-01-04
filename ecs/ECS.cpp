@@ -4,6 +4,9 @@
 
 #include "ECS.h"
 namespace ecs {
+
+std::size_t TypeIdProvider::nextId = 0;
+
 EntityId ECS::createEntity()
 {
     auto id = nextId++;
@@ -15,11 +18,11 @@ EntityId ECS::createEntity()
 
 void ECS::deleteEntity(EntityId entity)
 {
-    for (const auto &system : systems) {
+    for (const auto &[_,system] : systems) {
         system->removeEntity(entity);
     }
 
-    for (const ComponentType &type : entities.at(entity)) {
+    for (const TypeId &type : entities.at(entity)) {
         componentSets[type]->erase(entity);
     }
 
@@ -27,17 +30,17 @@ void ECS::deleteEntity(EntityId entity)
     entitiesVector.erase(std::remove(entitiesVector.begin(), entitiesVector.end(), entity), entitiesVector.end());
 }
 
-void System::addRequiredComponent(const ComponentType &type, std::shared_ptr<IComponentSet> componentSet)
+void System::addRequiredComponent(const TypeId &type, std::shared_ptr<IComponentSet> componentSet)
 {
     requiredComponents.insert(type);
     componentSets.insert(std::make_pair(type, std::move(componentSet)));
 }
 
-bool System::satisfiesRequirements(const std::unordered_set<ComponentType> &components) const
+bool System::satisfiesRequirements(const std::unordered_set<TypeId> &components) const
 {
     return std::all_of(
         requiredComponents.begin(), requiredComponents.end(),
-        [&components](const ComponentType &componentType) {
+        [&components](const TypeId &componentType) {
             if (auto search = components.find(componentType); search != components.end()) {
                 return true;
             }

@@ -39,17 +39,5 @@ class Application {
   private:
     sf::RenderWindow window{};
     ecs::ECS ecs;
-    std::shared_ptr<PositionSystem> positionSystem;
-    std::shared_ptr<RenderSystem> renderSystem;
-    std::shared_ptr<DebugRenderSystem> debugRenderSystem;
-    std::shared_ptr<SpriteSystem> spriteSystem;
-    std::shared_ptr<InputSystem> inputSystem;
-    std::shared_ptr<PhysicsSystem> physicsSystem;
-    std::shared_ptr<StateSystem> stateSystem;
-    std::shared_ptr<CameraSystem> cameraSystem;
-    std::shared_ptr<HudSystem> hudSystem;
-    std::shared_ptr<RespawnSystem> respawnSystem;
-    std::shared_ptr<BoundsSystem> boundsSystem;
-    std::shared_ptr<AttackSystem> attackSystem;
     std::unique_ptr<Game> game;
 };

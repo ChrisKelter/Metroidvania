@@ -10,58 +10,61 @@ Application::Application()
 
     window.setActive(true);
 
-    // TODO: remove? sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
+    ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
+    ecs.createSystem<CameraSystem, Collider>();
+    ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
+    ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
+    ecs.createSystem<RenderSystem, Drawable, Position>();
+    ecs.createSystem<DebugRenderSystem, Collider>();
+    ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
 
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<Attack>();
     ecs.registerComponent<Chase>();
+    ecs.createSystem<StateSystem, StateMachine>();
 
-    physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
-    cameraSystem = ecs.createSystem<CameraSystem, Collider>();
-
-    positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
-    spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
-    renderSystem = ecs.createSystem<RenderSystem, Drawable, Position>();
-    debugRenderSystem = ecs.createSystem<DebugRenderSystem, Collider>();
-
-    inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
-
-    stateSystem = ecs.createSystem<StateSystem, StateMachine>();
-    hudSystem = ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
-
-    respawnSystem = ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
-    boundsSystem = ecs.createSystem<BoundsSystem, Position, Health>();
-    attackSystem = ecs.createSystem<AttackSystem, Collider, Health>();
+    ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
+    ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
+    ecs.createSystem<BoundsSystem, Position, Health>();
+    ecs.createSystem<AttackSystem, Collider, Health>();
     game = std::make_unique<Game>(ecs);
 }
 
 void Application::Run()
 {
-
-    // create a view
-    // sf::View view({0, 0, 500, 300});
+    auto &inputSystem = ecs.getSystem<InputSystem>();
+    auto &physicsSystem = ecs.getSystem<PhysicsSystem>();
+    auto &stateSystem = ecs.getSystem<StateSystem>();
+    auto &attackSystem = ecs.getSystem<AttackSystem>();
+    auto &respawnSystem = ecs.getSystem<RespawnSystem>();
+    auto &positionSystem = ecs.getSystem<PositionSystem>();
+    auto &boundsSystem = ecs.getSystem<BoundsSystem>();
+    auto &cameraSystem = ecs.getSystem<CameraSystem>();
+    auto &spriteSystem = ecs.getSystem<SpriteSystem>();
+    auto &hudSystem = ecs.getSystem<HudSystem>();
+    auto &renderSystem = ecs.getSystem<RenderSystem>();
+    auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
 
     sf::Clock clock;
-    sf::Time lastUpdate{};
     while (window.isOpen()) {
         auto dt = clock.restart();
         // window.setTitle("FPS: " + std::to_string(static_cast<int>((1.f / dt.asSeconds()))));
         ecs::EntityId player = game->getPlayer();
-        inputSystem->update(window, player, game->debug);
-        physicsSystem->update(dt);
-        stateSystem->update(dt, ecs);
-        attackSystem->update(player, ecs, dt);
-        respawnSystem->update();
-        positionSystem->update(dt, game->getColliders());
-        boundsSystem->update(static_cast<sf::Vector2f>(game->getLevelSize()));
-        cameraSystem->update(player, game->getLevelSize(), window);
-        spriteSystem->update(dt);
-        hudSystem->update(ecs);
+        inputSystem.update(window, player, game->debug);
+        physicsSystem.update(dt);
+        stateSystem.update(dt, ecs);
+        attackSystem.update(player, ecs, dt);
+        respawnSystem.update();
+        positionSystem.update(dt, game->getColliders());
+        boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
+        cameraSystem.update(player, game->getLevelSize(), window);
+        spriteSystem.update(dt);
+        hudSystem.update(ecs);
 
         window.clear();
-        renderSystem->update(window);
-        debugRenderSystem->update(window, game->debug);
-        hudSystem->render(window);
+        renderSystem.update(window);
+        debugRenderSystem.update(window, game->debug);
+        hudSystem.render(window);
         window.display();
     }
 }

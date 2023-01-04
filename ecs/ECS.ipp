@@ -3,10 +3,9 @@
 //
 #pragma once
 
-#include <utility>
 #include <cassert>
+#include <utility>
 
-//#include "ECS.h"
 
 namespace ecs {
 template <typename T>
@@ -38,7 +37,6 @@ bool ComponentSet<T>::contains(EntityId id) const
 {
     return components.find(id) != components.end();
 }
-
 
 template <class T>
 T &System::getComponent(EntityId id)
@@ -85,7 +83,7 @@ void ECS::addComponent(EntityId entityId, T &&component)
     set->add(entityId, std::forward<T>(component));
     std::cout << "Component set " << type << " now has " << set->size() << " components" << std::endl;
 
-    for (auto &system : systems) {
+    for (auto &[_, system] : systems) {
         if (system->satisfiesRequirements(componentTypes)) {
             system->addEntity(entityId);
         }
@@ -93,13 +91,15 @@ void ECS::addComponent(EntityId entityId, T &&component)
 }
 
 template <class T, typename... R>
-std::shared_ptr<T> ECS::createSystem()
+void ECS::createSystem()
 {
     static_assert(std::is_base_of<System, T>::value, "T must inherit from System");
-    auto system = systems.emplace_back(std::make_shared<T>());
+
+    const auto id = TypeIdProvider::get<T>();
+    systems[id] = std::make_unique<T>();
+    std::unique_ptr<System> &system = systems[id];
 
     (registerComponent<R>(),...);
-
     for (const auto required : {getComponentType<R>()...}) {
         system->addRequiredComponent(required, componentSets.at(required));
     }
@@ -111,8 +111,13 @@ std::shared_ptr<T> ECS::createSystem()
             system->addEntity(entity);
         }
     }
+}
 
-    return std::static_pointer_cast<T>(system);
+template <typename T>
+T& ECS::getSystem()
+{
+    const auto id = TypeIdProvider::get<T>();
+    return static_cast<T &>(*systems.at(id));
 }
 
 } // namespace ecs
