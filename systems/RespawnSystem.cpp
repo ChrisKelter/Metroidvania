@@ -4,16 +4,26 @@
 
 #include "RespawnSystem.h"
 #include "../components/components.h"
-void RespawnSystem::update()
-{
-    for (const auto &entity : entities) {
-        auto &health = getComponent<Health>(entity);
-        if (health.current > 0)
-            continue;
 
-        health.current = health.max;
-        auto &position = getComponent<Position>(entity);
+
+void RespawnSystem::update(ecs::ECS &ecs)
+{
+    std::vector<ecs::EntityId> dead;
+    std::copy_if (entities.begin(), entities.end(), std::back_inserter(dead), [&ecs ](ecs::EntityId e){
+        const auto &health = ecs.getComponent<Health>(e);
+        std::cout << e << " Health: " << health.current << std::endl;
+        return health.current <= 0;
+    } );
+
+    for (auto entity : dead) {
         const auto &respawnPoint = getComponent<RespawnPoint>(entity);
-        position->setPosition(respawnPoint);
+        if(respawnPoint == noRespawn){
+            ecs.deleteEntity(entity);
+        } else {
+            auto &health = getComponent<Health>(entity);
+            health.current = health.max;
+            auto &position = getComponent<Position>(entity);
+            position->setPosition(respawnPoint);
+        }
     }
 }

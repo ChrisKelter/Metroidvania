@@ -12,6 +12,7 @@
 #include <memory>
 #include <iostream>
 #include <utility>
+#include <cmath>
 
 enum class ColliderType {
     player, ground, ladder, none
@@ -70,3 +71,4 @@ struct Chase {
 };
 
 struct RespawnPoint : sf::Vector2f {};
+const RespawnPoint noRespawn = {sf::Vector2f{INFINITY,INFINITY}};

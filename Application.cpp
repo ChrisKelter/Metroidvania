@@ -54,7 +54,7 @@ void Application::Run()
         physicsSystem.update(dt);
         stateSystem.update(dt, ecs);
         attackSystem.update(player, ecs, dt);
-        respawnSystem.update();
+        respawnSystem.update(ecs);
         positionSystem.update(dt, game->getColliders());
         boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
         cameraSystem.update(player, game->getLevelSize(), window);

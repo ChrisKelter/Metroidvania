@@ -61,7 +61,7 @@ ecs::EntityId EnemyBuilder::build(ecs::EntityId target, sf::Vector2f position)
     ecs.addComponent(enemy, Attack{10, 5});
     ecs.addComponent(enemy, Chase{});
     ecs.addComponent(enemy, Health{});
-    ecs.addComponent(enemy, RespawnPoint{sf::Vector2f {-100,-100}}); // it's a hack
+    ecs.addComponent(enemy, RespawnPoint{noRespawn});
 
     return enemy;
 }
