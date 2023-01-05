@@ -35,3 +35,23 @@ class PatrolState : public EnemyState {
     using EnemyState::EnemyState;
     std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
 };
+
+namespace RangedEnemy {
+class AttackState : public EnemyState {
+  public:
+    using EnemyState::EnemyState;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
+};
+
+class FleeState : public EnemyState {
+  public:
+    using EnemyState::EnemyState;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
+};
+
+class LookoutState : public EnemyState {
+  public:
+    using EnemyState::EnemyState;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
+};
+} // namespace RangedEnemy

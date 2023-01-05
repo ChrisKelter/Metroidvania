@@ -9,6 +9,7 @@
 class EnemyBuilder : public Builder {
   public:
     ecs::EntityId build(ecs::EntityId target, sf::Vector2f position);
+    ecs::EntityId buildRanged(ecs::EntityId target, sf::Vector2f position);
     EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager);
 
   private:

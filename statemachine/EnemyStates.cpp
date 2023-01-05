@@ -33,7 +33,7 @@ std::unique_ptr<State> PatrolState::update(const ecs::ECS &ecs, sf::Time dt)
     return std::make_unique<PatrolState>(*this);
 }
 
-std::unique_ptr<State> ChaseState::update(const ecs::ECS & ecs, sf::Time dt __attribute__((unused)))
+std::unique_ptr<State> ChaseState::update(const ecs::ECS &ecs, sf::Time dt __attribute__((unused)))
 {
     ecs.getComponent<Action>(enemy) = Action::run;
 
@@ -76,7 +76,7 @@ std::unique_ptr<State> ChaseState::update(const ecs::ECS & ecs, sf::Time dt __at
     return std::make_unique<ChaseState>(*this);
 }
 
-std::unique_ptr<State> AttackState::update(const ecs::ECS & ecs, sf::Time dt __attribute__((unused)))
+std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt __attribute__((unused)))
 {
     ecs.getComponent<Action>(enemy) = Action::attack;
 
@@ -106,3 +106,33 @@ std::unique_ptr<State> AttackState::update(const ecs::ECS & ecs, sf::Time dt __a
     std::cout << "Attacking -> Player current: " << targetHealth.current << std::endl;
     return std::make_unique<AttackState>(*this);
 }
+
+namespace RangedEnemy {
+std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt)
+{
+    // if enemy in flee range
+    return std::make_unique<FleeState>(target, enemy);
+
+    // attack
+
+    return std::make_unique<AttackState>(*this);
+}
+std::unique_ptr<State> FleeState::update(const ecs::ECS &ecs, sf::Time dt)
+{
+    // if enemy not in flee range
+    return std::make_unique<AttackState>(target, enemy);
+
+    // run away from enemy
+
+    return std::make_unique<FleeState>(*this);
+}
+std::unique_ptr<State> LookoutState::update(const ecs::ECS &ecs, sf::Time dt)
+{
+    // if enemy in attacke range
+    return std::make_unique<AttackState>(target, enemy);
+
+    // turn left / right periodically
+
+    return std::make_unique<LookoutState>(*this);
+}
+} // namespace RangedEnemy
