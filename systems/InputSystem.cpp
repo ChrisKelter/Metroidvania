@@ -54,7 +54,7 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
             }
         } break;
         case sf::Event::MouseButtonPressed:
-            switch (event.key.code) {
+            switch (event.mouseButton.button) {
             case (sf::Mouse::Left):
                 posMouse = sf::Mouse::getPosition(window);
                 //std::cout << posMouse.x << " " << posMouse.y << std::endl;

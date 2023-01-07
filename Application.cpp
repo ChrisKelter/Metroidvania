@@ -36,6 +36,7 @@ Application::Application()
     ecs.registerComponent<Pause>();
     ecs.registerComponent<RespawnPoint>();
     ecs.registerComponent<std::unique_ptr<HudElement>>();
+    ecs.registerComponent<std::unique_ptr<MenuElement>>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
     cameraSystem = ecs.createSystem<CameraSystem, Collider>();
