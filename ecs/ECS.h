@@ -33,6 +33,7 @@ class ComponentSet : public IComponentSet {
     void erase(EntityId id) override;
     size_t size() const;
     T &get(EntityId id);
+
   private:
     std::unordered_map<EntityId, T> components{};
 };
@@ -60,7 +61,7 @@ class System {
     std::unordered_map<ComponentType, std::shared_ptr<IComponentSet>> componentSets;
 };
 
-class ECS {
+class ECS{
   public:
     EntityId createEntity();
     void deleteEntity(EntityId entity);
@@ -76,7 +77,6 @@ class ECS {
 
     template <class T>
     T &getComponent(EntityId id) const;
-
 
   private:
     EntityId nextId{};

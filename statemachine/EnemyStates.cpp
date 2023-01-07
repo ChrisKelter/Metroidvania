@@ -12,7 +12,6 @@ std::unique_ptr<State> PatrolState::update(const ecs::ECS &ecs, sf::Time dt)
     const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();
     const auto targetBounds = ecs.getComponent<Collider>(target)->getGlobalBounds();
 
-
     auto &patrol = ecs.getComponent<Patrol>(enemy);
 
     auto vision = sf::CircleShape(patrol.visionRange);
@@ -103,12 +102,7 @@ std::unique_ptr<State> AttackState::update(const ecs::ECS & ecs, sf::Time dt __a
     attack.currentCooldown = attack.cooldown;
 
     auto &targetHealth = ecs.getComponent<Health>(target);
-    targetHealth.health -= attack.damage;
-    //std::cout << "Attacking -> Player health: " << targetHealth.health << std::endl;
-    if (targetHealth.health <= 0) {
-        std::cout << "Player died" << std::endl;
-        // game over
-        //return std::make_unique<PatrolState>(target, enemy);
-    }
+    targetHealth.current -= attack.damage;
+    std::cout << "Attacking -> Player current: " << targetHealth.current << std::endl;
     return std::make_unique<AttackState>(*this);
 }

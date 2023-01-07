@@ -58,7 +58,7 @@ ecs::EntityId EnemyBuilder::build(ecs::EntityId target, sf::Vector2f position)
     ecs.addComponent(enemy, CollisionState{});
 
     ecs.addComponent(enemy, Patrol{});
-    ecs.addComponent(enemy, Attack{});
+    ecs.addComponent(enemy, Attack{10, 5});
     ecs.addComponent(enemy, Chase{});
     ecs.addComponent(enemy, Health{});
 

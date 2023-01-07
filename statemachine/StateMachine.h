@@ -22,5 +22,4 @@ class StateMachine {
   public:
     explicit StateMachine(State *initialState) : currentState(initialState) {}
     void update(const ecs::ECS &ecs, sf::Time dt) { currentState = currentState->update(ecs, dt); }
-
 };

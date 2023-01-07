@@ -34,7 +34,8 @@ Application::Application()
     ecs.registerComponent<MenuGraphical>(); 
     ecs.registerComponent<Play>();
     ecs.registerComponent<Pause>();
-    ecs.registerComponent<std::unique_ptr<MenuElement>>();
+    ecs.registerComponent<RespawnPoint>();
+    ecs.registerComponent<std::unique_ptr<HudElement>>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
     cameraSystem = ecs.createSystem<CameraSystem, Collider>();
@@ -48,7 +49,10 @@ Application::Application()
 
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
     menuSystem = ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
+    hudSystem = ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
 
+    respawnSystem = ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
+    boundsSystem = ecs.createSystem<BoundsSystem, Position, Health>();
     game = std::make_unique<Game>(ecs);
 }
 
@@ -75,13 +79,17 @@ void Application::Run()
             inputSystem->update(window, game->getPlayer(), game->getMenu());
             physicsSystem->update(dt);
             stateSystem->update(dt, ecs);
+            respawnSystem->update();
             positionSystem->update(dt, game->getColliders());
+            boundsSystem->update(static_cast<sf::Vector2f>(game->getLevelSize()));
             cameraSystem->update(game->getPlayer(), game->getLevelSize(), window);
             spriteSystem->update(dt);
+            hudSystem->update(ecs);
             menuSystem->update(ecs);
 
             window.clear();
             renderSystem->update(window);
+            hudSystem->render(window);
             window.display();
         }
     }

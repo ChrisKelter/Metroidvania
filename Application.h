@@ -14,11 +14,14 @@
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "statemachine/StateMachine.h"
+#include "systems/BoundsSystem.h"
 #include "systems/CameraSystem.h"
+#include "systems/HudSystem.h"
 #include "systems/InputSystem.h"
 #include "systems/PhysicsSystem.h"
 #include "systems/PositionSystem.h"
 #include "systems/RenderSystem.h"
+#include "systems/RespawnSystem.h"
 #include "systems/SpriteSystem.h"
 #include "systems/StateSystem.h"
 #include "systems/MenuSystem.h"
@@ -44,6 +47,9 @@ class Application {
     std::shared_ptr<StateSystem> stateSystem;
     std::shared_ptr<CameraSystem> cameraSystem;
     std::shared_ptr<MenuSystem> menuSystem;
+    std::shared_ptr<HudSystem> hudSystem;
+    std::shared_ptr<RespawnSystem> respawnSystem;
+    std::shared_ptr<BoundsSystem> boundsSystem;
     std::unique_ptr<Game> game;
 
 };

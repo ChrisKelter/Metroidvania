@@ -9,7 +9,6 @@
 #include "../statemachine/StateMachine.h"
 
 class StateSystem : public ecs::System {
-    public:
-      void update(const sf::Time dt, const ecs::ECS &ecs);
-
+  public:
+    void update(const sf::Time dt, const ecs::ECS &ecs);
 };

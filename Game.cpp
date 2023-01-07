@@ -3,7 +3,9 @@
 //
 
 #include "Game.h"
-
+#include "builder/HudBuilder.h"
+#include "components/HealthBar.h"
+#include "systems/HudSystem.h"
 void Game::addEnemy(ecs::EntityId enemy) {
     enemies.push_back(enemy);
 }
@@ -59,12 +61,13 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     addColliders(newColliders);
 
     player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
-    auto enemy1 = enemyBuilder.build(player, sf::Vector2f(430, 490));
-    auto enemy2 = enemyBuilder.build(player, sf::Vector2f(900, 200));
-    addEnemy(enemy1);
-    addEnemy(enemy2);
-    menu = menuBuilder.build(); 
-    
+    addEnemy(enemyBuilder.build(player, sf::Vector2f(430, 490)));
+    addEnemy(enemyBuilder.build(player, sf::Vector2f(900, 200)));
+    addEnemy(enemyBuilder.build(player, sf::Vector2f(400, 330)));
+    menu = menuBuilder.build();
+
     levelSize = _tileMap.getLevelSize() * 2;
+    HudBuilder hudBuilder(ecs);
+    hudBuilder.build(player);
     menuViewBuilder.build(menu);
 }

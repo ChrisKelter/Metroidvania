@@ -15,7 +15,7 @@ class PlayerBuilder : public Builder {
     ecs::EntityId build(sf::Vector2f position, sf::Vector2f scale);
     PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager);
   private:
-    TextureManager &_textureManager;
+     TextureManager &textureManager;
 };
 
 #endif // CPP_METROIDVANIA_PLAYERBUILDER_H

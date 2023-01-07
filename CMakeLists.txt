@@ -67,7 +67,12 @@ add_executable(cpp_metroidvania main.cpp
         Tilemap.cpp Tilemap.h
         builder/TileBuilder.cpp builder/TileBuilder.h
         Game.cpp Game.h
-        systems/CameraSystem.h systems/CameraSystem.cpp)
+        systems/CameraSystem.h systems/CameraSystem.cpp
+        systems/HudSystem.cpp systems/HudSystem.h
+        components/HealthBar.cpp components/HealthBar.h
+        builder/HudBuilder.cpp builder/HudBuilder.h
+        systems/RespawnSystem.cpp systems/RespawnSystem.h
+        systems/BoundsSystem.cpp systems/BoundsSystem.h)
 
 
 

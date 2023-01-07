@@ -22,7 +22,6 @@ class AttackState : public EnemyState {
   public:
     using EnemyState::EnemyState;
     std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
-
 };
 
 class ChaseState : public EnemyState {
