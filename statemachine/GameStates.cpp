@@ -21,7 +21,7 @@ std::unique_ptr<State> PauseState::update(const ecs::ECS &ecs, sf::Time dt) {
     auto &currentGameState = ecs.getComponent<CurrentState>(menu); 
     auto &state = ecs.getComponent<Pause>(menu); 
     state.totalTime += dt;
-    std::cout<<"In PauseState" << std::endl; 
+    //std::cout<<"In PauseState" << std::endl; 
 
     if (currentGameState == CurrentState::playing) {
         return std::make_unique<PlayState>(menu);

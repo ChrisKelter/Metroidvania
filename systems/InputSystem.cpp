@@ -57,8 +57,9 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
             switch (event.key.code) {
             case (sf::Mouse::Left):
                 posMouse = sf::Mouse::getPosition(window);
+                //std::cout << posMouse.x << " " << posMouse.y << std::endl;
                 mouseCoord = window.mapPixelToCoords(posMouse);
-                clickButton(menu, mouseCoord);
+                clickButton(menu, mouseCoord, window);
                 break;
             default:
                 break;
@@ -78,15 +79,29 @@ void InputSystem::pauseGame(ecs::EntityId menu)
     ;
 }
 
-void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord)
+void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window)
 {
-    // TODO: different actions depending on what area is clicked
-    // TODO: turn button coordinates into menu component?
-    std::cout << "Button clicked" << std::endl;
-    (void)mouseCoord;
+    // std::cout << "Button clicked" << std::endl;
     auto &state = getComponent<CurrentState>(menu);
+    //(void)mouseCoord;
+    auto &menuGraphical = getComponent<MenuGraphical>(menu);
     if (state == CurrentState::paused) {
-        // TODO: Here something should happen when button is clicked 
+        // std::cout << "Paused" << std::endl;
+
+        //auto r = menuGraphical.exitButton.getGlobalBounds();
+        //std::cout << mouseCoord.x << " " << mouseCoord.y << std::endl;
+        //std::cout << r.left << " " << r.top << " " << r.width << " " << r.height << std::endl;
+
+        if (menuGraphical.exitButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Exit button clicked" << std::endl;
+            window.close(); 
+            
+        } else if (menuGraphical.pauseButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Pause button clicked" << std::endl;
+            state = CurrentState::playing; 
+        } else {
+            std::cout << "Clicked outside of menu" << std::endl;
+        }
     }
 }
 

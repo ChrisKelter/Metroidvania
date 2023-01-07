@@ -10,7 +10,6 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 
 class MenuSystem : public ecs::System {
-  sf::View view;
   public:
     void update(const ecs::ECS &ecs);
     void render(sf::RenderWindow &window);

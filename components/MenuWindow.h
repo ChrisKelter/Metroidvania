@@ -24,10 +24,7 @@ class MenuButton : public MenuElement {
   private:
     const ecs::EntityId menu;
     sf::RectangleShape menuButton;
-    /*
-    sf::Text button1;
-    sf::Text button2;
-  */
+
 
   public:
     // TODO: should position and size be a const? Probably would have to be changed if Window is resized, so probably not?

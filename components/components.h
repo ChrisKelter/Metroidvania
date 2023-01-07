@@ -80,11 +80,15 @@ struct Play {
 };
 
 struct MenuGraphical{
-    sf::Vector2f menuPosition{150, 230}; 
-    sf::Vector2f exitPosition{280, 530};
-    sf::Vector2f pausePosition{280, 370}; 
-    sf::Vector2f menuSize{600, 500}; 
+    sf::Vector2f menuPosition{200, 170}; 
+    sf::Vector2f pausePosition{400, 290};
+    sf::Vector2f exitPosition{400, 430}; 
+    sf::Vector2f menuSize{600, 400}; 
     sf::Vector2f buttonSize{200, 100}; 
+
+    sf::RectangleShape exitButton = sf::RectangleShape(buttonSize);
+    sf::RectangleShape pauseButton = sf::RectangleShape(buttonSize);
+    sf::RectangleShape menuBackground = sf::RectangleShape(menuSize);
 }; 
 
 

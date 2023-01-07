@@ -44,7 +44,7 @@ Application::Application()
     renderSystem = ecs.createSystem<RenderSystem, Drawable, Position>();
 
     inputSystem =
-        ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite, CurrentState>();
+        ecs.createSystem<InputSystem, Velocity, Action, Physics, MenuGraphical, CollisionState, AnimatedSprite, CurrentState>();
 
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
     menuSystem = ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
