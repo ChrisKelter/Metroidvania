@@ -8,6 +8,7 @@
 #include "TextureManager.h"
 #include "Tilemap.h"
 #include "builder/EnemyBuilder.h"
+#include "builder/MenuBuilder.h"
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
 #include "components/components.h"
@@ -19,6 +20,7 @@
 #include "systems/DebugRenderSystem.h"
 #include "systems/HudSystem.h"
 #include "systems/InputSystem.h"
+#include "systems/MenuSystem.h"
 #include "systems/PhysicsSystem.h"
 #include "systems/PositionSystem.h"
 #include "systems/RenderSystem.h"
@@ -36,6 +38,7 @@ class Application {
   public:
     void Run();
     Application();
+
   private:
     sf::RenderWindow window{};
     ecs::ECS ecs;

@@ -10,12 +10,16 @@
 #include "builder/EnemyBuilder.h"
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
+#include "builder/MenuBuilder.h"
+#include "components/MenuWindow.h"
+#include "systems/MenuSystem.h"
 #include "ecs/ECS.h"
 
 class Game {
   private:
     ecs::ECS &ecs;
     ecs::EntityId player = -1;
+    ecs::EntityId menu;
     sf::Vector2i levelSize{};
     std::vector<ecs::EntityId> tiles{};
     std::vector<ecs::EntityId> enemies{};
@@ -25,12 +29,15 @@ class Game {
     PlayerBuilder playerBuilder{ecs, textureManager};
     TileBuilder tileBuilder{ecs, textureManager};
     EnemyBuilder enemyBuilder{ecs, textureManager};
+    MenuBuilder menuBuilder{ecs, textureManager};
     ProjectileBuilder projectileBuilder{ecs, textureManager};
 
   public:
     explicit Game(ecs::ECS &ecs);
     void setPlayer(ecs::EntityId newPlayer) {player = newPlayer; };
     ecs::EntityId getPlayer() const {return player;}
+    void setMenu(ecs::EntityId newMenu) {menu = newMenu; };
+    ecs::EntityId getMenu() const {return menu;}
     void addEnemy(ecs::EntityId enemy);
     void clearEnemies();
     void removeEnemy(ecs::EntityId enemy);

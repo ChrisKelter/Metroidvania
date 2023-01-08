@@ -46,15 +46,18 @@ add_executable(cpp_metroidvania main.cpp
         ecs/ECS.h ecs/ECS.ipp ecs/ECS.cpp
         components/components.h
         components/AnimatedSprite.cpp components/AnimatedSprite.h
+        components/MenuWindow.cpp components/MenuWindow.h
         systems/PositionSystem.cpp systems/PositionSystem.h
         systems/RenderSystem.cpp systems/RenderSystem.h
         Application.cpp Application.h
         systems/InputSystem.cpp systems/InputSystem.h
         systems/SpriteSystem.cpp systems/SpriteSystem.h
         systems/PhysicsSystem.cpp systems/PhysicsSystem.h
+        systems/MenuSystem.cpp systems/MenuSystem.h
         TextureManager.cpp TextureManager.h
         builder/Builder.cpp builder/Builder.h
         builder/PlayerBuilder.cpp builder/PlayerBuilder.h
+        builder/MenuBuilder.cpp builder/MenuBuilder.h
         statemachine/StateMachine.h
         systems/StateSystem.cpp systems/StateSystem.h
         statemachine/EnemyStates.h statemachine/MeleeEnemy.cpp statemachine/RangedEnemy.cpp
