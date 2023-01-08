@@ -10,6 +10,7 @@
 #include "builder/EnemyBuilder.h"
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
+#include "builder/MenuBuilder.h"
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "statemachine/StateMachine.h"
@@ -24,6 +25,7 @@
 #include "systems/RespawnSystem.h"
 #include "systems/SpriteSystem.h"
 #include "systems/StateSystem.h"
+#include "systems/MenuSystem.h"
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
@@ -45,9 +47,11 @@ class Application {
     std::shared_ptr<PhysicsSystem> physicsSystem;
     std::shared_ptr<StateSystem> stateSystem;
     std::shared_ptr<CameraSystem> cameraSystem;
+    std::shared_ptr<MenuSystem> menuSystem;
     std::shared_ptr<HudSystem> hudSystem;
     std::shared_ptr<RespawnSystem> respawnSystem;
     std::shared_ptr<BoundsSystem> boundsSystem;
     std::shared_ptr<AttackSystem> attackSystem;
     std::unique_ptr<Game> game;
+
 };
