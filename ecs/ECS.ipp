@@ -62,15 +62,12 @@ template <typename T>
 void ECS::addComponent(EntityId entityId, T &&component)
 {
     auto type = getComponentType<T>();
-    //std::cout << "Adding component " << type << " to entity " << entityId << std::endl;
     auto &componentTypes = entities.at(entityId);
     componentTypes.insert(type);
-    //std::cout << "Entity " << entityId << " now has " << componentTypes.size() << " components" << std::endl;
 
     assert(componentSets.find(type) != componentSets.end()); // Component must be registered first
     auto set = std::static_pointer_cast<ComponentSet<T>>(componentSets.at(type));
     set->add(entityId, std::forward<T>(component));
-    //std::cout << "Component set " << type << " now has " << set->size() << " components" << std::endl;
 
     for (auto &system : systems) {
         if (system->satisfiesRequirements(componentTypes)) {

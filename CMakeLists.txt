@@ -58,11 +58,9 @@ add_executable(cpp_metroidvania main.cpp
         builder/Builder.cpp builder/Builder.h
         builder/PlayerBuilder.cpp builder/PlayerBuilder.h
         builder/MenuBuilder.cpp builder/MenuBuilder.h
-        builder/MenuViewBuilder.cpp builder/MenuViewBuilder.h
         statemachine/StateMachine.h
         systems/StateSystem.cpp systems/StateSystem.h
         statemachine/EnemyStates.cpp statemachine/EnemyStates.h MathUtil.h
-        statemachine/GameStates.cpp statemachine/GameStates.h
         builder/EnemyBuilder.cpp builder/EnemyBuilder.h
         Tilemap.cpp Tilemap.h
         builder/TileBuilder.cpp builder/TileBuilder.h

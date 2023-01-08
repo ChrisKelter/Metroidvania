@@ -32,8 +32,6 @@ Application::Application()
     ecs.registerComponent<MenuWindow>();
     ecs.registerComponent<MenuButton>();
     ecs.registerComponent<MenuGraphical>(); 
-    ecs.registerComponent<Play>();
-    ecs.registerComponent<Pause>();
     ecs.registerComponent<RespawnPoint>();
     ecs.registerComponent<std::unique_ptr<HudElement>>();
     ecs.registerComponent<std::unique_ptr<MenuElement>>();

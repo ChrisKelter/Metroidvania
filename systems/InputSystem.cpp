@@ -57,7 +57,6 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
             switch (event.mouseButton.button) {
             case (sf::Mouse::Left):
                 posMouse = sf::Mouse::getPosition(window);
-                //std::cout << posMouse.x << " " << posMouse.y << std::endl;
                 mouseCoord = window.mapPixelToCoords(posMouse);
                 clickButton(menu, mouseCoord, window);
                 break;
@@ -81,24 +80,18 @@ void InputSystem::pauseGame(ecs::EntityId menu)
 
 void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window)
 {
-    // std::cout << "Button clicked" << std::endl;
     auto &state = getComponent<CurrentState>(menu);
-    //(void)mouseCoord;
     auto &menuGraphical = getComponent<MenuGraphical>(menu);
     if (state == CurrentState::paused) {
-        // std::cout << "Paused" << std::endl;
-
-        //auto r = menuGraphical.exitButton.getGlobalBounds();
-        //std::cout << mouseCoord.x << " " << mouseCoord.y << std::endl;
-        //std::cout << r.left << " " << r.top << " " << r.width << " " << r.height << std::endl;
 
         if (menuGraphical.exitButton.getGlobalBounds().contains(mouseCoord)) {
             std::cout << "Exit button clicked" << std::endl;
-            window.close(); 
-            
+            window.close();
+
         } else if (menuGraphical.pauseButton.getGlobalBounds().contains(mouseCoord)) {
             std::cout << "Pause button clicked" << std::endl;
-            state = CurrentState::playing; 
+            state = CurrentState::playing;
+
         } else {
             std::cout << "Clicked outside of menu" << std::endl;
         }
@@ -157,7 +150,6 @@ void InputSystem::jump(ecs::EntityId playerId)
 {
     auto &physics = getComponent<Physics>(playerId);
     auto &action = getComponent<Action>(playerId);
-    // auto &velocity = getComponent<Velocity>(playerId);
     auto collisionState = getComponent<CollisionState>(playerId);
 
     if (!isJumping(action) && collisionState.groundCollision) {

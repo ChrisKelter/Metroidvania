@@ -65,9 +65,9 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     addEnemy(enemyBuilder.build(player, sf::Vector2f(900, 200)));
     addEnemy(enemyBuilder.build(player, sf::Vector2f(400, 330)));
     menu = menuBuilder.build();
+    menuBuilder.buildView(menu); 
 
     levelSize = _tileMap.getLevelSize() * 2;
     HudBuilder hudBuilder(ecs);
     hudBuilder.build(player);
-    menuViewBuilder.build(menu);
 }

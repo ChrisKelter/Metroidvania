@@ -71,13 +71,6 @@ struct Chase {
 
 enum CurrentState{paused, playing};
 
-struct Pause {
-    sf::Time totalTime = sf::Time::Zero;
-};
-
-struct Play {
-    sf::Time totalTime = sf::Time::Zero;
-};
 
 struct MenuGraphical{
     sf::Vector2f menuPosition{200, 170}; 
