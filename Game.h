@@ -47,11 +47,12 @@ class Game {
     std::vector<ecs::EntityId> getTiles() {return tiles;};
     void clearColliders();
     void addCollider(ecs::EntityId collider);
-    void addColliders(std::vector<ecs::EntityId> colliders);
+    void addColliders(const std::vector<ecs::EntityId>& colliders);
     std::vector<ecs::EntityId> getColliders() {return colliders;};
 
     sf::Vector2i getLevelSize() {return levelSize; };
 
+    bool debug = false;
 };
 
 #endif // CPP_METROIDVANIA_GAME_H

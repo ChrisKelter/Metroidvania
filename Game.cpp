@@ -38,10 +38,14 @@ void Game::clearColliders() {
     colliders.clear();
 }
 void Game::addCollider(ecs::EntityId collider) {
-    this->colliders.push_back(collider);
+    if(ecs.hasComponent<Collider>(collider)) {
+        colliders.push_back(collider);
+    }
 }
-void Game::addColliders(std::vector<ecs::EntityId> newColliders) {
-    this->colliders.insert(this->colliders.end(), newColliders.begin(), newColliders.end());
+void Game::addColliders(const std::vector<ecs::EntityId>& newColliders) {
+    for (auto collider : newColliders) {
+        addCollider(collider);
+    }
 }
 Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     // start with level0

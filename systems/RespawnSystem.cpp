@@ -7,13 +7,13 @@
 void RespawnSystem::update()
 {
     for (const auto &entity : entities) {
-        Health &health = getComponent<Health>(entity);
+        auto &health = getComponent<Health>(entity);
         if (health.current > 0)
             continue;
 
         health.current = health.max;
-        Position &position = getComponent<Position>(entity);
-        RespawnPoint &respawnPoint = getComponent<RespawnPoint>(entity);
+        auto &position = getComponent<Position>(entity);
+        const auto &respawnPoint = getComponent<RespawnPoint>(entity);
         position->setPosition(respawnPoint);
     }
 }

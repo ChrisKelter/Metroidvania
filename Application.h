@@ -14,8 +14,10 @@
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "statemachine/StateMachine.h"
+#include "systems/AttackSystem.h"
 #include "systems/BoundsSystem.h"
 #include "systems/CameraSystem.h"
+#include "systems/DebugRenderSystem.h"
 #include "systems/HudSystem.h"
 #include "systems/InputSystem.h"
 #include "systems/PhysicsSystem.h"
@@ -41,6 +43,7 @@ class Application {
     ecs::ECS ecs;
     std::shared_ptr<PositionSystem> positionSystem;
     std::shared_ptr<RenderSystem> renderSystem;
+    std::shared_ptr<DebugRenderSystem> debugRenderSystem;
     std::shared_ptr<SpriteSystem> spriteSystem;
     std::shared_ptr<InputSystem> inputSystem;
     std::shared_ptr<PhysicsSystem> physicsSystem;
@@ -50,6 +53,7 @@ class Application {
     std::shared_ptr<HudSystem> hudSystem;
     std::shared_ptr<RespawnSystem> respawnSystem;
     std::shared_ptr<BoundsSystem> boundsSystem;
+    std::shared_ptr<AttackSystem> attackSystem;
     std::unique_ptr<Game> game;
 
 };

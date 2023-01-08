@@ -33,6 +33,13 @@ T &ComponentSet<T>::get(EntityId id)
     return components.at(id);
 }
 
+template <typename T>
+bool ComponentSet<T>::contains(EntityId id) const
+{
+    return components.find(id) != components.end();
+}
+
+
 template <class T>
 T &System::getComponent(EntityId id)
 {
@@ -51,6 +58,12 @@ T &ECS::getComponent(EntityId id) const
     return t;
 }
 
+template <class T>
+bool ECS::hasComponent(EntityId id) const
+{
+    const auto componentSet = std::static_pointer_cast<ComponentSet<T>>(componentSets.at(getComponentType<T>()));
+    return componentSet->contains(id);
+}
 
 template <typename T>
 void ECS::registerComponent()

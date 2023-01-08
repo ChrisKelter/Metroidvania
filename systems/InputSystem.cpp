@@ -4,7 +4,7 @@
 
 #include "InputSystem.h"
 
-void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu)
+void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool &debug)
 {
     static sf::Vector2i posMouse = {0, 0};
     sf::Vector2f mouseCoord = {0, 0};
@@ -35,6 +35,9 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
             case sf::Keyboard::W:
                 jump(playerId);
                 break;
+            case sf::Keyboard::Up:
+                attack(playerId);
+                break;
             default:
                 break;
             }
@@ -46,6 +49,9 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 break;
             case sf::Keyboard::D:
                 moveRight(Move::stop, playerId);
+                break;
+            case sf::Keyboard::Tab:
+                debug = !debug;
                 break;
             case sf::Keyboard::Escape:
                 pauseGame(menu);
@@ -168,4 +174,9 @@ bool InputSystem::isJumping(Action action)
     if (action == Action::jumpRight)
         return true;
     return false;
+}
+
+void InputSystem::attack(ecs::EntityId playerId)
+{
+    getComponent<Action>(playerId) = Action::attack;
 }
