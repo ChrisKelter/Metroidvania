@@ -18,7 +18,6 @@ std::unique_ptr<State> PatrolState::update(const ecs::ECS &ecs, sf::Time dt)
     vision.setPosition(MathUtil::center(enemyBounds) - sf::Vector2f(patrol.visionRange, patrol.visionRange));
 
     if (MathUtil::intersects(vision, targetBounds)) {
-        std::cout << "Target in vision range -> Chasing" << std::endl;
         return std::make_unique<ChaseState>(target, enemy);
     }
 
@@ -53,7 +52,6 @@ std::unique_ptr<State> ChaseState::update(const ecs::ECS & ecs, sf::Time dt __at
     const auto &chase = ecs.getComponent<Chase>(enemy);
     const auto chaseRange = chase.range;
     if (distanceToTarget > chaseRange) {
-        std::cout << "Distance " << distanceToTarget << " > " << chaseRange << " -> Patrolling" << std::endl;
         return std::make_unique<PatrolState>(target, enemy);
     }
 
@@ -86,7 +84,6 @@ std::unique_ptr<State> AttackState::update(const ecs::ECS & ecs, sf::Time dt __a
     auto &attack = ecs.getComponent<Attack>(enemy);
 
     if (distanceToTarget > attack.range) {
-        std::cout << "Distance " << distanceToTarget << " > " << attack.range << " -> Chasing" << std::endl;
         return std::make_unique<ChaseState>(target, enemy);
     }
 

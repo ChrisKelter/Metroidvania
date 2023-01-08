@@ -28,8 +28,13 @@ Application::Application()
     ecs.registerComponent<Attack>();
     ecs.registerComponent<Chase>();
     ecs.registerComponent<Health>();
+    ecs.registerComponent<CurrentState>();
+    ecs.registerComponent<MenuWindow>();
+    ecs.registerComponent<MenuButton>();
+    ecs.registerComponent<MenuGraphical>();
     ecs.registerComponent<RespawnPoint>();
     ecs.registerComponent<std::unique_ptr<HudElement>>();
+    ecs.registerComponent<std::unique_ptr<MenuElement>>();
 
     physicsSystem = ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
     cameraSystem = ecs.createSystem<CameraSystem, Collider>();
@@ -39,9 +44,11 @@ Application::Application()
     renderSystem = ecs.createSystem<RenderSystem, Drawable, Position>();
     debugRenderSystem = ecs.createSystem<DebugRenderSystem, Collider>();
 
-    inputSystem = ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
+    inputSystem =
+        ecs.createSystem<InputSystem, Velocity, Action, Physics, MenuGraphical, CollisionState, AnimatedSprite, CurrentState>();
 
     stateSystem = ecs.createSystem<StateSystem, StateMachine>();
+    menuSystem = ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
     hudSystem = ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
 
     respawnSystem = ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
@@ -61,22 +68,32 @@ void Application::Run()
     while (window.isOpen()) {
         auto dt = clock.restart();
         // window.setTitle("FPS: " + std::to_string(static_cast<int>((1.f / dt.asSeconds()))));
+        const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
         ecs::EntityId player = game->getPlayer();
-        inputSystem->update(window, player, game->debug);
-        physicsSystem->update(dt);
-        stateSystem->update(dt, ecs);
-        attackSystem->update(player, ecs, dt);
-        respawnSystem->update();
-        positionSystem->update(dt, game->getColliders());
-        boundsSystem->update(static_cast<sf::Vector2f>(game->getLevelSize()));
-        cameraSystem->update(player, game->getLevelSize(), window);
-        spriteSystem->update(dt);
-        hudSystem->update(ecs);
+        if (isPaused) {
+            inputSystem->update(window, player, game->getMenu(), game->debug);
+            stateSystem->update(dt, ecs);
+            renderSystem->update(window);
+            menuSystem->render(window);
+            window.display();
+        } else {
+            inputSystem->update(window, player, game->getMenu(), game->debug);
+            physicsSystem->update(dt);
+            stateSystem->update(dt, ecs);
+            attackSystem->update(player, ecs, dt);
+            respawnSystem->update();
+            positionSystem->update(dt, game->getColliders());
+            boundsSystem->update(static_cast<sf::Vector2f>(game->getLevelSize()));
+            cameraSystem->update(player, game->getLevelSize(), window);
+            spriteSystem->update(dt);
+            hudSystem->update(ecs);
+            menuSystem->update(ecs);
 
-        window.clear();
-        renderSystem->update(window);
-        debugRenderSystem->update(window, game->debug);
-        hudSystem->render(window);
-        window.display();
+            window.clear();
+            renderSystem->update(window);
+            debugRenderSystem->update(window, game->debug);
+            hudSystem->render(window);
+            window.display();
+        }
     }
 }

@@ -4,8 +4,10 @@
 
 #include "InputSystem.h"
 
-void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, bool & debug)
+void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool &debug)
 {
+    static sf::Vector2i posMouse = {0, 0};
+    sf::Vector2f mouseCoord = {0, 0};
     sf::Event event{};
     while (window.pollEvent(event)) {
         switch (event.type) {
@@ -13,11 +15,13 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, bool 
             window.close();
             break;
         }
+
         case sf::Event::Resized: {
             auto view = window.getView();
-            view.setSize((float )event.size.width, (float )event.size.height);
+            view.setSize((float)event.size.width, (float)event.size.height);
             window.setView(view);
-            // TODO: remove? sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y, 0);
+            // TODO: remove? sf::Listener::setPosition(window.getView().getCenter().x, window.getView().getCenter().y,
+            // 0);
             break;
         }
         case sf::Event::KeyPressed: {
@@ -27,28 +31,40 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, bool 
                 break;
             case sf::Keyboard::D:
                 moveRight(Move::start, playerId);
-                break ;
+                break;
             case sf::Keyboard::W:
                 jump(playerId);
-                break ;
+                break;
             case sf::Keyboard::Up:
                 attack(playerId);
                 break;
             default:
                 break;
             }
-        }
-        break;
-        case sf::Event::KeyReleased:
+        } break;
+        case sf::Event::KeyReleased: {
             switch (event.key.code) {
             case sf::Keyboard::A:
                 moveLeft(Move::stop, playerId);
                 break;
             case sf::Keyboard::D:
                 moveRight(Move::stop, playerId);
-                break ;
+                break;
             case sf::Keyboard::Tab:
                 debug = !debug;
+                break;
+            case sf::Keyboard::Escape:
+                pauseGame(menu);
+            default:
+                break;
+            }
+        } break;
+        case sf::Event::MouseButtonPressed:
+            switch (event.mouseButton.button) {
+            case (sf::Mouse::Left):
+                posMouse = sf::Mouse::getPosition(window);
+                mouseCoord = window.mapPixelToCoords(posMouse);
+                clickButton(menu, mouseCoord, window);
                 break;
             default:
                 break;
@@ -59,19 +75,48 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, bool 
     }
 }
 
+void InputSystem::pauseGame(ecs::EntityId menu)
+{
+    std::cout << "Game paused" << std::endl;
+
+    auto &state = getComponent<CurrentState>(menu);
+    state = state == CurrentState::paused ? CurrentState::playing : CurrentState::paused;
+    ;
+}
+
+void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window)
+{
+    auto &state = getComponent<CurrentState>(menu);
+    auto &menuGraphical = getComponent<MenuGraphical>(menu);
+    if (state == CurrentState::paused) {
+
+        if (menuGraphical.exitButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Exit button clicked" << std::endl;
+            window.close();
+
+        } else if (menuGraphical.pauseButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Pause button clicked" << std::endl;
+            state = CurrentState::playing;
+
+        } else {
+            std::cout << "Clicked outside of menu" << std::endl;
+        }
+    }
+}
+
 void InputSystem::moveLeft(Move move, ecs::EntityId playerId)
 {
     auto &physics = getComponent<Physics>(playerId);
     auto &action = getComponent<Action>(playerId);
     switch (move) {
     case Move::start:
-        physics.force.x =-1 *  physics.movingForce.x;
+        physics.force.x = -1 * physics.movingForce.x;
         if (action == Action::jump) {
             action = Action::jumpLeft;
         } else {
             action = Action::moveLeft;
         }
-        break ;
+        break;
     case Move::stop:
         physics.force.x = 0;
         if (action == Action::jumpLeft) {
@@ -79,7 +124,7 @@ void InputSystem::moveLeft(Move move, ecs::EntityId playerId)
         } else {
             action = Action::none;
         }
-        break ;
+        break;
     }
 }
 
@@ -95,7 +140,7 @@ void InputSystem::moveRight(Move move, ecs::EntityId playerId)
         } else {
             action = Action::moveRight;
         }
-        break ;
+        break;
     case Move::stop:
         physics.force.x = 0;
         if (action == Action::jumpRight) {
@@ -103,7 +148,7 @@ void InputSystem::moveRight(Move move, ecs::EntityId playerId)
         } else {
             action = Action::none;
         }
-        break ;
+        break;
     }
 }
 
@@ -111,7 +156,6 @@ void InputSystem::jump(ecs::EntityId playerId)
 {
     auto &physics = getComponent<Physics>(playerId);
     auto &action = getComponent<Action>(playerId);
-    //auto &velocity = getComponent<Velocity>(playerId);
     auto collisionState = getComponent<CollisionState>(playerId);
 
     if (!isJumping(action) && collisionState.groundCollision) {
@@ -132,6 +176,7 @@ bool InputSystem::isJumping(Action action)
     return false;
 }
 
-void InputSystem::attack(ecs::EntityId playerId) {
+void InputSystem::attack(ecs::EntityId playerId)
+{
     getComponent<Action>(playerId) = Action::attack;
 }

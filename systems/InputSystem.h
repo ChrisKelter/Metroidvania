@@ -5,6 +5,7 @@
 #ifndef CPP_METROIDVANIA_INPUTSYSTEM_H
 #define CPP_METROIDVANIA_INPUTSYSTEM_H
 
+#include "../components/MenuWindow.h"
 #include "../components/AnimatedSprite.h"
 #include "../components/components.h"
 #include "../ecs/ECS.h"
@@ -21,7 +22,7 @@ enum Move {
 
 class InputSystem : public ecs::System {
   public:
-    void update(sf::RenderWindow &window, ecs::EntityId playerId, bool& debug);
+    void update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool& debug);
 
   private:
     // methods
@@ -29,7 +30,8 @@ class InputSystem : public ecs::System {
     void moveRight(Move move, ecs::EntityId playerId);
     void jump(ecs::EntityId playerId);
     static bool isJumping(Action action);
-
+    void pauseGame(ecs::EntityId menu);
+    void clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window);
     void attack(ecs::EntityId playerId);
 };
 
