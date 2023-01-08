@@ -25,6 +25,7 @@ class Game {
     PlayerBuilder playerBuilder{ecs, textureManager};
     TileBuilder tileBuilder{ecs, textureManager};
     EnemyBuilder enemyBuilder{ecs, textureManager};
+    ProjectileBuilder projectileBuilder{ecs, textureManager};
 
   public:
     explicit Game(ecs::ECS &ecs);

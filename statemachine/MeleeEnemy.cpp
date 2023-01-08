@@ -1,10 +1,11 @@
 //
-// Created by Oskar Neuhuber on 12.11.22.
+// Created by Oskar Neuhuber on 08.01.23.
 //
-
-#include "EnemyStates.h"
 #include "../MathUtil.h"
+#include "../builder/ProjectileBuilder.h"
+#include "EnemyStates.h"
 
+namespace MeleeEnemy {
 std::unique_ptr<State> PatrolState::update(const ecs::ECS &ecs, sf::Time dt)
 {
     ecs.getComponent<Action>(enemy) = Action::moveRight;
@@ -43,7 +44,7 @@ std::unique_ptr<State> ChaseState::update(const ecs::ECS &ecs, sf::Time dt __att
     const auto targetBounds = targetCollider->getGlobalBounds();
     const auto distanceToTarget = MathUtil::distance(enemyBounds, targetBounds);
 
-    const auto attackRange = ecs.getComponent<Attack>(enemy).range;
+    const auto attackRange = ecs.getComponent<MeleeAttack>(enemy).range;
 
     if (distanceToTarget <= attackRange) {
         std::cout << "Distance " << distanceToTarget << " <= " << attackRange << " -> Attacking" << std::endl;
@@ -83,7 +84,7 @@ std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt __at
     const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();
     const auto targetBounds = ecs.getComponent<Collider>(target)->getGlobalBounds();
     const auto distanceToTarget = MathUtil::distance(enemyBounds, targetBounds);
-    auto &attack = ecs.getComponent<Attack>(enemy);
+    auto &attack = ecs.getComponent<MeleeAttack>(enemy);
 
     if (distanceToTarget > attack.range) {
         std::cout << "Distance " << distanceToTarget << " > " << attack.range << " -> Chasing" << std::endl;
@@ -106,33 +107,4 @@ std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt __at
     std::cout << "Attacking -> Player current: " << targetHealth.current << std::endl;
     return std::make_unique<AttackState>(*this);
 }
-
-namespace RangedEnemy {
-std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt)
-{
-    // if enemy in flee range
-    return std::make_unique<FleeState>(target, enemy);
-
-    // attack
-
-    return std::make_unique<AttackState>(*this);
-}
-std::unique_ptr<State> FleeState::update(const ecs::ECS &ecs, sf::Time dt)
-{
-    // if enemy not in flee range
-    return std::make_unique<AttackState>(target, enemy);
-
-    // run away from enemy
-
-    return std::make_unique<FleeState>(*this);
-}
-std::unique_ptr<State> LookoutState::update(const ecs::ECS &ecs, sf::Time dt)
-{
-    // if enemy in attacke range
-    return std::make_unique<AttackState>(target, enemy);
-
-    // turn left / right periodically
-
-    return std::make_unique<LookoutState>(*this);
-}
-} // namespace RangedEnemy
+} // namespace MeleeEnemy

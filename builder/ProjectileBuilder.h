@@ -1,0 +1,19 @@
+//
+// Created by Oskar Neuhuber on 08.01.23.
+//
+
+#pragma once
+
+#include "../TextureManager.h"
+#include "../ecs/ECS.h"
+#include "../components/components.h"
+
+class ProjectileBuilder {
+  public:
+    ProjectileBuilder(ecs::ECS &ecs, TextureManager &textureManager) : ecs(ecs), textureManager(textureManager) {}
+    ecs::EntityId buildBullet(sf::Vector2f startPosition, sf::Vector2f targetPosition, RangedAttack attack, ecs::EntityId shooter) const;
+
+  private:
+    ecs::ECS &ecs;
+    TextureManager &textureManager;
+};

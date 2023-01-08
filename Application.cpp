@@ -3,6 +3,7 @@
 //
 
 #include "Application.h"
+#include "systems/ProjectileSystem.h"
 Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
@@ -13,14 +14,19 @@ Application::Application()
     ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
     ecs.createSystem<CameraSystem, Collider>();
     ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
+    ecs.createSystem<ProjectileSystem, Collider>();
     ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
     ecs.createSystem<RenderSystem, Drawable, Position>();
     ecs.createSystem<DebugRenderSystem, Collider>();
     ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite>();
 
     ecs.registerComponent<Patrol>();
-    ecs.registerComponent<Attack>();
+    ecs.registerComponent<MeleeAttack>();
+    ecs.registerComponent<RangedAttack>();
     ecs.registerComponent<Chase>();
+    ecs.registerComponent<Flee>();
+    ecs.registerComponent<BulletGenerator>();
+    ecs.registerComponent<FiredProjectile>();
     ecs.createSystem<StateSystem, StateMachine>();
 
     ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
@@ -38,6 +44,7 @@ void Application::Run()
     auto &attackSystem = ecs.getSystem<AttackSystem>();
     auto &respawnSystem = ecs.getSystem<RespawnSystem>();
     auto &positionSystem = ecs.getSystem<PositionSystem>();
+    auto &projectileSystem = ecs.getSystem<ProjectileSystem>();
     auto &boundsSystem = ecs.getSystem<BoundsSystem>();
     auto &cameraSystem = ecs.getSystem<CameraSystem>();
     auto &spriteSystem = ecs.getSystem<SpriteSystem>();
@@ -55,6 +62,7 @@ void Application::Run()
         stateSystem.update(dt, ecs);
         attackSystem.update(player, ecs, dt);
         respawnSystem.update(ecs);
+        projectileSystem.update(ecs);
         positionSystem.update(dt, game->getColliders());
         boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
         cameraSystem.update(player, game->getLevelSize(), window);

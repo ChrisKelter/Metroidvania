@@ -49,6 +49,6 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     ecs.addComponent(player, CollisionState{});
     ecs.addComponent(player, Health{100});
     ecs.addComponent(player, RespawnPoint{position});
-    ecs.addComponent(player, Attack{30, 15});
+    ecs.addComponent(player, MeleeAttack{30, 15});
     return player;
 }

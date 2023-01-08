@@ -57,7 +57,8 @@ add_executable(cpp_metroidvania main.cpp
         builder/PlayerBuilder.cpp builder/PlayerBuilder.h
         statemachine/StateMachine.h
         systems/StateSystem.cpp systems/StateSystem.h
-        statemachine/EnemyStates.cpp statemachine/EnemyStates.h MathUtil.h
+        statemachine/EnemyStates.h statemachine/MeleeEnemy.cpp statemachine/RangedEnemy.cpp
+        MathUtil.h
         builder/EnemyBuilder.cpp builder/EnemyBuilder.h
         Tilemap.cpp Tilemap.h
         builder/TileBuilder.cpp builder/TileBuilder.h
@@ -70,8 +71,8 @@ add_executable(cpp_metroidvania main.cpp
         systems/BoundsSystem.cpp systems/BoundsSystem.h
         systems/AttackSystem.cpp systems/AttackSystem.h
         systems/DebugRenderSystem.cpp systems/DebugRenderSystem.h
-        )
-
+        builder/ProjectileBuilder.cpp builder/ProjectileBuilder.h
+        systems/ProjectileSystem.cpp systems/ProjectileSystem.h)
 
 
 add_dependencies(cpp_metroidvania LDtkLoader)

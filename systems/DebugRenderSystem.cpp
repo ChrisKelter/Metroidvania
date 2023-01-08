@@ -28,6 +28,9 @@ void DebugRenderSystem::update(sf::RenderWindow &window, bool debug)
         case ColliderType::ladder:
             color = sf::Color::Green;
             break;
+        case ColliderType::projectile:
+            color = sf::Color::Yellow;
+            break;
         case ColliderType::none:
             color = sf::Color::Magenta;
             break;

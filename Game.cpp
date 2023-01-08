@@ -65,9 +65,9 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     addColliders(newColliders);
 
     player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
-    addEnemy(enemyBuilder.build(player, sf::Vector2f(430, 490)));
-    addEnemy(enemyBuilder.build(player, sf::Vector2f(900, 200)));
-    addEnemy(enemyBuilder.build(player, sf::Vector2f(400, 330)));
+    addEnemy(enemyBuilder.buildMelee(player, sf::Vector2f(430, 490)));
+    addEnemy(enemyBuilder.buildMelee(player, sf::Vector2f(900, 200)));
+    addEnemy(enemyBuilder.buildRanged(player, sf::Vector2f(440, 330), projectileBuilder));
 
     levelSize = _tileMap.getLevelSize() * 2;
     HudBuilder hudBuilder(ecs);

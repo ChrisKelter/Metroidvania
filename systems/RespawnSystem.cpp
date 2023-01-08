@@ -11,19 +11,20 @@ void RespawnSystem::update(ecs::ECS &ecs)
     std::vector<ecs::EntityId> dead;
     std::copy_if (entities.begin(), entities.end(), std::back_inserter(dead), [&ecs ](ecs::EntityId e){
         const auto &health = ecs.getComponent<Health>(e);
-        std::cout << e << " Health: " << health.current << std::endl;
         return health.current <= 0;
     } );
 
     for (auto entity : dead) {
         const auto &respawnPoint = getComponent<RespawnPoint>(entity);
-        if(respawnPoint == noRespawn){
+        if(respawnPoint == noRespawn) {
+            std::cout << "Entity " << entity << " dead and deleted" << std::endl;
             ecs.deleteEntity(entity);
         } else {
             auto &health = getComponent<Health>(entity);
             health.current = health.max;
             auto &position = getComponent<Position>(entity);
             position->setPosition(respawnPoint);
+            std::cout << "Entity " << entity << " dead and respawned" << std::endl;
         }
     }
 }

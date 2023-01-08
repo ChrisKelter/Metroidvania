@@ -5,10 +5,6 @@
 #pragma once
 #include "StateMachine.h"
 
-class ChaseState;
-class AttackState;
-class PatrolState;
-
 class EnemyState : public State {
   public:
     EnemyState(ecs::EntityId target, ecs::EntityId enemy) : target(target), enemy(enemy) {}
@@ -18,6 +14,7 @@ class EnemyState : public State {
     ecs::EntityId enemy;
 };
 
+namespace MeleeEnemy{
 class AttackState : public EnemyState {
   public:
     using EnemyState::EnemyState;
@@ -35,6 +32,7 @@ class PatrolState : public EnemyState {
     using EnemyState::EnemyState;
     std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
 };
+}
 
 namespace RangedEnemy {
 class AttackState : public EnemyState {
@@ -49,7 +47,7 @@ class FleeState : public EnemyState {
     std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
 };
 
-class LookoutState : public EnemyState {
+class PatrolState : public EnemyState {
   public:
     using EnemyState::EnemyState;
     std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;

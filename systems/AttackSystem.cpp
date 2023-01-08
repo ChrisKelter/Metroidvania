@@ -10,7 +10,7 @@ void AttackSystem::update(const ecs::EntityId playerId, ecs::ECS &ecs, const sf:
     if (action != Action::attack)
         return;
 
-    auto &attack = ecs.getComponent<Attack>(playerId);
+    auto &attack = ecs.getComponent<MeleeAttack>(playerId);
 
     if(attack.currentCooldown > sf::Time::Zero){
         attack.currentCooldown -= dt;
