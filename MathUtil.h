@@ -26,6 +26,12 @@ inline sf::Vector2f center(const sf::CircleShape &circle)
     return {circle.getPosition().x + circle.getRadius(), circle.getPosition().y + circle.getRadius()};
 }
 
+template <typename T>
+T angleDegrees(const sf::Vector2<T> &vector)
+{
+    return std::atan2(vector.y, vector.x) * 180 / M_PI;
+}
+
 
 template <typename T>
 T distance(const sf::Vector2<T> &a, const sf::Vector2<T> &b)

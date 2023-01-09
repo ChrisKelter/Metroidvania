@@ -114,7 +114,7 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
         }};
 
     ecs.addComponent(enemy, BulletGenerator{bulletGenerator});
-    ecs.addComponent(enemy, RangedAttack{280, 25, 400});
+    ecs.addComponent(enemy, RangedAttack{512, 25, 400});
 
     ecs.addComponent(enemy, Health{});
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
