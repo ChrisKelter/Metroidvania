@@ -17,11 +17,15 @@ ecs::EntityId ProjectileBuilder::buildBullet(const sf::Vector2f startPosition, c
     sprite.addTexture(Animations::Attack, std::move(texture));
     sprite.startAnimation(Animations::Attack);
 
-    sprite.shape->setPosition(startPosition);
     sprite.shape->setScale(2, 2);
 
     const auto angle = MathUtil::angleDegrees(targetPosition - startPosition);
     sprite.shape->setRotation(angle);
+
+    const sf::FloatRect &bulletSize = sprite.shape->getGlobalBounds();
+    const auto yOffset = bulletSize.height;
+    const auto xOffset = startPosition.x > targetPosition.x ? bulletSize.width * 2 : 0;
+    sprite.shape->setPosition(startPosition - sf::Vector2f{xOffset, yOffset});
 
     ecs.addComponent(bullet, Position{sprite.shape});
     ecs.addComponent(bullet, Drawable{sprite.shape});

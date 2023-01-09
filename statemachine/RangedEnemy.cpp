@@ -25,7 +25,8 @@ std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt)
     auto &velocity = ecs.getComponent<Velocity>(enemy);
     const auto enemyCenter = enemyBounds.left + enemyBounds.width / 2;
     const auto targetCenter = targetBounds.left + targetBounds.width / 2;
-    if (enemyCenter < targetCenter) {
+    bool lookRight = enemyCenter < targetCenter;
+    if (lookRight) {
         velocity.x = 0.01;
     } else {
         velocity.x = -0.01;
@@ -42,7 +43,7 @@ std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt)
     // create projectile
     const auto &projectile = ecs.getComponent<RangedAttack>(enemy);
     const auto &bulletGenerator = ecs.getComponent<BulletGenerator>(enemy);
-    const sf::Vector2f &startPosition = MathUtil::center(enemyBounds);
+    const sf::Vector2f &startPosition = MathUtil::center(enemyBounds) + sf::Vector2f((lookRight ? enemyBounds.width/2 : - enemyBounds.width/2),0);
     const sf::Vector2f &targetPosition = MathUtil::center(targetBounds);
     bulletGenerator.generate(startPosition, targetPosition, projectile);
 
@@ -77,7 +78,6 @@ std::unique_ptr<State> FleeState::update(const ecs::ECS &ecs, sf::Time dt __attr
 }
 std::unique_ptr<State> PatrolState::update(const ecs::ECS &ecs, sf::Time dt)
 {
-
     ecs.getComponent<Action>(enemy) = Action::moveRight;
 
     const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();
