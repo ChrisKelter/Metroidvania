@@ -12,7 +12,7 @@
 #include "Builder.h"
 
 class TileBuilder : public Builder {
-  public:
+   public:
     TileBuilder(ecs::ECS &ecs, TextureManager &textureManager);
     ecs::EntityId build(sf::Vector2f position, sf::Vector2f size, sf::Vector2f scale);
     ecs::EntityId build(sf::Vector2f position, sf::Vector2f size, std::string texture, sf::IntRect textureRect, sf::Vector2<bool> flip, sf::Vector2f scale);

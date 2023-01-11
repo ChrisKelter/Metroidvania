@@ -48,17 +48,30 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     _tileMap.setLevel(0);
 
     // order of creation is important for rendering...
-    auto wallShadows = _tileMap.getTextureTiles().at("Wall_shadows");
-    auto shadowTiles = tileBuilder.build(wallShadows, {2,2});
-    addTiles(shadowTiles);
 
-    auto bgTextures = _tileMap.getTextureTiles().at("Bg_textures");
+    auto bgTextures = _tileMap.getTextureTiles().at("Background");
     auto bgTextureTiles = tileBuilder.build(bgTextures, {2,2});
     addTiles(bgTextureTiles);
+    std::cout << "Retrieved texture tiles for background" << std::endl; 
+    
+    /*
+    auto collisionsInvisible = _tileMap.getTextureTiles().at("Collisions_invisible");
+    auto newCollidersInvisible = tileBuilder.build(collisionsInvisible, {2,2});
+    addColliders(newCollidersInvisible);
+    std::cout << "Retrieved texture tiles for invisible collisions" << std::endl;
+    */
 
     auto collisions = _tileMap.getTextureTiles().at("Collisions");
     auto newColliders = tileBuilder.build(collisions, {2,2});
     addColliders(newColliders);
+    std::cout << "Retrieved texture tiles for collisions" << std::endl; 
+
+
+    auto entities = _tileMap.getTextureTiles().at("Entities");
+    std::cout << "Retrieved texture tiles" << std::endl; 
+    auto newEntities = tileBuilder.build(entities, {2,2});
+    addTiles(newEntities);
+    
 
     player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
     addEnemy(enemyBuilder.build(player, sf::Vector2f(430, 490)));

@@ -19,6 +19,15 @@ struct TextureTile {
     sf::Vector2<bool> flip;
 };
 
+/*
+struct CollisionTile {
+    sf::Vector2f position;
+    sf::Vector2f size;
+    sf::IntRect textureRect;
+    sf::Vector2<bool> flip;
+};
+*/
+
 class Tilemap {
   private:
     std::string resourcesPath;
@@ -26,12 +35,14 @@ class Tilemap {
     std::string projectFileName;
     ldtk::Project project{};
     std::map<std::string, std::vector<TextureTile>> textureTiles{};
+    //std::map<std::string, std::vector<CollisionTile>> collisionTiles{};
     sf::Vector2i levelSize{};
     int level = 0;
 
   public:
     Tilemap(const std::string& resourcesPath, const std::string& path, const std::string& projectFileName);
     void setLevel(int level);
+    void getEntityStates(const ldtk::Layer &layer); 
     std::map<std::string, std::vector<TextureTile>> getTextureTiles() {return textureTiles;};
     sf::Vector2i getLevelSize() {return levelSize;};
 };
