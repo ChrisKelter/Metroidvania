@@ -55,6 +55,7 @@ void PositionSystem::handleCollision(const Collider& playerCollider, const std::
         // collision on Y
         if (playerYCollider.intersects(tileCollider->getGlobalBounds())) {
             deltaPositionCorrection.y = calculateNewDeltaYPosition(tileCollider, playerCollider, deltaPosition.y);
+            //deltaPositionCorrection.y = 0;
             deltaPosition.y = 0;
         }
 
@@ -70,6 +71,7 @@ void PositionSystem::handleCollision(const Collider& playerCollider, const std::
 float PositionSystem::calculateNewDeltaYPosition(const Collider& tileCollider, const Collider& playerCollider, float delta) {
     auto tileBounds = tileCollider->getGlobalBounds();
     auto playerBounds = playerCollider->getGlobalBounds();
+    playerBounds.top += delta;
     if (delta > 0) {
         // down
         auto playerBottom = playerBounds.top + playerBounds.height;
@@ -87,14 +89,15 @@ float PositionSystem::calculateNewDeltaYPosition(const Collider& tileCollider, c
 float PositionSystem::calculateNewDeltaXPosition(const Collider& tileCollider, const Collider& playerCollider, float delta) {
     auto tileBounds = tileCollider->getGlobalBounds();
     auto playerBounds = playerCollider->getGlobalBounds();
+    playerBounds.left += delta;
     if (delta > 0) {
-        // left
+        // right
         auto playerRight = playerBounds.left + playerBounds.width;
         return playerRight - tileBounds.left;
     }
 
     else if (delta < 0) {
-        // right
+        // left
         auto tileRight = tileBounds.left + tileBounds.width;
         return tileRight - playerBounds.left;
     }
