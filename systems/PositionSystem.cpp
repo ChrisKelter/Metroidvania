@@ -14,13 +14,14 @@ void PositionSystem::update(sf::Time dt, const std::vector<ecs::EntityId>& tiles
         auto &collisionState = getComponent<CollisionState>(entity);
 
         auto deltaPosition = velocity * dt.asSeconds();
+        sf::Vector2f deltaPositionCorrection{};
         if(collider.type == ColliderType::player) {
-            handleCollision(collider, tiles, deltaPosition);
+            handleCollision(collider, tiles, deltaPosition, deltaPositionCorrection);
         }
         collisionState.groundCollision = deltaPosition.y == 0;
 
-        position.x += deltaPosition.x;
-        position.y += deltaPosition.y;
+        position.x += deltaPosition.x + deltaPositionCorrection.x;
+        position.y += deltaPosition.y + deltaPositionCorrection.y;
 
 
         auto scale = transformable->getScale();
@@ -39,7 +40,7 @@ void PositionSystem::update(sf::Time dt, const std::vector<ecs::EntityId>& tiles
     }
 }
 
-void PositionSystem::handleCollision(const Collider& playerCollider, const std::vector<ecs::EntityId>& tiles, sf::Vector2f &deltaPosition)
+void PositionSystem::handleCollision(const Collider& playerCollider, const std::vector<ecs::EntityId>& tiles, sf::Vector2f &deltaPosition, sf::Vector2f &deltaPositionCorrection)
 {
     auto playerXCollider = sf::FloatRect{playerCollider->getGlobalBounds()};
     playerXCollider.left += deltaPosition.x;
@@ -53,13 +54,50 @@ void PositionSystem::handleCollision(const Collider& playerCollider, const std::
                     continue;
         // collision on Y
         if (playerYCollider.intersects(tileCollider->getGlobalBounds())) {
+            deltaPositionCorrection.y = calculateNewDeltaYPosition(tileCollider, playerCollider, deltaPosition.y);
             deltaPosition.y = 0;
         }
 
         // collision on X
         if (playerXCollider.intersects(tileCollider->getGlobalBounds())) {
+            deltaPositionCorrection.x = calculateNewDeltaXPosition(tileCollider, playerCollider, deltaPosition.x);
             deltaPosition.x = 0;
         }
     }
+
+}
+
+float PositionSystem::calculateNewDeltaYPosition(const Collider& tileCollider, const Collider& playerCollider, float delta) {
+    auto tileBounds = tileCollider->getGlobalBounds();
+    auto playerBounds = playerCollider->getGlobalBounds();
+    if (delta > 0) {
+        // down
+        auto playerBottom = playerBounds.top + playerBounds.height;
+        return playerBottom - tileBounds.top;
+    }
+
+    else if (delta < 0) {
+        // up
+        auto tileBottom = tileBounds.top + tileBounds.height;
+        return tileBottom - playerBounds.top;
+    }
+    return 0;
+}
+
+float PositionSystem::calculateNewDeltaXPosition(const Collider& tileCollider, const Collider& playerCollider, float delta) {
+    auto tileBounds = tileCollider->getGlobalBounds();
+    auto playerBounds = playerCollider->getGlobalBounds();
+    if (delta > 0) {
+        // left
+        auto playerRight = playerBounds.left + playerBounds.width;
+        return playerRight - tileBounds.left;
+    }
+
+    else if (delta < 0) {
+        // right
+        auto tileRight = tileBounds.left + tileBounds.width;
+        return tileRight - playerBounds.left;
+    }
+    return 0;
 }
 

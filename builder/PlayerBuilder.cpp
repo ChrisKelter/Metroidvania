@@ -10,23 +10,50 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
 {
     const ecs::EntityId player = ecs.createEntity();
     const auto walk = textureManager.loadTexture("graphics/Walk.png");
+    auto walkTextureRect = std::vector<sf::IntRect>{
+        {4,13,25,35},
+        {52,13,25,35},
+        {99,13,25,35},
+        {147,13,25,35},
+        {195,13,25,35},
+        {243,13,25,35}
+    };
+    // std::vector<sf::Vector2i>{{4,13},{52,13},{99,13},{147,13},{195,13},{243,13}}
     auto walkAnimation = AnimationTexture{
         walk,
         sf::milliseconds(500),
-        std::vector<sf::Vector2i>{{4,13},{52,13},{99,13},{147,13},{195,13},{243,13}}
+        walkTextureRect
     };
     const auto idle = textureManager.loadTexture("graphics/Idle2.png");
+    auto idleTextureRect = std::vector<sf::IntRect>{
+        {3,13,25,35},
+        {51,13,25,35},
+        {99,13,25,35},
+        {147,13,25,35},
+        {195,13,25,35},
+        {243,13,25,35}
+    };
+    // std::vector<sf::Vector2i>{{3,13},{51,13},{99,13},{147,13},{195,13},{243,13}}
     auto idleAnimation = AnimationTexture{
         idle,
         sf::milliseconds(1000),
-        std::vector<sf::Vector2i>{{3,13},{51,13},{99,13},{147,13},{195,13},{243,13}}
+        idleTextureRect
     };
 
     const auto attack = textureManager.loadTexture("graphics/Walk_attack.png");
+    auto attackTextureRect = std::vector<sf::IntRect>{
+        {3,13,25,35},
+        {51,13,25,35},
+        {99,13,25,35},
+        {147,13,25,35},
+        {195,13,25,35},
+        {243,13,25,35}
+    };
+    // std::vector<sf::Vector2i>{{3,13},{51,13},{99,13},{147,13},{195,13},{243,13}}
     auto attackAnimation = AnimationTexture{
         attack,
         sf::milliseconds(1000),
-        std::vector<sf::Vector2i>{{3,13},{51,13},{99,13},{147,13},{195,13},{243,13}}
+        attackTextureRect
     };
 
     // TODO: Fix size, as player is bigger while attacking

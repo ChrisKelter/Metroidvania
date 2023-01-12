@@ -15,22 +15,52 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
 {
     const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/enemy_1/Walk.png");
+    /*
     auto walkAnimation =
         AnimationTexture{walkTexture, sf::seconds(1),
                          std::vector<sf::Vector2i>{{4, 13}, {52, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
-
     auto runAnimation =
-        AnimationTexture{walkTexture, sf::seconds(0.7),
-                         std::vector<sf::Vector2i>{{4, 13}, {52, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
+    AnimationTexture{walkTexture, sf::seconds(0.7),
+                     std::vector<sf::Vector2i>{{4, 13}, {52, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
+    */
+    auto walkTextureRects = std::vector<sf::IntRect>{
+        {4,16, 20,32},
+        {52,16, 22,33},
+        {99,16,25,33},
+        {147, 16, 26,32},
+        {195, 16,23,33},
+        {243, 16, 21,33}
+    };
+    auto walkAnimation = AnimationTexture{walkTexture, sf::seconds(1), walkTextureRects};
+    auto runAnimation = AnimationTexture{walkTexture, sf::seconds(0.7), walkTextureRects};
+
+
 
     auto idleTexture = textureManager.loadTexture("graphics/enemy_1/Idle.png");
-    auto idleAnimation = AnimationTexture{idleTexture, sf::seconds(1),
-                                          std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}, {147, 13}}};
+    auto idleTextureRects = std::vector<sf::IntRect>{
+        {3, 16, 23, 32},
+        {51, 16, 23, 32},
+        {99, 16, 23, 32},
+        {146, 16, 24,32}
+    };
+    /*auto idleAnimation = AnimationTexture{idleTexture, sf::seconds(1),
+                                          std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}, {147, 13}}};*/
+    auto idleAnimation = AnimationTexture{idleTexture, sf::seconds(1), idleTextureRects};
 
     auto attackTexture = textureManager.loadTexture("graphics/enemy_1/Attack.png");
-    auto attackAnimation =
+    auto attackTextureRects = std::vector<sf::IntRect>{
+        {3, 13,23,32},
+        {51, 13,23,32},
+        {99, 13,23,32},
+        {147, 13,34,32},
+        {195, 13,37,32},
+        {243, 13,26,32}
+    };
+   /* auto attackAnimation =
         AnimationTexture{attackTexture, sf::seconds(1),
-                         std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
+                         std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};*/
+    auto attackAnimation = AnimationTexture{attackTexture, sf::seconds(1), attackTextureRects};
+
 
     // TODO: MeleeAttack animation is bigger than the others, looks cut of beacuse of single fixed size
     auto animatedSprite = AnimatedSprite{sf::Vector2i{21, 35}};
@@ -68,21 +98,48 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
 {
     const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/enemy_ranged/Walk.png");
-    auto walkAnimation =
+    auto walkTextureRect = std::vector<sf::IntRect>{
+        {4, 13, 21, 32},
+        {52, 13, 21, 32},
+        {99, 13, 21, 32},
+        {147, 13, 21, 32},
+        {195, 13, 21, 32},
+        {243, 13, 21, 32}
+    };
+    /*auto walkAnimation =
         AnimationTexture{walkTexture, sf::seconds(1),
-                         std::vector<sf::Vector2i>{{4, 13}, {52, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
+                         std::vector<sf::Vector2i>{{4, 13}, {52, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};*/
 
-    auto runAnimation =
+    auto walkAnimation =
+        AnimationTexture{walkTexture, sf::seconds(1), walkTextureRect};
+
+    /*auto runAnimation =
         AnimationTexture{walkTexture, sf::seconds(0.7),
-                         std::vector<sf::Vector2i>{{4, 13}, {52, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};
+                         std::vector<sf::Vector2i>{{4, 13}, {52, 13}, {99, 13}, {147, 13}, {195, 13}, {243, 13}}};*/
+    auto runAnimation =
+        AnimationTexture{walkTexture, sf::seconds(0.7), walkTextureRect};
 
     auto idleTexture = textureManager.loadTexture("graphics/enemy_ranged/Idle.png");
-    auto idleAnimation = AnimationTexture{idleTexture, sf::seconds(1),
-                                          std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}, {147, 13}}};
+    auto idleTextureRect = std::vector<sf::IntRect>{
+        {3, 13, 21, 32},
+        {51, 13, 21, 32},
+        {99, 13, 21, 32},
+        {147, 13, 21, 32}
+    };
+    /*auto idleAnimation = AnimationTexture{idleTexture, sf::seconds(1),
+                                          std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}, {147, 13}}};*/
+    auto idleAnimation = AnimationTexture{idleTexture, sf::seconds(1), idleTextureRect};
 
     auto attackTexture = textureManager.loadTexture("graphics/enemy_ranged/Attack.png");
+    auto attackTextureRect = std::vector<sf::IntRect>{
+        {3, 13, 21, 32},
+        {51, 13, 21, 32},
+        {99, 13, 21, 32}
+    };
+    /*auto attackAnimation =
+        AnimationTexture{attackTexture, sf::seconds(1), std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}}};*/
     auto attackAnimation =
-        AnimationTexture{attackTexture, sf::seconds(1), std::vector<sf::Vector2i>{{3, 13}, {51, 13}, {99, 13}}};
+        AnimationTexture{attackTexture, sf::seconds(1), attackTextureRect};
 
     auto animatedSprite = AnimatedSprite{sf::Vector2i{21, 35}};
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));

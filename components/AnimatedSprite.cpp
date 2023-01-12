@@ -6,7 +6,7 @@
 
 #include <utility>
 
-
+/*
 AnimationTexture::AnimationTexture(std::shared_ptr<sf::Texture> texture, sf::Vector2i position) :
       AnimationTexture(std::move(texture), sf::Time::Zero, std::vector<sf::Vector2i>{position}) {}
 
@@ -14,6 +14,16 @@ AnimationTexture::AnimationTexture(std::shared_ptr<sf::Texture> texture, sf::Vec
 AnimationTexture::AnimationTexture(std::shared_ptr<sf::Texture> texture, sf::Time duration, std::vector<sf::Vector2i> positions) :
 texture(std::move(texture)), duration(duration), positions(positions) {
     switchTime = sf::seconds(duration.asSeconds() / (float)positions.size());
+}
+*/
+AnimationTexture::AnimationTexture(std::shared_ptr<sf::Texture> texture, sf::IntRect textureRect) :
+      AnimationTexture(std::move(texture), sf::Time::Zero, std::vector<sf::IntRect>{textureRect})
+{}
+
+AnimationTexture::AnimationTexture(std::shared_ptr<sf::Texture> texture, sf::Time duration, const std::vector<sf::IntRect>& textureRects) :
+texture(std::move(texture)), duration(duration), textureRects(textureRects)
+{
+    switchTime = sf::seconds(duration.asSeconds() / float (textureRects.size()));
 }
 
 AnimatedSprite::AnimatedSprite(sf::Vector2i size)
@@ -52,7 +62,8 @@ void AnimatedSprite::update(sf::Time dt)
         totalTime -= currentTexture.getSwitchTime();
         currentFrame = (currentFrame +1) % currentTexture.getTotalFrames();   // currentFrame % size
 
-        const auto rect = sf::IntRect{currentTexture.getPosition(currentFrame), shapeSize};
-        shape->setTextureRect(rect);
+        //const auto rect = sf::IntRect{currentTexture.getPosition(currentFrame), shapeSize};
+        //shape->setTextureRect(rect);
+        shape->setTextureRect(currentTexture.getRect(currentFrame));    //new using  rect from texture
     }
 }
