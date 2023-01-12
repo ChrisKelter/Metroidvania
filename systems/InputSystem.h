@@ -32,6 +32,7 @@ class InputSystem : public ecs::System {
     static bool isJumping(Action action);
     void pauseGame(ecs::EntityId menu);
     void clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window);
+
     void attack(ecs::EntityId playerId);
 };
 

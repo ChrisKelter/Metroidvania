@@ -19,7 +19,7 @@ class Game {
   private:
     ecs::ECS &ecs;
     ecs::EntityId player = -1;
-    ecs::EntityId menu; 
+    ecs::EntityId menu;
     sf::Vector2i levelSize{};
     std::vector<ecs::EntityId> tiles{};
     std::vector<ecs::EntityId> enemies{};
@@ -29,7 +29,8 @@ class Game {
     PlayerBuilder playerBuilder{ecs, textureManager};
     TileBuilder tileBuilder{ecs, textureManager};
     EnemyBuilder enemyBuilder{ecs, textureManager};
-    MenuBuilder menuBuilder{ecs, textureManager}; 
+    MenuBuilder menuBuilder{ecs, textureManager};
+    ProjectileBuilder projectileBuilder{ecs, textureManager};
 
   public:
     explicit Game(ecs::ECS &ecs);

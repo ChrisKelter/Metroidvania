@@ -9,34 +9,56 @@
 #include <cmath>
 
 namespace MathUtil {
-float square(float x)
+template <typename T>
+T square(T x)
 {
     return x * x;
 }
 
-float distance(const sf::Vector2f &a, const sf::Vector2f &b)
-{
-    return std::sqrt(square(a.x - b.x) + square(a.y - b.y));
-}
-
-sf::Vector2f center(const sf::FloatRect &rect)
+template <typename T>
+sf::Vector2<T> center(const sf::Rect<T> &rect)
 {
     return {rect.left + rect.width / 2, rect.top + rect.height / 2};
 }
-sf::Vector2f center(const sf::CircleShape &circle)
+
+inline sf::Vector2f center(const sf::CircleShape &circle)
 {
     return {circle.getPosition().x + circle.getRadius(), circle.getPosition().y + circle.getRadius()};
 }
 
-float distance(sf::FloatRect a, sf::FloatRect b)
+template <typename T>
+T angleDegrees(const sf::Vector2<T> &vector)
+{
+    return std::atan2(vector.y, vector.x) * 180 / M_PI;
+}
+
+
+template <typename T>
+T distance(const sf::Vector2<T> &a, const sf::Vector2<T> &b)
+{
+    return std::sqrt(square(a.x - b.x) + square(a.y - b.y));
+}
+
+template <typename T>
+T distance(sf::Rect<T> a, sf::Rect<T> b)
 {
     if (a.intersects(b))
         return 0;
     return distance(center(a), center(b));
 }
 
+template <typename T>
+sf::Vector2<T> normalize(sf::Vector2<T> vector)
+{
+    auto length = std::sqrt(square(vector.x) + square(vector.y));
+    return {vector.x / length, vector.y / length};
+}
+
+
+
 // https://stackoverflow.com/a/1879223
-bool intersects(const sf::CircleShape &circle, const sf::FloatRect &rect)
+template <typename T>
+bool intersects(const sf::CircleShape &circle, const sf::Rect<T> &rect)
 {
     auto circleCenter = center(circle);
 
