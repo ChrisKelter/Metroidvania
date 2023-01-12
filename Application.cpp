@@ -7,6 +7,7 @@ Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
     window.setFramerateLimit(90);
+
     window.setActive(true);
 
     sf::View gameView{{0, 0}, {static_cast<float>(window.getSize().x), static_cast<float>(window.getSize().y)}};
@@ -41,6 +42,7 @@ Application::Application()
     positionSystem = ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
     spriteSystem = ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
     renderSystem = ecs.createSystem<RenderSystem, Drawable, Position>();
+    debugRenderSystem = ecs.createSystem<DebugRenderSystem, Collider>();
 
     inputSystem =
         ecs.createSystem<InputSystem, Velocity, Action, Physics, MenuGraphical, CollisionState, AnimatedSprite, CurrentState>();
@@ -65,17 +67,17 @@ void Application::Run()
     sf::Time lastUpdate{};
     while (window.isOpen()) {
         auto dt = clock.restart();
-        // std::cout << "FPS " << 1.0f / dt.asSeconds() << std::endl;
+        // window.setTitle("FPS: " + std::to_string(static_cast<int>((1.f / dt.asSeconds()))));
         const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
         ecs::EntityId player = game->getPlayer();
         if (isPaused) {
-            inputSystem->update(window, player, game->getMenu());
+            inputSystem->update(window, player, game->getMenu(), game->debug);
             stateSystem->update(dt, ecs);
             renderSystem->update(window);
             menuSystem->render(window);
             window.display();
         } else {
-            inputSystem->update(window, player, game->getMenu());
+            inputSystem->update(window, player, game->getMenu(), game->debug);
             physicsSystem->update(dt);
             stateSystem->update(dt, ecs);
             attackSystem->update(player, ecs, dt);
@@ -89,6 +91,7 @@ void Application::Run()
 
             window.clear();
             renderSystem->update(window);
+            debugRenderSystem->update(window, game->debug);
             hudSystem->render(window);
             window.display();
         }

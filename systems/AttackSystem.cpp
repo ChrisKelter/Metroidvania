@@ -39,7 +39,6 @@ void AttackSystem::update(const ecs::EntityId playerId, ecs::ECS &ecs, const sf:
 
         auto &health = getComponent<Health>(entity);
         health.current -= attack.damage;
-        std::cout << "Enemy health: " << health.current << std::endl;
         attack.currentCooldown = attack.cooldown;
         if(health.current <= 0){
             std::cout << "Enemy died " << entity << std::endl;

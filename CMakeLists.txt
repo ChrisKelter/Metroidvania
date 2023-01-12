@@ -72,6 +72,7 @@ add_executable(cpp_metroidvania main.cpp
         systems/RespawnSystem.cpp systems/RespawnSystem.h
         systems/BoundsSystem.cpp systems/BoundsSystem.h
         systems/AttackSystem.cpp systems/AttackSystem.h
+        systems/DebugRenderSystem.cpp systems/DebugRenderSystem.h
         )
 
 
