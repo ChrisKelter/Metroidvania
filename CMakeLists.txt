@@ -70,7 +70,9 @@ add_executable(cpp_metroidvania main.cpp
         components/HealthBar.cpp components/HealthBar.h
         builder/HudBuilder.cpp builder/HudBuilder.h
         systems/RespawnSystem.cpp systems/RespawnSystem.h
-        systems/BoundsSystem.cpp systems/BoundsSystem.h)
+        systems/BoundsSystem.cpp systems/BoundsSystem.h
+        systems/AttackSystem.cpp systems/AttackSystem.h
+        )
 
 
 

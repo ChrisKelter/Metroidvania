@@ -14,6 +14,7 @@
 #include "components/components.h"
 #include "ecs/ECS.h"
 #include "statemachine/StateMachine.h"
+#include "systems/AttackSystem.h"
 #include "systems/BoundsSystem.h"
 #include "systems/CameraSystem.h"
 #include "systems/HudSystem.h"
@@ -50,6 +51,7 @@ class Application {
     std::shared_ptr<HudSystem> hudSystem;
     std::shared_ptr<RespawnSystem> respawnSystem;
     std::shared_ptr<BoundsSystem> boundsSystem;
+    std::shared_ptr<AttackSystem> attackSystem;
     std::unique_ptr<Game> game;
 
 };

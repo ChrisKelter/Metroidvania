@@ -13,7 +13,7 @@
 #include <iostream>
 #include <utility>
 
-enum ColliderType {
+enum class ColliderType {
     player, wall, ceiling, ground
 };
 
@@ -27,7 +27,7 @@ struct Collider : std::shared_ptr<sf::Sprite> {
     ColliderType type = ColliderType::ground;
 };
 
-enum Action { moveLeft, moveRight, jump, jumpLeft, jumpRight, none, attack, run
+enum class Action { moveLeft, moveRight, jump, jumpLeft, jumpRight, none, attack, run
 };
 
 
