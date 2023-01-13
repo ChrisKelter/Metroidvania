@@ -63,10 +63,19 @@ void Application::Run()
     while (window.isOpen()) {
         auto dt = clock.restart();
 
-        const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
-        if (isPaused) {
+        const auto currentState = ecs.getComponent<CurrentState>(game->getMenu());
+        // const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
+        if (currentState == CurrentState::paused) {
             inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
-            // stateSystem.update(dt, ecs);
+            renderSystem.update(window);
+            debugRenderSystem.update(window, game->debug);
+            menuSystem.update(ecs);
+            menuSystem.render(window);
+            window.display();
+        } else if (currentState == CurrentState::mainMenu) {
+            std::cout << "In main menu state" << std::endl; 
+            menuSystem.update(ecs);
+            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
             renderSystem.update(window);
             debugRenderSystem.update(window, game->debug);
             menuSystem.render(window);
@@ -91,6 +100,5 @@ void Application::Run()
             hudSystem.render(window);
             window.display();
         }
-        //^
     }
 }

@@ -31,3 +31,28 @@ class MenuButton : public MenuElement {
     void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
     void update(const ecs::ECS &ecs) override;
 };
+
+class MainMenuWindow : public MenuElement {
+  private:
+    const ecs::EntityId menu;
+    sf::RectangleShape mainMenuWindow;
+
+
+  public:
+    MainMenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size, const std::shared_ptr<sf::Texture> bgTexture);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+};
+
+class MainMenuButton : public MenuElement {
+  private:
+    const ecs::EntityId menu;
+    sf::RectangleShape mainMenuButton;
+
+
+  public:
+    MainMenuButton(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
+               const std::shared_ptr<sf::Texture> bgTexture);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+};

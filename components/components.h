@@ -90,18 +90,38 @@ struct BulletGenerator {
         generate;
 };
 
-enum CurrentState{paused, playing};
+enum CurrentState{paused, playing, mainMenu, gameOver};
 
 
 struct MenuGraphical{
-    sf::Vector2f menuPosition{200, 170}; 
-    sf::Vector2f pausePosition{400, 290};
-    sf::Vector2f exitPosition{400, 430}; 
-    sf::Vector2f menuSize{600, 400}; 
-    sf::Vector2f buttonSize{200, 100}; 
+    sf::Vector2f menuPosition{200, 140}; 
+    sf::Vector2f menuSize{600, 500}; 
+    sf::Vector2f continuePosition{370, 240};
+    sf::Vector2f goMainPosition{370, 340};
+    sf::Vector2f inventoryPosition{370, 440};
+    sf::Vector2f statsPosition{370, 540};
+
+    sf::Vector2f mainMenuSize{1000, 600}; 
+    sf::Vector2f mainMenuPosition{0, 0}; 
+    sf::Vector2f gameTitlePosition{300, 10}; 
+    sf::Vector2f loadGamePosition{300, 150}; 
+    sf::Vector2f newGamePosition{300, 290}; 
+    sf::Vector2f exitPosition{300, 430}; 
+    
+    sf::Vector2f mainMenuButtonSize{350, 100};
+    sf::Vector2f buttonSize{250, 70}; 
+    sf::Vector2f gameTitleSize{350, 100}; 
 
     sf::RectangleShape exitButton = sf::RectangleShape(buttonSize);
-    sf::RectangleShape pauseButton = sf::RectangleShape(buttonSize);
+    sf::RectangleShape loadGameButton = sf::RectangleShape(buttonSize);
+    sf::RectangleShape newGameButton = sf::RectangleShape(buttonSize);
+
+    sf::RectangleShape continueButton = sf::RectangleShape(buttonSize);
+    sf::RectangleShape goMainButton = sf::RectangleShape(buttonSize);
+    sf::RectangleShape inventoryButton = sf::RectangleShape(buttonSize);
+    sf::RectangleShape statsButton = sf::RectangleShape(buttonSize);
+
+    // TODO: can this shape be deleted?
     sf::RectangleShape menuBackground = sf::RectangleShape(menuSize);
 }; 
 

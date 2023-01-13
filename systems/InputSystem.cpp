@@ -90,16 +90,37 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
     auto &menuGraphical = getComponent<MenuGraphical>(menu);
     if (state == CurrentState::paused) {
 
-        if (menuGraphical.exitButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Exit button clicked" << std::endl;
-            window.close();
-
-        } else if (menuGraphical.pauseButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Pause button clicked" << std::endl;
+        if (menuGraphical.continueButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Continue button clicked" << std::endl;
             state = CurrentState::playing;
+
+        } else if (menuGraphical.goMainButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Main menu button clicked" << std::endl;
+            state = CurrentState::mainMenu;
+            // TODO: main menu is not displayed, fix this 
+
+        } else if (menuGraphical.inventoryButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Inventory button clicked" << std::endl;
+            // TODO: implement inventory
+
+        } else if (menuGraphical.statsButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Stats button clicked" << std::endl;
+            // TODO: implement stats
 
         } else {
             std::cout << "Clicked outside of menu" << std::endl;
+        }
+    }
+    if (state == CurrentState::mainMenu) {
+        if (menuGraphical.exitButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Exit button clicked" << std::endl;
+            window.close();
+        } else if (menuGraphical.newGameButton.getGlobalBounds().contains(mouseCoord)) {
+            state = CurrentState::playing;
+            // TODO: Here, the actual loading still needs to happen
+        } else if (menuGraphical.loadGameButton.getGlobalBounds().contains(mouseCoord)) {
+            state = CurrentState::playing;
+            // TODO: Here, the actual loading still needs to happen
         }
     }
 }

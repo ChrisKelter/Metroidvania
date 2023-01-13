@@ -20,6 +20,7 @@ class MenuBuilder : public Builder {
   private:
     TextureManager &textureManager;
     void buildView(ecs::EntityId menu);
+    void buildMain(ecs::EntityId menu); 
 };
 
 
