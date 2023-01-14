@@ -36,7 +36,16 @@ Application::Application()
 
     ecs.registerComponent<MenuWindow>();
     ecs.registerComponent<MenuButton>();
+    ecs.registerComponent<InventoryWindow>();
+    ecs.registerComponent<InventoryMenuButton>();
+    ecs.registerComponent<StatsWindow>();
+    ecs.registerComponent<StatsButton>();
+    ecs.registerComponent<MainMenuWindow>();
+    ecs.registerComponent<MainMenuButton>();
     ecs.registerComponent<MenuGraphical>();
+    ecs.registerComponent<GameOverElement>(); 
+
+     // TODO If we add MenuGraphical as a requirement here, all of the MenuELements are gone. Why?
     ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
 
     game = std::make_unique<Game>(ecs);
@@ -64,23 +73,8 @@ void Application::Run()
         auto dt = clock.restart();
 
         const auto currentState = ecs.getComponent<CurrentState>(game->getMenu());
-        // const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
-        if (currentState == CurrentState::paused) {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
-            renderSystem.update(window);
-            debugRenderSystem.update(window, game->debug);
-            menuSystem.update(ecs);
-            menuSystem.render(window);
-            window.display();
-        } else if (currentState == CurrentState::mainMenu) {
-            std::cout << "In main menu state" << std::endl; 
-            menuSystem.update(ecs);
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
-            renderSystem.update(window);
-            debugRenderSystem.update(window, game->debug);
-            menuSystem.render(window);
-            window.display();
-        } else {
+
+        if (currentState == CurrentState::playing) {
             inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
@@ -98,6 +92,16 @@ void Application::Run()
             renderSystem.update(window);
             debugRenderSystem.update(window, game->debug);
             hudSystem.render(window);
+            window.display();
+        } else {
+            // std::cout << "In pause state" << std::endl;
+            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
+            menuSystem.update(ecs);
+
+            window.clear();
+            renderSystem.update(window);
+            debugRenderSystem.update(window, game->debug);
+            menuSystem.render(window, game->getMenu());
             window.display();
         }
     }

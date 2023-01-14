@@ -8,6 +8,7 @@
 #include <SFML/Graphics.hpp>
 #include "../components/components.h"
 #include "../components/MenuWindow.h"
+#include "../components/InventoryWindow.h"
 #include "../ecs/ECS.h"
 #include <SFML/System/Vector2.hpp>
 #include "../TextureManager.h"
@@ -19,8 +20,10 @@ class MenuBuilder : public Builder {
 
   private:
     TextureManager &textureManager;
-    void buildView(ecs::EntityId menu);
+    void buildPauseMenu(ecs::EntityId menu);
     void buildMain(ecs::EntityId menu); 
+    void buildGameOver(ecs::EntityId menu); 
+    void buildStats(ecs::EntityId menu); 
 };
 
 

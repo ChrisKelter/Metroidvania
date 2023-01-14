@@ -12,7 +12,7 @@
 class MenuSystem : public ecs::System {
   public:
     void update(const ecs::ECS &ecs);
-    void render(sf::RenderWindow &window);
+    void render(sf::RenderWindow &window, ecs::EntityId menu);
 };
 
 struct MenuElement : public sf::Drawable {

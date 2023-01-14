@@ -63,7 +63,7 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
             switch (event.mouseButton.button) {
             case (sf::Mouse::Left):
                 posMouse = sf::Mouse::getPosition(window);
-                mouseCoord = window.mapPixelToCoords(posMouse);
+                mouseCoord = window.mapPixelToCoords(posMouse, getComponent<MenuGraphical>(menu).view);
                 clickButton(menu, mouseCoord, window);
                 break;
             default:
@@ -80,16 +80,29 @@ void InputSystem::pauseGame(ecs::EntityId menu)
     std::cout << "Game paused" << std::endl;
 
     auto &state = getComponent<CurrentState>(menu);
-    state = state == CurrentState::paused ? CurrentState::playing : CurrentState::paused;
-    ;
+
+    switch (state) {
+    case (CurrentState::playing):
+        state = CurrentState::paused;
+        break;
+    case (CurrentState::gameWon):
+        state = CurrentState::playing;
+        break;
+    case (CurrentState::playerDead):
+        state = CurrentState::playing;
+        break;
+    default:
+        break;
+    }
 }
 
 void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window)
 {
     auto &state = getComponent<CurrentState>(menu);
     auto &menuGraphical = getComponent<MenuGraphical>(menu);
-    if (state == CurrentState::paused) {
 
+    switch (state) {
+    case (CurrentState::paused):
         if (menuGraphical.continueButton.getGlobalBounds().contains(mouseCoord)) {
             std::cout << "Continue button clicked" << std::endl;
             state = CurrentState::playing;
@@ -97,7 +110,7 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
         } else if (menuGraphical.goMainButton.getGlobalBounds().contains(mouseCoord)) {
             std::cout << "Main menu button clicked" << std::endl;
             state = CurrentState::mainMenu;
-            // TODO: main menu is not displayed, fix this 
+            // TODO: main menu is not displayed, fix this
 
         } else if (menuGraphical.inventoryButton.getGlobalBounds().contains(mouseCoord)) {
             std::cout << "Inventory button clicked" << std::endl;
@@ -110,18 +123,26 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
         } else {
             std::cout << "Clicked outside of menu" << std::endl;
         }
-    }
-    if (state == CurrentState::mainMenu) {
+        break;
+    case (CurrentState::mainMenu):
         if (menuGraphical.exitButton.getGlobalBounds().contains(mouseCoord)) {
             std::cout << "Exit button clicked" << std::endl;
             window.close();
         } else if (menuGraphical.newGameButton.getGlobalBounds().contains(mouseCoord)) {
+            auto r = menuGraphical.newGameButton.getGlobalBounds();
+            auto pos = menuGraphical.newGamePosition;
+            std::cout << "mouseCoord: " << mouseCoord.x << " " << mouseCoord.y << std::endl;
+            std::cout << "Global bounds: " << r.left << " " << r.top << " " << r.width << " " << r.height << std::endl;
+            std::cout << "Position: " << pos.x << " " << pos.y << std::endl;
             state = CurrentState::playing;
-            // TODO: Here, the actual loading still needs to happen
+            // TODO: Here, the actual loading of new game still needs to happen
         } else if (menuGraphical.loadGameButton.getGlobalBounds().contains(mouseCoord)) {
             state = CurrentState::playing;
             // TODO: Here, the actual loading still needs to happen
         }
+        break;
+    default:
+        break;
     }
 }
 

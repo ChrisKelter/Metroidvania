@@ -90,10 +90,12 @@ struct BulletGenerator {
         generate;
 };
 
-enum CurrentState{paused, playing, mainMenu, gameOver};
+enum CurrentState{paused, playing, mainMenu, gameWon, playerDead};
 
 
 struct MenuGraphical{
+    sf::View view = sf::View(sf::Vector2f(500, 300), sf::Vector2f(1000, 600)); // TODO fix hardcoded view
+
     sf::Vector2f menuPosition{200, 140}; 
     sf::Vector2f menuSize{600, 500}; 
     sf::Vector2f continuePosition{370, 240};
@@ -112,6 +114,8 @@ struct MenuGraphical{
     sf::Vector2f buttonSize{250, 70}; 
     sf::Vector2f gameTitleSize{350, 100}; 
 
+    sf::Vector2f gameOverTextPosition{350, 150}; 
+
     sf::RectangleShape exitButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape loadGameButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape newGameButton = sf::RectangleShape(buttonSize);
@@ -121,8 +125,6 @@ struct MenuGraphical{
     sf::RectangleShape inventoryButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape statsButton = sf::RectangleShape(buttonSize);
 
-    // TODO: can this shape be deleted?
-    sf::RectangleShape menuBackground = sf::RectangleShape(menuSize);
 }; 
 
 

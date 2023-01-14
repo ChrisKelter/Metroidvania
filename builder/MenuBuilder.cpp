@@ -14,12 +14,13 @@ ecs::EntityId MenuBuilder::build()
     ecs::EntityId menu = ecs.createEntity();
     ecs.addComponent(menu, CurrentState{CurrentState::mainMenu});
     ecs.addComponent(menu, MenuGraphical{});
-    buildView(menu);
-    buildMain(menu); 
+    buildPauseMenu(menu);
+    buildGameOver(menu);
+    buildMain(menu);  
     return menu;
 }
 
-void MenuBuilder::buildView(ecs::EntityId menu)
+void MenuBuilder::buildPauseMenu(ecs::EntityId menu)
 {
     const auto bgTexture = textureManager.loadTexture("graphics/menu/Window.png");
     const auto continueTexture = textureManager.loadTexture("graphics/menu/Continue_BTN.png");
@@ -54,8 +55,6 @@ void MenuBuilder::buildView(ecs::EntityId menu)
  
     std::unique_ptr<MenuElement> menuWindow =
         std::make_unique<MenuWindow>(menu, menuGraphical.menuPosition, menuGraphical.menuSize, bgTexture);
-    menuGraphical.menuBackground.setSize(menuGraphical.menuSize);
-    menuGraphical.menuBackground.setPosition(menuGraphical.menuPosition);
     ecs.addComponent(ecs.createEntity(), std::move(menuWindow));
 }
 
@@ -93,8 +92,28 @@ void MenuBuilder::buildMain(ecs::EntityId menu)
 
     std::unique_ptr<MenuElement> mainMenuWindow =
         std::make_unique<MainMenuWindow>(menu, menuGraphical.mainMenuPosition, menuGraphical.mainMenuSize, bgTexture);
-    menuGraphical.menuBackground.setSize(menuGraphical.mainMenuSize);
-    menuGraphical.menuBackground.setPosition(menuGraphical.mainMenuPosition);
     ecs.addComponent(ecs.createEntity(), std::move(mainMenuWindow));
+}
+
+void MenuBuilder::buildGameOver(ecs::EntityId menu)
+{
+    const auto winTexture = textureManager.loadTexture("graphics/menu/You_Won.png");
+    const auto deathTexture = textureManager.loadTexture("graphics/menu/You_Died.png");
+
+    auto &menuGraphical = ecs.getComponent<MenuGraphical>(menu);
+
+    std::unique_ptr<MenuElement> gameOverText =
+        std::make_unique<GameOverElement>(menu, menuGraphical.gameOverTextPosition, menuGraphical.gameTitleSize, winTexture, deathTexture);
+    ecs.addComponent(ecs.createEntity(), std::move(gameOverText));
+}
+
+void MenuBuilder::buildStats(ecs::EntityId menu) {
+    const auto bgTexture = textureManager.loadTexture("graphics/menu/Stats.png");
+
+    auto &menuGraphical = ecs.getComponent<MenuGraphical>(menu);
+
+     std::unique_ptr<MenuElement> statsWindow =
+        std::make_unique<MainMenuWindow>(menu, menuGraphical.menuPosition, menuGraphical.menuSize, bgTexture);
+    ecs.addComponent(ecs.createEntity(), std::move(statsWindow));
 }
 

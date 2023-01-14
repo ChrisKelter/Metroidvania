@@ -4,55 +4,92 @@
 
 #pragma once
 
+#include "../components/components.h"
 #include "../ecs/ECS.h"
 #include "../systems/MenuSystem.h"
-#include "../components/components.h"
 
 class MenuWindow : public MenuElement {
+  public:
+    MenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
+               const std::shared_ptr<sf::Texture> texture);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+
   private:
     const ecs::EntityId menu;
     sf::RectangleShape menuWindow;
-
-  public:
-    MenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size, const std::shared_ptr<sf::Texture> bgTexture);
-    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
-    void update(const ecs::ECS &ecs) override;
-}; 
+};
 
 class MenuButton : public MenuElement {
+  public:
+    MenuButton(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
+               const std::shared_ptr<sf::Texture> texture);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+
   private:
     const ecs::EntityId menu;
     sf::RectangleShape menuButton;
-
-
-  public:
-    MenuButton(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
-               const std::shared_ptr<sf::Texture> bgTexture);
-    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
-    void update(const ecs::ECS &ecs) override;
 };
 
 class MainMenuWindow : public MenuElement {
+  public:
+    MainMenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
+                   const std::shared_ptr<sf::Texture> texture);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+
   private:
     const ecs::EntityId menu;
     sf::RectangleShape mainMenuWindow;
-
-
-  public:
-    MainMenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size, const std::shared_ptr<sf::Texture> bgTexture);
-    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
-    void update(const ecs::ECS &ecs) override;
 };
 
 class MainMenuButton : public MenuElement {
+  public:
+    MainMenuButton(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
+                   const std::shared_ptr<sf::Texture> texture);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+
   private:
     const ecs::EntityId menu;
     sf::RectangleShape mainMenuButton;
+};
 
-
+class GameOverElement : public MenuElement {
   public:
-    MainMenuButton(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
-               const std::shared_ptr<sf::Texture> bgTexture);
+    GameOverElement(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
+                    const std::shared_ptr<sf::Texture> textureWon, const std::shared_ptr<sf::Texture> textureDied);
     void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
     void update(const ecs::ECS &ecs) override;
+
+  private:
+    const ecs::EntityId menu;
+    sf::RectangleShape winText;
+    sf::RectangleShape deathText;
+};
+
+class StatsWindow : public MenuElement {
+  public:
+    StatsWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
+               const std::shared_ptr<sf::Texture> texture);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+
+  private:
+    const ecs::EntityId menu;
+    sf::RectangleShape statsWindow;
+};
+
+
+class StatsButton : public MenuElement {
+  public:
+    StatsButton(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
+               const std::shared_ptr<sf::Texture> texture);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+
+  private:
+    const ecs::EntityId menu;
+    sf::RectangleShape statsButton;
 };
