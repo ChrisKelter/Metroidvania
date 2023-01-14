@@ -12,7 +12,7 @@ Application::Application()
     window.setActive(true);
 
     ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
-    ecs.createSystem<CameraSystem, Collider>();
+    ecs.createSystem<CameraSystem, Collider, CameraPosition>();
     ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
     ecs.createSystem<ProjectileSystem, Collider>();
     ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
@@ -37,6 +37,7 @@ Application::Application()
     ecs.registerComponent<MenuWindow>();
     ecs.registerComponent<MenuButton>();
     ecs.registerComponent<MenuGraphical>();
+    ecs.registerComponent<CameraPosition>();
     ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
 
     game = std::make_unique<Game>(ecs);
@@ -78,7 +79,7 @@ void Application::Run()
             attackSystem.update(game->getPlayer(), ecs, dt);
             respawnSystem.update(ecs);
             projectileSystem.update(ecs);
-            positionSystem.update(dt, game->getColliders());
+            positionSystem.update(ecs, dt, game->getColliders(), game->getPlayer());
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
             cameraSystem.update(game->getPlayer(), game->getLevelSize(), window);
             spriteSystem.update(dt);

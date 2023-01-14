@@ -26,12 +26,12 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     };
     const auto idle = textureManager.loadTexture("graphics/Idle2.png");
     auto idleTextureRect = std::vector<sf::IntRect>{
-        {3,13,25,35},
-        {51,13,25,35},
-        {99,13,25,35},
-        {147,13,25,35},
-        {195,13,25,35},
-        {243,13,25,35}
+        {5,14,17,34},
+        {53,14,17,34},
+        {100,14,18,34},
+        {148,14,18,34},
+        {197,14,18,34},
+        {245,14,17,34}
     };
     // std::vector<sf::Vector2i>{{3,13},{51,13},{99,13},{147,13},{195,13},{243,13}}
     auto idleAnimation = AnimationTexture{
@@ -42,12 +42,12 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
 
     const auto attack = textureManager.loadTexture("graphics/Walk_attack.png");
     auto attackTextureRect = std::vector<sf::IntRect>{
-        {3,13,25,35},
-        {51,13,25,35},
-        {99,13,25,35},
-        {147,13,25,35},
-        {195,13,25,35},
-        {243,13,25,35}
+        {6,13,17,35},
+        {55,13,16,35},
+        {102,13,24,35},
+        {147,13,21,35},
+        {198,13,16,35},
+        {248,13,13,35}
     };
     // std::vector<sf::Vector2i>{{3,13},{51,13},{99,13},{147,13},{195,13},{243,13}}
     auto attackAnimation = AnimationTexture{
@@ -57,7 +57,7 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     };
 
     // TODO: Fix size, as player is bigger while attacking
-    auto animatedSprite = AnimatedSprite{sf::Vector2i{25,35}};
+    auto animatedSprite = AnimatedSprite{};
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
     animatedSprite.addTexture(Animations::Idle, std::move(idleAnimation));
     animatedSprite.addTexture(Animations::Attack, std::move(attackAnimation));
@@ -65,6 +65,10 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
 
     animatedSprite.shape->setPosition(position);
     animatedSprite.shape->setScale(scale);
+
+    std::shared_ptr<sf::Transformable> cameraTransformable = std::make_shared<sf::Transformable>();
+    cameraTransformable->setPosition(position.x, position.y);
+    ecs.addComponent(player, CameraPosition{cameraTransformable});
 
     ecs.addComponent(player, Position{animatedSprite.shape});
     ecs.addComponent(player, Drawable{animatedSprite.shape});

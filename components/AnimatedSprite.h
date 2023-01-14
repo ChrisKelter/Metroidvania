@@ -47,8 +47,6 @@ class AnimationTexture {
     //AnimationTexture(std::shared_ptr<sf::Texture> texture, sf::Vector2i position);
     AnimationTexture(std::shared_ptr<sf::Texture>  texture, sf::Time duration, const std::vector<sf::IntRect>& textureRects);
     AnimationTexture(std::shared_ptr<sf::Texture>  texture, sf::IntRect textureRect);
-    AnimationTexture(std::shared_ptr<sf::Texture>  texture, sf::Time duration, std::vector<TexturePosition> texturePosition);
-    AnimationTexture(std::shared_ptr<sf::Texture>  texture, TexturePosition texturePosition);
     sf::Time getSwitchTime() {return switchTime;};
     std::shared_ptr<sf::Texture> getTexture() {return texture;};
     //sf::Vector2i getPosition(size_t n) {return positions.at(n);};
@@ -63,11 +61,11 @@ class AnimatedSprite {
     AnimationTexture currentTexture{};
     Animations currentAnimation = Animations::noAnimation;
     int currentFrame = 0;
-    sf::Vector2i shapeSize{};
+    bool initialized = false;
 
   public:
     std::shared_ptr<sf::Sprite> shape{};
-    explicit AnimatedSprite(sf::Vector2i size);
+    explicit AnimatedSprite();
     void startAnimation(Animations animation);
     void addTexture(Animations animations, AnimationTexture &&animationTexture);
     void update(sf::Time dt);

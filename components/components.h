@@ -20,6 +20,8 @@ enum class ColliderType { player, ground, ladder, projectile, none };
 
 struct Position : std::shared_ptr<sf::Transformable> {};
 
+struct CameraPosition : std::shared_ptr<sf::Transformable> {};
+
 struct Velocity : public sf::Vector2f {};
 
 struct Drawable : std::shared_ptr<sf::Drawable> {};

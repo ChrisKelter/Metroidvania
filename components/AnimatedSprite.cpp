@@ -26,9 +26,8 @@ texture(std::move(texture)), duration(duration), textureRects(textureRects)
     switchTime = sf::seconds(duration.asSeconds() / float (textureRects.size()));
 }
 
-AnimatedSprite::AnimatedSprite(sf::Vector2i size)
+AnimatedSprite::AnimatedSprite()
 {
-    shapeSize = size;
     shape = std::make_shared<sf::Sprite>();
 }
 
@@ -46,8 +45,19 @@ void AnimatedSprite::startAnimation(Animations animation)
     totalTime = sf::Time::Zero;
     currentTexture = textures.at(animation);
     currentFrame = 0;
-    shape->setTexture(*currentTexture.getTexture());
     currentAnimation = animation;
+    shape->setTexture(*currentTexture.getTexture());
+    if (!initialized) {
+        initialized = true;
+        shape->setTextureRect(currentTexture.getRect(currentFrame));
+    }
+    else {
+        auto previousTextureRect = shape->getTextureRect();
+        auto newTextureRect = currentTexture.getRect(currentFrame);
+        shape->move(0, -1* shape->getScale().y * float (newTextureRect.height - previousTextureRect.height));
+        shape->setTextureRect(newTextureRect);
+    }
+
 }
 
 void AnimatedSprite::update(sf::Time dt)
@@ -64,6 +74,9 @@ void AnimatedSprite::update(sf::Time dt)
 
         //const auto rect = sf::IntRect{currentTexture.getPosition(currentFrame), shapeSize};
         //shape->setTextureRect(rect);
-        shape->setTextureRect(currentTexture.getRect(currentFrame));    //new using  rect from texture
+        auto previousTextureRect = shape->getTextureRect();
+        auto newTextureRect = currentTexture.getRect(currentFrame);
+        shape->move(0, -1* shape->getScale().y * float (newTextureRect.height - previousTextureRect.height));
+        shape->setTextureRect(newTextureRect);    //new using  rect from texture
     }
 }

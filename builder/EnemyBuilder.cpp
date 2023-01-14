@@ -63,7 +63,7 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
 
 
     // TODO: MeleeAttack animation is bigger than the others, looks cut of beacuse of single fixed size
-    auto animatedSprite = AnimatedSprite{sf::Vector2i{21, 35}};
+    auto animatedSprite = AnimatedSprite{};
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
     animatedSprite.addTexture(Animations::Idle, std::move(idleAnimation));
     animatedSprite.addTexture(Animations::Attack, std::move(attackAnimation));
@@ -141,7 +141,7 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
     auto attackAnimation =
         AnimationTexture{attackTexture, sf::seconds(1), attackTextureRect};
 
-    auto animatedSprite = AnimatedSprite{sf::Vector2i{21, 35}};
+    auto animatedSprite = AnimatedSprite{};
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
     animatedSprite.addTexture(Animations::Idle, std::move(idleAnimation));
     animatedSprite.addTexture(Animations::Attack, std::move(attackAnimation));
