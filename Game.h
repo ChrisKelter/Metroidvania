@@ -24,7 +24,7 @@ class Game {
     std::vector<ecs::EntityId> tiles{};
     std::vector<ecs::EntityId> enemies{};
     std::vector<ecs::EntityId> colliders{};
-    Tilemap _tileMap{"../resources", "tilemap", "Typical_2D_platformer_example.ldtk"};
+    Tilemap _tileMap{"../resources", "tilemap", "map.ldtk"};
     TextureManager textureManager{"../resources"};
     PlayerBuilder playerBuilder{ecs, textureManager};
     TileBuilder tileBuilder{ecs, textureManager};

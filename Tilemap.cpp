@@ -10,6 +10,7 @@ Tilemap::Tilemap(const std::string &resourcesPath, const std::string &path, cons
     // load _project
     project.loadFromFile(resourcesPath + "/" + path + "/" + projectFileName);
 }
+
 void Tilemap::setLevel(int newLevel)
 {
     this->level = newLevel;
@@ -21,6 +22,29 @@ void Tilemap::setLevel(int newLevel)
     levelSize = sf::Vector2i{currentLevel.size.x, currentLevel.size.y};
 
     for (const ldtk::Layer &layer : currentLevel.allLayers()) {
+        for (const auto &entity : layer.allEntities()) {
+            if (!entity.hasSprite()) {
+                continue;
+            }
+            ColliderType colliderType = ColliderType::none;
+
+            TextureTile newTile{sf::Vector2f{static_cast<float>(entity.getPosition().x + entity.getPivot().x),
+                                             static_cast<float>(entity.getPosition().y + entity.getPivot().y)},
+                                sf::Vector2f{static_cast<float>(entity.getTextureRect().width),
+                                             static_cast<float>(entity.getTextureRect().height)},
+                                sf::IntRect{entity.getTextureRect().x, entity.getTextureRect().y,
+                                            entity.getTextureRect().width, entity.getTextureRect().height},
+                                entity.hasSprite() ? path + "/" + entity.getTexturePath() : "",
+                                sf::Vector2<bool>{false, false},
+                                colliderType};
+
+            if (auto search = textureTiles.find(layer.getName()); search != textureTiles.end()) {
+                textureTiles.at(layer.getName()).push_back(newTile);
+            } else {
+                textureTiles.insert(std::pair(layer.getName(), std::vector<TextureTile>{newTile}));
+            }
+        }
+
         if (!layer.hasTileset()) {
             continue;
         }
@@ -42,6 +66,17 @@ void Tilemap::setLevel(int newLevel)
             } else {
                 textureTiles.insert(std::pair(tile.layer->getName(), std::vector<TextureTile>{newTile}));
             }
+        }
+    }
+}
+
+void Tilemap::getEntityStates(const ldtk::Layer &layer)
+{
+    for (const auto &door : layer.getEntitiesByName("Door")) {
+        const auto &field = door.get().getField<ldtk::EntityRef>("Link");
+
+        if (!field.is_null()) {
+            std::cout << "Field has value" << std::endl;
         }
     }
 }

@@ -32,11 +32,12 @@ class Tilemap {
     int level = 0;
 
   public:
-    Tilemap(const std::string& resourcesPath, const std::string& path, const std::string& projectFileName);
+    Tilemap(const std::string &resourcesPath, const std::string &path, const std::string &projectFileName);
     void setLevel(int level);
-    std::map<std::string, std::vector<TextureTile>> getTextureTiles() {return textureTiles;};
-    sf::Vector2i getLevelSize() {return levelSize;};
-    static ColliderType getColliderType(const ldtk::Layer &layer, const ldtk::Tile &tile) ;
+    void getEntityStates(const ldtk::Layer &layer);
+    std::map<std::string, std::vector<TextureTile>> getTextureTiles() { return textureTiles; };
+    sf::Vector2i getLevelSize() { return levelSize; };
+    static ColliderType getColliderType(const ldtk::Layer &layer, const ldtk::Tile &tile);
 };
 
 #endif // CPP_METROIDVANIA_TILEMAP_H
