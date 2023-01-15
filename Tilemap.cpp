@@ -10,25 +10,23 @@ Tilemap::Tilemap(const std::string &resourcesPath, const std::string &path, cons
     // load _project
     project.loadFromFile(resourcesPath + "/" + path + "/" + projectFileName);
 }
+
 void Tilemap::setLevel(int newLevel)
 {
     this->level = newLevel;
-    std::string levelName = "Level_" + std::to_string(level);
-    std::cout << levelName << std::endl;
 
     // load world
     const ldtk::World &world = project.getWorld();
 
-    const ldtk::Level &currentLevel = world.getLevel(levelName);
+    const ldtk::Level &currentLevel = world.getLevel(level);
     levelSize = sf::Vector2i{currentLevel.size.x, currentLevel.size.y};
 
     for (const ldtk::Layer &layer : currentLevel.allLayers()) {
-        std::cout << layer.getName() << std::endl;
-
         for (const auto &entity : layer.allEntities()) {
             if (!entity.hasSprite()) {
                 continue;
             }
+            ColliderType colliderType = ColliderType::none;
 
             TextureTile newTile{sf::Vector2f{static_cast<float>(entity.getPosition().x + entity.getPivot().x),
                                              static_cast<float>(entity.getPosition().y + entity.getPivot().y)},
@@ -37,7 +35,8 @@ void Tilemap::setLevel(int newLevel)
                                 sf::IntRect{entity.getTextureRect().x, entity.getTextureRect().y,
                                             entity.getTextureRect().width, entity.getTextureRect().height},
                                 entity.hasSprite() ? path + "/" + entity.getTexturePath() : "",
-                                sf::Vector2<bool>{false, false}};
+                                sf::Vector2<bool>{false, false},
+                                colliderType};
 
             if (auto search = textureTiles.find(layer.getName()); search != textureTiles.end()) {
                 textureTiles.at(layer.getName()).push_back(newTile);
@@ -49,6 +48,7 @@ void Tilemap::setLevel(int newLevel)
         if (!layer.hasTileset()) {
             continue;
         }
+
         for (const auto &tile : layer.allTiles()) {
             ColliderType colliderType = getColliderType(layer, tile);
             TextureTile newTile{
