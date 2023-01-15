@@ -164,7 +164,7 @@ StatsWindow::StatsWindow(const ecs::EntityId menu, const sf::Vector2f &position,
 void StatsWindow::update(const ecs::ECS &ecs)
 {
     auto &state = ecs.getComponent<CurrentState>(menu);
-    if (state == CurrentState::paused) {
+    if (state == CurrentState::statsMenu) {
         statsWindow.setFillColor(sf::Color::White);
     } else {
         statsWindow.setFillColor(sf::Color::Transparent);
@@ -190,7 +190,7 @@ StatsButton::StatsButton(const ecs::EntityId menu, const sf::Vector2f &position,
 void StatsButton::update(const ecs::ECS &ecs)
 {
     auto &state = ecs.getComponent<CurrentState>(menu);
-    if (state == CurrentState::paused) {
+    if (state == CurrentState::statsMenu) {
         statsButton.setFillColor(sf::Color::White);
     } else {
         statsButton.setFillColor(sf::Color::Transparent);
@@ -200,4 +200,33 @@ void StatsButton::update(const ecs::ECS &ecs)
 void StatsButton::draw(sf::RenderTarget &target, sf::RenderStates states) const
 {
     target.draw(statsButton, states);
+}
+
+
+
+StatsText::StatsText(ecs::EntityId menu, ecs::EntityId player, const sf::Vector2f &position, const sf::Vector2f &size,
+               const std::shared_ptr<sf::Font> font)
+    : menu(menu), player(player)
+{
+    statsText = sf::RectangleShape(size);
+    statsText.setFillColor(sf::Color::Transparent);
+    statsText.setSize(size);
+    statsText.setPosition(position);
+    (void) font; 
+    //statsButton.setTexture(buttonTexture.get());
+}
+
+void StatsText::update(const ecs::ECS &ecs)
+{
+    auto &state = ecs.getComponent<CurrentState>(menu);
+    if (state == CurrentState::statsMenu) {
+        statsText.setFillColor(sf::Color::White);
+    } else {
+        statsText.setFillColor(sf::Color::Transparent);
+    }
+}
+
+void StatsText::draw(sf::RenderTarget &target, sf::RenderStates states) const
+{
+    target.draw(statsText, states);
 }

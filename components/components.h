@@ -90,18 +90,19 @@ struct BulletGenerator {
         generate;
 };
 
-enum CurrentState{paused, playing, mainMenu, gameWon, playerDead};
+enum CurrentState{paused, playing, mainMenu, gameWon, playerDead, statsMenu, inventoryMenu};
 
 
 struct MenuGraphical{
     sf::View view = sf::View(sf::Vector2f(500, 300), sf::Vector2f(1000, 600)); // TODO fix hardcoded view
 
-    sf::Vector2f menuPosition{200, 140}; 
-    sf::Vector2f menuSize{600, 500}; 
-    sf::Vector2f continuePosition{370, 240};
-    sf::Vector2f goMainPosition{370, 340};
-    sf::Vector2f inventoryPosition{370, 440};
-    sf::Vector2f statsPosition{370, 540};
+    sf::Vector2f menuPosition{320, 40}; 
+    //sf::Vector2f menuSize{600, 500}; 
+    sf::Vector2f menuSize{350, 500}; 
+    sf::Vector2f continuePosition{370, 140};
+    sf::Vector2f goMainPosition{370, 240};
+    sf::Vector2f inventoryPosition{370, 340};
+    sf::Vector2f statsPosition{370, 440};
 
     sf::Vector2f mainMenuSize{1000, 600}; 
     sf::Vector2f mainMenuPosition{0, 0}; 
@@ -112,7 +113,10 @@ struct MenuGraphical{
     
     sf::Vector2f mainMenuButtonSize{350, 100};
     sf::Vector2f buttonSize{250, 70}; 
+    sf::Vector2f smallButtonSize{70, 70}; 
     sf::Vector2f gameTitleSize{350, 100}; 
+
+    sf::Vector2f backButtonPosition{340, 450}; 
 
     sf::Vector2f gameOverTextPosition{350, 150}; 
 
@@ -124,6 +128,8 @@ struct MenuGraphical{
     sf::RectangleShape goMainButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape inventoryButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape statsButton = sf::RectangleShape(buttonSize);
+
+    sf::RectangleShape backButton = sf::RectangleShape(buttonSize);
 
 }; 
 

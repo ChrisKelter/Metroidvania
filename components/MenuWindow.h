@@ -93,3 +93,16 @@ class StatsButton : public MenuElement {
     const ecs::EntityId menu;
     sf::RectangleShape statsButton;
 };
+
+class StatsText : public MenuElement {
+  public:
+    StatsText(ecs::EntityId menuEntity, ecs::EntityId playerEntity, const sf::Vector2f &position, const sf::Vector2f &size,
+               const std::shared_ptr<sf::Font> font);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+
+  private:
+    const ecs::EntityId menu;
+    const ecs::EntityId player;
+    sf::RectangleShape statsText;
+};

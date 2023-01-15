@@ -110,7 +110,6 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
         } else if (menuGraphical.goMainButton.getGlobalBounds().contains(mouseCoord)) {
             std::cout << "Main menu button clicked" << std::endl;
             state = CurrentState::mainMenu;
-            // TODO: main menu is not displayed, fix this
 
         } else if (menuGraphical.inventoryButton.getGlobalBounds().contains(mouseCoord)) {
             std::cout << "Inventory button clicked" << std::endl;
@@ -118,7 +117,7 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
 
         } else if (menuGraphical.statsButton.getGlobalBounds().contains(mouseCoord)) {
             std::cout << "Stats button clicked" << std::endl;
-            // TODO: implement stats
+            state = CurrentState::statsMenu;
 
         } else {
             std::cout << "Clicked outside of menu" << std::endl;
@@ -139,6 +138,12 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
         } else if (menuGraphical.loadGameButton.getGlobalBounds().contains(mouseCoord)) {
             state = CurrentState::playing;
             // TODO: Here, the actual loading still needs to happen
+        }
+        break;
+    case (CurrentState::statsMenu):
+        if (menuGraphical.backButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Back button clicked" << std::endl;
+            state = CurrentState::paused;
         }
         break;
     default:

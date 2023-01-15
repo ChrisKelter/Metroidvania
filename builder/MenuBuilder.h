@@ -15,7 +15,7 @@
 
 class MenuBuilder : public Builder {
   public:
-    ecs::EntityId build();
+    ecs::EntityId build(ecs::EntityId player);
     MenuBuilder(ecs::ECS &ecs, TextureManager &textureManager);
 
   private:
@@ -23,7 +23,7 @@ class MenuBuilder : public Builder {
     void buildPauseMenu(ecs::EntityId menu);
     void buildMain(ecs::EntityId menu); 
     void buildGameOver(ecs::EntityId menu); 
-    void buildStats(ecs::EntityId menu); 
+    void buildStats(ecs::EntityId menu, ecs::EntityId player); 
 };
 
 
