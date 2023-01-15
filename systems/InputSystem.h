@@ -22,7 +22,7 @@ enum Move {
 
 class InputSystem : public ecs::System {
   public:
-    void update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu);
+    void update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool& debug);
 
   private:
     // methods
@@ -30,9 +30,10 @@ class InputSystem : public ecs::System {
     void moveRight(Move move, ecs::EntityId playerId);
     void jump(ecs::EntityId playerId);
     static bool isJumping(Action action);
-    void pauseGame(ecs::EntityId menu); 
-    void clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window); 
+    void pauseGame(ecs::EntityId menu);
+    void clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window);
 
+    void attack(ecs::EntityId playerId);
 };
 
 #endif // CPP_METROIDVANIA_INPUTSYSTEM_H

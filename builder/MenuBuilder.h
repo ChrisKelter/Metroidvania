@@ -16,11 +16,10 @@ class MenuBuilder : public Builder {
   public:
     ecs::EntityId build();
     MenuBuilder(ecs::ECS &ecs, TextureManager &textureManager);
-    void buildView(ecs::EntityId menu);
+
   private:
     TextureManager &textureManager;
-
-
+    void buildView(ecs::EntityId menu);
 };
 
 

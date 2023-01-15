@@ -6,9 +6,11 @@
 
 #include "../TextureManager.h"
 #include "Builder.h"
+#include "ProjectileBuilder.h"
 class EnemyBuilder : public Builder {
   public:
-    ecs::EntityId build(ecs::EntityId target, sf::Vector2f position);
+    ecs::EntityId buildMelee(ecs::EntityId target, sf::Vector2f position);
+    ecs::EntityId buildRanged(ecs::EntityId target, sf::Vector2f position, const ProjectileBuilder &projectileBuilder);
     EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager);
 
   private:

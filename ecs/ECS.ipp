@@ -3,10 +3,9 @@
 //
 #pragma once
 
-#include <utility>
 #include <cassert>
+#include <utility>
 
-//#include "ECS.h"
 
 namespace ecs {
 template <typename T>
@@ -33,6 +32,12 @@ T &ComponentSet<T>::get(EntityId id)
     return components.at(id);
 }
 
+template <typename T>
+bool ComponentSet<T>::contains(EntityId id) const
+{
+    return components.find(id) != components.end();
+}
+
 template <class T>
 T &System::getComponent(EntityId id)
 {
@@ -51,6 +56,12 @@ T &ECS::getComponent(EntityId id) const
     return t;
 }
 
+template <class T>
+bool ECS::hasComponent(EntityId id) const
+{
+    const auto componentSet = std::static_pointer_cast<ComponentSet<T>>(componentSets.at(getComponentType<T>()));
+    return componentSet->contains(id);
+}
 
 template <typename T>
 void ECS::registerComponent()
@@ -69,7 +80,7 @@ void ECS::addComponent(EntityId entityId, T &&component)
     auto set = std::static_pointer_cast<ComponentSet<T>>(componentSets.at(type));
     set->add(entityId, std::forward<T>(component));
 
-    for (auto &system : systems) {
+    for (auto &[_, system] : systems) {
         if (system->satisfiesRequirements(componentTypes)) {
             system->addEntity(entityId);
         }
@@ -77,11 +88,15 @@ void ECS::addComponent(EntityId entityId, T &&component)
 }
 
 template <class T, typename... R>
-std::shared_ptr<T> ECS::createSystem()
+void ECS::createSystem()
 {
     static_assert(std::is_base_of<System, T>::value, "T must inherit from System");
-    auto system = systems.emplace_back(std::make_shared<T>());
 
+    const auto id = TypeIdProvider::get<T>();
+    systems[id] = std::make_unique<T>();
+    std::unique_ptr<System> &system = systems[id];
+
+    (registerComponent<R>(),...);
     for (const auto required : {getComponentType<R>()...}) {
         system->addRequiredComponent(required, componentSets.at(required));
     }
@@ -93,8 +108,13 @@ std::shared_ptr<T> ECS::createSystem()
             system->addEntity(entity);
         }
     }
+}
 
-    return std::static_pointer_cast<T>(system);
+template <typename T>
+T& ECS::getSystem()
+{
+    const auto id = TypeIdProvider::get<T>();
+    return static_cast<T &>(*systems.at(id));
 }
 
 } // namespace ecs

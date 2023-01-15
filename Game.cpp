@@ -38,10 +38,14 @@ void Game::clearColliders() {
     colliders.clear();
 }
 void Game::addCollider(ecs::EntityId collider) {
-    this->colliders.push_back(collider);
+    if(ecs.hasComponent<Collider>(collider)) {
+        colliders.push_back(collider);
+    }
 }
-void Game::addColliders(std::vector<ecs::EntityId> newColliders) {
-    this->colliders.insert(this->colliders.end(), newColliders.begin(), newColliders.end());
+void Game::addColliders(const std::vector<ecs::EntityId>& newColliders) {
+    for (auto collider : newColliders) {
+        addCollider(collider);
+    }
 }
 Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     // start with level0
@@ -74,11 +78,10 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     
 
     player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
-    addEnemy(enemyBuilder.build(player, sf::Vector2f(430, 490)));
-    addEnemy(enemyBuilder.build(player, sf::Vector2f(900, 200)));
-    addEnemy(enemyBuilder.build(player, sf::Vector2f(400, 330)));
+    addEnemy(enemyBuilder.buildMelee(player, sf::Vector2f(430, 490)));
+    addEnemy(enemyBuilder.buildMelee(player, sf::Vector2f(900, 200)));
+    addEnemy(enemyBuilder.buildRanged(player, sf::Vector2f(440, 330), projectileBuilder));
     menu = menuBuilder.build();
-    menuBuilder.buildView(menu); 
 
     levelSize = _tileMap.getLevelSize() * 2;
     HudBuilder hudBuilder(ecs);

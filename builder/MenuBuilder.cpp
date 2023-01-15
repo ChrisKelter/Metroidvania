@@ -9,10 +9,12 @@ MenuBuilder::MenuBuilder(ecs::ECS &ecs, TextureManager &textureManager)
 {
 }
 
-ecs::EntityId MenuBuilder::build() {
-    ecs::EntityId menu = ecs.createEntity(); 
-    ecs.addComponent(menu, CurrentState{CurrentState::playing}); 
+ecs::EntityId MenuBuilder::build()
+{
+    ecs::EntityId menu = ecs.createEntity();
+    ecs.addComponent(menu, CurrentState{CurrentState::playing});
     ecs.addComponent(menu, MenuGraphical{});
+    buildView(menu);
     return menu;
 }
 

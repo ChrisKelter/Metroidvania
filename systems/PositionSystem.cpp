@@ -14,8 +14,9 @@ void PositionSystem::update(sf::Time dt, const std::vector<ecs::EntityId>& tiles
         auto &collisionState = getComponent<CollisionState>(entity);
 
         auto deltaPosition = velocity * dt.asSeconds();
-        handleCollision(collider, tiles, deltaPosition);
-
+        if(collider.type == ColliderType::player) {
+            handleCollision(collider, tiles, deltaPosition);
+        }
         collisionState.groundCollision = deltaPosition.y == 0;
 
         position.x += deltaPosition.x;
@@ -48,7 +49,8 @@ void PositionSystem::handleCollision(const Collider& playerCollider, const std::
 
     for (auto tile : tiles) {
         auto tileCollider = getComponent<Collider>(tile);
-
+        if(tileCollider.type != ColliderType::ground)
+                    continue;
         // collision on Y
         if (playerYCollider.intersects(tileCollider->getGlobalBounds())) {
             deltaPosition.y = 0;
