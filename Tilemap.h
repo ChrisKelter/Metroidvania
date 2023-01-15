@@ -6,11 +6,10 @@
 #define CPP_METROIDVANIA_TILEMAP_H
 
 #include "LDtkLoader/Project.hpp"
-#include "components/components.h"
-#include <SFML/Graphics/Rect.hpp>
 #include <SFML/System/Vector2.hpp>
 #include <iostream>
 #include <string>
+#include <SFML/Graphics/Rect.hpp>
 
 struct TextureTile {
     sf::Vector2f position;
@@ -21,15 +20,6 @@ struct TextureTile {
     ColliderType colliderType;
 };
 
-/*
-struct CollisionTile {
-    sf::Vector2f position;
-    sf::Vector2f size;
-    sf::IntRect textureRect;
-    sf::Vector2<bool> flip;
-};
-*/
-
 class Tilemap {
   private:
     std::string resourcesPath;
@@ -37,7 +27,6 @@ class Tilemap {
     std::string projectFileName;
     ldtk::Project project{};
     std::map<std::string, std::vector<TextureTile>> textureTiles{};
-    //std::map<std::string, std::vector<CollisionTile>> collisionTiles{};
     sf::Vector2i levelSize{};
     int level = 0;
 
