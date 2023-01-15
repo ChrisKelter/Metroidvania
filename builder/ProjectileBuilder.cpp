@@ -16,9 +16,9 @@ ecs::EntityId ProjectileBuilder::buildBullet(const sf::Vector2f startPosition, c
     //auto texture = AnimationTexture{bulletTexture, sf::seconds(INFINITY), std::vector<sf::Vector2i>{{0, 0}}};
     auto texture = AnimationTexture{bulletTexture, sf::seconds(INFINITY), std::vector<sf::IntRect>{{0, 0, 11,4}}};
     sprite.addTexture(Animations::Attack, std::move(texture));
-    sprite.startAnimation(Animations::Attack);
 
     sprite.shape->setScale(2, 2);
+    sprite.startAnimation(Animations::Attack, ecs);
 
     const auto angle = MathUtil::angleDegrees(targetPosition - startPosition);
     sprite.shape->setRotation(angle);

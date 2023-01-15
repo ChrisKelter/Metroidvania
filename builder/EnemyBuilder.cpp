@@ -69,10 +69,10 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     animatedSprite.addTexture(Animations::Attack, std::move(attackAnimation));
     animatedSprite.addTexture(Animations::Run, std::move(runAnimation));
 
-    animatedSprite.startAnimation(Animations::Attack);
-
     animatedSprite.shape->setPosition(position);
     animatedSprite.shape->setScale(2, 2);
+    //define start animation AFTER POSITION AND SCALE
+    animatedSprite.startAnimation(Animations::Attack, ecs);
 
     ecs.addComponent(enemy, StateMachine(new MeleeEnemy::PatrolState(target, enemy)));
 
@@ -147,8 +147,12 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
     animatedSprite.addTexture(Animations::Attack, std::move(attackAnimation));
     animatedSprite.addTexture(Animations::Run, std::move(runAnimation));
 
+
     animatedSprite.shape->setPosition(position);
     animatedSprite.shape->setScale(2, 2);
+    //define start animation AFTER POSITION AND SCALE
+    animatedSprite.startAnimation(Animations::Attack, ecs);
+
 
     ecs.addComponent(enemy, StateMachine(new RangedEnemy::PatrolState(target, enemy)));
 

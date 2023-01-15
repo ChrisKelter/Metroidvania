@@ -82,7 +82,7 @@ void Application::Run()
             positionSystem.update(ecs, dt, game->getColliders(), game->getPlayer());
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
             cameraSystem.update(game->getPlayer(), game->getLevelSize(), window);
-            spriteSystem.update(dt);
+            spriteSystem.update(dt, ecs, game->getColliders());
             hudSystem.update(ecs);
             menuSystem.update(ecs);
 

@@ -5,13 +5,15 @@
 #ifndef CPP_METROIDVANIA_ANIMATEDSPRITE_H
 #define CPP_METROIDVANIA_ANIMATEDSPRITE_H
 
+#include "../ecs/ECS.h"
+#include "components.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/Shape.hpp>
 #include <SFML/Graphics/Texture.hpp>
 #include <SFML/System/Time.hpp>
 #include <SFML/System/Vector2.hpp>
-#include <memory>
 #include <iostream>
+#include <memory>
 #include <utility>
 
 enum class Animations {
@@ -38,18 +40,14 @@ class AnimationTexture {
   private:
     std::shared_ptr<sf::Texture> texture{};
     sf::Time duration = sf::Time::Zero;
-    //std::vector<sf::Vector2i> positions{};    // top/moveLeft position (width from shape)
     std::vector<sf::IntRect> textureRects{};
     sf::Time switchTime{};
   public:
     AnimationTexture() = default;
-    //AnimationTexture(std::shared_ptr<sf::Texture> texture, sf::Time duration, std::vector<sf::Vector2i> positions);
-    //AnimationTexture(std::shared_ptr<sf::Texture> texture, sf::Vector2i position);
     AnimationTexture(std::shared_ptr<sf::Texture>  texture, sf::Time duration, const std::vector<sf::IntRect>& textureRects);
     AnimationTexture(std::shared_ptr<sf::Texture>  texture, sf::IntRect textureRect);
     sf::Time getSwitchTime() {return switchTime;};
     std::shared_ptr<sf::Texture> getTexture() {return texture;};
-    //sf::Vector2i getPosition(size_t n) {return positions.at(n);};
     sf::IntRect getRect(size_t n) {return textureRects.at(n);}
     int getTotalFrames() {return (int)textureRects.size();};
 };
@@ -62,13 +60,16 @@ class AnimatedSprite {
     Animations currentAnimation = Animations::noAnimation;
     int currentFrame = 0;
     bool initialized = false;
+    sf::Vector2<bool> detectCollision(const ecs::ECS &ecs, const std::vector<ecs::EntityId>& tiles, sf::Vector2f deltaPosition);
+    sf::Vector2f calculateDeltaOfResize(sf::IntRect previousTextureRect, sf::IntRect newTextureRect);
 
   public:
     std::shared_ptr<sf::Sprite> shape{};
     explicit AnimatedSprite();
-    void startAnimation(Animations animation);
+    void startAnimation(Animations animation, const ecs::ECS &ecs);
+    void startAnimation(Animations animation, const ecs::ECS &ecs, std::vector<ecs::EntityId> tiles);
     void addTexture(Animations animations, AnimationTexture &&animationTexture);
-    void update(sf::Time dt);
+    void update(sf::Time dt, const ecs::ECS &ecs, std::vector<ecs::EntityId> tiles);
     Animations getAnimation() { return currentAnimation;};
 };
 

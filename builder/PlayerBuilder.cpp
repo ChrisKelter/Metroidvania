@@ -61,10 +61,11 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
     animatedSprite.addTexture(Animations::Idle, std::move(idleAnimation));
     animatedSprite.addTexture(Animations::Attack, std::move(attackAnimation));
-    animatedSprite.startAnimation(Animations::Idle);
 
     animatedSprite.shape->setPosition(position);
     animatedSprite.shape->setScale(scale);
+    // start after pos and scale!
+    animatedSprite.startAnimation(Animations::Idle, ecs);
 
     std::shared_ptr<sf::Transformable> cameraTransformable = std::make_shared<sf::Transformable>();
     cameraTransformable->setPosition(position.x, position.y);
