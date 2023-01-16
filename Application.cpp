@@ -37,7 +37,6 @@ Application::Application()
     ecs.registerComponent<MenuWindow>();
     ecs.registerComponent<MenuButton>();
     ecs.registerComponent<MenuGraphical>();
-    ecs.registerComponent<CameraPosition>();
     ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
 
     game = std::make_unique<Game>(ecs);
