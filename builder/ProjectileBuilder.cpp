@@ -13,7 +13,6 @@ ecs::EntityId ProjectileBuilder::buildBullet(const sf::Vector2f startPosition, c
     const auto bulletTexture = textureManager.loadTexture("graphics/Bullet.png");
     auto sprite = AnimatedSprite{};
 
-    //auto texture = AnimationTexture{bulletTexture, sf::seconds(INFINITY), std::vector<sf::Vector2i>{{0, 0}}};
     auto texture = AnimationTexture{bulletTexture, sf::seconds(INFINITY), std::vector<sf::IntRect>{{0, 0, 11,4}}};
     sprite.addTexture(Animations::Attack, std::move(texture));
 

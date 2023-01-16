@@ -18,7 +18,7 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
         {195,13,25,35},
         {243,13,25,35}
     };
-    // std::vector<sf::Vector2i>{{4,13},{52,13},{99,13},{147,13},{195,13},{243,13}}
+
     auto walkAnimation = AnimationTexture{
         walk,
         sf::milliseconds(500),
@@ -33,7 +33,7 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
         {197,14,18,34},
         {245,14,17,34}
     };
-    // std::vector<sf::Vector2i>{{3,13},{51,13},{99,13},{147,13},{195,13},{243,13}}
+
     auto idleAnimation = AnimationTexture{
         idle,
         sf::milliseconds(1000),
@@ -49,14 +49,13 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
         {198,13,16,35},
         {248,13,13,35}
     };
-    // std::vector<sf::Vector2i>{{3,13},{51,13},{99,13},{147,13},{195,13},{243,13}}
+
     auto attackAnimation = AnimationTexture{
         attack,
         sf::milliseconds(1000),
         attackTextureRect
     };
 
-    // TODO: Fix size, as player is bigger while attacking
     auto animatedSprite = AnimatedSprite{};
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
     animatedSprite.addTexture(Animations::Idle, std::move(idleAnimation));
