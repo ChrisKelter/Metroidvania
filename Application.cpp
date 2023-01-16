@@ -77,7 +77,7 @@ void Application::Run()
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
             attackSystem.update(game->getPlayer(), ecs, dt);
-            respawnSystem.update(ecs);
+            respawnSystem.update(ecs, game->getPlayer());
             projectileSystem.update(ecs);
             positionSystem.update(ecs, dt, game->getColliders(), game->getPlayer());
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));

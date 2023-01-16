@@ -56,8 +56,8 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     auto bgTextures = _tileMap.getTextureTiles().at("Background");
     auto bgTextureTiles = tileBuilder.build(bgTextures, {2,2});
     addTiles(bgTextureTiles);
-    std::cout << "Retrieved texture tiles for background" << std::endl; 
-    
+    std::cout << "Retrieved texture tiles for background" << std::endl;
+
     /*
     auto collisionsInvisible = _tileMap.getTextureTiles().at("Collisions_invisible");
     auto newCollidersInvisible = tileBuilder.build(collisionsInvisible, {2,2});
@@ -68,17 +68,17 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     auto collisions = _tileMap.getTextureTiles().at("Collisions");
     auto newColliders = tileBuilder.build(collisions, {2,2});
     addColliders(newColliders);
-    std::cout << "Retrieved texture tiles for collisions" << std::endl; 
+    std::cout << "Retrieved texture tiles for collisions" << std::endl;
 
 
     auto entities = _tileMap.getTextureTiles().at("Entities");
-    std::cout << "Retrieved texture tiles" << std::endl; 
+    std::cout << "Retrieved texture tiles" << std::endl;
     auto newEntities = tileBuilder.build(entities, {2,2});
     addTiles(newEntities);
-    
+
 
     player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
-    addEnemy(enemyBuilder.buildMelee(player, sf::Vector2f(600, 490)));
+    addEnemy(enemyBuilder.buildMelee(player, sf::Vector2f(600, 200)));
     addEnemy(enemyBuilder.buildMelee(player, sf::Vector2f(900, 200)));
     addEnemy(enemyBuilder.buildRanged(player, sf::Vector2f(440, 330), projectileBuilder));
     menu = menuBuilder.build();
