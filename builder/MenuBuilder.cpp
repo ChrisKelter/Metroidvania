@@ -11,7 +11,7 @@ MenuBuilder::MenuBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builde
 ecs::EntityId MenuBuilder::build(ecs::EntityId player)
 {
     ecs::EntityId menu = ecs.createEntity();
-    ecs.addComponent(menu, CurrentState{CurrentState::statsMenu});
+    ecs.addComponent(menu, CurrentState{CurrentState::mainMenu});
     ecs.addComponent(menu, MenuGraphical{});
     buildPauseMenu(menu);
     buildGameOver(menu);

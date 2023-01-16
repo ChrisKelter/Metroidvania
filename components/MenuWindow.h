@@ -103,6 +103,6 @@ class StatsText : public MenuElement {
 
   private:
     const ecs::EntityId menu;
-    const ecs::EntityId player;
+    //const ecs::EntityId player;
     sf::RectangleShape statsText;
 };
