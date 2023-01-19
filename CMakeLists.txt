@@ -42,6 +42,8 @@ else()
           REQUIRED)
 endif()
 
+find_package(toml11)
+
 add_executable(cpp_metroidvania main.cpp
         ecs/ECS.h ecs/ECS.ipp ecs/ECS.cpp
         components/components.h
@@ -75,12 +77,14 @@ add_executable(cpp_metroidvania main.cpp
         systems/AttackSystem.cpp systems/AttackSystem.h
         systems/DebugRenderSystem.cpp systems/DebugRenderSystem.h
         builder/ProjectileBuilder.cpp builder/ProjectileBuilder.h
-        systems/ProjectileSystem.cpp systems/ProjectileSystem.h)
+        systems/ProjectileSystem.cpp systems/ProjectileSystem.h
+        SerializationUtil.cpp SerializationUtil.h
+        systems/PersistenceSystem.cpp systems/PersistenceSystem.h)
 
 
 add_dependencies(cpp_metroidvania LDtkLoader)
 
-target_link_libraries(cpp_metroidvania sfml-graphics sfml-window sfml-system sfml-audio LDtkLoader_lib)
+target_link_libraries(cpp_metroidvania PRIVATE sfml-graphics sfml-window sfml-system sfml-audio LDtkLoader_lib toml11::toml11)
 
 # right now not needed
 #if(SFML_FOUND)

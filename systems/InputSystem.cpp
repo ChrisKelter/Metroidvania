@@ -4,7 +4,8 @@
 
 #include "InputSystem.h"
 
-void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool &debug)
+void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool &debug,
+                         ecs::ECS &ecs)
 {
     static sf::Vector2i posMouse = {0, 0};
     sf::Vector2f mouseCoord = {0, 0};
@@ -37,6 +38,12 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 break;
             case sf::Keyboard::Up:
                 attack(playerId);
+                break;
+            case sf::Keyboard::K:
+                saveGame(ecs);
+                break;
+            case sf::Keyboard::L:
+                loadGame(ecs);
                 break;
             default:
                 break;
@@ -179,4 +186,12 @@ bool InputSystem::isJumping(Action action)
 void InputSystem::attack(ecs::EntityId playerId)
 {
     getComponent<Action>(playerId) = Action::attack;
+}
+void InputSystem::saveGame(ecs::ECS &ecs)
+{
+    ecs.getSystem<PersistenceSystem>().save(ecs);
+}
+void InputSystem::loadGame(ecs::ECS &ecs)
+{
+    ecs.getSystem<PersistenceSystem>().load(ecs);
 }

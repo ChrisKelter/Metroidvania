@@ -15,6 +15,7 @@
 #include <iostream>
 #include <memory>
 #include <utility>
+#include <toml.hpp>
 
 enum class ColliderType { player, ground, ladder, projectile, none };
 
@@ -94,19 +95,26 @@ enum CurrentState{paused, playing};
 
 
 struct MenuGraphical{
-    sf::Vector2f menuPosition{200, 170}; 
+    sf::Vector2f menuPosition{200, 170};
     sf::Vector2f pausePosition{400, 290};
-    sf::Vector2f exitPosition{400, 430}; 
-    sf::Vector2f menuSize{600, 400}; 
-    sf::Vector2f buttonSize{200, 100}; 
+    sf::Vector2f exitPosition{400, 430};
+    sf::Vector2f menuSize{600, 400};
+    sf::Vector2f buttonSize{200, 100};
 
     sf::RectangleShape exitButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape pauseButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape menuBackground = sf::RectangleShape(menuSize);
-}; 
+};
 
 
 
 
 struct RespawnPoint : sf::Vector2f {};
 const RespawnPoint noRespawn = {sf::Vector2f{INFINITY, INFINITY}};
+
+
+struct Persistable {
+    std::string iid;
+    std::function<toml::table ()> createSaveData;
+    std::function<void(const toml::table& saveData)> applySaveData;
+};

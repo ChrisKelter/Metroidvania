@@ -4,6 +4,7 @@ build:
     - apt-get update -yq
     - apt-get install -yq cmake
     - apt-get install -yq libsfml-dev
+    - apt-get install -yq libtoml11-dev
   script:
     - cmake -B build
     - cmake --build build
