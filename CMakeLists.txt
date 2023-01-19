@@ -42,7 +42,8 @@ else()
           REQUIRED)
 endif()
 
-find_package(toml11)
+# include toml11 from submodule
+add_subdirectory(include/toml11)
 
 add_executable(cpp_metroidvania main.cpp
         ecs/ECS.h ecs/ECS.ipp ecs/ECS.cpp
