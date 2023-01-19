@@ -8,6 +8,9 @@
 #include "../TextureManager.h"
 #include "../components/components.h"
 #include "../components/AnimatedSprite.h"
+#include "../components/Persistable.h"
+#include "../SerializationUtil.h"
+
 #include "Builder.h"
 
 class PlayerBuilder : public Builder {

@@ -5,6 +5,7 @@
 #include "EnemyBuilder.h"
 #include "../SerializationUtil.h"
 #include "../components/AnimatedSprite.h"
+#include "../components/Persistable.h"
 #include "../components/components.h"
 #include "../statemachine/EnemyStates.h"
 
@@ -63,22 +64,8 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
 
     const std::string instanceId =  std::to_string(enemy); // TODO Load from tilemap
+    ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 
-    ecs.addComponent(
-        enemy,
-        Persistable{instanceId,
-                        [this, enemy]() {
-                            const float health = ecs.getComponent<Health>(enemy).current;
-                            const auto &position = ecs.getComponent<Position>(enemy)->getPosition();
-                            return toml::table{{"health", health}, {"position", toml::array{position.x, position.y}}};
-                        },
-                        [this, enemy](toml::table saveData) {
-                            const auto health = SerializationUtil::asFloat(saveData["health"]);
-                            const float posX = SerializationUtil::asFloat(saveData["position"][0]);
-                            const float posY = SerializationUtil::asFloat(saveData["position"][1]);
-                            ecs.getComponent<Health>(enemy).current = health;
-                            ecs.getComponent<Position>(enemy)->setPosition(posX, posY);
-                        }});
     return enemy;
 }
 ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f position,
@@ -139,22 +126,7 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
 
 
     const std::string instanceId =  std::to_string(enemy); // TODO Load from tilemap
-    // TODO: make more generic and move to a separate class
-    ecs.addComponent(
-        enemy,
-        Persistable{instanceId,
-                    [this, enemy]() {
-                        const float health = ecs.getComponent<Health>(enemy).current;
-                        const auto &position = ecs.getComponent<Position>(enemy)->getPosition();
-                        return toml::table{{"health", health}, {"position", toml::array{position.x, position.y}}};
-                    },
-                    [this, enemy](toml::table saveData) {
-                        const auto health = SerializationUtil::asFloat(saveData["health"]);
-                        const float posX = SerializationUtil::asFloat(saveData["position"][0]);
-                        const float posY = SerializationUtil::asFloat(saveData["position"][1]);
-                        ecs.getComponent<Health>(enemy).current = health;
-                        ecs.getComponent<Position>(enemy)->setPosition(posX, posY);
-                    }});
+    ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 
     return enemy;
 }

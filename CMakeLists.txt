@@ -79,8 +79,9 @@ add_executable(cpp_metroidvania main.cpp
         systems/DebugRenderSystem.cpp systems/DebugRenderSystem.h
         builder/ProjectileBuilder.cpp builder/ProjectileBuilder.h
         systems/ProjectileSystem.cpp systems/ProjectileSystem.h
-        SerializationUtil.cpp SerializationUtil.h
-        systems/PersistenceSystem.cpp systems/PersistenceSystem.h)
+        SerializationUtil.h serializable.h
+        systems/PersistenceSystem.cpp systems/PersistenceSystem.h
+        components/Persistable.h)
 
 
 add_dependencies(cpp_metroidvania LDtkLoader)

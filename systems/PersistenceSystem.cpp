@@ -3,12 +3,14 @@
 //
 
 #include "PersistenceSystem.h"
-#include "../components/components.h"
-void PersistenceSystem::load(ecs::ECS &ecs) {
+#include "../components/Persistable.h"
+#include <toml.hpp>
 
+void PersistenceSystem::load(ecs::ECS &ecs)
+{
     const auto saveGame = toml::parse(filename);
 
-    for (const auto entity : entities){
+    for (const auto entity : entities) {
         const auto persistable = ecs.getComponent<Persistable>(entity);
         find(saveGame, persistable.iid);
         toml::table loadedSaveData = toml::find<toml::table>(saveGame, persistable.iid);
@@ -16,7 +18,6 @@ void PersistenceSystem::load(ecs::ECS &ecs) {
     }
 
     std::cout << "Loaded savegame from " << filename << std::endl;
-
 }
 
 void PersistenceSystem::save(const ecs::ECS &ecs) {
