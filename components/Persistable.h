@@ -8,6 +8,7 @@
 #include <string>
 #include <toml/value.hpp>
 #include "../serializable.h"
+#include <functional>
 
 struct Persistable {
     std::string iid;
