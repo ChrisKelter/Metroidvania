@@ -10,7 +10,7 @@
 	},
 	"jsonVersion": "1.1.3",
 	"appBuildId": 463454,
-	"nextUid": 42,
+	"nextUid": 43,
 	"identifierStyle": "Capitalize",
 	"worldLayout": "Free",
 	"worldGridWidth": 256,
@@ -497,6 +497,34 @@
 					"tilesetUid": null
 				}
 			]
+		},
+		{
+			"identifier": "Player",
+			"uid": 42,
+			"tags": [],
+			"width": 32,
+			"height": 32,
+			"resizableX": false,
+			"resizableY": false,
+			"keepAspectRatio": false,
+			"tileOpacity": 1,
+			"fillOpacity": 1,
+			"lineOpacity": 1,
+			"hollow": false,
+			"color": "#651826",
+			"renderMode": "Rectangle",
+			"showName": true,
+			"tilesetId": null,
+			"tileId": null,
+			"tileRenderMode": "FitInside",
+			"tileRect": null,
+			"nineSliceBorders": [],
+			"maxCount": 0,
+			"limitScope": "PerLevel",
+			"limitBehavior": "MoveLastOne",
+			"pivotX": 0.5,
+			"pivotY": 0.5,
+			"fieldDefs": []
 		}
 	], "tilesets": [
 		{
@@ -677,7 +705,7 @@
 									"entityIid": "da969670-7820-11ed-8b71-25e04306e27b",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "f80bff30-7820-11ed-9da7-6b7c8489d065"
+									"worldIid": "81179bf0-7820-11ed-8dad-a74957c5afd2"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["da969670-7820-11ed-8b71-25e04306e27b"]
@@ -748,6 +776,20 @@
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
 								{ "__identifier": "Name", "__value": "Normal", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [] }
 							]
+						},
+						{
+							"__identifier": "Player",
+							"__grid": [4,14],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#651826",
+							"iid": "b28c48c0-7820-11ed-8dad-c96333591424",
+							"width": 32,
+							"height": 32,
+							"defUid": 42,
+							"px": [72,232],
+							"fieldInstances": []
 						}
 					]
 				},
@@ -2669,6 +2711,20 @@
 								"id": "V_String",
 								"params": ["Chest_open"]
 							}] }]
+						},
+						{
+							"__identifier": "Player",
+							"__grid": [5,12],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#651826",
+							"iid": "bd4ecd00-7820-11ed-8dad-0b33123b59df",
+							"width": 32,
+							"height": 32,
+							"defUid": 42,
+							"px": [88,200],
+							"fieldInstances": []
 						}
 					]
 				},
@@ -4441,7 +4497,22 @@
 					"seed": 9325471,
 					"overrideTilesetUid": null,
 					"gridTiles": [],
-					"entityInstances": []
+					"entityInstances": [
+						{
+							"__identifier": "Player",
+							"__grid": [4,11],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#651826",
+							"iid": "c1e1c2a0-7820-11ed-8dad-455b3f88e4fb",
+							"width": 32,
+							"height": 32,
+							"defUid": 42,
+							"px": [72,184],
+							"fieldInstances": []
+						}
+					]
 				},
 				{
 					"__identifier": "Collisions_invisible",
