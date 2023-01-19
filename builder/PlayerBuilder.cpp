@@ -3,6 +3,7 @@
 //
 
 #include "PlayerBuilder.h"
+#include "../SerializationUtil.h"
 
 PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager) { }
 
@@ -50,5 +51,26 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     ecs.addComponent(player, Health{100});
     ecs.addComponent(player, RespawnPoint{position});
     ecs.addComponent(player, MeleeAttack{30, 15});
+
+
+
+    const std::string instanceId =  std::to_string(player); // TODO Load from tilemap
+    // TODO: make more generic and move to a separate class
+    ecs.addComponent(
+        player,
+        Persistable{instanceId,
+                    [this, player]() {
+                        const float health = ecs.getComponent<Health>(player).current;
+                        const auto &position = ecs.getComponent<Position>(player)->getPosition();
+                        return toml::table{{"health", health}, {"position", toml::array{position.x, position.y}}};
+                    },
+                    [this, player](toml::table saveData) {
+                        const auto health = SerializationUtil::asFloat(saveData["health"]);
+                        const float posX = SerializationUtil::asFloat(saveData["position"][0]);
+                        const float posY = SerializationUtil::asFloat(saveData["position"][1]);
+                        ecs.getComponent<Health>(player).current = health;
+                        ecs.getComponent<Position>(player)->setPosition(posX, posY);
+                    }});
+
     return player;
 }

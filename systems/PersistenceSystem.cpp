@@ -14,7 +14,10 @@ void PersistenceSystem::load(ecs::ECS &ecs) {
         toml::table loadedSaveData = toml::find<toml::table>(saveGame, persistable.iid);
         persistable.applySaveData(loadedSaveData);
     }
-    }
+
+    std::cout << "Loaded savegame from " << filename << std::endl;
+
+}
 
 void PersistenceSystem::save(const ecs::ECS &ecs) {
     toml::table saveFile;
@@ -25,4 +28,5 @@ void PersistenceSystem::save(const ecs::ECS &ecs) {
     std::ofstream file(filename);
     file << toml::value(saveFile);
     file.close();
+    std::cout << "Saved game to " << filename << std::endl;
 }
