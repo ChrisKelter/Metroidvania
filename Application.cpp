@@ -33,7 +33,8 @@ Application::Application()
     ecs.registerComponent<BulletGenerator>();
     ecs.registerComponent<FiredProjectile>();
     ecs.createSystem<StateSystem, StateMachine>();
-
+    
+    /*
     ecs.registerComponent<MenuWindow>();
     ecs.registerComponent<MenuButton>();
     ecs.registerComponent<InventoryWindow>();
@@ -42,7 +43,9 @@ Application::Application()
     ecs.registerComponent<StatsButton>();
     ecs.registerComponent<MainMenuWindow>();
     ecs.registerComponent<MainMenuButton>();
+    */
     ecs.registerComponent<MenuGraphical>();
+    ecs.registerComponent<MenuComponent>(); 
     ecs.registerComponent<GameOverElement>(); 
 
      // TODO If we add MenuGraphical as a requirement here, all of the MenuELements are gone. Why?
@@ -94,7 +97,6 @@ void Application::Run()
             hudSystem.render(window);
             window.display();
         } else {
-            // std::cout << "In pause state" << std::endl;
             inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
             menuSystem.update(ecs);
 

@@ -8,6 +8,8 @@
 #include "../ecs/ECS.h"
 #include "../systems/MenuSystem.h"
 
+// TODO: Delete this? 
+
 class MenuWindow : public MenuElement {
   public:
     MenuWindow(ecs::EntityId menuEntity, const sf::Vector2f &position, const sf::Vector2f &size,
