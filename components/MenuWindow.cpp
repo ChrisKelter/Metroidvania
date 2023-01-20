@@ -206,8 +206,9 @@ void StatsButton::draw(sf::RenderTarget &target, sf::RenderStates states) const
 
 StatsText::StatsText(ecs::EntityId menu, ecs::EntityId player, const sf::Vector2f &position, const sf::Vector2f &size,
                const std::shared_ptr<sf::Font> font)
-    : menu(menu), player(player)
+    : menu(menu)
 {
+    (void) player; 
     statsText = sf::RectangleShape(size);
     statsText.setFillColor(sf::Color::Transparent);
     statsText.setSize(size);
