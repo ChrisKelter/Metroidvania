@@ -39,6 +39,19 @@ struct serializable<Position> {
 
 struct CameraPosition : std::shared_ptr<sf::Transformable> {};
 
+template <>
+struct serializable<CameraPosition> {
+    static std::string key() { return "cameraPosition"; }
+    static void apply(CameraPosition &p, const toml::value &value)
+    {
+        p->setPosition(SerializationUtil::asFloat(value.at("x")), SerializationUtil::asFloat(value.at("y")));
+    }
+    static toml::value create(const CameraPosition &p)
+    {
+        return toml::table{{"x", p->getPosition().x}, {"y", p->getPosition().y}};
+    }
+};
+
 struct Velocity : public sf::Vector2f {};
 
 struct Drawable : std::shared_ptr<sf::Drawable> {};

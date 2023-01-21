@@ -85,7 +85,7 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
 
 
     const std::string instanceId =  std::to_string(player); // TODO Load from tilemap
-    ecs.addComponent(player, Persistable::create<Position, Health>(instanceId, ecs, player));
+    ecs.addComponent(player, Persistable::create<Position, Health, CameraPosition>(instanceId, ecs, player));
 
     return player;
 }
