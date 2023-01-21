@@ -40,9 +40,11 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 attack(playerId);
                 break;
             case sf::Keyboard::K:
+                // TODO: remove when integrated with menu
                 saveGame(ecs);
                 break;
             case sf::Keyboard::L:
+                // TODO: remove when integrated with menu
                 loadGame(ecs);
                 break;
             default:
