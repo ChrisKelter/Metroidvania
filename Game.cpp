@@ -48,8 +48,18 @@ void Game::addColliders(const std::vector<ecs::EntityId>& newColliders) {
     }
 }
 Game::Game(ecs::ECS &ecs) : ecs(ecs) {
+    loadLevel(0);
+    menu = menuBuilder.build();
+
+    levelSize = _tileMap.getLevelSize() * 2;
+    HudBuilder hudBuilder(ecs);
+    hudBuilder.build(player);
+}
+
+void Game::loadLevel(int level)
+{
     // start with level0
-    _tileMap.setLevel(0);
+    _tileMap.setLevel(level);
 
     // order of creation is important for rendering...
 
@@ -76,14 +86,48 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     auto newEntities = tileBuilder.build(entities, {2,2});
     addTiles(newEntities);
 
+    // on level 0 no player has been added therefore it will be created
+    if (level == 0) {
+        createPlayer();
+    }
 
-    player = playerBuilder.build(sf::Vector2f{400,330}, {2,2});
-    addEnemy(enemyBuilder.buildMelee(player, sf::Vector2f(600, 200)));
-    addEnemy(enemyBuilder.buildMelee(player, sf::Vector2f(900, 200)));
-    addEnemy(enemyBuilder.buildRanged(player, sf::Vector2f(440, 330), projectileBuilder));
-    menu = menuBuilder.build();
-
+    createEnemies();
     levelSize = _tileMap.getLevelSize() * 2;
-    HudBuilder hudBuilder(ecs);
-    hudBuilder.build(player);
+}
+
+void Game::createPlayer()
+{
+    auto iids = _tileMap.getEntityShapeIds("Entities", "Player");
+    // there should be just one player
+    if (iids.size() == 1) {
+        const ldtk::Entity& playerPosShape = _tileMap.getEntityShape("Entities", iids.at(0));
+        sf::Vector2f pos = Tilemap::intPointToVector2f(playerPosShape.getPosition());
+        pos.x *= 2;
+        pos.y *= 2;
+        player = playerBuilder.build(pos, {2,2});
+    }
+}
+
+void Game::createEnemies() {
+    auto iids = _tileMap.getEntityShapeIds("Entities", "Enemy");
+
+    for (const auto& iid : iids) {
+        const ldtk::Entity& entity = _tileMap.getEntityShape("Entities", iid);
+        auto type = entity.getField<std::string>("type");
+        auto pos = Tilemap::intPointToVector2f(entity.getPosition());
+        pos.x *= 2;
+        pos.y *= 2;
+        auto name = entity.getField<std::string>("Name");
+        std::cout << name.value() << std::endl;
+
+        // TODO load other parameters from tilemap
+        //auto  health = entity.getField<int>("Health");
+        if (name.value() == "Melee") {
+            addEnemy(enemyBuilder.buildMelee(player, pos));
+        }
+
+        else if (name.value() == "Ranged") {
+            addEnemy(enemyBuilder.buildRanged(player, pos, projectileBuilder));
+        }
+    }
 }

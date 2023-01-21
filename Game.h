@@ -31,6 +31,9 @@ class Game {
     EnemyBuilder enemyBuilder{ecs, textureManager};
     MenuBuilder menuBuilder{ecs, textureManager};
     ProjectileBuilder projectileBuilder{ecs, textureManager};
+    // func
+    void createPlayer();
+    void createEnemies();
 
   public:
     explicit Game(ecs::ECS &ecs);
@@ -50,6 +53,7 @@ class Game {
     void addCollider(ecs::EntityId collider);
     void addColliders(const std::vector<ecs::EntityId>& colliders);
     std::vector<ecs::EntityId> getColliders() {return colliders;};
+    void loadLevel(int level);
 
     sf::Vector2i getLevelSize() {return levelSize; };
 

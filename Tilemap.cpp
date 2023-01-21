@@ -15,6 +15,10 @@ void Tilemap::setLevel(int newLevel)
 {
     this->level = newLevel;
 
+    // reset each map
+    textureTiles.clear();
+    shapeEntities.clear(); // TODO: might be a memory leak
+
     // load world
     const ldtk::World &world = project.getWorld();
 
@@ -24,6 +28,8 @@ void Tilemap::setLevel(int newLevel)
     for (const ldtk::Layer &layer : currentLevel.allLayers()) {
         for (const auto &entity : layer.allEntities()) {
             if (!entity.hasSprite()) {
+                // if no sprite -> assumption it is a shape
+                addShapeEntity(layer.getName(), entity);
                 continue;
             }
             ColliderType colliderType = ColliderType::none;
@@ -70,6 +76,46 @@ void Tilemap::setLevel(int newLevel)
     }
 }
 
+void Tilemap::addShapeEntity(const std::string& layer, const ldtk::Entity& entity)
+{
+    if (auto search = shapeEntities.find(layer); search != shapeEntities.end()) {
+        // there exist a ShapeEntity element for the layer
+
+        auto &eLayer = shapeEntities.at(layer);
+        eLayer.add(entity.getName(), entity.iid.str());
+
+    } else {
+        ShapeEntity shapeEntity{};
+        shapeEntity.add(entity.getName(), entity.iid.str());
+        shapeEntities.insert(std::pair{layer, shapeEntity});
+    }
+}
+
+const ldtk::Entity& Tilemap::getEntityShape(const std::string& layer, const std::string& entityIid) {
+    // load world
+    const ldtk::World &world = project.getWorld();
+
+    const ldtk::Level &currentLevel = world.getLevel(level);
+    const ldtk::Layer &ldtkLayer = currentLevel.getLayer(layer);
+
+    return ldtkLayer.getEntity(ldtk::IID(entityIid));
+}
+
+std::vector<std::string> Tilemap::getEntityShapeIds(const std::string& layer, const std::string& name) {
+    auto entityMap = shapeEntities.at(layer);
+    return entityMap.iids.at(name);
+}
+
+std::vector<std::string> Tilemap::getEntityShapeNames(const std::string& layer) {
+    auto entityMap = shapeEntities.at(layer);
+
+    std::vector<std::string> keys{};
+    for(auto & e : entityMap.iids) {
+        keys.push_back(e.first);
+    }
+    return keys;
+}
+
 void Tilemap::getEntityStates(const ldtk::Layer &layer)
 {
     for (const auto &door : layer.getEntitiesByName("Door")) {
@@ -94,5 +140,31 @@ ColliderType Tilemap::getColliderType(const ldtk::Layer &layer, const ldtk::Tile
         return ColliderType::ladder;
     default:
         return ColliderType::none;
+    }
+}
+
+sf::Vector2f Tilemap::intPointToVector2f(ldtk::IntPoint point)
+{
+    return {
+        (float )point.x,
+        (float )point.y
+    };
+}
+
+
+
+// +++++++++++++
+void ShapeEntity::add(const std::string& entityName, const std::string& iid)
+{
+    auto it = iids.find(entityName);
+    if(it != iids.end())
+    {
+        // el found
+        iids.at(entityName).push_back(iid);
+    }
+
+    else {
+        // el not found
+        iids.insert(std::pair(entityName, std::vector<std::string>{iid}));
     }
 }
