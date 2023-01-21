@@ -25,7 +25,6 @@ void PhysicsSystem::update(sf::Time dt)
 
         velocity.y += ((physics.force.y + fG) / physics.mass) * dt.asSeconds() * 1000.0f;
 
-
         if (physics.jumpCurrentForceDuration >= physics.jumpForceDuration) {
             physics.force.y = 0;
         }

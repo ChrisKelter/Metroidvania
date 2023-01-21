@@ -11,5 +11,5 @@
 
 class SpriteSystem : public ecs::System {
   public:
-    void update(sf::Time dt);
+    void update(sf::Time dt, const ecs::ECS &ecs, std::vector<ecs::EntityId> tiles);
 };

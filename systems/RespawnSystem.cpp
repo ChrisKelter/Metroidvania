@@ -6,7 +6,7 @@
 #include "../components/components.h"
 
 
-void RespawnSystem::update(ecs::ECS &ecs)
+void RespawnSystem::update(ecs::ECS &ecs, ecs::EntityId player)
 {
     std::vector<ecs::EntityId> dead;
     std::copy_if (entities.begin(), entities.end(), std::back_inserter(dead), [&ecs ](ecs::EntityId e){
@@ -24,6 +24,10 @@ void RespawnSystem::update(ecs::ECS &ecs)
             health.current = health.max;
             auto &position = getComponent<Position>(entity);
             position->setPosition(respawnPoint);
+            if(entity == player) {
+                auto &cameraPosition = ecs.getComponent<CameraPosition>(entity);
+                cameraPosition->setPosition(respawnPoint);
+            }
             std::cout << "Entity " << entity << " dead and respawned" << std::endl;
         }
     }

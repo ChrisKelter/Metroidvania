@@ -12,7 +12,7 @@ Application::Application()
     window.setActive(true);
 
     ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
-    ecs.createSystem<CameraSystem, Collider>();
+    ecs.createSystem<CameraSystem, Collider, CameraPosition>();
     ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
     ecs.createSystem<ProjectileSystem, Collider>();
     ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
@@ -76,12 +76,12 @@ void Application::Run()
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
             attackSystem.update(game->getPlayer(), ecs, dt);
-            respawnSystem.update(ecs);
+            respawnSystem.update(ecs, game->getPlayer());
             projectileSystem.update(ecs);
-            positionSystem.update(dt, game->getColliders());
+            positionSystem.update(ecs, dt, game->getColliders(), game->getPlayer());
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
             cameraSystem.update(game->getPlayer(), game->getLevelSize(), window);
-            spriteSystem.update(dt);
+            spriteSystem.update(dt, ecs, game->getColliders());
             hudSystem.update(ecs);
             menuSystem.update(ecs);
 
