@@ -37,6 +37,8 @@ struct serializable<Position> {
 };
 
 
+struct CameraPosition : std::shared_ptr<sf::Transformable> {};
+
 struct Velocity : public sf::Vector2f {};
 
 struct Drawable : std::shared_ptr<sf::Drawable> {};

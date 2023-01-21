@@ -3,22 +3,22 @@
 //
 
 #include "SpriteSystem.h"
-void SpriteSystem::update(sf::Time dt)
+void SpriteSystem::update(sf::Time dt, const ecs::ECS &ecs, std::vector<ecs::EntityId> tiles)
 {
     for (auto entity : entities) {
         auto &sprite = getComponent<AnimatedSprite>(entity);
         auto action = getComponent<Action>(entity);
         if (action == Action::moveLeft || action == Action::moveRight) {
-            sprite.startAnimation(Animations::Walk);
+            sprite.startAnimation(Animations::Walk, ecs, tiles);
         }
 
         else if (action == Action::run) {
-            sprite.startAnimation(Animations::Run);
+            sprite.startAnimation(Animations::Run, ecs, tiles);
         } else if (action == Action::none) {
-            sprite.startAnimation(Animations::Idle);
+            sprite.startAnimation(Animations::Idle, ecs, tiles);
         } else if (action == Action::attack) {
-            sprite.startAnimation(Animations::Attack);
+            sprite.startAnimation(Animations::Attack, ecs, tiles);
         }
-        sprite.update(dt);
+        sprite.update(dt, ecs, tiles);
     }
 }

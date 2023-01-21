@@ -6,10 +6,12 @@
 void CameraSystem::update(ecs::EntityId playerId, sf::Vector2i globalBounds, sf::RenderWindow &window) {
     sf::View view = window.getDefaultView();
     auto collider = getComponent<Collider>(playerId);
-    auto playerBounds = collider->getGlobalBounds();
+    auto cameraPosition = getComponent<CameraPosition>(playerId);
+    //auto playerBounds = collider->getGlobalBounds();
     auto viewSize = view.getSize();
 
-    sf::Vector2f playerCenter{playerBounds.left + playerBounds.width / 2, playerBounds.top + playerBounds.height / 2};
+    //sf::Vector2f playerCenter{playerBounds.left + playerBounds.width / 2, playerBounds.top + playerBounds.height / 2};
+    sf::Vector2f playerCenter{ cameraPosition->getPosition().x +  16.0f / 2, cameraPosition->getPosition().y + 16.0f / 2};
     sf::Vector2f newCenter{};
 
 
