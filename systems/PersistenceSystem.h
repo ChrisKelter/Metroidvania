@@ -5,6 +5,7 @@
 #pragma once
 
 #include "../ecs/ECS.h"
+#include "toml/value.hpp"
 class PersistenceSystem : public ecs::System {
   public:
     void save(const ecs::ECS &ecs);
@@ -12,4 +13,5 @@ class PersistenceSystem : public ecs::System {
 
   private:
     const std::string filename = "savegame.toml";
+    toml::basic_value<toml::discard_comments> loadSaveData() const;
 };
