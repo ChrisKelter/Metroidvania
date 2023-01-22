@@ -181,3 +181,9 @@ void Game::removeEntity(ecs::EntityId entity) {
 std::vector<ecs::EntityId> Game::getEntities() {
     return entities;
 }
+
+ShapeEntity Game::getPlayerShapeEntity() {
+    // there should be just one player
+    auto playerShapes = _tileMap.getShapeEntities("Entities", "Player");
+    return playerShapes.at(0);
+}

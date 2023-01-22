@@ -13,6 +13,8 @@
 class EntityCollisionSystem : public ecs::System {
   public:
     void update(Game& game, ecs::ECS &ecs);
+  private:
+    static void switchLevel(Game& game, ecs::ECS &ecs, std::string doorLink);
 };
 
 #endif // CPP_METROIDVANIA_ENTITYCOLLISIONSYSTEM_H

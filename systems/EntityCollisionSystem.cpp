@@ -3,6 +3,8 @@
 //
 
 #include "EntityCollisionSystem.h"
+
+#include <utility>
 void EntityCollisionSystem::update(Game &game, ecs::ECS &ecs) {
     auto player = game.getPlayer();
     auto entities = game.getEntities();
@@ -15,11 +17,10 @@ void EntityCollisionSystem::update(Game &game, ecs::ECS &ecs) {
 
         if (playerGlobalBounds.intersects(entityGlobalBounds)) {
             if (entityCollider.type == ColliderType::door) {
-                auto doorLink = ecs.getComponent<DoorLink>(entity);
                 auto doorOpen = ecs.getComponent<DoorOpen>(entity);
-                std::cout << "door collsion" << std::endl;
                 if (doorOpen) {
-                    game.switchLevel(doorLink);
+                    auto doorLink = ecs.getComponent<DoorLink>(entity);
+                    switchLevel(game, ecs, doorLink);
                 }
                 break ;
             }
@@ -33,4 +34,16 @@ void EntityCollisionSystem::update(Game &game, ecs::ECS &ecs) {
             }
         }
     }
+}
+
+void EntityCollisionSystem::switchLevel(Game& game, ecs::ECS &ecs, std::string doorLink) {
+    // delete all textures except player and load new data from tilemap
+    game.switchLevel(std::move(doorLink));
+
+    auto player = game.getPlayer();
+    auto playerShapeEntity = game.getPlayerShapeEntity();   // new data with initial pos of palyer
+    auto &position = ecs.getComponent<Position>(player);
+    auto &cameraPosition = ecs.getComponent<CameraPosition>(player);
+    position->setPosition(playerShapeEntity.position);
+    cameraPosition->setPosition(playerShapeEntity.position);
 }

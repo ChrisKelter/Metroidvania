@@ -68,6 +68,7 @@ class Game {
     sf::Vector2i getLevelSize() {return levelSize; };
     void initializeGame();
     void switchLevel(std::string uuid);
+    ShapeEntity getPlayerShapeEntity();
 
     bool debug = false;
 };
