@@ -1,6 +1,7 @@
 build:
   image: gcc
   before_script:
+    - git submodule update --init --recursive
     - apt-get update -yq
     - apt-get install -yq cmake
     - apt-get install -yq libsfml-dev

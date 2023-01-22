@@ -3,6 +3,7 @@
 //
 
 #include "Application.h"
+#include "systems/PersistenceSystem.h"
 #include "systems/ProjectileSystem.h"
 #include "systems/EntityCollisionSystem.h"
 #include "components/ActionState.h"
@@ -44,6 +45,8 @@ Application::Application()
     ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
     ecs.createSystem<EntityCollisionSystem, Collider, Position>();
 
+    ecs.createSystem<PersistenceSystem, Persistable>();
+
     game = std::make_unique<Game>(ecs);
 }
 
@@ -71,14 +74,14 @@ void Application::Run()
 
         const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
         if (isPaused) {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
+            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug, ecs);
             stateSystem.update(dt, ecs);
             renderSystem.update(window, game->getPlayer());
             debugRenderSystem.update(window, game->debug);
             menuSystem.render(window);
             window.display();
         } else {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
+            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug, ecs);
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
             attackSystem.update(game->getPlayer(), ecs, dt);

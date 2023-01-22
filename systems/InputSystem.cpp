@@ -4,7 +4,8 @@
 
 #include "InputSystem.h"
 
-void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool &debug)
+void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool &debug,
+                         ecs::ECS &ecs)
 {
     static sf::Vector2i posMouse = {0, 0};
     sf::Vector2f mouseCoord = {0, 0};
@@ -37,6 +38,14 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 break;
             case sf::Keyboard::Up:
                 startAttack(playerId);
+                break;
+            case sf::Keyboard::K:
+                // TODO: remove when integrated with menu
+                saveGame(ecs);
+                break;
+            case sf::Keyboard::L:
+                // TODO: remove when integrated with menu
+                loadGame(ecs);
                 break;
             default:
                 break;
@@ -162,4 +171,12 @@ void InputSystem::startAttack(ecs::EntityId playerId)
 void InputSystem::stopAttack(ecs::EntityId playerId) {
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.removeAction(Action::attack);
+}
+void InputSystem::saveGame(ecs::ECS &ecs)
+{
+    ecs.getSystem<PersistenceSystem>().save(ecs);
+}
+void InputSystem::loadGame(ecs::ECS &ecs)
+{
+    ecs.getSystem<PersistenceSystem>().load(ecs);
 }

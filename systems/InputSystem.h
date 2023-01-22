@@ -5,10 +5,11 @@
 #ifndef CPP_METROIDVANIA_INPUTSYSTEM_H
 #define CPP_METROIDVANIA_INPUTSYSTEM_H
 
-#include "../components/MenuWindow.h"
 #include "../components/AnimatedSprite.h"
+#include "../components/MenuWindow.h"
 #include "../components/components.h"
 #include "../ecs/ECS.h"
+#include "PersistenceSystem.h"
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
@@ -23,7 +24,7 @@ enum Move {
 
 class InputSystem : public ecs::System {
   public:
-    void update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool& debug);
+    void update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool& debug, ecs::ECS &ecs);
 
   private:
     // methods
@@ -35,6 +36,8 @@ class InputSystem : public ecs::System {
 
     void startAttack(ecs::EntityId playerId);
     void stopAttack(ecs::EntityId playerId);
+    static void saveGame(ecs::ECS &ecs);
+    static void loadGame(ecs::ECS &ecs);
 };
 
 #endif // CPP_METROIDVANIA_INPUTSYSTEM_H
