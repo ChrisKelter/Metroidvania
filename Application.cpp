@@ -24,6 +24,7 @@ Application::Application()
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     ecs.createSystem<BoundsSystem, Position, Health>();
     ecs.createSystem<AttackSystem, Collider, Health>();
+    ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
 
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<MeleeAttack>();
@@ -33,24 +34,12 @@ Application::Application()
     ecs.registerComponent<BulletGenerator>();
     ecs.registerComponent<FiredProjectile>();
     ecs.createSystem<StateSystem, StateMachine>();
-    
-    /*
-    ecs.registerComponent<MenuWindow>();
-    ecs.registerComponent<MenuButton>();
-    ecs.registerComponent<InventoryWindow>();
-    ecs.registerComponent<InventoryMenuButton>();
-    ecs.registerComponent<StatsWindow>();
-    ecs.registerComponent<StatsButton>();
-    ecs.registerComponent<MainMenuWindow>();
-    ecs.registerComponent<MainMenuButton>();
-    */
     ecs.registerComponent<MenuGraphical>();
     ecs.registerComponent<MenuComponent>(); 
-    ecs.registerComponent<GameOverElement>(); 
 
      // TODO If we add MenuGraphical as a requirement here, all of the MenuELements are gone. Why?
-    ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
-
+    //ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
+    
     game = std::make_unique<Game>(ecs);
 }
 

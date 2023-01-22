@@ -5,10 +5,10 @@
 #ifndef CPP_METROIDVANIA_INPUTSYSTEM_H
 #define CPP_METROIDVANIA_INPUTSYSTEM_H
 
-#include "../components/MenuWindow.h"
 #include "../components/InventoryWindow.h"
 #include "../components/AnimatedSprite.h"
 #include "../components/components.h"
+#include "../components/MenuGraphical.h"
 #include "../ecs/ECS.h"
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
@@ -33,6 +33,7 @@ class InputSystem : public ecs::System {
     static bool isJumping(Action action);
     void pauseGame(ecs::EntityId menu);
     void clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window);
+    void hoverButton(ecs::EntityId menu, sf::Vector2f mouseCoord); 
 
     void attack(ecs::EntityId playerId);
 };
