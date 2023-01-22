@@ -36,7 +36,7 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 jump(playerId);
                 break;
             case sf::Keyboard::Up:
-                attack(playerId);
+                startAttack(playerId);
                 break;
             default:
                 break;
@@ -55,6 +55,9 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 break;
             case sf::Keyboard::Escape:
                 pauseGame(menu);
+                break ;
+            case sf::Keyboard::Up:
+                stopAttack(playerId);
             case sf::Keyboard::S:
 
             default:
@@ -150,7 +153,13 @@ void InputSystem::jump(ecs::EntityId playerId)
     }
 }
 
-void InputSystem::attack(ecs::EntityId playerId)
+void InputSystem::startAttack(ecs::EntityId playerId)
 {
-    getComponent<ActionState>(playerId).clearAndAddAction(Action::attack);
+    auto &actionState = getComponent<ActionState>(playerId);
+    actionState.addAction(Action::attack);
+}
+
+void InputSystem::stopAttack(ecs::EntityId playerId) {
+    auto &actionState = getComponent<ActionState>(playerId);
+    actionState.removeAction(Action::attack);
 }

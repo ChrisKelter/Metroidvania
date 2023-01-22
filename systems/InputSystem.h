@@ -33,7 +33,8 @@ class InputSystem : public ecs::System {
     void pauseGame(ecs::EntityId menu);
     void clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window);
 
-    void attack(ecs::EntityId playerId);
+    void startAttack(ecs::EntityId playerId);
+    void stopAttack(ecs::EntityId playerId);
 };
 
 #endif // CPP_METROIDVANIA_INPUTSYSTEM_H
