@@ -3098,20 +3098,6 @@
 							]
 						},
 						{
-							"__identifier": "Player",
-							"__grid": [5,10],
-							"__pivot": [0.5,0.5],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#651826",
-							"iid": "bd4ecd00-7820-11ed-8dad-0b33123b59df",
-							"width": 32,
-							"height": 32,
-							"defUid": 42,
-							"px": [88,168],
-							"fieldInstances": []
-						},
-						{
 							"__identifier": "Enemy",
 							"__grid": [38,8],
 							"__pivot": [0.5,0.5],
@@ -3150,6 +3136,20 @@
 									"params": ["Ranged"]
 								}] }
 							]
+						},
+						{
+							"__identifier": "Player",
+							"__grid": [5,10],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#651826",
+							"iid": "4f5662b0-7820-11ed-896a-9b2c1a8f906c",
+							"width": 32,
+							"height": 32,
+							"defUid": 42,
+							"px": [88,168],
+							"fieldInstances": []
 						}
 					]
 				},
