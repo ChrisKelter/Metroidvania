@@ -38,6 +38,7 @@ class Game {
     void createPlayer();
     void createEnemies();
     void createEntities();
+    void clearLevel();
 
   public:
     explicit Game(ecs::ECS &ecs);
@@ -62,9 +63,11 @@ class Game {
     void addCollider(ecs::EntityId collider);
     void addColliders(const std::vector<ecs::EntityId>& colliders);
     std::vector<ecs::EntityId> getColliders() {return colliders;};
-    void loadLevel(int level);
+    void loadLevelFromTileMap();
 
     sf::Vector2i getLevelSize() {return levelSize; };
+    void initializeGame();
+    void switchLevel(std::string uuid);
 
     bool debug = false;
 };

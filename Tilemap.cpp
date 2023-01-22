@@ -13,13 +13,22 @@ Tilemap::Tilemap(const std::string &resourcesPath, const std::string &path, cons
     project.loadFromFile(resourcesPath + "/" + path + "/" + projectFileName);
 }
 
+void Tilemap::setLevel(std::string iid)
+{
+    // load world to get uid from level
+    const ldtk::World &world = project.getWorld();
+    const ldtk::Level &worldLevel = world.getLevel(ldtk::IID(std::move(iid)));
+    setLevel(worldLevel.uid);
+}
+
 void Tilemap::setLevel(int newLevel)
 {
     this->level = newLevel;
 
-    // reset each map
+    // reset each map which contains elements of map
     textureTiles.clear();
-    shapeEntities.clear(); // TODO: might be a memory leak
+    shapeEntities.clear();
+    textureEntities.clear();
 
     // load world
     const ldtk::World &world = project.getWorld();
@@ -34,24 +43,6 @@ void Tilemap::setLevel(int newLevel)
                 addShapeEntity(layer.getName(), entity);
                 continue;
             }
-            //addShapeEntity(layer.getName(), entity);
-            /*ColliderType colliderType = ColliderType::none;
-
-            TextureTile newTile{sf::Vector2f{static_cast<float>(entity.getPosition().x + entity.getPivot().x),
-                                             static_cast<float>(entity.getPosition().y + entity.getPivot().y)},
-                                sf::Vector2f{static_cast<float>(entity.getTextureRect().width),
-                                             static_cast<float>(entity.getTextureRect().height)},
-                                sf::IntRect{entity.getTextureRect().x, entity.getTextureRect().y,
-                                            entity.getTextureRect().width, entity.getTextureRect().height},
-                                entity.hasSprite() ? path + "/" + entity.getTexturePath() : "",
-                                sf::Vector2<bool>{false, false},
-                                colliderType};
-
-            if (auto search = textureTiles.find(layer.getName()); search != textureTiles.end()) {
-                textureTiles.at(layer.getName()).push_back(newTile);
-            } else {
-                textureTiles.insert(std::pair(layer.getName(), std::vector<TextureTile>{newTile}));
-            }*/
             addTextureEntity(layer.getName(), entity);
         }
 
@@ -60,23 +51,49 @@ void Tilemap::setLevel(int newLevel)
         }
 
         for (const auto &tile : layer.allTiles()) {
-            ColliderType colliderType = getColliderType(layer, tile);
-            TextureTile newTile{
-                sf::Vector2f{static_cast<float>(tile.getPosition().x), static_cast<float>(tile.getPosition().y)},
-                sf::Vector2f{static_cast<float>(tile.getTextureRect().width),
-                             static_cast<float>(tile.getTextureRect().height)},
-                sf::IntRect{tile.getTextureRect().x, tile.getTextureRect().y, tile.getTextureRect().width,
-                            tile.getTextureRect().height},
-                layer.hasTileset() ? path + "/" + layer.getTileset().path : "",
-                sf::Vector2<bool>{tile.flipX, tile.flipY},
-                colliderType};
-
-            if (auto search = textureTiles.find(tile.layer->getName()); search != textureTiles.end()) {
-                textureTiles.at(tile.layer->getName()).push_back(newTile);
-            } else {
-                textureTiles.insert(std::pair(tile.layer->getName(), std::vector<TextureTile>{newTile}));
-            }
+            addTextureTile(layer, tile);
         }
+    }
+}
+
+void Tilemap::addTextureTile(const ldtk::Layer& layer, const ldtk::Tile &tile) {
+    ColliderType colliderType = getColliderType(layer, tile);
+    sf::Vector2f position{
+        (float )tile.getPosition().x,
+        (float )tile.getPosition().y
+    };
+    sf::Vector2f size{
+        (float )tile.getTextureRect().width,
+        (float )tile.getTextureRect().height
+    };
+
+    sf::IntRect textureRect {
+        tile.getTextureRect().x, tile.getTextureRect().y,
+        tile.getTextureRect().width,tile.getTextureRect().height
+    };
+
+
+    TextureTile newTile{
+        position,
+        size,
+        textureRect,
+        layer.hasTileset() ? path + "/" + layer.getTileset().path : "",
+        sf::Vector2<bool>{tile.flipX, tile.flipY},
+        colliderType
+    };
+    addTextureTileToMap(layer.getName(), newTile);
+}
+
+void Tilemap::addTextureTileToMap(const std::string &layer, TextureTile &textureTile)
+{
+    if (auto search = textureTiles.find(layer); search != textureTiles.end()) {
+        // there exist a TextureTile element for the layer
+        auto &e = textureTiles.at(layer);
+        e.push_back(textureTile);
+
+    } else {
+        // no TextureTile element for the layer exist
+        textureTiles.insert(std::pair{layer, std::vector<TextureTile>{textureTile}});
     }
 }
 
@@ -126,8 +143,15 @@ ColliderType Tilemap::getColliderType(const std::string& entityName) {
 void Tilemap::addFieldsToEntity(const ldtk::Entity& entity, TextureEntity& textureEntity) {
     auto &fields = textureEntity.fields;
     if (textureEntity.colliderType == ColliderType::door) {
-        auto linkField = entity.getField<ldtk::FieldType::EntityRef>("Link");
-        fields.insert(std::pair("Link", linkField.value().level_iid.str()));
+        if (hasField(entity, "Link")) {
+            auto linkField = entity.getField<ldtk::FieldType::EntityRef>("Link");
+            fields.insert(std::pair("Link", linkField.value().level_iid.str()));
+        }
+
+        if (hasField(entity, "open")) {
+            auto openField = entity.getField<bool>("open");
+            fields.insert(std::pair("open", std::to_string(openField.value())));
+        }
     }
 }
 
@@ -244,4 +268,18 @@ std::vector<TextureEntity> Tilemap::getTextureEntities(const std::string& layer,
         return entity.name == name;
     });
     return filteredVector;
+}
+
+bool Tilemap::hasField(const ldtk::Entity& entity, const std::string& field) {
+    auto fields = entity.allFields();
+    auto it = find_if(fields.begin(), fields.end(), [field] (const ldtk::FieldDef& f) { return f.name == field;} );
+    return it != fields.end();
+
+}
+
+
+// ++++++++++++++++++++++++
+bool TextureEntity::containsField(const std::string& key) {
+    auto it = find_if(fields.begin(), fields.end(), [key] (const std::pair<std::string , std::string> & t) { return t.first == key;} );
+    return it != fields.end();
 }

@@ -617,41 +617,6 @@
 					"allowedRefs": "OnlySame",
 					"allowedRefTags": [],
 					"tilesetUid": null
-				},
-				{
-					"identifier": "type",
-					"doc": null,
-					"__type": "String",
-					"uid": 50,
-					"type": "F_String",
-					"isArray": false,
-					"canBeNull": true,
-					"arrayMinLength": null,
-					"arrayMaxLength": null,
-					"editorDisplayMode": "Hidden",
-					"editorDisplayPos": "Above",
-					"editorLinkStyle": "StraightArrow",
-					"editorAlwaysShow": false,
-					"editorShowInWorld": true,
-					"editorCutLongValues": true,
-					"editorTextSuffix": null,
-					"editorTextPrefix": null,
-					"useForSmartColor": false,
-					"min": null,
-					"max": null,
-					"regex": null,
-					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["enemy"]
-					},
-					"textLanguageMode": null,
-					"symmetricalRef": false,
-					"autoChainRef": true,
-					"allowOutOfLevelRef": true,
-					"allowedRefs": "OnlySame",
-					"allowedRefTags": [],
-					"tilesetUid": null
 				}
 			]
 		},
@@ -682,43 +647,7 @@
 			"limitBehavior": "MoveLastOne",
 			"pivotX": 0.5,
 			"pivotY": 0.5,
-			"fieldDefs": [
-				{
-					"identifier": "type",
-					"doc": null,
-					"__type": "String",
-					"uid": 51,
-					"type": "F_String",
-					"isArray": false,
-					"canBeNull": true,
-					"arrayMinLength": null,
-					"arrayMaxLength": null,
-					"editorDisplayMode": "Hidden",
-					"editorDisplayPos": "Above",
-					"editorLinkStyle": "StraightArrow",
-					"editorAlwaysShow": false,
-					"editorShowInWorld": true,
-					"editorCutLongValues": true,
-					"editorTextSuffix": null,
-					"editorTextPrefix": null,
-					"useForSmartColor": false,
-					"min": null,
-					"max": null,
-					"regex": null,
-					"acceptFileTypes": null,
-					"defaultOverride": {
-						"id": "V_String",
-						"params": ["player"]
-					},
-					"textLanguageMode": null,
-					"symmetricalRef": false,
-					"autoChainRef": true,
-					"allowOutOfLevelRef": true,
-					"allowedRefs": "OnlySame",
-					"allowedRefTags": [],
-					"tilesetUid": null
-				}
-			]
+			"fieldDefs": []
 		}
 	], "tilesets": [
 		{
@@ -975,8 +904,7 @@
 							"px": [536,200],
 							"fieldInstances": [
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
-								{ "__identifier": "Name", "__value": "Melee", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [] },
-								{ "__identifier": "type", "__value": "enemy", "__type": "String", "__tile": null, "defUid": 50, "realEditorValues": [] }
+								{ "__identifier": "Name", "__value": "Melee", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [] }
 							]
 						},
 						{
@@ -991,7 +919,7 @@
 							"height": 32,
 							"defUid": 42,
 							"px": [72,200],
-							"fieldInstances": [{ "__identifier": "type", "__value": "player", "__type": "String", "__tile": null, "defUid": 51, "realEditorValues": [] }]
+							"fieldInstances": []
 						},
 						{
 							"__identifier": "Enemy",
@@ -1010,8 +938,7 @@
 								{ "__identifier": "Name", "__value": "Ranged", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["Ranged"]
-								}] },
-								{ "__identifier": "type", "__value": "enemy", "__type": "String", "__tile": null, "defUid": 50, "realEditorValues": [] }
+								}] }
 							]
 						},
 						{
@@ -1028,9 +955,22 @@
 							"px": [648,40],
 							"fieldInstances": [
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
-								{ "__identifier": "Name", "__value": "Melee", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [] },
-								{ "__identifier": "type", "__value": "enemy", "__type": "String", "__tile": null, "defUid": 50, "realEditorValues": [] }
+								{ "__identifier": "Name", "__value": "Melee", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [] }
 							]
+						},
+						{
+							"__identifier": "Save",
+							"__grid": [48,2],
+							"__pivot": [0.5,0],
+							"__tags": [],
+							"__tile": { "tilesetUid": 32, "x": 288, "y": 96, "w": 32, "h": 32 },
+							"__smartColor": "#94D9B3",
+							"iid": "90c2b9e0-7820-11ed-afcd-c9e8858e5b61",
+							"width": 32,
+							"height": 32,
+							"defUid": 37,
+							"px": [776,32],
+							"fieldInstances": [{ "__identifier": "type", "__value": "savepoint", "__type": "String", "__tile": null, "defUid": 48, "realEditorValues": [] }]
 						}
 					]
 				},
@@ -2877,7 +2817,7 @@
 			"uid": 21,
 			"worldX": 1072,
 			"worldY": 0,
-			"worldDepth": 1,
+			"worldDepth": 0,
 			"pxWid": 1024,
 			"pxHei": 336,
 			"__bgColor": "#696A79",
@@ -2929,11 +2869,19 @@
 							"defUid": 18,
 							"px": [40,176],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
 									"id": "V_Bool",
-									"params": [ true ]
+									"params": [ false ]
 								}] },
-								{ "__identifier": "Link", "__value": null, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [null] },
+								{ "__identifier": "Link", "__value": {
+									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
+									"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
+									"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
+									"worldIid": "57119410-7820-11ed-afcd-11374efdce6d"
+								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
+								}] },
 								{ "__identifier": "type", "__value": "door", "__type": "String", "__tile": null, "defUid": 47, "realEditorValues": [] }
 							]
 						},
@@ -2959,7 +2907,7 @@
 						},
 						{
 							"__identifier": "Player",
-							"__grid": [5,12],
+							"__grid": [5,10],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": null,
@@ -2968,8 +2916,48 @@
 							"width": 32,
 							"height": 32,
 							"defUid": 42,
-							"px": [88,200],
-							"fieldInstances": [{ "__identifier": "type", "__value": "player", "__type": "String", "__tile": null, "defUid": 51, "realEditorValues": [] }]
+							"px": [88,168],
+							"fieldInstances": []
+						},
+						{
+							"__identifier": "Enemy",
+							"__grid": [17,7],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#94D9B3",
+							"iid": "4a0a8950-7820-11ed-afcd-67d6d70a8522",
+							"width": 32,
+							"height": 32,
+							"defUid": 38,
+							"px": [280,120],
+							"fieldInstances": [
+								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
+								{ "__identifier": "Name", "__value": "Melee", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Melee"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Enemy",
+							"__grid": [36,8],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#94D9B3",
+							"iid": "ab0c3300-7820-11ed-afcd-8d3e080cfea2",
+							"width": 32,
+							"height": 32,
+							"defUid": 38,
+							"px": [584,136],
+							"fieldInstances": [
+								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
+								{ "__identifier": "Name", "__value": "Ranged", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Ranged"]
+								}] }
+							]
 						}
 					]
 				},
@@ -4704,7 +4692,7 @@
 			"uid": 35,
 			"worldX": 1072,
 			"worldY": -304,
-			"worldDepth": 1,
+			"worldDepth": 0,
 			"pxWid": 1024,
 			"pxHei": 256,
 			"__bgColor": "#696A79",
@@ -4755,7 +4743,7 @@
 							"height": 32,
 							"defUid": 42,
 							"px": [72,184],
-							"fieldInstances": [{ "__identifier": "type", "__value": "player", "__type": "String", "__tile": null, "defUid": 51, "realEditorValues": [] }]
+							"fieldInstances": []
 						}
 					]
 				},

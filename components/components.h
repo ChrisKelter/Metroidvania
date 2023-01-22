@@ -111,3 +111,4 @@ struct RespawnPoint : sf::Vector2f {};
 const RespawnPoint noRespawn = {sf::Vector2f{INFINITY, INFINITY}};
 
 using DoorLink = std::string;
+using DoorOpen = bool;

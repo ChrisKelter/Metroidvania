@@ -14,24 +14,23 @@ void EntityCollisionSystem::update(Game &game, ecs::ECS &ecs) {
         auto entityGlobalBounds = entityCollider->getGlobalBounds();
 
         if (playerGlobalBounds.intersects(entityGlobalBounds)) {
-            switch (entityCollider.type) {
-            case ColliderType::door:
+            if (entityCollider.type == ColliderType::door) {
+                auto doorLink = ecs.getComponent<DoorLink>(entity);
+                auto doorOpen = ecs.getComponent<DoorOpen>(entity);
                 std::cout << "door collsion" << std::endl;
+                if (doorOpen) {
+                    game.switchLevel(doorLink);
+                }
                 break ;
-            case ColliderType::save:
-                std::cout << "savepoint collision" << std::endl;
-                break;
-            case ColliderType::chest:
-                std::cout << "chest collision" << std::endl;
-                break;
-            case ColliderType::none:
-            case ColliderType::ground:
-            case ColliderType::ladder:
-            case ColliderType::projectile:
-            case ColliderType::player:
-                break;
             }
 
+            else if (entityCollider.type == ColliderType::save) {
+                std::cout << "savepoint collision" << std::endl;
+            }
+
+            else if (entityCollider.type == ColliderType::chest) {
+                std::cout << "chest collision" << std::endl;
+            }
         }
     }
 }

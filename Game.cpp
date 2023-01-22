@@ -3,6 +3,8 @@
 //
 
 #include "Game.h"
+
+#include <utility>
 #include "builder/HudBuilder.h"
 #include "components/HealthBar.h"
 #include "systems/HudSystem.h"
@@ -48,7 +50,7 @@ void Game::addColliders(const std::vector<ecs::EntityId>& newColliders) {
     }
 }
 Game::Game(ecs::ECS &ecs) : ecs(ecs) {
-    loadLevel(0);
+    initializeGame();
     menu = menuBuilder.build();
 
     levelSize = _tileMap.getLevelSize() * 2;
@@ -56,11 +58,23 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     hudBuilder.build(player);
 }
 
-void Game::loadLevel(int level)
+void Game::initializeGame()
 {
     // start with level0
-    _tileMap.setLevel(level);
+    //_tileMap.setLevel("dbaa6250-7820-11ed-8b71-c94c576455be");
+    _tileMap.setLevel(0);
+    loadLevelFromTileMap();
+}
 
+void Game::switchLevel(std::string iid)
+{
+    clearLevel();
+    _tileMap.setLevel(std::move(iid));
+    loadLevelFromTileMap();
+}
+
+void Game::loadLevelFromTileMap()
+{
     // order of creation is important for rendering...
     auto bgTextures = _tileMap.getTextureTiles().at("Background");
     auto bgTextureTiles = tileBuilder.build(bgTextures, {2,2});
@@ -79,22 +93,27 @@ void Game::loadLevel(int level)
     addColliders(newColliders);
     std::cout << "Retrieved texture tiles for collisions" << std::endl;
 
-
-    /*auto entities = _tileMap.getTextureTiles().at("Entities");
-    std::cout << "Retrieved texture tiles" << std::endl;
-    auto newEntities = tileBuilder.build(entities, {2,2});
-    addTiles(newEntities);*/
+    // Creates all entities for the level
     createEntities();
 
-
     // on level 0 no player has been added therefore it will be created
-    if (level == 0) {
+    if (_tileMap.getLevel() == 0) {
         createPlayer();
     }
 
+    // creates the enemies of a level
     createEnemies();
-    levelSize = _tileMap.getLevelSize() * 2;
+    levelSize = _tileMap.getLevelSize() * 2;    // factor is scale factor
 }
+
+void Game::clearLevel()
+{
+    clearTiles();
+    clearColliders();
+    clearEntities();
+    clearEnemies();
+}
+
 
 void Game::createPlayer()
 {
@@ -104,7 +123,6 @@ void Game::createPlayer()
         auto playerShape = playerShapes.at(0);
         player = playerBuilder.build(playerShape.position, {2,2});
     }
-
 }
 
 void Game::createEnemies() {
@@ -114,6 +132,7 @@ void Game::createEnemies() {
         // TODO load other parameters from tilemap
         auto fields = enemy.fields;
         auto name = fields.at("Name");
+        std::cout << name << std::endl;
 
         if (name == "Melee") {
             addEnemy(enemyBuilder.buildMelee(player, enemy.position, {2,2}));

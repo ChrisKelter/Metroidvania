@@ -44,6 +44,15 @@ ecs::EntityId EntityBuilder::build(const TextureEntity& textureEntity, sf::Vecto
 ecs::EntityId EntityBuilder::buildDoor(TextureEntity textureEntity, sf::Vector2f scale = {1,1}) {
     auto entity = build(textureEntity, scale);
     ecs.addComponent(entity, DoorLink{textureEntity.fields.at("Link")});
+    ecs.addComponent(entity, DoorOpen{textureEntity.fields.at("open") == "1"});
+    /*if (textureEntity.containsField("Link")) {
+        ecs.addComponent(entity, DoorLink{textureEntity.fields.at("Link")});
+    }
+
+    else {
+        ecs.addComponent(entity, DoorLink{"NO LINK"});
+    }*/
+
     return entity;
 }
 

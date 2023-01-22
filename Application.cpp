@@ -34,6 +34,7 @@ Application::Application()
     ecs.registerComponent<BulletGenerator>();
     ecs.registerComponent<FiredProjectile>();
     ecs.registerComponent<DoorLink>();
+    ecs.registerComponent<DoorOpen>();
     ecs.createSystem<StateSystem, StateMachine>();
 
     ecs.registerComponent<MenuWindow>();
@@ -70,7 +71,7 @@ void Application::Run()
         const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
         if (isPaused) {
             inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
-            // stateSystem.update(dt, ecs);
+            stateSystem.update(dt, ecs);
             renderSystem.update(window);
             debugRenderSystem.update(window, game->debug);
             menuSystem.render(window);
@@ -86,7 +87,6 @@ void Application::Run()
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
             cameraSystem.update(game->getPlayer(), game->getLevelSize(), window);
             spriteSystem.update(dt, ecs, game->getColliders());
-            entityCollisionSystem.update(*game, ecs);
             hudSystem.update(ecs);
             menuSystem.update(ecs);
 
@@ -95,6 +95,8 @@ void Application::Run()
             debugRenderSystem.update(window, game->debug);
             hudSystem.render(window);
             window.display();
+
+            entityCollisionSystem.update(*game, ecs);
         }
         //^
     }

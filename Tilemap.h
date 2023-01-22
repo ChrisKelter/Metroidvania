@@ -30,6 +30,7 @@ struct TextureEntity {
     sf::Vector2<bool> flip;
     ColliderType colliderType;
     std::map<std::string, std::string> fields{};
+    bool containsField(const std::string& key);
 };
 
 struct ShapeEntity {
@@ -58,10 +59,14 @@ class Tilemap {
     void addShapeEntity(const std::string& layer, const ldtk::Entity& entity);
     static void addFieldsToEntity(const ldtk::Entity& entity, ShapeEntity& textureEntity);
     void addShapeEntityToMap(const std::string& layer, ShapeEntity& shapeEntity);
+    void addTextureTile(const ldtk::Layer& layer, const ldtk::Tile &tile);
+    void addTextureTileToMap(const std::string& layer, TextureTile& textureTile);
+    static bool hasField(const ldtk::Entity& entity, const std::string& field);
 
   public:
     Tilemap(const std::string &resourcesPath, const std::string &path, const std::string &projectFileName);
     void setLevel(int level);
+    void setLevel(std::string iid);
     void getEntityStates(const ldtk::Layer &layer);
     std::map<std::string, std::vector<TextureTile>> getTextureTiles() { return textureTiles; };
     sf::Vector2i getLevelSize() { return levelSize; };
@@ -70,7 +75,7 @@ class Tilemap {
     std::vector<ShapeEntity> getShapeEntities(const std::string& layer, const std::string& name);
     std::vector<TextureEntity> getTextureEntities(const std::string& layer);
     std::vector<TextureEntity> getTextureEntities(const std::string& layer, const std::string& name);
-    std::vector<std::string> getLevels();
+    int getLevel() {return level;};
 };
 
 #endif // CPP_METROIDVANIA_TILEMAP_H
