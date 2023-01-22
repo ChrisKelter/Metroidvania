@@ -47,6 +47,9 @@ void Tilemap::setLevel(int newLevel)
         }
 
         if (!layer.hasTileset()) {
+            std::cout << layer.getName() << std::endl;
+            //TODO HANDLE HERE SOMEHOW inviable collisions
+            std::cout << layer.allEntities().size() << std::endl;
             continue;
         }
 
@@ -232,6 +235,7 @@ ColliderType Tilemap::getColliderType(const ldtk::Layer &layer, const ldtk::Tile
 
     switch (value) {
     case 1:
+        return ColliderType::ground;
     case 3:
         return ColliderType::ground;
     case 2:

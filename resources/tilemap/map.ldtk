@@ -11,7 +11,7 @@
 	"iid": "11cc2e30-7820-11ed-b346-2ddf15d46fd8",
 	"jsonVersion": "1.2.5",
 	"appBuildId": 464870,
-	"nextUid": 52,
+	"nextUid": 55,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -88,9 +88,34 @@
 			"requiredTags": [],
 			"excludedTags": [],
 			"intGridValues": [{ "value": 1, "identifier": "collisions", "color": "#740000" }],
-			"autoRuleGroups": [],
+			"autoRuleGroups": [{ "uid": 53, "name": "New group", "active": true, "isOptional": false, "rules": [
+				{
+					"uid": 54,
+					"active": true,
+					"size": 1,
+					"tileIds": [],
+					"chance": 1,
+					"breakOnMatch": true,
+					"pattern": [1],
+					"flipX": false,
+					"flipY": false,
+					"xModulo": 1,
+					"yModulo": 1,
+					"xOffset": 0,
+					"yOffset": 0,
+					"checker": "None",
+					"tileMode": "Stamp",
+					"pivotX": 1,
+					"pivotY": 0,
+					"outOfBoundsValue": null,
+					"perlinActive": false,
+					"perlinSeed": 9346758,
+					"perlinScale": 0.2,
+					"perlinOctaves": 2
+				}
+			], "usesWizard": false }],
 			"autoSourceLayerDefUid": null,
-			"tilesetDefUid": null,
+			"tilesetDefUid": 5,
 			"tilePivotX": 0,
 			"tilePivotY": 0
 		},
@@ -828,7 +853,7 @@
 									"entityIid": "da969670-7820-11ed-8b71-25e04306e27b",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "57119410-7820-11ed-afcd-11374efdce6d"
+									"worldIid": "4d7a12f0-7820-11ed-a741-87426ddd3c60"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["da969670-7820-11ed-8b71-25e04306e27b"]
@@ -983,7 +1008,7 @@
 					"__opacity": 1,
 					"__pxTotalOffsetX": 0,
 					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
+					"__tilesetDefUid": 39,
 					"__tilesetRelPath": null,
 					"iid": "6ef113f0-7820-11ed-9cc6-31dcbea76831",
 					"levelId": 0,
@@ -1035,7 +1060,7 @@
 					],
 					"autoLayerTiles": [],
 					"seed": 5115172,
-					"overrideTilesetUid": null,
+					"overrideTilesetUid": 39,
 					"gridTiles": [],
 					"entityInstances": []
 				},
@@ -2877,7 +2902,7 @@
 									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
 									"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
 									"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
-									"worldIid": "57119410-7820-11ed-afcd-11374efdce6d"
+									"worldIid": "4d7a12f0-7820-11ed-a741-87426ddd3c60"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
@@ -2970,8 +2995,8 @@
 					"__opacity": 1,
 					"__pxTotalOffsetX": 0,
 					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
+					"__tilesetDefUid": 5,
+					"__tilesetRelPath": "tiles/BKG01.png",
 					"iid": "6ef27380-7820-11ed-9cc6-538d3b3803c0",
 					"levelId": 21,
 					"layerDefUid": 36,
@@ -4756,8 +4781,8 @@
 					"__opacity": 1,
 					"__pxTotalOffsetX": 0,
 					"__pxTotalOffsetY": 0,
-					"__tilesetDefUid": null,
-					"__tilesetRelPath": null,
+					"__tilesetDefUid": 5,
+					"__tilesetRelPath": "tiles/BKG01.png",
 					"iid": "6ef3d310-7820-11ed-9cc6-1d545e092ab9",
 					"levelId": 35,
 					"layerDefUid": 36,
