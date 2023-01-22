@@ -30,11 +30,9 @@ class MenuGraphical {
   public:
     sf::View view = sf::View(sf::Vector2f(500, 300), sf::Vector2f(1000, 600)); // TODO fix hardcoded view
 
-    sf::Vector2f menuPosition{320, 40};
     sf::Vector2f menuSize{350, 500};
 
     sf::Vector2f mainMenuSize{1000, 600};
-    sf::Vector2f mainMenuPosition{0, 0};
 
     sf::Vector2f gameTitlePosition{300, 10};
 
@@ -46,6 +44,10 @@ class MenuGraphical {
     sf::Vector2f narrowButtonSize{250, 50};
     sf::Vector2f buttonSize{250, 70};
     sf::Vector2f smallButtonSize{70, 70};
+
+    sf::RectangleShape mainMenuWindow = sf::RectangleShape(mainMenuSize);
+    sf::RectangleShape menuWindow = sf::RectangleShape(menuSize);
+    sf::RectangleShape statsWindow = sf::RectangleShape(menuSize);
 
     sf::RectangleShape exitButton = sf::RectangleShape(mainMenuButtonSize);
     sf::RectangleShape loadGameButton = sf::RectangleShape(mainMenuButtonSize);
@@ -62,6 +64,10 @@ class MenuGraphical {
 
     MenuGraphical()
     {
+        menuWindow.setPosition({320, 40});
+        statsWindow.setPosition({320,40}); 
+        mainMenuWindow.setPosition({0,0});
+
         loadGameButton.setPosition({300, 150});
         newGameButton.setPosition({300, 290});
         exitButton.setPosition({300, 430});
