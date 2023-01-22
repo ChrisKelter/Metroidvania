@@ -72,7 +72,7 @@ void Application::Run()
         if (isPaused) {
             inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
             stateSystem.update(dt, ecs);
-            renderSystem.update(window);
+            renderSystem.update(window, game->getPlayer());
             debugRenderSystem.update(window, game->debug);
             menuSystem.render(window);
             window.display();
@@ -91,7 +91,7 @@ void Application::Run()
             menuSystem.update(ecs);
 
             window.clear();
-            renderSystem.update(window);
+            renderSystem.update(window, game->getPlayer());
             debugRenderSystem.update(window, game->debug);
             hudSystem.render(window);
             window.display();
