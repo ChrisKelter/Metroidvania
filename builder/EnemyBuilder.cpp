@@ -3,7 +3,9 @@
 //
 
 #include "EnemyBuilder.h"
+#include "../SerializationUtil.h"
 #include "../components/AnimatedSprite.h"
+#include "../components/Persistable.h"
 #include "../components/components.h"
 #include "../statemachine/EnemyStates.h"
 
@@ -78,6 +80,9 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     ecs.addComponent(enemy, Chase{80, 500});
     ecs.addComponent(enemy, Health{});
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
+
+    const std::string instanceId =  std::to_string(enemy); // TODO Load from tilemap
+    ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 
     return enemy;
 }
@@ -159,6 +164,10 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
 
     ecs.addComponent(enemy, Health{});
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
+
+
+    const std::string instanceId =  std::to_string(enemy); // TODO Load from tilemap
+    ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 
     return enemy;
 }
