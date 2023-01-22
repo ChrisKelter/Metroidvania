@@ -60,7 +60,7 @@ struct Collider : std::shared_ptr<sf::Sprite> {
     ColliderType type = ColliderType::ground;
 };
 
-enum class Action { moveLeft, moveRight, jump, none, attack, run, interact };
+enum class Action { moveLeft, moveRight, jump, doubleJump, attack, run, interact };
 
 struct Physics {
     float mass = 0.0;
@@ -68,6 +68,9 @@ struct Physics {
     sf::Vector2f movingForce{0, 0};
     sf::Time jumpForceDuration = sf::Time::Zero;
     sf::Time jumpCurrentForceDuration = sf::Time::Zero;
+    sf::Time doubleJumpDuration = sf::milliseconds(500);
+    sf::Time currentDoubleJumpTimer = sf::Time::Zero;
+    int jumpCount = 0;
 };
 
 struct CollisionState {

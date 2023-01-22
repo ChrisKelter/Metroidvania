@@ -35,8 +35,20 @@ void PhysicsSystem::update(sf::Time dt)
 
 
         //update action in case of jumps
-        if (physics.force.y == 0) {
+        /*if (physics.force.y == 0) {
             actionState.removeAction(Action::jump);
+            actionState.removeAction(Action::doubleJump);
+            std::cout << "JUMP END" << std::endl;
+        }*/
+
+        //doubleJump timer
+        if (physics.currentDoubleJumpTimer > sf::Time::Zero) {
+            physics.currentDoubleJumpTimer -= dt;
+        }
+
+        if (physics.force.y == 0 && collisionState.groundCollision) {
+            actionState.removeAction(Action::jump);
+            actionState.removeAction(Action::doubleJump);
         }
     }
 }
