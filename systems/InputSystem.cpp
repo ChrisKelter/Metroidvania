@@ -159,21 +159,16 @@ void InputSystem::jump(ecs::EntityId playerId)
     auto &physics = getComponent<Physics>(playerId);
     auto &actionState = getComponent<ActionState>(playerId);
     auto collisionState = getComponent<CollisionState>(playerId);
-    std::cout << "JUMP " << physics.jumpCount << std::endl;
-
-    physics.jumpCount += 1;
 
     if (!actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && collisionState.groundCollision) {
         physics.force.y = -1.0f * physics.movingForce.y;
         physics.jumpCurrentForceDuration = sf::Time::Zero;
         physics.currentDoubleJumpTimer = physics.doubleJumpDuration;
-        physics.jumpCount = 1;
         actionState.addAction(Action::jump);
     }
 
     //else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && physics.jumpCount > 1)
     else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && physics.currentDoubleJumpTimer > sf::Time::Zero) {
-        std::cout << "double jump" << std::endl;
         physics.force.y = -1.0f * physics.movingForce.y;
         physics.jumpCurrentForceDuration = sf::Time::Zero;
         actionState.addAction(Action::doubleJump);

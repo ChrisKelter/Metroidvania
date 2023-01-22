@@ -70,7 +70,6 @@ struct Physics {
     sf::Time jumpCurrentForceDuration = sf::Time::Zero;
     sf::Time doubleJumpDuration = sf::milliseconds(500);
     sf::Time currentDoubleJumpTimer = sf::Time::Zero;
-    int jumpCount = 0;
 };
 
 struct CollisionState {
