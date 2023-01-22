@@ -83,9 +83,8 @@ void Game::loadLevelFromTileMap()
 
 
     auto collisionsInvisible = _tileMap.getTextureTiles().at("Collisions_invisible");
-    std::cout << collisionsInvisible.size() << std::endl;
-    /*auto newCollidersInvisible = tileBuilder.build(collisionsInvisible, {2,2});
-    addColliders(newCollidersInvisible);*/
+    auto newCollidersInvisible = tileBuilder.build(collisionsInvisible, {2,2});
+    addColliders(newCollidersInvisible);
     std::cout << "Retrieved texture tiles for invisible collisions" << std::endl;
 
 
