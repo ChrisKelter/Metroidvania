@@ -5,6 +5,7 @@
 #include "Application.h"
 #include "systems/ProjectileSystem.h"
 #include "systems/EntityCollisionSystem.h"
+#include "components/ActionState.h"
 Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
@@ -12,15 +13,15 @@ Application::Application()
 
     window.setActive(true);
 
-    ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
+    ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState, ActionState>();
     ecs.createSystem<CameraSystem, Collider, CameraPosition>();
-    ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
+    ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState, ActionState>();
     ecs.createSystem<ProjectileSystem, Collider>();
-    ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
+    ecs.createSystem<SpriteSystem, AnimatedSprite, Action, ActionState>();
     ecs.createSystem<RenderSystem, Drawable, Position>();
     ecs.createSystem<DebugRenderSystem, Collider>();
     ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite, CurrentState,
-                     MenuGraphical>();
+                     MenuGraphical, ActionState>();
     ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     ecs.createSystem<BoundsSystem, Position, Health>();
@@ -81,7 +82,7 @@ void Application::Run()
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
             attackSystem.update(game->getPlayer(), ecs, dt);
-            respawnSystem.update(ecs, game->getPlayer());
+            respawnSystem.update(ecs, *game);
             projectileSystem.update(ecs);
             positionSystem.update(ecs, dt, game->getColliders(), game->getPlayer());
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));

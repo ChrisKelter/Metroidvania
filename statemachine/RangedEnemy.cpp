@@ -2,14 +2,16 @@
 // Created by Oskar Neuhuber on 12.11.22.
 //
 
-#include "EnemyStates.h"
 #include "../MathUtil.h"
 #include "../builder/ProjectileBuilder.h"
+#include "../components/ActionState.h"
+#include "EnemyStates.h"
 
 namespace RangedEnemy {
 std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt)
 {
     ecs.getComponent<Action>(enemy) = Action::attack;
+    ecs.getComponent<ActionState>(enemy).clearAndAddAction(Action::attack);
 
     const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();
     const auto targetBounds = ecs.getComponent<Collider>(target)->getGlobalBounds();
@@ -53,6 +55,7 @@ std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt)
 std::unique_ptr<State> FleeState::update(const ecs::ECS &ecs, sf::Time dt __attribute__((unused)))
 {
     ecs.getComponent<Action>(enemy) = Action::run;
+    ecs.getComponent<ActionState>(enemy).clearAndAddAction(Action::run);
 
     const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();
     const auto targetBounds = ecs.getComponent<Collider>(target)->getGlobalBounds();
@@ -79,6 +82,7 @@ std::unique_ptr<State> FleeState::update(const ecs::ECS &ecs, sf::Time dt __attr
 std::unique_ptr<State> PatrolState::update(const ecs::ECS &ecs, sf::Time dt)
 {
     ecs.getComponent<Action>(enemy) = Action::moveRight;
+    ecs.getComponent<ActionState>(enemy).clearAndAddAction(Action::moveRight);
 
     const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();
     const auto targetBounds = ecs.getComponent<Collider>(target)->getGlobalBounds();

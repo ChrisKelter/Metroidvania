@@ -77,7 +77,8 @@ add_executable(cpp_metroidvania main.cpp
         builder/ProjectileBuilder.cpp builder/ProjectileBuilder.h
         systems/ProjectileSystem.cpp systems/ProjectileSystem.h
         builder/EntityBuilder.cpp builder/EntityBuilder.h
-        systems/EntityCollisionSystem.cpp systems/EntityCollisionSystem.h)
+        systems/EntityCollisionSystem.cpp systems/EntityCollisionSystem.h
+        components/ActionState.cpp components/ActionState.h)
 
 
 add_dependencies(cpp_metroidvania LDtkLoader)

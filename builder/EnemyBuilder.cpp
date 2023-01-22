@@ -3,6 +3,7 @@
 //
 
 #include "EnemyBuilder.h"
+#include "../components/ActionState.h"
 #include "../components/AnimatedSprite.h"
 #include "../components/components.h"
 #include "../statemachine/EnemyStates.h"
@@ -72,6 +73,7 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     ecs.addComponent(enemy, std::move(animatedSprite));
     ecs.addComponent(enemy, Velocity{sf::Vector2f(0, 0)});
     ecs.addComponent(enemy, Action{Action::none});
+    ecs.addComponent(enemy, ActionState{});
     ecs.addComponent(enemy, Physics{80.0f, sf::Vector2f{0, 0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
     ecs.addComponent(enemy, CollisionState{});
 
@@ -146,6 +148,7 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
     ecs.addComponent(enemy, std::move(animatedSprite));
     ecs.addComponent(enemy, Velocity{sf::Vector2f(0, 0)});
     ecs.addComponent(enemy, Action{Action::none});
+    ecs.addComponent(enemy, ActionState{});
     ecs.addComponent(enemy, Physics{80.0f, sf::Vector2f{0, 0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
     ecs.addComponent(enemy, CollisionState{});
 
