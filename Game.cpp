@@ -97,8 +97,9 @@ void Game::loadLevelFromTileMap()
     createEntities();
 
     // on level 0 no player has been added therefore it will be created
-    if (_tileMap.getLevel() == 0) {
+    if (!initialized) {
         createPlayer();
+        initialized = true;
     }
 
     // creates the enemies of a level

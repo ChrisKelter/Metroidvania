@@ -22,8 +22,8 @@ std::shared_ptr<sf::Sprite> EntityBuilder::buildSprite(TextureEntity textureEnti
         position.y += textureEntity.size.y;
     }
 
-    position.x *= fabs(scale.x);
-    position.y *= fabs(scale.y);
+    position.x *= fabsf(scale.x);
+    position.y *= fabsf(scale.y);
     sprite->setPosition(position);
     sprite->setTexture(*tx);
     sprite->setTextureRect(textureEntity.textureRect);
@@ -43,8 +43,16 @@ ecs::EntityId EntityBuilder::build(const TextureEntity& textureEntity, sf::Vecto
 
 ecs::EntityId EntityBuilder::buildDoor(TextureEntity textureEntity, sf::Vector2f scale = {1,1}) {
     auto entity = build(textureEntity, scale);
-    ecs.addComponent(entity, DoorLink{textureEntity.fields.at("Link")});
-    ecs.addComponent(entity, DoorOpen{textureEntity.fields.at("open") == "1"});
+    sf::Vector2f linkPosition{
+        std::stof(textureEntity.fields.at("Position_x")) * fabsf(scale.x),
+        std::stof(textureEntity.fields.at("Position_y")) * fabsf(scale.y)
+    };
+    Door door {
+        textureEntity.fields.at("Link"),
+        textureEntity.fields.at("open") == "1",
+        linkPosition
+    };
+    ecs.addComponent(entity, std::move(door));
     /*if (textureEntity.containsField("Link")) {
         ecs.addComponent(entity, DoorLink{textureEntity.fields.at("Link")});
     }

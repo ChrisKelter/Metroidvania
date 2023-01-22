@@ -3,13 +3,29 @@
 //
 
 #include "EntityCollisionSystem.h"
+#include "../components/ActionState.h"
 
 #include <utility>
-void EntityCollisionSystem::update(Game &game, ecs::ECS &ecs) {
+void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
     const auto player = game.getPlayer();
     const auto entities = game.getEntities();
     const auto playerCollider = ecs.getComponent<Collider>(player);
     const auto playerGlobalBounds = playerCollider->getGlobalBounds();
+    auto &actionState = ecs.getComponent<ActionState>(player);
+
+    // execute new key pressed
+    if (actionState.currentInteractionTimer > sf::Time::Zero) {
+        actionState.currentInteractionTimer -= dt;
+        return ;
+    }
+
+
+    // do nothing if we do not want to interact
+    if(!actionState.isInAction(Action::interact))
+        return ;
+
+
+    actionState.currentInteractionTimer = actionState.interactionDuration;
 
     for (auto entity : entities) {
         const auto entityCollider = ecs.getComponent<Collider>(entity);
@@ -17,10 +33,11 @@ void EntityCollisionSystem::update(Game &game, ecs::ECS &ecs) {
 
         if (playerGlobalBounds.intersects(entityGlobalBounds)) {
             if (entityCollider.type == ColliderType::door) {
-                const auto doorOpen = ecs.getComponent<DoorOpen>(entity);
-                if (doorOpen) {
-                    auto doorLink = ecs.getComponent<DoorLink>(entity);
-                    switchLevel(game, ecs, doorLink);
+                const auto door = ecs.getComponent<Door>(entity);
+                if (door.open) {
+                    switchLevel(game, ecs, door);
+                    actionState.removeAction(Action::interact);
+                    return ;
                 }
                 break ;
             }
@@ -36,14 +53,16 @@ void EntityCollisionSystem::update(Game &game, ecs::ECS &ecs) {
     }
 }
 
-void EntityCollisionSystem::switchLevel(Game& game, ecs::ECS &ecs, std::string doorLink) {
+void EntityCollisionSystem::switchLevel(Game& game, ecs::ECS &ecs, Door door) {
     // delete all textures except player and load new data from tilemap
-    game.switchLevel(std::move(doorLink));
+    game.switchLevel(std::move(door.link));
 
     const auto player = game.getPlayer();
     const auto playerShapeEntity = game.getPlayerShapeEntity();   // new data with initial pos of palyer
     auto &position = ecs.getComponent<Position>(player);
     auto &cameraPosition = ecs.getComponent<CameraPosition>(player);
-    position->setPosition(playerShapeEntity.position);
-    cameraPosition->setPosition(playerShapeEntity.position);
+    position->setPosition(door.linkPosition);
+    cameraPosition->setPosition(door.linkPosition);
+    //position->setPosition(playerShapeEntity.position);
+    //cameraPosition->setPosition(playerShapeEntity.position);
 }

@@ -34,6 +34,7 @@ class Game {
     MenuBuilder menuBuilder{ecs, textureManager};
     ProjectileBuilder projectileBuilder{ecs, textureManager};
     EntityBuilder entityBuilder{ecs, textureManager};
+    bool initialized = false;
     // func
     void createPlayer();
     void createEnemies();

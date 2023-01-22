@@ -3061,9 +3061,9 @@
 							"defUid": 18,
 							"px": [40,176],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
 									"id": "V_Bool",
-									"params": [ false ]
+									"params": [ true ]
 								}] },
 								{ "__identifier": "Link", "__value": {
 									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
@@ -3096,20 +3096,6 @@
 								}] },
 								{ "__identifier": "type", "__value": "item", "__type": "String", "__tile": null, "defUid": 46, "realEditorValues": [] }
 							]
-						},
-						{
-							"__identifier": "Player",
-							"__grid": [5,10],
-							"__pivot": [0.5,0.5],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#651826",
-							"iid": "bd4ecd00-7820-11ed-8dad-0b33123b59df",
-							"width": 32,
-							"height": 32,
-							"defUid": 42,
-							"px": [88,168],
-							"fieldInstances": []
 						},
 						{
 							"__identifier": "Enemy",
@@ -3150,6 +3136,20 @@
 									"params": ["Ranged"]
 								}] }
 							]
+						},
+						{
+							"__identifier": "Player",
+							"__grid": [5,10],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#651826",
+							"iid": "4f5662b0-7820-11ed-896a-9b2c1a8f906c",
+							"width": 32,
+							"height": 32,
+							"defUid": 42,
+							"px": [88,168],
+							"fieldInstances": []
 						}
 					]
 				},
