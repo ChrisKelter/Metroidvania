@@ -127,12 +127,10 @@ void Game::createPlayer()
 
 void Game::createEnemies() {
     auto enemyShapes = _tileMap.getShapeEntities("Entities", "Enemy");
-    std::cout << enemyShapes.size() << std::endl;
     for (const auto& enemy : enemyShapes) {
         // TODO load other parameters from tilemap
         auto fields = enemy.fields;
         auto name = fields.at("Name");
-        std::cout << name << std::endl;
 
         if (name == "Melee") {
             addEnemy(enemyBuilder.buildMelee(player, enemy.position, {2,2}));

@@ -47,9 +47,6 @@ void Tilemap::setLevel(int newLevel)
         }
 
         if (!layer.hasTileset()) {
-            std::cout << layer.getName() << std::endl;
-            //TODO HANDLE HERE SOMEHOW inviable collisions
-            std::cout << layer.allEntities().size() << std::endl;
             continue;
         }
 
