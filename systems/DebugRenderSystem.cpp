@@ -34,6 +34,15 @@ void DebugRenderSystem::update(sf::RenderWindow &window, bool debug)
         case ColliderType::none:
             color = sf::Color::Magenta;
             break;
+        case ColliderType::door:
+            color = sf::Color::Green;
+            break;
+        case ColliderType::save:
+            color = sf::Color::Green;
+            break;
+        case ColliderType::chest:
+            color = sf::Color::Green;
+            break;
         }
 
         shape.setFillColor(sf::Color::Transparent);

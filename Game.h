@@ -11,6 +11,7 @@
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
 #include "builder/MenuBuilder.h"
+#include "builder/EntityBuilder.h"
 #include "components/MenuWindow.h"
 #include "systems/MenuSystem.h"
 #include "ecs/ECS.h"
@@ -24,6 +25,7 @@ class Game {
     std::vector<ecs::EntityId> tiles{};
     std::vector<ecs::EntityId> enemies{};
     std::vector<ecs::EntityId> colliders{};
+    std::vector<ecs::EntityId> entities{};
     Tilemap _tileMap{"../resources", "tilemap", "map.ldtk"};
     TextureManager textureManager{"../resources"};
     PlayerBuilder playerBuilder{ecs, textureManager};
@@ -31,9 +33,11 @@ class Game {
     EnemyBuilder enemyBuilder{ecs, textureManager};
     MenuBuilder menuBuilder{ecs, textureManager};
     ProjectileBuilder projectileBuilder{ecs, textureManager};
+    EntityBuilder entityBuilder{ecs, textureManager};
     // func
     void createPlayer();
     void createEnemies();
+    void createEntities();
 
   public:
     explicit Game(ecs::ECS &ecs);
@@ -44,6 +48,11 @@ class Game {
     void addEnemy(ecs::EntityId enemy);
     void clearEnemies();
     void removeEnemy(ecs::EntityId enemy);
+
+    void addEntity(ecs::EntityId entity);
+    void clearEntities();
+    void removeEntity(ecs::EntityId entity);
+    std::vector<ecs::EntityId> getEntities();
 
     void clearTiles();
     void addTile(ecs::EntityId tile);

@@ -62,7 +62,6 @@ void Game::loadLevel(int level)
     _tileMap.setLevel(level);
 
     // order of creation is important for rendering...
-
     auto bgTextures = _tileMap.getTextureTiles().at("Background");
     auto bgTextureTiles = tileBuilder.build(bgTextures, {2,2});
     addTiles(bgTextureTiles);
@@ -81,10 +80,12 @@ void Game::loadLevel(int level)
     std::cout << "Retrieved texture tiles for collisions" << std::endl;
 
 
-    auto entities = _tileMap.getTextureTiles().at("Entities");
+    /*auto entities = _tileMap.getTextureTiles().at("Entities");
     std::cout << "Retrieved texture tiles" << std::endl;
     auto newEntities = tileBuilder.build(entities, {2,2});
-    addTiles(newEntities);
+    addTiles(newEntities);*/
+    createEntities();
+
 
     // on level 0 no player has been added therefore it will be created
     if (level == 0) {
@@ -97,37 +98,67 @@ void Game::loadLevel(int level)
 
 void Game::createPlayer()
 {
-    auto iids = _tileMap.getEntityShapeIds("Entities", "Player");
     // there should be just one player
-    if (iids.size() == 1) {
-        const ldtk::Entity& playerPosShape = _tileMap.getEntityShape("Entities", iids.at(0));
-        sf::Vector2f pos = Tilemap::intPointToVector2f(playerPosShape.getPosition());
-        pos.x *= 2;
-        pos.y *= 2;
-        player = playerBuilder.build(pos, {2,2});
+    auto playerShapes = _tileMap.getShapeEntities("Entities", "Player");
+    if (playerShapes.size() == 1) {
+        auto playerShape = playerShapes.at(0);
+        player = playerBuilder.build(playerShape.position, {2,2});
     }
+
 }
 
 void Game::createEnemies() {
-    auto iids = _tileMap.getEntityShapeIds("Entities", "Enemy");
-
-    for (const auto& iid : iids) {
-        const ldtk::Entity& entity = _tileMap.getEntityShape("Entities", iid);
-        auto type = entity.getField<std::string>("type");
-        auto pos = Tilemap::intPointToVector2f(entity.getPosition());
-        pos.x *= 2;
-        pos.y *= 2;
-        auto name = entity.getField<std::string>("Name");
-        std::cout << name.value() << std::endl;
-
+    auto enemyShapes = _tileMap.getShapeEntities("Entities", "Enemy");
+    std::cout << enemyShapes.size() << std::endl;
+    for (const auto& enemy : enemyShapes) {
         // TODO load other parameters from tilemap
-        //auto  health = entity.getField<int>("Health");
-        if (name.value() == "Melee") {
-            addEnemy(enemyBuilder.buildMelee(player, pos));
+        auto fields = enemy.fields;
+        auto name = fields.at("Name");
+
+        if (name == "Melee") {
+            addEnemy(enemyBuilder.buildMelee(player, enemy.position, {2,2}));
         }
 
-        else if (name.value() == "Ranged") {
-            addEnemy(enemyBuilder.buildRanged(player, pos, projectileBuilder));
+        else if (name == "Ranged") {
+            addEnemy(enemyBuilder.buildRanged(player, enemy.position, projectileBuilder, {2,2}));
         }
     }
+
+}
+
+void Game::createEntities() {
+    for (const auto& textureEntity : _tileMap.getTextureEntities("Entities")) {
+        if (textureEntity.name == "Door") {
+            auto entityId = entityBuilder.buildDoor(textureEntity, {2,2});
+            addEntity(entityId);
+        }
+        else if (textureEntity.name == "Save") {
+            auto entityId = entityBuilder.buildSave(textureEntity, {2,2});
+            addEntity(entityId);
+        }
+        else if (textureEntity.name == "Chest") {
+            auto entityId = entityBuilder.buildChest(textureEntity, {2,2});
+            addEntity(entityId);
+        }
+    }
+}
+void Game::addEntity(ecs::EntityId entity) {
+    entities.push_back(entity);
+}
+
+void Game::clearEntities()
+{
+    for (auto e : entities) {
+        ecs.deleteEntity(e);
+    }
+    entities.clear();
+}
+
+void Game::removeEntity(ecs::EntityId entity) {
+    ecs.deleteEntity(entity);
+    entities.erase(std::remove(entities.begin(), entities.end(), entity), entities.end());
+}
+
+std::vector<ecs::EntityId> Game::getEntities() {
+    return entities;
 }

@@ -3,6 +3,8 @@
 //
 
 #include "Tilemap.h"
+
+#include <utility>
 #include "components/components.h"
 Tilemap::Tilemap(const std::string &resourcesPath, const std::string &path, const std::string &projectFileName)
     : resourcesPath(resourcesPath), path(path), projectFileName(projectFileName)
@@ -32,7 +34,8 @@ void Tilemap::setLevel(int newLevel)
                 addShapeEntity(layer.getName(), entity);
                 continue;
             }
-            ColliderType colliderType = ColliderType::none;
+            //addShapeEntity(layer.getName(), entity);
+            /*ColliderType colliderType = ColliderType::none;
 
             TextureTile newTile{sf::Vector2f{static_cast<float>(entity.getPosition().x + entity.getPivot().x),
                                              static_cast<float>(entity.getPosition().y + entity.getPivot().y)},
@@ -48,7 +51,8 @@ void Tilemap::setLevel(int newLevel)
                 textureTiles.at(layer.getName()).push_back(newTile);
             } else {
                 textureTiles.insert(std::pair(layer.getName(), std::vector<TextureTile>{newTile}));
-            }
+            }*/
+            addTextureEntity(layer.getName(), entity);
         }
 
         if (!layer.hasTileset()) {
@@ -76,44 +80,114 @@ void Tilemap::setLevel(int newLevel)
     }
 }
 
-void Tilemap::addShapeEntity(const std::string& layer, const ldtk::Entity& entity)
+void Tilemap::addTextureEntity(const std::string& layer, const ldtk::Entity &entity)
 {
-    if (auto search = shapeEntities.find(layer); search != shapeEntities.end()) {
-        // there exist a ShapeEntity element for the layer
+    sf::IntRect textureRect{
+        entity.getTextureRect().x, entity.getTextureRect().y,
+        entity.getTextureRect().width, entity.getTextureRect().height
+    };
+    sf::Vector2f position{
+        (float)entity.getPosition().x + entity.getPivot().x,
+        (float)entity.getPosition().y + entity.getPivot().y
+    };
+    sf::Vector2f size{
+        (float )entity.getTextureRect().width,
+        (float )entity.getTextureRect().height
+    };
 
-        auto &eLayer = shapeEntities.at(layer);
-        eLayer.add(entity.getName(), entity.iid.str());
+    TextureEntity newEntity{
+        entity.getName(),
+        position,
+        size,
+        textureRect,
+        entity.hasSprite() ? path + "/" + entity.getTexturePath() : "",
+        sf::Vector2<bool>{false, false},
+        getColliderType(entity.getName())
+    };
+    addFieldsToEntity(entity, newEntity);
+    addTextureEntityToMap(layer, newEntity);
+}
+
+ColliderType Tilemap::getColliderType(const std::string& entityName) {
+    if (entityName == "Door") {
+        return ColliderType::door;
+    }
+
+    else  if (entityName == "Save") {
+        return ColliderType::save;
+    }
+
+    else if (entityName == "Chest") {
+        return ColliderType::chest;
+    }
+    return ColliderType::none;
+}
+
+void Tilemap::addFieldsToEntity(const ldtk::Entity& entity, TextureEntity& textureEntity) {
+    auto &fields = textureEntity.fields;
+    if (textureEntity.colliderType == ColliderType::door) {
+        auto linkField = entity.getField<ldtk::FieldType::EntityRef>("Link");
+        fields.insert(std::pair("Link", linkField.value().level_iid.str()));
+    }
+}
+
+void Tilemap::addFieldsToEntity(const ldtk::Entity& entity, ShapeEntity& textureEntity) {
+    auto &fields = textureEntity.fields;
+    if (entity.getName() == "Player") {
+        //auto linkField = entity.getField<ldtk::FieldType::EntityRef>("Health");
+        //fields.insert(std::pair("Health", linkField.value().level_iid.str()));
+    }
+
+    else if (entity.getName() == "Enemy") {
+        auto health = entity.getField<int>("Health");
+        auto name = entity.getField<std::string>("Name");
+        fields.insert(std::pair("Health", std::to_string(health.value())));
+        fields.insert(std::pair("Name", name.value()));
+    }
+}
+
+void Tilemap::addTextureEntityToMap(const std::string& layer, TextureEntity& textureEntity){
+    if (auto search = textureEntities.find(layer); search != textureEntities.end()) {
+        // there exist a TextureEntity element for the layer
+        auto &e = textureEntities.at(layer);
+        e.push_back(textureEntity);
 
     } else {
-        ShapeEntity shapeEntity{};
-        shapeEntity.add(entity.getName(), entity.iid.str());
-        shapeEntities.insert(std::pair{layer, shapeEntity});
+        // no TextureEntity elment for the layer exist
+        textureEntities.insert(std::pair{layer, std::vector<TextureEntity>{textureEntity}});
     }
 }
 
-const ldtk::Entity& Tilemap::getEntityShape(const std::string& layer, const std::string& entityIid) {
-    // load world
-    const ldtk::World &world = project.getWorld();
+void Tilemap::addShapeEntity(const std::string& layer, const ldtk::Entity& entity)
+{
+    sf::Vector2f position{
+        (float)entity.getPosition().x + entity.getPivot().x,
+        (float)entity.getPosition().y + entity.getPivot().y
+    };
+    sf::Vector2f size{
+        (float )entity.getTextureRect().width,
+        (float )entity.getTextureRect().height
+    };
 
-    const ldtk::Level &currentLevel = world.getLevel(level);
-    const ldtk::Layer &ldtkLayer = currentLevel.getLayer(layer);
-
-    return ldtkLayer.getEntity(ldtk::IID(entityIid));
+    ShapeEntity newEntity{
+        entity.getName(),
+        position,
+        size
+    };
+    addFieldsToEntity(entity, newEntity);
+    addShapeEntityToMap(layer, newEntity);
 }
 
-std::vector<std::string> Tilemap::getEntityShapeIds(const std::string& layer, const std::string& name) {
-    auto entityMap = shapeEntities.at(layer);
-    return entityMap.iids.at(name);
-}
+void Tilemap::addShapeEntityToMap(const std::string& layer, ShapeEntity& shapeEntity) {
+    if (auto search = shapeEntities.find(layer); search != shapeEntities.end()) {
+        // there exist a ShapeEntity element for the layer
+        auto &e = shapeEntities.at(layer);
+        e.push_back(shapeEntity);
 
-std::vector<std::string> Tilemap::getEntityShapeNames(const std::string& layer) {
-    auto entityMap = shapeEntities.at(layer);
-
-    std::vector<std::string> keys{};
-    for(auto & e : entityMap.iids) {
-        keys.push_back(e.first);
+    } else {
+        // no ShapeEntity elment for the layer exist
+        shapeEntities.insert(std::pair{layer, std::vector<ShapeEntity>{shapeEntity}});
     }
-    return keys;
 }
 
 void Tilemap::getEntityStates(const ldtk::Layer &layer)
@@ -143,28 +217,31 @@ ColliderType Tilemap::getColliderType(const ldtk::Layer &layer, const ldtk::Tile
     }
 }
 
-sf::Vector2f Tilemap::intPointToVector2f(ldtk::IntPoint point)
+
+std::vector<ShapeEntity> Tilemap::getShapeEntities(const std::string& layer)
 {
-    return {
-        (float )point.x,
-        (float )point.y
-    };
+    return shapeEntities.at(layer);
+}
+std::vector<ShapeEntity> Tilemap::getShapeEntities(const std::string& layer, const std::string& name)
+{
+    auto entities = shapeEntities.at(layer);
+    std::vector<ShapeEntity> filteredVector{};
+    std::copy_if(entities.begin(), entities.end(), std::back_inserter(filteredVector), [name](const ShapeEntity& entity) {
+        return entity.name == name;
+    });
+    return filteredVector;
 }
 
-
-
-// +++++++++++++
-void ShapeEntity::add(const std::string& entityName, const std::string& iid)
+std::vector<TextureEntity> Tilemap::getTextureEntities(const std::string& layer)
 {
-    auto it = iids.find(entityName);
-    if(it != iids.end())
-    {
-        // el found
-        iids.at(entityName).push_back(iid);
-    }
-
-    else {
-        // el not found
-        iids.insert(std::pair(entityName, std::vector<std::string>{iid}));
-    }
+    return textureEntities.at(layer);
+}
+std::vector<TextureEntity> Tilemap::getTextureEntities(const std::string& layer, const std::string& name)
+{
+    auto entities = textureEntities.at(layer);
+    std::vector<TextureEntity> filteredVector;
+    std::copy_if(entities.begin(), entities.end(), std::back_inserter(filteredVector), [name](const TextureEntity& entity) {
+        return entity.name == name;
+    });
+    return filteredVector;
 }

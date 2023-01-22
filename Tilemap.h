@@ -21,10 +21,22 @@ struct TextureTile {
     ColliderType colliderType;
 };
 
+struct TextureEntity {
+    std::string name;
+    sf::Vector2f position;
+    sf::Vector2f size;
+    sf::IntRect textureRect;
+    std::string texture;
+    sf::Vector2<bool> flip;
+    ColliderType colliderType;
+    std::map<std::string, std::string> fields{};
+};
+
 struct ShapeEntity {
-    std::map<std::string, std::vector<std::string>> iids;
-    void add(const std::string& entityName, const std::string& iid);
-    void clear() {iids.clear();}
+    std::string name;
+    sf::Vector2f position;
+    sf::Vector2f size;
+    std::map<std::string, std::string> fields{};
 };
 
 class Tilemap {
@@ -34,11 +46,18 @@ class Tilemap {
     std::string projectFileName;
     ldtk::Project project{};
     std::map<std::string, std::vector<TextureTile>> textureTiles{};
-    std::map<std::string, ShapeEntity> shapeEntities{};
+    std::map<std::string, std::vector<TextureEntity>> textureEntities{};
+    std::map<std::string, std::vector<ShapeEntity>> shapeEntities{};
     sf::Vector2i levelSize{};
     int level = 0;
     // func
+    void addTextureEntityToMap(const std::string& layer, TextureEntity& textureEntity);
+    void addTextureEntity(const std::string&  layer, const ldtk::Entity& entity);
+    static ColliderType getColliderType(const std::string& entityName);
+    static void addFieldsToEntity(const ldtk::Entity& entity, TextureEntity& textureEntity);
     void addShapeEntity(const std::string& layer, const ldtk::Entity& entity);
+    static void addFieldsToEntity(const ldtk::Entity& entity, ShapeEntity& textureEntity);
+    void addShapeEntityToMap(const std::string& layer, ShapeEntity& shapeEntity);
 
   public:
     Tilemap(const std::string &resourcesPath, const std::string &path, const std::string &projectFileName);
@@ -47,10 +66,11 @@ class Tilemap {
     std::map<std::string, std::vector<TextureTile>> getTextureTiles() { return textureTiles; };
     sf::Vector2i getLevelSize() { return levelSize; };
     static ColliderType getColliderType(const ldtk::Layer &layer, const ldtk::Tile &tile);
-    const ldtk::Entity& getEntityShape(const std::string& layer, const std::string& entityIid);
-    std::vector<std::string> getEntityShapeNames(const std::string& layer);
-    std::vector<std::string> getEntityShapeIds(const std::string& layer, const std::string& name);
-    static sf::Vector2f intPointToVector2f(ldtk::IntPoint point);
+    std::vector<ShapeEntity> getShapeEntities(const std::string& layer);
+    std::vector<ShapeEntity> getShapeEntities(const std::string& layer, const std::string& name);
+    std::vector<TextureEntity> getTextureEntities(const std::string& layer);
+    std::vector<TextureEntity> getTextureEntities(const std::string& layer, const std::string& name);
+    std::vector<std::string> getLevels();
 };
 
 #endif // CPP_METROIDVANIA_TILEMAP_H

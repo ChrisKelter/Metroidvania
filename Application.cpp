@@ -4,6 +4,7 @@
 
 #include "Application.h"
 #include "systems/ProjectileSystem.h"
+#include "systems/EntityCollisionSystem.h"
 Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
@@ -32,12 +33,14 @@ Application::Application()
     ecs.registerComponent<Flee>();
     ecs.registerComponent<BulletGenerator>();
     ecs.registerComponent<FiredProjectile>();
+    ecs.registerComponent<DoorLink>();
     ecs.createSystem<StateSystem, StateMachine>();
 
     ecs.registerComponent<MenuWindow>();
     ecs.registerComponent<MenuButton>();
     ecs.registerComponent<MenuGraphical>();
     ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
+    ecs.createSystem<EntityCollisionSystem, Collider, Position>();
 
     game = std::make_unique<Game>(ecs);
 }
@@ -58,6 +61,7 @@ void Application::Run()
     auto &renderSystem = ecs.getSystem<RenderSystem>();
     auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
     auto &menuSystem = ecs.getSystem<MenuSystem>();
+    auto &entityCollisionSystem = ecs.getSystem<EntityCollisionSystem>();
 
     sf::Clock clock;
     while (window.isOpen()) {
@@ -82,6 +86,7 @@ void Application::Run()
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
             cameraSystem.update(game->getPlayer(), game->getLevelSize(), window);
             spriteSystem.update(dt, ecs, game->getColliders());
+            entityCollisionSystem.update(*game, ecs);
             hudSystem.update(ecs);
             menuSystem.update(ecs);
 

@@ -11,7 +11,7 @@ EnemyBuilder::EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Buil
 {
 }
 
-ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f position)
+ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f position, sf::Vector2f scale = {1,1})
 {
     const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/enemy_1/Walk.png");
@@ -57,8 +57,10 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     animatedSprite.addTexture(Animations::Attack, std::move(attackAnimation));
     animatedSprite.addTexture(Animations::Run, std::move(runAnimation));
 
+    position.x *= scale.x;
+    position.y *= scale.y;
     animatedSprite.shape->setPosition(position);
-    animatedSprite.shape->setScale(2, 2);
+    animatedSprite.shape->setScale(scale);
     //define start animation AFTER POSITION AND SCALE
     animatedSprite.startAnimation(Animations::Attack, ecs);
 
@@ -82,7 +84,7 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     return enemy;
 }
 ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f position,
-                                        const ProjectileBuilder &projectileBuilder)
+                                        const ProjectileBuilder &projectileBuilder, sf::Vector2f scale = {1,1})
 {
     const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/enemy_ranged/Walk.png");
@@ -128,8 +130,10 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
     animatedSprite.addTexture(Animations::Run, std::move(runAnimation));
 
 
+    position.x *= scale.x;
+    position.y *= scale.y;
     animatedSprite.shape->setPosition(position);
-    animatedSprite.shape->setScale(2, 2);
+    animatedSprite.shape->setScale(scale);
     //define start animation AFTER POSITION AND SCALE
     animatedSprite.startAnimation(Animations::Attack, ecs);
 
