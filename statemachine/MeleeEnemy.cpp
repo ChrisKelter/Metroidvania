@@ -9,7 +9,6 @@
 namespace MeleeEnemy {
 std::unique_ptr<State> PatrolState::update(const ecs::ECS &ecs, sf::Time dt)
 {
-    ecs.getComponent<Action>(enemy) = Action::moveRight;
     ecs.getComponent<ActionState>(enemy).clearAndAddAction(Action::moveRight);
 
     const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();
@@ -37,7 +36,6 @@ std::unique_ptr<State> PatrolState::update(const ecs::ECS &ecs, sf::Time dt)
 
 std::unique_ptr<State> ChaseState::update(const ecs::ECS &ecs, sf::Time dt __attribute__((unused)))
 {
-    ecs.getComponent<Action>(enemy) = Action::run;
     ecs.getComponent<ActionState>(enemy).clearAndAddAction(Action::run);
 
     const auto &enemyCollider = ecs.getComponent<Collider>(enemy);
@@ -72,7 +70,6 @@ std::unique_ptr<State> ChaseState::update(const ecs::ECS &ecs, sf::Time dt __att
     // prevent spinning if the target is directly above or below the enemy
     if (enemyCenter < targetCenter + 1 && enemyCenter > targetCenter - 1) {
         velocity.x = 0;
-        ecs.getComponent<Action>(enemy) = Action::none;
         ecs.getComponent<ActionState>(enemy).clear();
     }
 
@@ -81,7 +78,6 @@ std::unique_ptr<State> ChaseState::update(const ecs::ECS &ecs, sf::Time dt __att
 
 std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt __attribute__((unused)))
 {
-    ecs.getComponent<Action>(enemy) = Action::attack;
     ecs.getComponent<ActionState>(enemy).clearAndAddAction(Action::attack);
 
     const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();

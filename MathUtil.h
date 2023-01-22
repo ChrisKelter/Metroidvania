@@ -7,6 +7,10 @@
 #include <SFML/Graphics/Rect.hpp>
 #include <SFML/System/Vector2.hpp>
 #include <cmath>
+// not recognised
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 namespace MathUtil {
 template <typename T>

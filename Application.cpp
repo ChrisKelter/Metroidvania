@@ -13,14 +13,14 @@ Application::Application()
 
     window.setActive(true);
 
-    ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState, ActionState>();
+    ecs.createSystem<PhysicsSystem, Velocity, Physics, CollisionState, ActionState>();
     ecs.createSystem<CameraSystem, Collider, CameraPosition>();
-    ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState, ActionState>();
+    ecs.createSystem<PositionSystem, Position, Velocity, Collider, CollisionState, ActionState>();
     ecs.createSystem<ProjectileSystem, Collider>();
-    ecs.createSystem<SpriteSystem, AnimatedSprite, Action, ActionState>();
+    ecs.createSystem<SpriteSystem, AnimatedSprite, ActionState>();
     ecs.createSystem<RenderSystem, Drawable, Position>();
     ecs.createSystem<DebugRenderSystem, Collider>();
-    ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite, CurrentState,
+    ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, AnimatedSprite, CurrentState,
                      MenuGraphical, ActionState>();
     ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();

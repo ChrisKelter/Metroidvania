@@ -3,7 +3,6 @@
 //
 
 #include "InputSystem.h"
-#include "../components/ActionState.h"
 
 void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool &debug)
 {
@@ -109,26 +108,15 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
 void InputSystem::moveLeft(Move move, ecs::EntityId playerId)
 {
     auto &physics = getComponent<Physics>(playerId);
-    auto &action = getComponent<Action>(playerId);
     auto &actionState = getComponent<ActionState>(playerId);
     switch (move) {
     case Move::start:
         physics.force.x = -1 * physics.movingForce.x;
         actionState.addAction(Action::moveLeft);
-        if (action == Action::jump) {
-            action = Action::jumpLeft;
-        } else {
-            action = Action::moveLeft;
-        }
         break;
     case Move::stop:
         physics.force.x = 0;
         actionState.removeAction(Action::moveLeft);
-        if (action == Action::jumpLeft) {
-            action = Action::jump;
-        } else {
-            action = Action::none;
-        }
         break;
     }
 }
@@ -136,26 +124,15 @@ void InputSystem::moveLeft(Move move, ecs::EntityId playerId)
 void InputSystem::moveRight(Move move, ecs::EntityId playerId)
 {
     auto &physics = getComponent<Physics>(playerId);
-    auto &action = getComponent<Action>(playerId);
     auto &actionState = getComponent<ActionState>(playerId);
     switch (move) {
     case Move::start:
         physics.force.x = physics.movingForce.x;
         actionState.addAction(Action::moveRight);
-        if (action == Action::jump) {
-            action = Action::jumpRight;
-        } else {
-            action = Action::moveRight;
-        }
         break;
     case Move::stop:
         physics.force.x = 0;
         actionState.removeAction(Action::moveRight);
-        if (action == Action::jumpRight) {
-            action = Action::jump;
-        } else {
-            action = Action::none;
-        }
         break;
     }
 }
@@ -163,31 +140,17 @@ void InputSystem::moveRight(Move move, ecs::EntityId playerId)
 void InputSystem::jump(ecs::EntityId playerId)
 {
     auto &physics = getComponent<Physics>(playerId);
-    auto &action = getComponent<Action>(playerId);
     auto &actionState = getComponent<ActionState>(playerId);
     auto collisionState = getComponent<CollisionState>(playerId);
 
-    if (!isJumping(action) && !actionState.inAction(Action::jump) && collisionState.groundCollision) {
+    if (!actionState.inAction(Action::jump) && collisionState.groundCollision) {
         physics.force.y = -1.0f * physics.movingForce.y;
         physics.jumpCurrentForceDuration = sf::Time::Zero;
-        action = Action::jump;
         actionState.addAction(Action::jump);
     }
 }
 
-bool InputSystem::isJumping(Action action)
-{
-    if (action == Action::jump)
-        return true;
-    if (action == Action::jumpLeft)
-        return true;
-    if (action == Action::jumpRight)
-        return true;
-    return false;
-}
-
 void InputSystem::attack(ecs::EntityId playerId)
 {
-    getComponent<Action>(playerId) = Action::attack;
     getComponent<ActionState>(playerId).clearAndAddAction(Action::attack);
 }

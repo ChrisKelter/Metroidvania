@@ -23,6 +23,8 @@ class ActionState {
   private:
     std::set<Action> actions;
   public:
+    ActionState() {};
+    explicit ActionState(Action action) {actions.insert(action);}
     void addAction(Action action);
     void removeAction(Action action);
     bool inAction(Action action);

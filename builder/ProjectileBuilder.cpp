@@ -39,9 +39,7 @@ ecs::EntityId ProjectileBuilder::buildBullet(const sf::Vector2f startPosition, c
     ecs.addComponent(bullet, FiredProjectile{shooter, attack.damage});
 
     // these are only necessary to make the bullet be affected by the position system
-    ecs.addComponent(bullet, Action{Action::attack});
-    ActionState actionState = ActionState{};
-    actionState.addAction(Action::attack);
+    ActionState actionState = ActionState{Action::attack};
     ecs.addComponent(bullet, std::move(actionState));
     ecs.addComponent(bullet, CollisionState{});
 
