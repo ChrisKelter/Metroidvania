@@ -146,6 +146,8 @@ void Tilemap::addFieldsToEntity(const ldtk::Entity& entity, TextureEntity& textu
         if (hasField(entity, "Link")) {
             auto linkField = entity.getField<ldtk::FieldType::EntityRef>("Link");
             fields.insert(std::pair("Link", linkField.value().level_iid.str()));
+            fields.insert(std::pair("Position_x", std::to_string(linkField.value()->getPosition().x)));
+            fields.insert(std::pair("Position_y", std::to_string(linkField.value()->getPosition().y)));
         }
 
         if (hasField(entity, "open")) {

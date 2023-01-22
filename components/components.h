@@ -60,7 +60,7 @@ struct Collider : std::shared_ptr<sf::Sprite> {
     ColliderType type = ColliderType::ground;
 };
 
-enum class Action { moveLeft, moveRight, jump, jumpLeft, jumpRight, none, attack, run };
+enum class Action { moveLeft, moveRight, jump, none, attack, run, interact };
 
 struct Physics {
     float mass = 0.0;
@@ -152,5 +152,8 @@ struct MenuGraphical{
 struct RespawnPoint : sf::Vector2f {};
 const RespawnPoint noRespawn = {sf::Vector2f{INFINITY, INFINITY}};
 
-using DoorLink = std::string;
-using DoorOpen = bool;
+struct Door {
+    std::string link;
+    bool open;
+    sf::Vector2f linkPosition{};
+};

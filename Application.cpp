@@ -35,8 +35,7 @@ Application::Application()
     ecs.registerComponent<Flee>();
     ecs.registerComponent<BulletGenerator>();
     ecs.registerComponent<FiredProjectile>();
-    ecs.registerComponent<DoorLink>();
-    ecs.registerComponent<DoorOpen>();
+    ecs.registerComponent<Door>();
     ecs.createSystem<StateSystem, StateMachine>();
 
     ecs.registerComponent<MenuWindow>();
@@ -100,7 +99,7 @@ void Application::Run()
             hudSystem.render(window);
             window.display();
 
-            entityCollisionSystem.update(*game, ecs);
+            entityCollisionSystem.update(dt, *game, ecs);
         }
         //^
     }

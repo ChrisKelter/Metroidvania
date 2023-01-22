@@ -3061,9 +3061,9 @@
 							"defUid": 18,
 							"px": [40,176],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
 									"id": "V_Bool",
-									"params": [ false ]
+									"params": [ true ]
 								}] },
 								{ "__identifier": "Link", "__value": {
 									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",

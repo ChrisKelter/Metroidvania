@@ -47,6 +47,9 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 // TODO: remove when integrated with menu
                 loadGame(ecs);
                 break;
+            case sf::Keyboard::I:
+                startInteraction(playerId);
+                break ;
             default:
                 break;
             }
@@ -67,8 +70,10 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 break ;
             case sf::Keyboard::Up:
                 stopAttack(playerId);
-            case sf::Keyboard::S:
-
+                break ;
+            case sf::Keyboard::I:
+                stopInteraction(playerId);
+                break ;
             default:
                 break;
             }
@@ -179,4 +184,12 @@ void InputSystem::saveGame(ecs::ECS &ecs)
 void InputSystem::loadGame(ecs::ECS &ecs)
 {
     ecs.getSystem<PersistenceSystem>().load(ecs);
+}
+void InputSystem::startInteraction(ecs::EntityId playerId) {
+    auto &actionState = getComponent<ActionState>(playerId);
+    actionState.addAction(Action::interact);
+}
+void InputSystem::stopInteraction(ecs::EntityId playerId) {
+    auto &actionState = getComponent<ActionState>(playerId);
+    actionState.removeAction(Action::interact);
 }

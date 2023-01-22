@@ -38,6 +38,8 @@ class InputSystem : public ecs::System {
     void stopAttack(ecs::EntityId playerId);
     static void saveGame(ecs::ECS &ecs);
     static void loadGame(ecs::ECS &ecs);
+    void startInteraction(ecs::EntityId playerId);
+    void stopInteraction(ecs::EntityId playerId);
 };
 
 #endif // CPP_METROIDVANIA_INPUTSYSTEM_H

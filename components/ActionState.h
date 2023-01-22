@@ -23,6 +23,8 @@ class ActionState {
   private:
     std::set<Action> actions;
   public:
+    sf::Time interactionDuration = sf::milliseconds(500);
+    sf::Time currentInteractionTimer = sf::Time::Zero;
     ActionState() {};
     explicit ActionState(Action action) {actions.insert(action);}
     void addAction(Action action);
