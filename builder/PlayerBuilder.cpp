@@ -3,6 +3,7 @@
 //
 
 #include "PlayerBuilder.h"
+#include "../components/ActionState.h"
 
 PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager) { }
 
@@ -75,7 +76,7 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     ecs.addComponent(player, Collider{animatedSprite.shape, ColliderType::player});
     ecs.addComponent(player, std::move(animatedSprite));
     ecs.addComponent(player, Velocity{sf::Vector2f(0, 0)});
-    ecs.addComponent(player, Action::none);
+    ecs.addComponent(player, ActionState{});
     ecs.addComponent(player, Physics{40.0f, sf::Vector2f{0,0}, sf::Vector2f{1000, 1000}, sf::milliseconds(100)});
     ecs.addComponent(player, CollisionState{});
     ecs.addComponent(player, Health{100});

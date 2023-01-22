@@ -70,3 +70,32 @@ std::vector<ecs::EntityId> TileBuilder::build(const std::vector<TextureTile>& ti
     }
     return tileIds;
 }
+ecs::EntityId TileBuilder::buildColliderOnly(const TextureTile & tile, sf::Vector2f scale)
+{
+    sf::Vector2f position = {tile.position};
+    position.x *= fabs(scale.x);
+    position.y *= fabs(scale.y);
+
+    auto sprite = std::make_shared<sf::Sprite>();
+    sprite->setPosition(position);
+    sprite->setScale(scale);
+
+    // set size of sprite
+    sprite->setTextureRect(tile.textureRect);
+
+    auto entity = ecs.createEntity();
+    ecs.addComponent(entity, Position{sprite});
+    //ecs.addComponent(entity, Drawable{sprite});
+    if(tile.colliderType != ColliderType::none) {
+        ecs.addComponent(entity, Collider{sprite, tile.colliderType});
+    }
+    return entity;
+}
+
+std::vector<ecs::EntityId> TileBuilder::buildColliderOnly(const std::vector<TextureTile>& tiles, sf::Vector2f scale) {
+    std::vector<ecs::EntityId> tileIds{};
+    for (const auto & tile : tiles) {
+        tileIds.push_back(buildColliderOnly(tile, scale));
+    }
+    return tileIds;
+}

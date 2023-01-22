@@ -9,8 +9,8 @@
 #include "ProjectileBuilder.h"
 class EnemyBuilder : public Builder {
   public:
-    ecs::EntityId buildMelee(ecs::EntityId target, sf::Vector2f position);
-    ecs::EntityId buildRanged(ecs::EntityId target, sf::Vector2f position, const ProjectileBuilder &projectileBuilder);
+    ecs::EntityId buildMelee(ecs::EntityId target, sf::Vector2f position, sf::Vector2f scale);
+    ecs::EntityId buildRanged(ecs::EntityId target, sf::Vector2f position, const ProjectileBuilder &projectileBuilder, sf::Vector2f scale);
     EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager);
 
   private:

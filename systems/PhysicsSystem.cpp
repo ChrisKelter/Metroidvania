@@ -3,13 +3,14 @@
 //
 
 #include "PhysicsSystem.h"
+#include "../components/ActionState.h"
 
 void PhysicsSystem::update(sf::Time dt)
 {
     for (auto entity : entities) {
         auto &velocity = getComponent<Velocity>(entity);
         auto &physics = getComponent<Physics>(entity);
-        auto &action = getComponent<Action>(entity);
+        auto &actionState = getComponent<ActionState>(entity);
         auto &collisionState = getComponent<CollisionState>(entity);
 
 
@@ -34,29 +35,8 @@ void PhysicsSystem::update(sf::Time dt)
 
 
         //update action in case of jumps
-        updateAction(action, physics);
-    }
-}
-
-void PhysicsSystem::updateAction(Action &action, Physics physics)
-{
-    if (physics.force.y == 0) {
-        switch (action) {
-        case Action::jump:
-            action = Action::none;
-            break ;
-        case Action::jumpLeft:
-            action = Action::moveLeft;
-            break ;
-        case Action::jumpRight:
-            action = Action::moveRight;
-            break ;
-        case Action::moveRight:
-        case Action::moveLeft:
-        case Action::attack:
-        case Action::none:
-        case Action::run:
-            break ;
+        if (physics.force.y == 0) {
+            actionState.removeAction(Action::jump);
         }
     }
 }

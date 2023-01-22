@@ -3,6 +3,7 @@
 //
 
 #include "EnemyBuilder.h"
+#include "../components/ActionState.h"
 #include "../SerializationUtil.h"
 #include "../components/AnimatedSprite.h"
 #include "../components/Persistable.h"
@@ -13,7 +14,7 @@ EnemyBuilder::EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Buil
 {
 }
 
-ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f position)
+ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f position, sf::Vector2f scale = {1,1})
 {
     const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/enemy_1/Walk.png");
@@ -59,8 +60,10 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     animatedSprite.addTexture(Animations::Attack, std::move(attackAnimation));
     animatedSprite.addTexture(Animations::Run, std::move(runAnimation));
 
+    position.x *= scale.x;
+    position.y *= scale.y;
     animatedSprite.shape->setPosition(position);
-    animatedSprite.shape->setScale(2, 2);
+    animatedSprite.shape->setScale(scale);
     //define start animation AFTER POSITION AND SCALE
     animatedSprite.startAnimation(Animations::Attack, ecs);
 
@@ -71,7 +74,7 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     ecs.addComponent(enemy, Collider{animatedSprite.shape, ColliderType::player});
     ecs.addComponent(enemy, std::move(animatedSprite));
     ecs.addComponent(enemy, Velocity{sf::Vector2f(0, 0)});
-    ecs.addComponent(enemy, Action{Action::none});
+    ecs.addComponent(enemy, ActionState{});
     ecs.addComponent(enemy, Physics{80.0f, sf::Vector2f{0, 0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
     ecs.addComponent(enemy, CollisionState{});
 
@@ -87,7 +90,7 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     return enemy;
 }
 ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f position,
-                                        const ProjectileBuilder &projectileBuilder)
+                                        const ProjectileBuilder &projectileBuilder, sf::Vector2f scale = {1,1})
 {
     const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/enemy_ranged/Walk.png");
@@ -133,8 +136,10 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
     animatedSprite.addTexture(Animations::Run, std::move(runAnimation));
 
 
+    position.x *= scale.x;
+    position.y *= scale.y;
     animatedSprite.shape->setPosition(position);
-    animatedSprite.shape->setScale(2, 2);
+    animatedSprite.shape->setScale(scale);
     //define start animation AFTER POSITION AND SCALE
     animatedSprite.startAnimation(Animations::Attack, ecs);
 
@@ -146,7 +151,7 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
     ecs.addComponent(enemy, Collider{animatedSprite.shape, ColliderType::player});
     ecs.addComponent(enemy, std::move(animatedSprite));
     ecs.addComponent(enemy, Velocity{sf::Vector2f(0, 0)});
-    ecs.addComponent(enemy, Action{Action::none});
+    ecs.addComponent(enemy, ActionState{});
     ecs.addComponent(enemy, Physics{80.0f, sf::Vector2f{0, 0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
     ecs.addComponent(enemy, CollisionState{});
 

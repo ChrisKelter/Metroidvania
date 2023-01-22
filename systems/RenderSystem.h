@@ -8,5 +8,5 @@
 
 class RenderSystem : public ecs::System {
   public:
-    void update(sf::RenderWindow &window);
+    void update(sf::RenderWindow &window, ecs::EntityId player);
 };

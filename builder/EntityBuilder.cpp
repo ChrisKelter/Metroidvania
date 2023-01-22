@@ -1,0 +1,67 @@
+//
+// Created by chris on 21.01.2023.
+//
+
+#include "EntityBuilder.h"
+#include "../Tilemap.h"
+EntityBuilder::EntityBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager) { }
+
+std::shared_ptr<sf::Sprite> EntityBuilder::buildSprite(TextureEntity textureEntity,sf::Vector2f scale) {
+    auto tx = textureManager.loadTexture(std::move(textureEntity.texture));
+    sf::Vector2f position = {textureEntity.position};
+    
+
+    auto sprite = std::make_shared<sf::Sprite>();
+    if (textureEntity.flip.x) {
+        scale.x *= -1;
+        position.x += textureEntity.size.x;
+    }
+
+    if (textureEntity.flip.y) {
+        scale.y *= -1;
+        position.y += textureEntity.size.y;
+    }
+
+    position.x *= fabs(scale.x);
+    position.y *= fabs(scale.y);
+    sprite->setPosition(position);
+    sprite->setTexture(*tx);
+    sprite->setTextureRect(textureEntity.textureRect);
+
+    sprite->setScale(scale);
+    return sprite;
+}
+
+ecs::EntityId EntityBuilder::build(const TextureEntity& textureEntity, sf::Vector2f scale = {1,1}) {
+    auto sprite = buildSprite(textureEntity, scale);
+    auto entity = ecs.createEntity();
+    ecs.addComponent(entity, Position{sprite});
+    ecs.addComponent(entity, Drawable{sprite});
+    ecs.addComponent(entity, Collider{sprite, textureEntity.colliderType});
+    return entity;
+}
+
+ecs::EntityId EntityBuilder::buildDoor(TextureEntity textureEntity, sf::Vector2f scale = {1,1}) {
+    auto entity = build(textureEntity, scale);
+    ecs.addComponent(entity, DoorLink{textureEntity.fields.at("Link")});
+    ecs.addComponent(entity, DoorOpen{textureEntity.fields.at("open") == "1"});
+    /*if (textureEntity.containsField("Link")) {
+        ecs.addComponent(entity, DoorLink{textureEntity.fields.at("Link")});
+    }
+
+    else {
+        ecs.addComponent(entity, DoorLink{"NO LINK"});
+    }*/
+
+    return entity;
+}
+
+ecs::EntityId EntityBuilder::buildSave(const TextureEntity& textureEntity, sf::Vector2f scale = {1,1}) {
+    auto entity = build(textureEntity, scale);;
+    return entity;
+}
+
+ecs::EntityId EntityBuilder::buildChest(const TextureEntity& textureEntity, sf::Vector2f scale) {
+    auto entity = build(textureEntity, scale);;
+    return entity;
+}

@@ -14,6 +14,7 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System.hpp>
+#include "../components/ActionState.h"
 
 enum Move {
     start,
@@ -30,11 +31,11 @@ class InputSystem : public ecs::System {
     void moveLeft(Move move, ecs::EntityId  playerId);
     void moveRight(Move move, ecs::EntityId playerId);
     void jump(ecs::EntityId playerId);
-    static bool isJumping(Action action);
     void pauseGame(ecs::EntityId menu);
     void clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window);
 
-    void attack(ecs::EntityId playerId);
+    void startAttack(ecs::EntityId playerId);
+    void stopAttack(ecs::EntityId playerId);
     static void saveGame(ecs::ECS &ecs);
     static void loadGame(ecs::ECS &ecs);
 };
