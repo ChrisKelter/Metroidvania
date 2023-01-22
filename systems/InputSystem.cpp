@@ -155,7 +155,7 @@ void InputSystem::jump(ecs::EntityId playerId)
     auto &actionState = getComponent<ActionState>(playerId);
     auto collisionState = getComponent<CollisionState>(playerId);
 
-    if (!actionState.inAction(Action::jump) && collisionState.groundCollision) {
+    if (!actionState.isInAction(Action::jump) && collisionState.groundCollision) {
         physics.force.y = -1.0f * physics.movingForce.y;
         physics.jumpCurrentForceDuration = sf::Time::Zero;
         actionState.addAction(Action::jump);

@@ -10,19 +10,19 @@ void SpriteSystem::update(sf::Time dt, const ecs::ECS &ecs, std::vector<ecs::Ent
         auto &sprite = getComponent<AnimatedSprite>(entity);
         auto actionState = getComponent<ActionState>(entity);
 
-        if (actionState.inAction(Action::moveRight) || actionState.inAction(Action::moveLeft)) {
+        if (actionState.isInAction(Action::moveRight) || actionState.isInAction(Action::moveLeft)) {
             sprite.startAnimation(Animations::Walk, ecs, tiles);
         }
 
-        else if (actionState.inAction(Action::run)) {
+        else if (actionState.isInAction(Action::run)) {
             sprite.startAnimation(Animations::Run, ecs, tiles);
         }
 
-        else if (actionState.noAction()) {
+        else if (actionState.hasNoAction()) {
             sprite.startAnimation(Animations::Idle, ecs, tiles);
         }
 
-        else if (actionState.inAction(Action::attack)) {
+        else if (actionState.isInAction(Action::attack)) {
             sprite.startAnimation(Animations::Attack, ecs, tiles);
         }
 

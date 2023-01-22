@@ -8,7 +8,7 @@
 void AttackSystem::update(const ecs::EntityId playerId, ecs::ECS &ecs, const sf::Time dt)
 {
     auto actionState = ecs.getComponent<ActionState>(playerId);
-    if (!actionState.inAction(Action::attack))
+    if (!actionState.isInAction(Action::attack))
         return ;
 
     auto &attack = ecs.getComponent<MeleeAttack>(playerId);

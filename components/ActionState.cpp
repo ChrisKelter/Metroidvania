@@ -8,27 +8,27 @@ void ActionState::addAction(Action action) {
     actions.insert(action);
 }
 void ActionState::removeAction(Action action) {
-    if (inAction(action)) {
+    if (isInAction(action)) {
         actions.erase(action);
     }
 }
 
-bool ActionState::inAction(std::vector<Action> mAction) {
-    auto end = std::remove_if(mAction.begin(), mAction.end(), [this](const Action a) {
-                    return this->inAction(a);
+bool ActionState::isInAction(std::vector<Action> action) {
+    auto end = std::remove_if(action.begin(), action.end(), [this](const Action a) {
+                    return this->isInAction(a);
                 });
 
-    mAction.erase(end, mAction.end());
-    return mAction.empty();
+    action.erase(end, action.end());
+    return action.empty();
 }
 
-bool ActionState::inAction(Action action)
+bool ActionState::isInAction(Action action)
 {
     auto it = actions.find(action);
     return it != actions.end();
 }
 
-bool ActionState::noAction()
+bool ActionState::hasNoAction()
 {
     return actions.empty();
 }
