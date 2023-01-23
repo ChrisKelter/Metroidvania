@@ -39,31 +39,29 @@ class Game {
     void createPlayer();
     void createEnemies();
     void createEntities();
+
+    void addEntity(ecs::EntityId entity);
+    void addTiles(std::vector<ecs::EntityId> tiles);
+    void addCollider(ecs::EntityId collider);
+    void addColliders(const std::vector<ecs::EntityId>& colliders);void addEnemy(ecs::EntityId enemy);
+
     void clearLevel();
+    void clearEnemies();
+    void clearTiles();
+    void clearEntities();
+    void clearColliders();
+
+    void loadLevelFromTileMap();
+    void initializeGame();
 
   public:
     explicit Game(ecs::ECS &ecs);
     ecs::EntityId getPlayer() const {return player;};
     ecs::EntityId getMenu() const {return menu;}
-    void addEnemy(ecs::EntityId enemy);
-    void clearEnemies();
-    void removeEnemy(ecs::EntityId enemy);
-
-    void addEntity(ecs::EntityId entity);
-    void clearEntities();
-
-    void clearTiles();
-    void addTiles(std::vector<ecs::EntityId> tiles);
-    void clearColliders();
-    void addCollider(ecs::EntityId collider);
-    void addColliders(const std::vector<ecs::EntityId>& colliders);
-    std::vector<ecs::EntityId> getColliders() {return colliders;};
-    void loadLevelFromTileMap();
-
     sf::Vector2i getLevelSize() {return levelSize; };
-    void initializeGame();
     void switchLevel(std::string uuid);
-
+    void removeEnemy(ecs::EntityId enemy);
+    std::vector<ecs::EntityId> getColliders() {return colliders;};
     bool debug = false;
 };
 
