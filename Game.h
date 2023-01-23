@@ -23,7 +23,6 @@ class Game {
     ecs::EntityId menu;
     sf::Vector2i levelSize{};
     std::vector<ecs::EntityId> tiles{};
-    std::vector<ecs::EntityId> enemies{};
     std::vector<ecs::EntityId> colliders{};
     std::vector<ecs::EntityId> entities{};
     Tilemap _tileMap{"../resources", "tilemap", "map.ldtk"};
@@ -55,7 +54,6 @@ class Game {
     ecs::EntityId getMenu() const {return menu;}
     sf::Vector2i getLevelSize() {return levelSize; };
     void switchLevel(std::string uuid);
-    void removeEnemy(ecs::EntityId enemy);
     std::vector<ecs::EntityId> getColliders() {return colliders;};
     bool debug = false;
 };

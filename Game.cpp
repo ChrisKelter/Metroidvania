@@ -7,13 +7,6 @@
 #include <utility>
 #include "builder/HudBuilder.h"
 #include "systems/HudSystem.h"
-void Game::addEnemy(ecs::EntityId enemy) {
-    enemies.push_back(enemy);
-}
-void Game::removeEnemy(ecs::EntityId enemy) {
-    ecs.deleteEntity(enemy);
-    enemies.erase(std::remove(enemies.begin(), enemies.end(), enemy), enemies.end());
-}
 
 void Game::addTiles(std::vector<ecs::EntityId> newTiles) {
     tiles.insert(this->tiles.end(), newTiles.begin(), newTiles.end());
@@ -86,7 +79,6 @@ void Game::clearLevel()
     tiles.clear();
     colliders.clear();
     entities.clear();
-    enemies.clear();
 }
 
 
@@ -108,11 +100,11 @@ void Game::createEnemies() {
         auto name = fields.at("Name");
 
         if (name == "Melee") {
-            addEnemy(enemyBuilder.buildMelee(player, enemy.position, {2,2}));
+            enemyBuilder.buildMelee(player, enemy.position, {2, 2});
         }
 
         else if (name == "Ranged") {
-            addEnemy(enemyBuilder.buildRanged(player, enemy.position, projectileBuilder, {2,2}));
+            enemyBuilder.buildRanged(player, enemy.position, projectileBuilder, {2, 2});
         }
     }
 
