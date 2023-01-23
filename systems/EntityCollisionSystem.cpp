@@ -8,7 +8,6 @@
 #include <utility>
 void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
     const auto player = game.getPlayer();
-    const auto entities = game.getEntities();
     const auto playerCollider = ecs.getComponent<Collider>(player);
     const auto playerGlobalBounds = playerCollider->getGlobalBounds();
     auto &actionState = ecs.getComponent<ActionState>(player);
