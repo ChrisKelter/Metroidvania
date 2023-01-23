@@ -197,6 +197,7 @@ void Tilemap::addShapeEntity(const std::string& layer, const ldtk::Entity& entit
 
     ShapeEntity newEntity{
         entity.getName(),
+        entity.iid.str(),
         position,
         size
     };

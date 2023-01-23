@@ -39,7 +39,7 @@ bool ComponentSet<T>::contains(EntityId id) const
 }
 
 template <class T>
-T &System::getComponent(EntityId id)
+T &System::getComponent(EntityId id) const
 {
     assert(std::find(requiredComponents.begin(), requiredComponents.end(), getComponentType<T>()) != requiredComponents.end());
     auto &componentSet = componentSets.at(getComponentType<T>());

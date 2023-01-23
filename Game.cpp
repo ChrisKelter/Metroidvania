@@ -134,11 +134,11 @@ void Game::createEnemies() {
         auto name = fields.at("Name");
 
         if (name == "Melee") {
-            addEnemy(enemyBuilder.buildMelee(player, enemy.position, {2,2}));
+            addEnemy(enemyBuilder.buildMelee(player, enemy.instanceId, enemy.position, {2, 2}));
         }
 
         else if (name == "Ranged") {
-            addEnemy(enemyBuilder.buildRanged(player, enemy.position, projectileBuilder, {2,2}));
+            addEnemy(enemyBuilder.buildRanged(player, enemy.instanceId, enemy.position, projectileBuilder, {2, 2}));
         }
     }
 
