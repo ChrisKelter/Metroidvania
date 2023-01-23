@@ -24,6 +24,7 @@ Application::Application()
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     ecs.createSystem<BoundsSystem, Position, Health>();
     ecs.createSystem<AttackSystem, Collider, Health>();
+    // here ein vector von unique pointers!! 
     ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
 
     ecs.registerComponent<Patrol>();

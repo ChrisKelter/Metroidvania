@@ -9,11 +9,15 @@ void MenuSystem::render(sf::RenderWindow &window, ecs::EntityId menu)
 {   
     
     auto currentView = window.getView();
+    
     /*
     auto &menuGraphical = getComponent<MenuGraphical>(menu);
     window.setView(menuGraphical.view);
-    // TODO fix hardcoded view – use the one from MenuGraphical instead
     */
+    // TODO fix hardcoded view – use the one from MenuGraphical instead
+
+    // TODO: hier über menu graphicals iterieren! 
+    
     (void) menu;
     
     sf::View view;
