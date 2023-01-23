@@ -6,36 +6,17 @@
 
 #include <utility>
 #include "builder/HudBuilder.h"
-#include "components/HealthBar.h"
 #include "systems/HudSystem.h"
 void Game::addEnemy(ecs::EntityId enemy) {
     enemies.push_back(enemy);
-}
-void Game::clearEnemies() {
-    for (auto enemy : enemies) {
-        ecs.deleteEntity(enemy);
-    }
-    enemies.clear();
 }
 void Game::removeEnemy(ecs::EntityId enemy) {
     ecs.deleteEntity(enemy);
     enemies.erase(std::remove(enemies.begin(), enemies.end(), enemy), enemies.end());
 }
-void Game::clearTiles() {
-    for (auto tile : tiles) {
-        ecs.deleteEntity(tile);
-    }
-    tiles.clear();
-}
 
 void Game::addTiles(std::vector<ecs::EntityId> newTiles) {
     tiles.insert(this->tiles.end(), newTiles.begin(), newTiles.end());
-}
-void Game::clearColliders() {
-    for (auto collider : colliders) {
-        ecs.deleteEntity(collider);
-    }
-    colliders.clear();
 }
 void Game::addCollider(ecs::EntityId collider) {
     if(ecs.hasComponent<Collider>(collider)) {
@@ -155,12 +136,4 @@ void Game::createEntities() {
 }
 void Game::addEntity(ecs::EntityId entity) {
     entities.push_back(entity);
-}
-
-void Game::clearEntities()
-{
-    for (auto e : entities) {
-        ecs.deleteEntity(e);
-    }
-    entities.clear();
 }

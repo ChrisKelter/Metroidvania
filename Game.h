@@ -46,10 +46,6 @@ class Game {
     void addColliders(const std::vector<ecs::EntityId>& colliders);void addEnemy(ecs::EntityId enemy);
 
     void clearLevel();
-    void clearEnemies();
-    void clearTiles();
-    void clearEntities();
-    void clearColliders();
 
     void loadLevelFromTileMap();
 
