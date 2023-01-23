@@ -27,9 +27,7 @@ void Game::clearTiles() {
     }
     tiles.clear();
 }
-void Game::addTile(ecs::EntityId tile) {
-    tiles.push_back(tile);
-}
+
 void Game::addTiles(std::vector<ecs::EntityId> newTiles) {
     tiles.insert(this->tiles.end(), newTiles.begin(), newTiles.end());
 }
@@ -170,19 +168,4 @@ void Game::clearEntities()
         ecs.deleteEntity(e);
     }
     entities.clear();
-}
-
-void Game::removeEntity(ecs::EntityId entity) {
-    ecs.deleteEntity(entity);
-    entities.erase(std::remove(entities.begin(), entities.end(), entity), entities.end());
-}
-
-std::vector<ecs::EntityId> Game::getEntities() {
-    return entities;
-}
-
-ShapeEntity Game::getPlayerShapeEntity() {
-    // there should be just one player
-    auto playerShapes = _tileMap.getShapeEntities("Entities", "Player");
-    return playerShapes.at(0);
 }

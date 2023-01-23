@@ -43,9 +43,7 @@ class Game {
 
   public:
     explicit Game(ecs::ECS &ecs);
-    void setPlayer(ecs::EntityId newPlayer) {player = newPlayer; };
-    ecs::EntityId getPlayer() const {return player;}
-    void setMenu(ecs::EntityId newMenu) {menu = newMenu; };
+    ecs::EntityId getPlayer() const {return player;};
     ecs::EntityId getMenu() const {return menu;}
     void addEnemy(ecs::EntityId enemy);
     void clearEnemies();
@@ -53,13 +51,9 @@ class Game {
 
     void addEntity(ecs::EntityId entity);
     void clearEntities();
-    void removeEntity(ecs::EntityId entity);
-    std::vector<ecs::EntityId> getEntities();
 
     void clearTiles();
-    void addTile(ecs::EntityId tile);
     void addTiles(std::vector<ecs::EntityId> tiles);
-    std::vector<ecs::EntityId> getTiles() {return tiles;};
     void clearColliders();
     void addCollider(ecs::EntityId collider);
     void addColliders(const std::vector<ecs::EntityId>& colliders);
@@ -69,7 +63,6 @@ class Game {
     sf::Vector2i getLevelSize() {return levelSize; };
     void initializeGame();
     void switchLevel(std::string uuid);
-    ShapeEntity getPlayerShapeEntity();
 
     bool debug = false;
 };
