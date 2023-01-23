@@ -48,16 +48,6 @@ void Game::addColliders(const std::vector<ecs::EntityId>& newColliders) {
     }
 }
 Game::Game(ecs::ECS &ecs) : ecs(ecs) {
-    initializeGame();
-    menu = menuBuilder.build();
-
-    levelSize = _tileMap.getLevelSize() * 2;
-    HudBuilder hudBuilder(ecs);
-    hudBuilder.build(player);
-}
-
-void Game::initializeGame()
-{
     // start with level0
     //_tileMap.setLevel("dbaa6250-7820-11ed-8b71-c94c576455be");
     _tileMap.setLevel(0);
@@ -103,14 +93,19 @@ void Game::loadLevelFromTileMap()
     // creates the enemies of a level
     createEnemies();
     levelSize = _tileMap.getLevelSize() * 2;    // factor is scale factor
+
+    menu = menuBuilder.build();
+    HudBuilder hudBuilder(ecs);
+    hudBuilder.build(player);
 }
 
 void Game::clearLevel()
 {
-    clearTiles();
-    clearColliders();
-    clearEntities();
-    clearEnemies();
+    ecs.clearExcept({player});
+    tiles.clear();
+    colliders.clear();
+    entities.clear();
+    enemies.clear();
 }
 
 

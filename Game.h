@@ -52,7 +52,6 @@ class Game {
     void clearColliders();
 
     void loadLevelFromTileMap();
-    void initializeGame();
 
   public:
     explicit Game(ecs::ECS &ecs);
