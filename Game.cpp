@@ -73,7 +73,6 @@ void Game::clearLevel()
 {
     ecs.clearExcept({player});
     colliders.clear();
-    entities.clear();
 }
 
 
@@ -108,19 +107,13 @@ void Game::createEnemies() {
 void Game::createEntities() {
     for (const auto& textureEntity : _tileMap.getTextureEntities("Entities")) {
         if (textureEntity.name == "Door") {
-            auto entityId = entityBuilder.buildDoor(textureEntity, {2,2});
-            addEntity(entityId);
+            entityBuilder.buildDoor(textureEntity, {2,2});
         }
         else if (textureEntity.name == "Save") {
-            auto entityId = entityBuilder.buildSave(textureEntity, {2,2});
-            addEntity(entityId);
+            entityBuilder.buildSave(textureEntity, {2,2});
         }
         else if (textureEntity.name == "Chest") {
-            auto entityId = entityBuilder.buildChest(textureEntity, {2,2});
-            addEntity(entityId);
+            entityBuilder.buildChest(textureEntity, {2,2});
         }
     }
-}
-void Game::addEntity(ecs::EntityId entity) {
-    entities.push_back(entity);
 }
