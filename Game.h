@@ -22,7 +22,6 @@ class Game {
     ecs::EntityId player = -1;
     ecs::EntityId menu;
     sf::Vector2i levelSize{};
-    std::vector<ecs::EntityId> tiles{};
     std::vector<ecs::EntityId> colliders{};
     std::vector<ecs::EntityId> entities{};
     Tilemap _tileMap{"../resources", "tilemap", "map.ldtk"};
@@ -40,7 +39,6 @@ class Game {
     void createEntities();
 
     void addEntity(ecs::EntityId entity);
-    void addTiles(std::vector<ecs::EntityId> tiles);
     void addCollider(ecs::EntityId collider);
     void addColliders(const std::vector<ecs::EntityId>& colliders);void addEnemy(ecs::EntityId enemy);
 

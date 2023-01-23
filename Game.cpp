@@ -8,9 +8,6 @@
 #include "builder/HudBuilder.h"
 #include "systems/HudSystem.h"
 
-void Game::addTiles(std::vector<ecs::EntityId> newTiles) {
-    tiles.insert(this->tiles.end(), newTiles.begin(), newTiles.end());
-}
 void Game::addCollider(ecs::EntityId collider) {
     if(ecs.hasComponent<Collider>(collider)) {
         colliders.push_back(collider);
@@ -39,8 +36,7 @@ void Game::loadLevelFromTileMap()
 {
     // order of creation is important for rendering...
     auto bgTextures = _tileMap.getTextureTiles().at("Background");
-    auto bgTextureTiles = tileBuilder.build(bgTextures, {2,2});
-    addTiles(bgTextureTiles);
+    tileBuilder.build(bgTextures, {2,2});
     std::cout << "Retrieved texture tiles for background" << std::endl;
 
 
@@ -76,7 +72,6 @@ void Game::loadLevelFromTileMap()
 void Game::clearLevel()
 {
     ecs.clearExcept({player});
-    tiles.clear();
     colliders.clear();
     entities.clear();
 }
