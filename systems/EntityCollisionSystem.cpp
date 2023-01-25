@@ -63,7 +63,6 @@ void EntityCollisionSystem::switchLevel(Game& game, ecs::ECS &ecs, Door door) {
     auto &cameraPosition = ecs.getComponent<CameraPosition>(player);
     position->setPosition(door.linkPosition);
     cameraPosition->setPosition(door.linkPosition);
-    std::cout << "switch level, set position of player to door position" << std::endl;
     //position->setPosition(playerShapeEntity.position);
     //cameraPosition->setPosition(playerShapeEntity.position);
 }

@@ -18,6 +18,8 @@ void Game::clearEnemies() {
     enemies.clear();
 }
 void Game::removeEnemy(ecs::EntityId enemy) {
+    // save entity so it stays dead
+    persistenceSystem.saveEntity(ecs, enemy);
     ecs.deleteEntity(enemy);
     enemies.erase(std::remove(enemies.begin(), enemies.end(), enemy), enemies.end());
 }

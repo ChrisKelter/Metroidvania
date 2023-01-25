@@ -19,7 +19,6 @@ void RespawnSystem::update(ecs::ECS &ecs, Game& game)
         const auto &respawnPoint = getComponent<RespawnPoint>(entity);
         if(respawnPoint == noRespawn) {
             std::cout << "Entity " << entity << " dead and deleted" << std::endl;
-            ecs.getSystem<PersistenceSystem>().saveEntity(ecs, entity);
             game.removeEnemy(entity);
             // game needs to know which elements are exist ecs.deleteEntity(entity);
         } else {
