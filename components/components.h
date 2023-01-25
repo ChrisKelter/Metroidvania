@@ -7,6 +7,7 @@
 #include "../SerializationUtil.h"
 #include "../ecs/ECS.h"
 #include "../serializable.h"
+#include <SFML/Audio/Sound.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/Shape.hpp>
 #include <SFML/Graphics/Texture.hpp>
@@ -35,7 +36,6 @@ struct serializable<Position> {
         return toml::table{{"x", p->getPosition().x}, {"y", p->getPosition().y}};
     }
 };
-
 
 struct CameraPosition : std::shared_ptr<sf::Transformable> {};
 
@@ -99,7 +99,6 @@ struct serializable<Health> {
     static toml::value create(const Health &h) { return toml::table{{"current", h.current}}; }
 };
 
-
 struct Patrol {
     float visionRange;
     float speed;
@@ -136,10 +135,9 @@ struct BulletGenerator {
         generate;
 };
 
-enum CurrentState{paused, playing};
+enum CurrentState { paused, playing };
 
-
-struct MenuGraphical{
+struct MenuGraphical {
     sf::Vector2f menuPosition{200, 170};
     sf::Vector2f pausePosition{400, 290};
     sf::Vector2f exitPosition{400, 430};
@@ -149,7 +147,7 @@ struct MenuGraphical{
     sf::RectangleShape exitButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape pauseButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape menuBackground = sf::RectangleShape(menuSize);
-}; 
+};
 
 struct RespawnPoint : sf::Vector2f {};
 const RespawnPoint noRespawn = {sf::Vector2f{INFINITY, INFINITY}};
@@ -158,4 +156,8 @@ struct Door {
     std::string link;
     bool open;
     sf::Vector2f linkPosition{};
+};
+
+struct SoundComponent {
+    std::unordered_map<Action, std::pair<std::string, sf::Sound>> sounds;
 };

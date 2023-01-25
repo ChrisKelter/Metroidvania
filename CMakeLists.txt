@@ -84,7 +84,8 @@ add_executable(cpp_metroidvania main.cpp
         components/Persistable.h
         builder/EntityBuilder.cpp builder/EntityBuilder.h
         systems/EntityCollisionSystem.cpp systems/EntityCollisionSystem.h
-        components/ActionState.cpp components/ActionState.h)
+        components/ActionState.cpp components/ActionState.h
+        systems/SoundSystem.cpp systems/SoundSystem.h)
 
 
 add_dependencies(cpp_metroidvania LDtkLoader)

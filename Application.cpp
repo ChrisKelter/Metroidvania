@@ -3,10 +3,11 @@
 //
 
 #include "Application.h"
+#include "components/ActionState.h"
+#include "systems/EntityCollisionSystem.h"
 #include "systems/PersistenceSystem.h"
 #include "systems/ProjectileSystem.h"
-#include "systems/EntityCollisionSystem.h"
-#include "components/ActionState.h"
+#include "systems/SoundSystem.h"
 Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
@@ -43,6 +44,7 @@ Application::Application()
     ecs.registerComponent<MenuGraphical>();
     ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
     ecs.createSystem<EntityCollisionSystem, Collider, Position>();
+    ecs.createSystem<SoundSystem, SoundComponent>();
 
     ecs.createSystem<PersistenceSystem, Persistable>();
 
@@ -66,6 +68,7 @@ void Application::Run()
     auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
     auto &menuSystem = ecs.getSystem<MenuSystem>();
     auto &entityCollisionSystem = ecs.getSystem<EntityCollisionSystem>();
+    auto &soundSystem = ecs.getSystem<SoundSystem>();
 
     sf::Clock clock;
     while (window.isOpen()) {
@@ -90,6 +93,7 @@ void Application::Run()
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
             cameraSystem.update(game->getPlayer(), game->getLevelSize(), window);
             spriteSystem.update(dt, ecs, game->getColliders());
+            soundSystem.update();
             hudSystem.update(ecs);
             menuSystem.update(ecs);
 
