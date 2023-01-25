@@ -4,9 +4,9 @@
 
 #include "InputSystem.h"
 
-void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool &debug,
-                         ecs::ECS &ecs)
+void InputSystem::update(sf::RenderWindow &window, Game &game)
 {
+    auto playerId = game.getPlayer();
     static sf::Vector2i posMouse = {0, 0};
     sf::Vector2f mouseCoord = {0, 0};
     sf::Event event{};
@@ -41,11 +41,11 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 break;
             case sf::Keyboard::K:
                 // TODO: remove when integrated with menu
-                saveGame(ecs);
+                game.save();
                 break;
             case sf::Keyboard::L:
                 // TODO: remove when integrated with menu
-                loadGame(ecs);
+                game.load();
                 break;
             case sf::Keyboard::I:
                 startInteraction(playerId);
@@ -63,10 +63,10 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 moveRight(Move::stop, playerId);
                 break;
             case sf::Keyboard::Tab:
-                debug = !debug;
+                game.debug = !game.debug;
                 break;
             case sf::Keyboard::Escape:
-                pauseGame(menu);
+                pauseGame(game.getMenu());
                 break ;
             case sf::Keyboard::Up:
                 stopAttack(playerId);
@@ -83,7 +83,7 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
             case (sf::Mouse::Left):
                 posMouse = sf::Mouse::getPosition(window);
                 mouseCoord = window.mapPixelToCoords(posMouse);
-                clickButton(menu, mouseCoord, window);
+                clickButton(game.getMenu(), mouseCoord, window);
                 break;
             default:
                 break;
@@ -185,14 +185,7 @@ void InputSystem::stopAttack(ecs::EntityId playerId) {
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.removeAction(Action::attack);
 }
-void InputSystem::saveGame(ecs::ECS &ecs)
-{
-    ecs.getSystem<PersistenceSystem>().save(ecs);
-}
-void InputSystem::loadGame(ecs::ECS &ecs)
-{
-    ecs.getSystem<PersistenceSystem>().load(ecs);
-}
+
 void InputSystem::startInteraction(ecs::EntityId playerId) {
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.addAction(Action::interact);

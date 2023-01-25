@@ -73,14 +73,14 @@ void Application::Run()
 
         const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
         if (isPaused) {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug, ecs);
+            inputSystem.update(window, *game);
             stateSystem.update(dt, ecs);
             renderSystem.update(window, game->getPlayer());
             debugRenderSystem.update(window, game->debug);
             menuSystem.render(window);
             window.display();
         } else {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug, ecs);
+            inputSystem.update(window, *game);
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
             attackSystem.update(game->getPlayer(), ecs, dt);

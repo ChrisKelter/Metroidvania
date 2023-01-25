@@ -19,7 +19,7 @@
 class Game {
   private:
     ecs::ECS &ecs;
-    ecs::EntityId player = -1;
+    ecs::EntityId player;
     ecs::EntityId menu;
     sf::Vector2i levelSize{};
     std::vector<ecs::EntityId> tiles{};
@@ -69,9 +69,12 @@ class Game {
     sf::Vector2i getLevelSize() {return levelSize; };
     void initializeGame();
     void switchLevel(std::string uuid);
+    void switchLevel(int id);
     ShapeEntity getPlayerShapeEntity();
 
     bool debug = false;
+    void save();
+    void load();
 };
 
 #endif // CPP_METROIDVANIA_GAME_H

@@ -4,10 +4,11 @@
 
 #include "Game.h"
 
-#include <utility>
 #include "builder/HudBuilder.h"
 #include "components/HealthBar.h"
 #include "systems/HudSystem.h"
+#include "systems/PersistenceSystem.h"
+#include <utility>
 void Game::addEnemy(ecs::EntityId enemy) {
     enemies.push_back(enemy);
 }
@@ -62,15 +63,24 @@ void Game::initializeGame()
 {
     // start with level0
     //_tileMap.setLevel("dbaa6250-7820-11ed-8b71-c94c576455be");
-    _tileMap.setLevel(0);
+    auto &persistenceSystem = ecs.getSystem<PersistenceSystem>();
+    int level = persistenceSystem.getLevel(SaveSlot::slot1);
+    _tileMap.setLevel(level);
     loadLevelFromTileMap();
+    persistenceSystem.load(ecs, SaveSlot::slot1);
 }
 
 void Game::switchLevel(std::string iid)
 {
+    auto &persistenceSystem = ecs.getSystem<PersistenceSystem>();
+
+    persistenceSystem.save(ecs, SaveSlot::temp);
     clearLevel();
+
     _tileMap.setLevel(std::move(iid));
     loadLevelFromTileMap();
+
+    persistenceSystem.load(ecs, SaveSlot::temp);
 }
 
 void Game::loadLevelFromTileMap()
@@ -185,4 +195,22 @@ ShapeEntity Game::getPlayerShapeEntity() {
     // there should be just one player
     auto playerShapes = _tileMap.getShapeEntities("Entities", "Player");
     return playerShapes.at(0);
+}
+
+void Game::save() {
+    auto &persistenceSystem = ecs.getSystem<PersistenceSystem>();
+    persistenceSystem.save(ecs, SaveSlot::slot1);
+    persistenceSystem.setLevel(_tileMap.getLevel());
+}
+
+void Game::load() {
+    auto &persistenceSystem = ecs.getSystem<PersistenceSystem>();
+    int savedLevel = persistenceSystem.getLevel(SaveSlot::slot1);
+
+    clearLevel();
+
+    _tileMap.setLevel(savedLevel);
+    loadLevelFromTileMap();
+
+    persistenceSystem.load(ecs, SaveSlot::slot1);
 }

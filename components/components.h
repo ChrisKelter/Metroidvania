@@ -149,7 +149,7 @@ struct MenuGraphical{
     sf::RectangleShape exitButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape pauseButton = sf::RectangleShape(buttonSize);
     sf::RectangleShape menuBackground = sf::RectangleShape(menuSize);
-}; 
+};
 
 struct RespawnPoint : sf::Vector2f {};
 const RespawnPoint noRespawn = {sf::Vector2f{INFINITY, INFINITY}};
