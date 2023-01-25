@@ -4,16 +4,11 @@
 
 #include "PersistenceSystem.h"
 #include "../components/Persistable.h"
-#include <toml.hpp>
+
 
 void PersistenceSystem::load(ecs::ECS &ecs, const SaveSlot slot)
 {
-    if (slot == SaveSlot::temp)
-        std::cout << "load temp" << std::endl;
-    else
-        std::cout << "load slot" << std::endl;
-
-    const auto saveGame = loadSaveData(slot);
+    const auto saveGame = readSaveData(slot);
 
     for (const auto entity : entities) {
         const auto persistable = ecs.getComponent<Persistable>(entity);
@@ -21,7 +16,7 @@ void PersistenceSystem::load(ecs::ECS &ecs, const SaveSlot slot)
             const auto loadedSaveData = toml::find<toml::table>(saveGame, persistable.iid);
             persistable.applySaveData(loadedSaveData);
         } catch (const std::exception &e) {
-            std::cout << "Could not load save data for " << persistable.iid << " " << e.what() << std::endl;
+            std::cerr << "Could not load save data for " << persistable.iid << " " << e.what() << std::endl;
         }
     }
 
@@ -31,73 +26,64 @@ void PersistenceSystem::load(ecs::ECS &ecs, const SaveSlot slot)
 void PersistenceSystem::save(const ecs::ECS &ecs, const SaveSlot slot)
 {
     // use temp as base, so data of unloaded levels, and dead entities are not lost
-    auto saveFile = loadSaveData(SaveSlot::temp);
+    auto saveData = readSaveData(SaveSlot::temp);
 
     if (slot != SaveSlot::temp) {
-        auto slotTable = loadSaveData(slot).as_table();
+        auto slotTable = readSaveData(slot).as_table();
         for (const auto &[key, value] : slotTable) {
-            saveFile[key] = value;
+            saveData[key] = value;
         }
     }
 
     for (const auto entity : entities) {
         const auto persistable = ecs.getComponent<Persistable>(entity);
-        saveFile[persistable.iid] = persistable.createSaveData();
+        saveData[persistable.iid] = persistable.createSaveData();
     }
+
+    writeSaveData(slot, saveData);
+
+    if (slot != SaveSlot::temp) {
+        writeSaveData(SaveSlot::temp, saveData);
+    }
+}
+
+void PersistenceSystem::writeSaveData(const SaveSlot &slot, const toml::basic_value<toml::discard_comments> &saveData) const
+{
     try {
-        std::ofstream tempFile(filenames.at(SaveSlot::temp));
-        tempFile << toml::value(saveFile);
-        tempFile.close();
-        if(slot != SaveSlot::temp){
-            std::ofstream file(filenames.at(slot));
-            file << toml::value(saveFile);
-            file.close();
-        }
-        std::cout << "Saved game to " << filenames.at(slot) << std::endl;
+        std::ofstream file(filenames.at(slot));
+        file << toml::value(saveData);
+        file.close();
     } catch (const std::exception &e) {
         std::cout << "Could not save game " << e.what() << std::endl;
     }
 }
 
-void PersistenceSystem::setLevel(const int level)
+void PersistenceSystem::setLevel(const int level, SaveSlot slot)
 {
-    SaveSlot slot = SaveSlot::slot1;
-    auto saveFile = loadSaveData(slot);
-    saveFile["level"] = level;
-    try {
-        std::ofstream file(filenames.at(slot));
-        file << toml::value(saveFile);
-        file.close();
-        std::cout << "Saved level to " << filenames.at(slot) << std::endl;
-    } catch (const std::exception &e) {
-        std::cout << "Could not save level " << e.what() << std::endl;
-    }
+    setValue(slot, "level", level);
 }
 
-toml::basic_value<toml::discard_comments> PersistenceSystem::loadSaveData(const SaveSlot slot) const
+std::optional<int> PersistenceSystem::getLevel(const SaveSlot slot) const
+{
+    return getValue<int>(slot, "level");
+}
+
+toml::basic_value<toml::discard_comments> PersistenceSystem::readSaveData(SaveSlot slot) const
 {
     try {
         return toml::parse(filenames.at(slot));
     } catch (const std::exception &e) {
-        std::cout << "Could not load save file " << e.what() << std::endl;
+        std::cerr << "Could not load save file " << e.what() << std::endl;
         return toml::table{};
     }
 }
-int PersistenceSystem::getLevel(SaveSlot slot) const
+
+void PersistenceSystem::saveEntity(ecs::ECS &ecs, const ecs::EntityId entity)
 {
-    assert(slot != SaveSlot::temp);
-    try {
-        return toml::find<int>(loadSaveData(slot), "level");
-    } catch (const std::exception &e) {
-        std::cout << "Could not load level number! " << e.what() << std::endl;
-        return 0;
-    }
-}
-void PersistenceSystem::saveEntity(ecs::ECS &ecs, const ecs::EntityId entity) {
-    if(!ecs.hasComponent<Persistable>(entity))
-        return ;
+    if (!ecs.hasComponent<Persistable>(entity))
+        return;
     const auto persistable = ecs.getComponent<Persistable>(entity);
-    auto saveFile = loadSaveData(SaveSlot::temp);
+    auto saveFile = readSaveData(SaveSlot::temp);
     saveFile[persistable.iid] = persistable.createSaveData();
     try {
         std::ofstream tempFile(filenames.at(SaveSlot::temp));
@@ -105,6 +91,24 @@ void PersistenceSystem::saveEntity(ecs::ECS &ecs, const ecs::EntityId entity) {
         tempFile.close();
         std::cout << "Saved entity to " << filenames.at(SaveSlot::temp) << std::endl;
     } catch (const std::exception &e) {
-        std::cout << "Could not save entity " << e.what() << std::endl;
+        std::cerr << "Could not save entity " << e.what() << std::endl;
     }
+}
+template <typename T>
+std::optional<T> PersistenceSystem::getValue(SaveSlot slot, const std::string &key) const
+{
+    assert(slot != SaveSlot::temp);
+    try {
+        return std::optional{toml::find<T>(readSaveData(slot), key)};
+    } catch (const std::exception &e) {
+        std::cerr << "Could not load " << key << "!" << e.what() << std::endl;
+        return std::nullopt;
+    }
+}
+template <typename T>
+void PersistenceSystem::setValue(SaveSlot slot, const std::string &key, T value)
+{
+    auto saveData = readSaveData(slot);
+    saveData[key] = value;
+    writeSaveData(slot, saveData);
 }

@@ -8,13 +8,14 @@
 #include "TextureManager.h"
 #include "Tilemap.h"
 #include "builder/EnemyBuilder.h"
+#include "builder/EntityBuilder.h"
+#include "builder/MenuBuilder.h"
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
-#include "builder/MenuBuilder.h"
-#include "builder/EntityBuilder.h"
 #include "components/MenuWindow.h"
-#include "systems/MenuSystem.h"
 #include "ecs/ECS.h"
+#include "systems/MenuSystem.h"
+#include "systems/PersistenceSystem.h"
 
 class Game {
   private:
@@ -34,12 +35,14 @@ class Game {
     MenuBuilder menuBuilder{ecs, textureManager};
     ProjectileBuilder projectileBuilder{ecs, textureManager};
     EntityBuilder entityBuilder{ecs, textureManager};
+    PersistenceSystem &persistenceSystem = ecs.getSystem<PersistenceSystem>();
     bool initialized = false;
     // func
     void createPlayer();
     void createEnemies();
     void createEntities();
     void clearLevel();
+    SaveSlot slot = SaveSlot::slot1;
 
   public:
     explicit Game(ecs::ECS &ecs);
@@ -69,7 +72,6 @@ class Game {
     sf::Vector2i getLevelSize() {return levelSize; };
     void initializeGame();
     void switchLevel(std::string uuid);
-    void switchLevel(int id);
     ShapeEntity getPlayerShapeEntity();
 
     bool debug = false;

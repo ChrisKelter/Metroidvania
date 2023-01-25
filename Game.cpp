@@ -5,9 +5,8 @@
 #include "Game.h"
 
 #include "builder/HudBuilder.h"
-#include "components/HealthBar.h"
 #include "systems/HudSystem.h"
-#include "systems/PersistenceSystem.h"
+
 #include <utility>
 void Game::addEnemy(ecs::EntityId enemy) {
     enemies.push_back(enemy);
@@ -61,19 +60,21 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
 
 void Game::initializeGame()
 {
-    // start with level0
-    //_tileMap.setLevel("dbaa6250-7820-11ed-8b71-c94c576455be");
-    auto &persistenceSystem = ecs.getSystem<PersistenceSystem>();
-    int level = persistenceSystem.getLevel(SaveSlot::slot1);
+    // start with last saved level, 0 if no save exists
+    const auto savedLevel = persistenceSystem.getLevel(slot);
+    int level = savedLevel.value_or(0);
     _tileMap.setLevel(level);
     loadLevelFromTileMap();
-    persistenceSystem.load(ecs, SaveSlot::slot1);
+    if(savedLevel.has_value()) {
+        persistenceSystem.load(ecs, slot);
+    }else{
+        persistenceSystem.setLevel(0, slot);
+        persistenceSystem.save(ecs, slot);
+    }
 }
 
 void Game::switchLevel(std::string iid)
 {
-    auto &persistenceSystem = ecs.getSystem<PersistenceSystem>();
-
     persistenceSystem.save(ecs, SaveSlot::temp);
     clearLevel();
 
@@ -130,10 +131,9 @@ void Game::createPlayer()
 {
     // there should be just one player
     auto playerShapes = _tileMap.getShapeEntities("Entities", "Player");
-    if (playerShapes.size() == 1) {
-        auto playerShape = playerShapes.at(0);
-        player = playerBuilder.build(playerShape.position, {2,2});
-    }
+    assert(playerShapes.size() == 1);
+    auto playerShape = playerShapes.at(0);
+    player = playerBuilder.build(playerShape.position, {2,2});
 }
 
 void Game::createEnemies() {
@@ -198,19 +198,17 @@ ShapeEntity Game::getPlayerShapeEntity() {
 }
 
 void Game::save() {
-    auto &persistenceSystem = ecs.getSystem<PersistenceSystem>();
-    persistenceSystem.save(ecs, SaveSlot::slot1);
-    persistenceSystem.setLevel(_tileMap.getLevel());
+    persistenceSystem.save(ecs, slot);
+    persistenceSystem.setLevel(_tileMap.getLevel(), slot);
 }
 
 void Game::load() {
-    auto &persistenceSystem = ecs.getSystem<PersistenceSystem>();
-    int savedLevel = persistenceSystem.getLevel(SaveSlot::slot1);
+    int savedLevel = persistenceSystem.getLevel(slot).value_or(0);
 
     clearLevel();
 
     _tileMap.setLevel(savedLevel);
     loadLevelFromTileMap();
 
-    persistenceSystem.load(ecs, SaveSlot::slot1);
+    persistenceSystem.load(ecs, slot);
 }
