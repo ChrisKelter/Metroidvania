@@ -4,6 +4,7 @@
 
 #include "PlayerBuilder.h"
 #include "../components/ActionState.h"
+#include <SFML/Audio/SoundBuffer.hpp>
 
 PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager) { }
 
@@ -77,15 +78,18 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     ecs.addComponent(player, std::move(animatedSprite));
     ecs.addComponent(player, Velocity{sf::Vector2f(0, 0)});
     ecs.addComponent(player, ActionState{});
-    ecs.addComponent(player, Physics{40.0f, sf::Vector2f{0,0}, sf::Vector2f{1000, 1000}, sf::milliseconds(100)});
+    ecs.addComponent(player, Physics{40.0f, sf::Vector2f{0, 0}, sf::Vector2f{1000, 1000}, sf::milliseconds(100)});
     ecs.addComponent(player, CollisionState{});
     ecs.addComponent(player, Health{100});
     ecs.addComponent(player, RespawnPoint{position});
     ecs.addComponent(player, MeleeAttack{30, 15});
 
 
+    ecs.addComponent(player, SoundComponent{{
+                                 {Action::jump, {"../resources/sound/jump.wav", sf::Sound{}, sf::SoundBuffer()}}},
+                             });
 
-    const std::string instanceId =  std::to_string(player); // TODO Load from tilemap
+    const std::string instanceId = std::to_string(player); // TODO Load from tilemap
     ecs.addComponent(player, Persistable::create<Position, Health, CameraPosition>(instanceId, ecs, player));
 
     return player;

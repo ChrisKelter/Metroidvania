@@ -44,7 +44,7 @@ Application::Application()
     ecs.registerComponent<MenuGraphical>();
     ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
     ecs.createSystem<EntityCollisionSystem, Collider, Position>();
-    ecs.createSystem<SoundSystem, SoundComponent>();
+    ecs.createSystem<SoundSystem, SoundComponent, ActionState>();
 
     ecs.createSystem<PersistenceSystem, Persistable>();
 
