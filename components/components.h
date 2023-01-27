@@ -159,5 +159,5 @@ struct Door {
 };
 
 struct SoundComponent {
-    std::unordered_map<Action, std::tuple<std::string, sf::Sound, sf::SoundBuffer>> sounds;
+    std::unordered_map<const Action, std::pair<const std::string, sf::Sound>> sounds;
 };

@@ -13,19 +13,22 @@ void SoundSystem::update()
             if (sounds.find(action) == sounds.end())
                 continue; // no sound for this action
 
-            auto &[ path,sound, buffer] = sounds.at(action);
+            auto &[ path,sound] = sounds.at(action);
 
-            std::cout << "sounds: " << &sounds << " actions: " << &actions << std::endl;
+            std::cout << "sounds: " << &sounds << std::endl;
+            std::cout << "at" << &sounds.at(action) << std::endl;
 
-            if (buffer.getSampleCount() == 0) {
-                // TODO, buffer should probably be stored in assetmanager like textures
-                sf::SoundBuffer a = sf::SoundBuffer();
-                buffer.loadFromFile(path);
+            std::cout << "pair: " << " sound: " << &sound <<" buffer: " << sound.getBuffer() << std::endl;
+
+            std::cout << "offset ms " << sound.getPlayingOffset().asMilliseconds() << std::endl;
+
+            if (sound.getBuffer() == nullptr){
+                auto &buffer = soundManager.getSoundBuffer(path);
                 sound.setBuffer(buffer);
                 std::cout << "pair: " << " sound: " << &sound <<" buffer: " << sound.getBuffer() << std::endl << std::endl;
 
                 sound.setLoop(true);
-                std::cout << "initialize and play sound" << std::endl;
+                std::cout << "initialize sound" << std::endl;
             }
 
             if (sound.getStatus() != sf::Sound::Status::Playing) {
@@ -34,7 +37,7 @@ void SoundSystem::update()
             }
         }
 
-        // stop sounds that are not in the action state anymores
+        // stop sounds that are not in the action state anymore
         for (auto &[action, pair] : sounds) {
             if (actions.find(action) == actions.end()) {
                 auto& sound = std::get<sf::Sound>(sounds.at(action));

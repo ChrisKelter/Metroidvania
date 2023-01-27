@@ -86,7 +86,9 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
 
 
     ecs.addComponent(player, SoundComponent{{
-                                 {Action::jump, {"../resources/sound/jump.wav", sf::Sound{}, sf::SoundBuffer()}}},
+                                 {Action::jump, {"jump.wav", sf::Sound{}}},
+                                    {Action::attack, {"bounce.wav", sf::Sound{}}},
+                                 },
                              });
 
     const std::string instanceId = std::to_string(player); // TODO Load from tilemap

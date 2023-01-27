@@ -5,6 +5,7 @@
 #ifndef CPP_METROIDVANIA_SOUNDSYSTEM_H
 #define CPP_METROIDVANIA_SOUNDSYSTEM_H
 
+#include "../SoundManager.h"
 #include "../components/ActionState.h"
 #include "../components/components.h"
 #include "../ecs/ECS.h"
@@ -13,6 +14,8 @@
 class SoundSystem : public ecs::System {
   public:
     void update();
+  private:
+    SoundManager soundManager = SoundManager("../resources/sound");
 };
 
 #endif // CPP_METROIDVANIA_SOUNDSYSTEM_H
