@@ -9,7 +9,7 @@ MenuBuilder::MenuBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builde
 }
 
 
-ecs::EntityId MenuBuilder::build(ecs::EntityId player)
+ecs::EntityId MenuBuilder::build()
 {
     ecs::EntityId menu = ecs.createEntity();
 
@@ -26,8 +26,7 @@ ecs::EntityId MenuBuilder::build(ecs::EntityId player)
     menuElements.push_back(std::move(statsWindow)); 
     menuElements.push_back(std::move(gameWon)); 
     menuElements.push_back(std::move(gameLost)); 
-    menuElements.push_back(std::move(mainMenuWindow)); 
-    (void) player; 
+    menuElements.push_back(std::move(mainMenuWindow));  
     ecs.addComponent(menu, std::move(menuElements)); 
     return menu;
 }
@@ -148,12 +147,10 @@ std::unique_ptr<MenuElement> MenuBuilder::buildGameLost(ecs::EntityId menu)
 }
 
 
-std::unique_ptr<MenuElement> MenuBuilder::buildStats(ecs::EntityId menu, ecs::EntityId player)
+std::unique_ptr<MenuElement> MenuBuilder::buildStats(ecs::EntityId menu)
 {
     const auto bgTexture = textureManager.loadTexture("graphics/menu/Stats.png");
     
-    (void) player; 
-
     auto &menuGraphical = ecs.getComponent<MenuGraphical>(menu);
     menuGraphical.statsWindow.setTexture(bgTexture.get()); 
 
