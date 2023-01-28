@@ -21,11 +21,11 @@ class MenuBuilder : public Builder {
 
   private:
     TextureManager &textureManager;
-    void buildPauseMenu(ecs::EntityId menu);
-    void buildMain(ecs::EntityId menu); 
-    void buildGameWon(ecs::EntityId menu); 
-    void buildGameLost(ecs::EntityId menu); 
-    void buildStats(ecs::EntityId menu, ecs::EntityId player); 
+    std::unique_ptr<MenuElement> buildPauseMenu(ecs::EntityId menu);
+    std::unique_ptr<MenuElement> buildMain(ecs::EntityId menu); 
+    std::unique_ptr<MenuElement> buildGameWon(ecs::EntityId menu); 
+    std::unique_ptr<MenuElement> buildGameLost(ecs::EntityId menu); 
+    std::unique_ptr<MenuElement> buildStats(ecs::EntityId menu, ecs::EntityId player); 
 };
 
 

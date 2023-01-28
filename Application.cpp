@@ -24,8 +24,7 @@ Application::Application()
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     ecs.createSystem<BoundsSystem, Position, Health>();
     ecs.createSystem<AttackSystem, Collider, Health>();
-    // here ein vector von unique pointers!! 
-    ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
+    ecs.createSystem<MenuSystem, MenuGraphical, std::vector<std::unique_ptr<MenuElement>>>();
 
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<MeleeAttack>();
@@ -35,12 +34,8 @@ Application::Application()
     ecs.registerComponent<BulletGenerator>();
     ecs.registerComponent<FiredProjectile>();
     ecs.createSystem<StateSystem, StateMachine>();
-    ecs.registerComponent<MenuGraphical>();
     ecs.registerComponent<MenuComponent>(); 
 
-     // TODO If we add MenuGraphical as a requirement here, all of the MenuELements are gone. Why?
-    //ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
-    
     game = std::make_unique<Game>(ecs);
 }
 
