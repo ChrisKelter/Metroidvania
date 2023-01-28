@@ -3,12 +3,13 @@
 //
 
 #include "AttackSystem.h"
+#include "../components/ActionState.h"
 #include "../components/components.h"
 void AttackSystem::update(const ecs::EntityId playerId, ecs::ECS &ecs, const sf::Time dt)
 {
-    const auto action = ecs.getComponent<Action>(playerId);
-    if (action != Action::attack)
-        return;
+    auto actionState = ecs.getComponent<ActionState>(playerId);
+    if (!actionState.isInAction(Action::attack))
+        return ;
 
     auto &attack = ecs.getComponent<MeleeAttack>(playerId);
 

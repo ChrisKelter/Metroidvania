@@ -3,7 +3,10 @@
 //
 
 #include "Application.h"
+#include "systems/PersistenceSystem.h"
 #include "systems/ProjectileSystem.h"
+#include "systems/EntityCollisionSystem.h"
+#include "components/ActionState.h"
 Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
@@ -11,15 +14,15 @@ Application::Application()
 
     window.setActive(true);
 
-    ecs.createSystem<PhysicsSystem, Velocity, Physics, Action, CollisionState>();
-    ecs.createSystem<CameraSystem, Collider>();
-    ecs.createSystem<PositionSystem, Position, Velocity, Action, Collider, CollisionState>();
+    ecs.createSystem<PhysicsSystem, Velocity, Physics, CollisionState, ActionState>();
+    ecs.createSystem<CameraSystem, Collider, CameraPosition>();
+    ecs.createSystem<PositionSystem, Position, Velocity, Collider, CollisionState, ActionState>();
     ecs.createSystem<ProjectileSystem, Collider>();
-    ecs.createSystem<SpriteSystem, AnimatedSprite, Action>();
+    ecs.createSystem<SpriteSystem, AnimatedSprite, ActionState>();
     ecs.createSystem<RenderSystem, Drawable, Position>();
     ecs.createSystem<DebugRenderSystem, Collider>();
-    ecs.createSystem<InputSystem, Velocity, Action, Physics, CollisionState, AnimatedSprite, CurrentState,
-                     MenuGraphical>();
+    ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, AnimatedSprite, CurrentState,
+                     MenuGraphical, ActionState>();
     ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     ecs.createSystem<BoundsSystem, Position, Health>();
@@ -33,8 +36,14 @@ Application::Application()
     ecs.registerComponent<Flee>();
     ecs.registerComponent<BulletGenerator>();
     ecs.registerComponent<FiredProjectile>();
+    ecs.registerComponent<Door>();
     ecs.createSystem<StateSystem, StateMachine>();
     ecs.registerComponent<MenuComponent>(); 
+    ecs.registerComponent<MenuGraphical>();
+
+
+    ecs.createSystem<EntityCollisionSystem, Collider, Position>();
+    ecs.createSystem<PersistenceSystem, Persistable>();
 
     game = std::make_unique<Game>(ecs);
 }
@@ -55,6 +64,7 @@ void Application::Run()
     auto &renderSystem = ecs.getSystem<RenderSystem>();
     auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
     auto &menuSystem = ecs.getSystem<MenuSystem>();
+    auto &entityCollisionSystem = ecs.getSystem<EntityCollisionSystem>();
 
     sf::Clock clock;
     while (window.isOpen()) {
@@ -63,30 +73,33 @@ void Application::Run()
         const auto currentState = ecs.getComponent<CurrentState>(game->getMenu());
 
         if (currentState == CurrentState::playing) {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
+            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug, ecs);
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
             attackSystem.update(game->getPlayer(), ecs, dt);
-            respawnSystem.update(ecs);
+            respawnSystem.update(ecs, *game);
             projectileSystem.update(ecs);
-            positionSystem.update(dt, game->getColliders());
+            positionSystem.update(ecs, dt, game->getColliders(), game->getPlayer());
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
             cameraSystem.update(game->getPlayer(), game->getLevelSize(), window);
-            spriteSystem.update(dt);
+            spriteSystem.update(dt, ecs, game->getColliders());
             hudSystem.update(ecs);
             menuSystem.update(ecs);
 
             window.clear();
-            renderSystem.update(window);
+            renderSystem.update(window, game->getPlayer());
             debugRenderSystem.update(window, game->debug);
             hudSystem.render(window);
             window.display();
+
+            entityCollisionSystem.update(dt, *game, ecs);
+            
         } else {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug);
+            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug, ecs);
             menuSystem.update(ecs);
 
             window.clear();
-            renderSystem.update(window);
+            renderSystem.update(window, game->getPlayer());
             debugRenderSystem.update(window, game->debug);
             menuSystem.render(window, game->getMenu());
             window.display();

@@ -4,7 +4,9 @@
 
 #pragma once
 
+#include "../SerializationUtil.h"
 #include "../ecs/ECS.h"
+#include "../serializable.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/Shape.hpp>
 #include <SFML/Graphics/Texture.hpp>
@@ -14,11 +16,41 @@
 #include <functional>
 #include <iostream>
 #include <memory>
+#include <toml.hpp>
 #include <utility>
 
-enum class ColliderType { player, ground, ladder, projectile, none };
+enum class ColliderType { player, ground, ladder, projectile, door, save, chest, none };
 
 struct Position : std::shared_ptr<sf::Transformable> {};
+
+template <>
+struct serializable<Position> {
+    static std::string key() { return "position"; }
+    static void apply(Position &p, const toml::value &value)
+    {
+        p->setPosition(SerializationUtil::asFloat(value.at("x")), SerializationUtil::asFloat(value.at("y")));
+    }
+    static toml::value create(const Position &p)
+    {
+        return toml::table{{"x", p->getPosition().x}, {"y", p->getPosition().y}};
+    }
+};
+
+
+struct CameraPosition : std::shared_ptr<sf::Transformable> {};
+
+template <>
+struct serializable<CameraPosition> {
+    static std::string key() { return "cameraPosition"; }
+    static void apply(CameraPosition &p, const toml::value &value)
+    {
+        p->setPosition(SerializationUtil::asFloat(value.at("x")), SerializationUtil::asFloat(value.at("y")));
+    }
+    static toml::value create(const CameraPosition &p)
+    {
+        return toml::table{{"x", p->getPosition().x}, {"y", p->getPosition().y}};
+    }
+};
 
 struct Velocity : public sf::Vector2f {};
 
@@ -28,7 +60,7 @@ struct Collider : std::shared_ptr<sf::Sprite> {
     ColliderType type = ColliderType::ground;
 };
 
-enum class Action { moveLeft, moveRight, jump, jumpLeft, jumpRight, none, attack, run };
+enum class Action { moveLeft, moveRight, jump, doubleJump, attack, run, interact };
 
 struct Physics {
     float mass = 0.0;
@@ -36,6 +68,8 @@ struct Physics {
     sf::Vector2f movingForce{0, 0};
     sf::Time jumpForceDuration = sf::Time::Zero;
     sf::Time jumpCurrentForceDuration = sf::Time::Zero;
+    sf::Time doubleJumpDuration = sf::milliseconds(500);
+    sf::Time currentDoubleJumpTimer = sf::Time::Zero;
 };
 
 struct CollisionState {
@@ -53,6 +87,18 @@ struct Health {
     float current = 100;
     float max = 100;
 };
+
+template <>
+struct serializable<Health> {
+    static std::string key() { return "health"; }
+    static void apply(Health &h, const toml::value &value)
+    {
+        h.current = SerializationUtil::asFloat(value.at("current"));
+    }
+
+    static toml::value create(const Health &h) { return toml::table{{"current", h.current}}; }
+};
+
 
 struct Patrol {
     float visionRange;
@@ -95,3 +141,9 @@ enum CurrentState{paused, playing, mainMenu, gameWon, playerDead, statsMenu, inv
 
 struct RespawnPoint : sf::Vector2f {};
 const RespawnPoint noRespawn = {sf::Vector2f{INFINITY, INFINITY}};
+
+struct Door {
+    std::string link;
+    bool open;
+    sf::Vector2f linkPosition{};
+};
