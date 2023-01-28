@@ -18,7 +18,7 @@ ecs::EntityId MenuBuilder::build()
     ecs.addComponent(menu, MenuGraphical{}); 
     
     auto pauseWindow = buildPauseMenu(menu);
-    auto statsWindow = buildStats(menu, player);
+    auto statsWindow = buildStats(menu);
     auto gameWon = buildGameWon(menu);
     auto gameLost = buildGameLost(menu);
     auto mainMenuWindow= buildMain(menu);

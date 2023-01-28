@@ -6,7 +6,6 @@
 #define CPP_METROIDVANIA_INPUTSYSTEM_H
 
 #include "../components/AnimatedSprite.h"
-#include "../components/MenuWindow.h"
 #include "../components/components.h"
 #include "../components/MenuGraphical.h"
 #include "../ecs/ECS.h"
