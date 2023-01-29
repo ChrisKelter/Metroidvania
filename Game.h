@@ -12,7 +12,6 @@
 #include "builder/TileBuilder.h"
 #include "builder/MenuBuilder.h"
 #include "builder/EntityBuilder.h"
-#include "components/MenuWindow.h"
 #include "systems/MenuSystem.h"
 #include "ecs/ECS.h"
 

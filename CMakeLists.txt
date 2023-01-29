@@ -49,7 +49,8 @@ add_executable(cpp_metroidvania main.cpp
         ecs/ECS.h ecs/ECS.ipp ecs/ECS.cpp
         components/components.h
         components/AnimatedSprite.cpp components/AnimatedSprite.h
-        components/MenuWindow.cpp components/MenuWindow.h
+        components/MenuComponent.cpp components/MenuComponent.h
+        components/InventoryWindow.cpp components/InventoryWindow.h
         systems/PositionSystem.cpp systems/PositionSystem.h
         systems/RenderSystem.cpp systems/RenderSystem.h
         Application.cpp Application.h

@@ -6,8 +6,8 @@
 #define CPP_METROIDVANIA_INPUTSYSTEM_H
 
 #include "../components/AnimatedSprite.h"
-#include "../components/MenuWindow.h"
 #include "../components/components.h"
+#include "../components/MenuGraphical.h"
 #include "../ecs/ECS.h"
 #include "PersistenceSystem.h"
 #include <SFML/Audio.hpp>
@@ -33,6 +33,7 @@ class InputSystem : public ecs::System {
     void jump(ecs::EntityId playerId);
     void pauseGame(ecs::EntityId menu);
     void clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window);
+    void hoverButton(ecs::EntityId menu, sf::Vector2f mouseCoord); 
 
     void startAttack(ecs::EntityId playerId);
     void stopAttack(ecs::EntityId playerId);
