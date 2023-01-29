@@ -12,5 +12,5 @@ template <typename T>
 concept Serializable = requires {
    {Serializer<T>::key()} -> std::convertible_to<std::string>;
    Serializer<T>::apply(std::declval<T&>(), std::declval<const toml::table&>());
-   Serializer<T>::create(std::declval<const T&>());
+   {Serializer<T>::create(std::declval<const T &>())} -> std::convertible_to<toml::table>;
 };

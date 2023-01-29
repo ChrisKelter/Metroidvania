@@ -30,7 +30,7 @@ struct Serializer<Position> {
     {
         p->setPosition(SerializationUtil::asFloat(value.at("x")), SerializationUtil::asFloat(value.at("y")));
     }
-    static toml::value create(const Position &p)
+    static toml::table create(const Position &p)
     {
         return toml::table{{"x", p->getPosition().x}, {"y", p->getPosition().y}};
     }
@@ -46,7 +46,7 @@ struct Serializer<CameraPosition> {
     {
         p->setPosition(SerializationUtil::asFloat(value.at("x")), SerializationUtil::asFloat(value.at("y")));
     }
-    static toml::value create(const CameraPosition &p)
+    static toml::table create(const CameraPosition &p)
     {
         return toml::table{{"x", p->getPosition().x}, {"y", p->getPosition().y}};
     }
@@ -96,7 +96,7 @@ struct Serializer<Health> {
         h.current = SerializationUtil::asFloat(value.at("current"));
     }
 
-    static toml::value create(const Health &h) { return toml::table{{"current", h.current}}; }
+    static toml::table create(const Health &h) { return toml::table{{"current", h.current}}; }
 };
 
 
