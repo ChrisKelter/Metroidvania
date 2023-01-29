@@ -17,5 +17,6 @@ void SoundManager::loadSoundBuffer(std::string file) {
     soundBuffers.insert(std::make_pair(file, sf::SoundBuffer()));
     auto soundBuffer = soundBuffers.at(file);
     soundBuffer.loadFromFile(resourcesPath + "/" + file);
+    assert(soundBuffer.getSampleCount() > 0);
 }
 SoundManager::SoundManager(std::string resourcesPath) : resourcesPath(std::move(resourcesPath)) {}
