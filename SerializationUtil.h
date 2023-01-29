@@ -3,9 +3,9 @@
 //
 
 #pragma once
+#include "Serializer.h"
 #include "components/components.h"
 #include <toml.hpp>
-#include "serializable.h"
 
 struct SerializationUtil {
     static float asFloat(const toml::value &value)

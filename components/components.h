@@ -5,8 +5,8 @@
 #pragma once
 
 #include "../SerializationUtil.h"
+#include "../Serializer.h"
 #include "../ecs/ECS.h"
-#include "../serializable.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/Shape.hpp>
 #include <SFML/Graphics/Texture.hpp>
@@ -24,7 +24,7 @@ enum class ColliderType { player, ground, ladder, projectile, door, save, chest,
 struct Position : std::shared_ptr<sf::Transformable> {};
 
 template <>
-struct serializable<Position> {
+struct Serializer<Position> {
     static std::string key() { return "position"; }
     static void apply(Position &p, const toml::value &value)
     {
@@ -40,7 +40,7 @@ struct serializable<Position> {
 struct CameraPosition : std::shared_ptr<sf::Transformable> {};
 
 template <>
-struct serializable<CameraPosition> {
+struct Serializer<CameraPosition> {
     static std::string key() { return "cameraPosition"; }
     static void apply(CameraPosition &p, const toml::value &value)
     {
@@ -89,7 +89,7 @@ struct Health {
 };
 
 template <>
-struct serializable<Health> {
+struct Serializer<Health> {
     static std::string key() { return "health"; }
     static void apply(Health &h, const toml::value &value)
     {

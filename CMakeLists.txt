@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(cpp_metroidvania)
 include(ExternalProject)
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 set(EXTERNAL_INSTALL_LOCATION ${CMAKE_BINARY_DIR}/external)
 # copy resources to build dir
@@ -80,7 +80,7 @@ add_executable(cpp_metroidvania main.cpp
         systems/DebugRenderSystem.cpp systems/DebugRenderSystem.h
         builder/ProjectileBuilder.cpp builder/ProjectileBuilder.h
         systems/ProjectileSystem.cpp systems/ProjectileSystem.h
-        SerializationUtil.h serializable.h
+        SerializationUtil.h Serializer.h
         systems/PersistenceSystem.cpp systems/PersistenceSystem.h
         components/Persistable.h
         builder/EntityBuilder.cpp builder/EntityBuilder.h
