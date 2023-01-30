@@ -16,6 +16,7 @@ build:
 package:
   image: bitnami/git
   needs: [ build ]
+  before_script: git submodule update --init --recursive
   script: git archive --prefix=team_03_assignment/ --format=zip HEAD > team_03_assignment.zip
   artifacts:
     expose_as: team_03_assignment
