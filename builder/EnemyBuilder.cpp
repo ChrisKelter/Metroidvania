@@ -3,17 +3,11 @@
 //
 
 #include "EnemyBuilder.h"
-#include "../SerializationUtil.h"
-#include "../components/AnimatedSprite.h"
-#include "../components/Persistable.h"
-#include "../components/components.h"
-#include "../statemachine/EnemyStates.h"
-
 EnemyBuilder::EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager)
 {
 }
 
-ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f position)
+ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, const std::string& instanceId, sf::Vector2f position, sf::Vector2f scale = {1,1})
 {
     const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/enemy_1/Walk.png");
@@ -52,15 +46,16 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     auto attackAnimation = AnimationTexture{attackTexture, sf::seconds(1), attackTextureRects};
 
 
-    // TODO: MeleeAttack animation is bigger than the others, looks cut of beacuse of single fixed size
     auto animatedSprite = AnimatedSprite{};
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
     animatedSprite.addTexture(Animations::Idle, std::move(idleAnimation));
     animatedSprite.addTexture(Animations::Attack, std::move(attackAnimation));
     animatedSprite.addTexture(Animations::Run, std::move(runAnimation));
 
+    position.x *= scale.x;
+    position.y *= scale.y;
     animatedSprite.shape->setPosition(position);
-    animatedSprite.shape->setScale(2, 2);
+    animatedSprite.shape->setScale(scale);
     //define start animation AFTER POSITION AND SCALE
     animatedSprite.startAnimation(Animations::Attack, ecs);
 
@@ -71,7 +66,7 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     ecs.addComponent(enemy, Collider{animatedSprite.shape, ColliderType::player});
     ecs.addComponent(enemy, std::move(animatedSprite));
     ecs.addComponent(enemy, Velocity{sf::Vector2f(0, 0)});
-    ecs.addComponent(enemy, Action{Action::none});
+    ecs.addComponent(enemy, ActionState{});
     ecs.addComponent(enemy, Physics{80.0f, sf::Vector2f{0, 0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
     ecs.addComponent(enemy, CollisionState{});
 
@@ -81,13 +76,12 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     ecs.addComponent(enemy, Health{});
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
 
-    const std::string instanceId =  std::to_string(enemy); // TODO Load from tilemap
     ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 
     return enemy;
 }
-ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f position,
-                                        const ProjectileBuilder &projectileBuilder)
+ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target,  const std::string &instanceId, sf::Vector2f position,
+                                        const ProjectileBuilder &projectileBuilder, sf::Vector2f scale = {1,1})
 {
     const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/enemy_ranged/Walk.png");
@@ -133,8 +127,10 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
     animatedSprite.addTexture(Animations::Run, std::move(runAnimation));
 
 
+    position.x *= scale.x;
+    position.y *= scale.y;
     animatedSprite.shape->setPosition(position);
-    animatedSprite.shape->setScale(2, 2);
+    animatedSprite.shape->setScale(scale);
     //define start animation AFTER POSITION AND SCALE
     animatedSprite.startAnimation(Animations::Attack, ecs);
 
@@ -146,7 +142,7 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
     ecs.addComponent(enemy, Collider{animatedSprite.shape, ColliderType::player});
     ecs.addComponent(enemy, std::move(animatedSprite));
     ecs.addComponent(enemy, Velocity{sf::Vector2f(0, 0)});
-    ecs.addComponent(enemy, Action{Action::none});
+    ecs.addComponent(enemy, ActionState{});
     ecs.addComponent(enemy, Physics{80.0f, sf::Vector2f{0, 0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
     ecs.addComponent(enemy, CollisionState{});
 
@@ -165,8 +161,6 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
     ecs.addComponent(enemy, Health{});
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
 
-
-    const std::string instanceId =  std::to_string(enemy); // TODO Load from tilemap
     ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 
     return enemy;

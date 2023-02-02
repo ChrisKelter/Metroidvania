@@ -54,7 +54,7 @@ class System {
     virtual ~System() = default;
 
     template <class T>
-    T &getComponent(EntityId id);
+    T &getComponent(EntityId id) const;
 
     void addRequiredComponent(const TypeId &type, std::shared_ptr<IComponentSet> componentSet);
 

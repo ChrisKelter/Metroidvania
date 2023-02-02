@@ -19,7 +19,7 @@
 #include <toml.hpp>
 #include <utility>
 
-enum class ColliderType { player, ground, ladder, projectile, none };
+enum class ColliderType { player, ground, ladder, projectile, door, save, chest, none };
 
 struct Position : std::shared_ptr<sf::Transformable> {};
 
@@ -60,7 +60,7 @@ struct Collider : std::shared_ptr<sf::Sprite> {
     ColliderType type = ColliderType::ground;
 };
 
-enum class Action { moveLeft, moveRight, jump, jumpLeft, jumpRight, none, attack, run };
+enum class Action { moveLeft, moveRight, jump, doubleJump, attack, run, interact };
 
 struct Physics {
     float mass = 0.0;
@@ -68,6 +68,8 @@ struct Physics {
     sf::Vector2f movingForce{0, 0};
     sf::Time jumpForceDuration = sf::Time::Zero;
     sf::Time jumpCurrentForceDuration = sf::Time::Zero;
+    sf::Time doubleJumpDuration = sf::milliseconds(500);
+    sf::Time currentDoubleJumpTimer = sf::Time::Zero;
 };
 
 struct CollisionState {
@@ -149,8 +151,11 @@ struct MenuGraphical{
     sf::RectangleShape menuBackground = sf::RectangleShape(menuSize);
 };
 
-
-
-
 struct RespawnPoint : sf::Vector2f {};
 const RespawnPoint noRespawn = {sf::Vector2f{INFINITY, INFINITY}};
+
+struct Door {
+    std::string link;
+    bool open;
+    sf::Vector2f linkPosition{};
+};

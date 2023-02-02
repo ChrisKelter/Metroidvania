@@ -3,8 +3,9 @@
 //
 
 #include "ProjectileBuilder.h"
-#include "../components/AnimatedSprite.h"
 #include "../MathUtil.h"
+#include "../components/ActionState.h"
+#include "../components/AnimatedSprite.h"
 
 ecs::EntityId ProjectileBuilder::buildBullet(const sf::Vector2f startPosition, const sf::Vector2f targetPosition, const RangedAttack attack, const ecs::EntityId shooter) const
 {
@@ -37,8 +38,8 @@ ecs::EntityId ProjectileBuilder::buildBullet(const sf::Vector2f startPosition, c
 
     ecs.addComponent(bullet, FiredProjectile{shooter, attack.damage});
 
-    // these two are only necessary to make the bullet be affected by the position system
-    ecs.addComponent(bullet, Action{Action::attack});
+    // these are only necessary to make the bullet be affected by the position system
+    ecs.addComponent(bullet, ActionState{Action::attack});
     ecs.addComponent(bullet, CollisionState{});
 
     // give the bullet health, so it can be destroyed on collision or out of bounds
