@@ -38,7 +38,7 @@ Application::Application()
     ecs.registerComponent<FiredProjectile>();
     ecs.registerComponent<Door>();
     ecs.createSystem<StateSystem, StateMachine>();
-    ecs.registerComponent<MenuComponent>(); 
+    ecs.registerComponent<MenuComponent>();
     ecs.registerComponent<MenuGraphical>();
 
 
@@ -73,7 +73,7 @@ void Application::Run()
         const auto currentState = ecs.getComponent<CurrentState>(game->getMenu());
 
         if (currentState == CurrentState::playing) {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug, ecs);
+            inputSystem.update(window, *game);
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
             attackSystem.update(game->getPlayer(), ecs, dt);
@@ -93,9 +93,9 @@ void Application::Run()
             window.display();
 
             entityCollisionSystem.update(dt, *game, ecs);
-            
+
         } else {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug, ecs);
+            inputSystem.update(window, *game);
             menuSystem.update(ecs);
 
             window.clear();

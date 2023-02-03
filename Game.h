@@ -8,17 +8,19 @@
 #include "TextureManager.h"
 #include "Tilemap.h"
 #include "builder/EnemyBuilder.h"
+#include "builder/EntityBuilder.h"
+#include "builder/MenuBuilder.h"
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
 #include "builder/MenuBuilder.h"
 #include "builder/EntityBuilder.h"
 #include "systems/MenuSystem.h"
-#include "ecs/ECS.h"
+#include "systems/PersistenceSystem.h"
 
 class Game {
   private:
     ecs::ECS &ecs;
-    ecs::EntityId player = -1;
+    ecs::EntityId player;
     ecs::EntityId menu;
     sf::Vector2i levelSize{};
     std::vector<ecs::EntityId> colliders{};
@@ -30,6 +32,7 @@ class Game {
     MenuBuilder menuBuilder{ecs, textureManager};
     ProjectileBuilder projectileBuilder{ecs, textureManager};
     EntityBuilder entityBuilder{ecs, textureManager};
+    PersistenceSystem &persistenceSystem = ecs.getSystem<PersistenceSystem>();
     bool initialized = false;
     // func
     void createPlayer();
@@ -37,9 +40,10 @@ class Game {
     void createEntities();
 
     void addCollider(ecs::EntityId collider);
-    void addColliders(const std::vector<ecs::EntityId>& colliders);void addEnemy(ecs::EntityId enemy);
+    void addColliders(const std::vector<ecs::EntityId>& colliders);
 
     void clearLevel();
+    SaveSlot slot = SaveSlot::slot1;
 
     void loadLevelFromTileMap();
 
@@ -50,7 +54,10 @@ class Game {
     sf::Vector2i getLevelSize() {return levelSize; };
     void switchLevel(std::string uuid);
     std::vector<ecs::EntityId> getColliders() {return colliders;};
+    void removeEnemy(ecs::EntityId enemy);
     bool debug = false;
+    void save();
+    void load();
 };
 
 #endif // CPP_METROIDVANIA_GAME_H

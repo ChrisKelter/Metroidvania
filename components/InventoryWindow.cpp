@@ -43,7 +43,7 @@ InventoryMenuButton::InventoryMenuButton(const ecs::EntityId menu, const sf::Vec
 
 void InventoryMenuButton::update(const ecs::ECS &ecs)
 {
-    auto &state = ecs.getComponent<CurrentState>(menu);
+    const auto &state = ecs.getComponent<CurrentState>(menu);
     if (state == CurrentState::paused) {
         inventoryMenuButton.setFillColor(sf::Color::White);
     } else {

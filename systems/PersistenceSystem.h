@@ -5,13 +5,34 @@
 #pragma once
 
 #include "../ecs/ECS.h"
-#include "toml/value.hpp"
+#include <fstream>
+#include <optional>
+#include <toml.hpp>
+
+enum class SaveSlot { temp, slot1, slot2, slot3 };
+
 class PersistenceSystem : public ecs::System {
   public:
-    void save(const ecs::ECS &ecs);
-    void load(ecs::ECS &ecs);
+    void save(const ecs::ECS &ecs, SaveSlot slot);
+    void load(ecs::ECS &ecs, SaveSlot slot);
+    void setLevel(int level, SaveSlot slot);
+    std::optional<int> getLevel(SaveSlot slot) const;
+
+    void saveEntity(ecs::ECS &ecs, ecs::EntityId id);
 
   private:
-    const std::string filename = "savegame.toml";
-    toml::basic_value<toml::discard_comments> loadSaveData() const;
+    using SaveData = toml::basic_value<toml::discard_comments>;
+    SaveData readSaveData(SaveSlot slot) const;
+    void writeSaveData(const SaveSlot &slot, const SaveData &saveData) const;
+
+    template <typename T>
+    std::optional<T> getValue(SaveSlot slot, const std::string &key) const;
+
+    template <typename T>
+    void setValue(SaveSlot slot, const std::string &key, T value);
+
+    const std::unordered_map<SaveSlot, std::string> filenames = {{SaveSlot::slot1, "savegame1.toml"},
+                                                                 {SaveSlot::slot2, "savegame2.toml"},
+                                                                 {SaveSlot::slot3, "savegame3.toml"},
+                                                                 {SaveSlot::temp, "temp.toml"}};
 };

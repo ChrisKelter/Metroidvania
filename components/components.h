@@ -138,7 +138,6 @@ struct BulletGenerator {
 
 enum CurrentState{paused, playing, mainMenu, gameWon, playerDead, statsMenu, inventoryMenu};
 
-
 struct RespawnPoint : sf::Vector2f {};
 const RespawnPoint noRespawn = {sf::Vector2f{INFINITY, INFINITY}};
 

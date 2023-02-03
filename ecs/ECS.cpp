@@ -37,8 +37,8 @@ void ECS::clearExcept(const std::vector<EntityId>& except) {
             deleteEntity(entity);
         }
     }
-    assert(entities.size() == 1);
-    assert(entitiesVector.size() == 1);
+    assert(entities.size() == except.size());
+    assert(entitiesVector.size() == except.size());
 }
 
 void System::addRequiredComponent(const TypeId &type, std::shared_ptr<IComponentSet> componentSet)
