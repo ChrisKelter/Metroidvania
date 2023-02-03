@@ -79,7 +79,7 @@ void InputSystem::update(sf::RenderWindow &window, Game &game)
             case (sf::Mouse::Left):
                 posMouse = sf::Mouse::getPosition(window);
                 mouseCoord = window.mapPixelToCoords(posMouse, getComponent<MenuGraphical>(game.getMenu()).view);
-                clickButton(game.getMenu(), mouseCoord, window);
+                clickButton(game.getMenu(), mouseCoord, window, game);
                 break;
             default:
                 break;
@@ -112,7 +112,7 @@ void InputSystem::pauseGame(ecs::EntityId menu)
     }
 }
 
-void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window)
+void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window, Game &game)
 {
     auto &state = getComponent<CurrentState>(menu);
     auto &menuGraphical = getComponent<MenuGraphical>(menu);
@@ -144,13 +144,13 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
             std::cout << "Exit button clicked" << std::endl;
             window.close();
         } else if (menuGraphical.newGameButton.getGlobalBounds().contains(mouseCoord)) {
+            game.newGame();
             state = CurrentState::playing;
-            // TODO: Here, the actual loading of new game still needs to happen
         } else if (menuGraphical.loadGameButton.getGlobalBounds().contains(mouseCoord)) {
+            game.load();
             state = CurrentState::playing;
-            // TODO: Here, the actual loading still needs to happen
         }
-        break;
+            break;
     case (CurrentState::statsMenu):
         if (menuGraphical.backButton.getGlobalBounds().contains(mouseCoord)) {
             std::cout << "Back button clicked" << std::endl;
