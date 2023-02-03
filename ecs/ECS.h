@@ -95,12 +95,15 @@ class ECS{
     template <typename T>
     T &getSystem();
 
+    void clearExcept(const std::vector<EntityId>& except);
+
   private:
     EntityId nextId{};
     std::vector<EntityId> entitiesVector{};
     std::unordered_map<EntityId, std::unordered_set<TypeId>> entities;
     std::unordered_map<TypeId, std::shared_ptr<IComponentSet>> componentSets;
     std::unordered_map<TypeId , std::unique_ptr<System>> systems{};
+
 };
 } // namespace ecs
 #include "ECS.ipp"

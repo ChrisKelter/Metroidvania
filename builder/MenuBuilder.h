@@ -7,7 +7,9 @@
 #include "Builder.h"
 #include <SFML/Graphics.hpp>
 #include "../components/components.h"
-#include "../components/MenuWindow.h"
+#include "../components/MenuComponent.h"
+#include "../components/MenuGraphical.h"
+#include "../components/InventoryWindow.h"
 #include "../ecs/ECS.h"
 #include <SFML/System/Vector2.hpp>
 #include "../TextureManager.h"
@@ -19,7 +21,11 @@ class MenuBuilder : public Builder {
 
   private:
     TextureManager &textureManager;
-    void buildView(ecs::EntityId menu);
+    std::unique_ptr<MenuElement> buildPauseMenu(ecs::EntityId menu);
+    std::unique_ptr<MenuElement> buildMain(ecs::EntityId menu); 
+    std::unique_ptr<MenuElement> buildGameWon(ecs::EntityId menu); 
+    std::unique_ptr<MenuElement> buildGameLost(ecs::EntityId menu); 
+    std::unique_ptr<MenuElement> buildStats(ecs::EntityId menu); 
 };
 
 

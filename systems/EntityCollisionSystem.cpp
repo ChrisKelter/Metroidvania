@@ -8,7 +8,6 @@
 #include <utility>
 void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
     const auto player = game.getPlayer();
-    const auto entities = game.getEntities();
     const auto playerCollider = ecs.getComponent<Collider>(player);
     const auto playerGlobalBounds = playerCollider->getGlobalBounds();
     auto &actionState = ecs.getComponent<ActionState>(player);
@@ -58,11 +57,8 @@ void EntityCollisionSystem::switchLevel(Game& game, ecs::ECS &ecs, Door door) {
     game.switchLevel(std::move(door.link));
 
     const auto player = game.getPlayer();
-    const auto playerShapeEntity = game.getPlayerShapeEntity();   // new data with initial pos of palyer
     auto &position = ecs.getComponent<Position>(player);
     auto &cameraPosition = ecs.getComponent<CameraPosition>(player);
     position->setPosition(door.linkPosition);
     cameraPosition->setPosition(door.linkPosition);
-    //position->setPosition(playerShapeEntity.position);
-    //cameraPosition->setPosition(playerShapeEntity.position);
 }

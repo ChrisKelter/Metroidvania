@@ -12,6 +12,7 @@ EntityId ECS::createEntity()
     auto id = nextId++;
     entities[id] = {};
     entitiesVector.push_back(id);
+    assert(entities.size() == entitiesVector.size());
     return id;
 }
 
@@ -27,6 +28,17 @@ void ECS::deleteEntity(EntityId entity)
 
     entities.erase(entity);
     entitiesVector.erase(std::remove(entitiesVector.begin(), entitiesVector.end(), entity), entitiesVector.end());
+}
+
+void ECS::clearExcept(const std::vector<EntityId>& except) {
+    const auto copy = entitiesVector;
+    for (auto entity : copy) {
+        if (std::find(except.begin(), except.end(), entity) == except.end()) {
+            deleteEntity(entity);
+        }
+    }
+    assert(entities.size() == 1);
+    assert(entitiesVector.size() == 1);
 }
 
 void System::addRequiredComponent(const TypeId &type, std::shared_ptr<IComponentSet> componentSet)
