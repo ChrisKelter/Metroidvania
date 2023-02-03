@@ -9,6 +9,13 @@
 #include "components/HealthBar.h"
 #include "systems/HudSystem.h"
 
+
+void Game::removeEnemy(ecs::EntityId enemy) {
+    // save entity so it stays dead
+    persistenceSystem.saveEntity(ecs, enemy);
+    ecs.deleteEntity(enemy);
+}
+
 void Game::addCollider(ecs::EntityId collider) {
     if(ecs.hasComponent<Collider>(collider)) {
         colliders.push_back(collider);
@@ -20,27 +27,22 @@ void Game::addColliders(const std::vector<ecs::EntityId>& newColliders) {
     }
 }
 Game::Game(ecs::ECS &ecs) : ecs(ecs) {
-    initializeGame();
-    menu = menuBuilder.build();
+    // start with last saved level, 0 if no save exists
+    const auto savedLevel = persistenceSystem.getLevel(slot);
+    int level = savedLevel.value_or(0);
+
+    _tileMap.setLevel(level);
+    loadLevelFromTileMap();
+    if (savedLevel.has_value()) {
+        persistenceSystem.load(Game::ecs, slot);
+    } else {
+        persistenceSystem.setLevel(0, slot);
+        persistenceSystem.save(Game::ecs, slot);
+    }
 
     levelSize = _tileMap.getLevelSize() * 2;
     HudBuilder hudBuilder(ecs);
     hudBuilder.build(player);
-}
-
-void Game::initializeGame()
-{
-    // start with last saved level, 0 if no save exists
-    const auto savedLevel = persistenceSystem.getLevel(slot);
-    int level = savedLevel.value_or(0);
-    _tileMap.setLevel(level);
-    loadLevelFromTileMap();
-    if(savedLevel.has_value()) {
-        persistenceSystem.load(ecs, slot);
-    }else{
-        persistenceSystem.setLevel(0, slot);
-        persistenceSystem.save(ecs, slot);
-    }
 }
 
 void Game::switchLevel(std::string iid)
@@ -79,6 +81,7 @@ void Game::loadLevelFromTileMap()
     // on level 0 no player has been added therefore it will be created
     if (!initialized) {
         createPlayer();
+        menu = menuBuilder.build();
         initialized = true;
     }
 
@@ -86,14 +89,13 @@ void Game::loadLevelFromTileMap()
     createEnemies();
     levelSize = _tileMap.getLevelSize() * 2;    // factor is scale factor
 
-    menu = menuBuilder.build();
     HudBuilder hudBuilder(ecs);
     hudBuilder.build(player);
 }
 
 void Game::clearLevel()
 {
-    ecs.clearExcept({player});
+    ecs.clearExcept({player, menu});
     colliders.clear();
 }
 

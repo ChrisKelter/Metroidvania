@@ -84,6 +84,7 @@ void InputSystem::update(sf::RenderWindow &window, Game &game)
                 posMouse = sf::Mouse::getPosition(window);
                 mouseCoord = window.mapPixelToCoords(posMouse, getComponent<MenuGraphical>(game.getMenu()).view);
                 clickButton(game.getMenu(), mouseCoord, window);
+                break;
             default:
                 break;
             }

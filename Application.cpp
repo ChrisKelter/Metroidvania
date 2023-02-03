@@ -70,17 +70,9 @@ void Application::Run()
     while (window.isOpen()) {
         auto dt = clock.restart();
 
-        const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) != CurrentState::playing;
-        if (isPaused) {
-            printf("Paused\n");
-            inputSystem.update(window, *game);
-            stateSystem.update(dt, ecs);
-            renderSystem.update(window, game->getPlayer());
-            debugRenderSystem.update(window, game->debug);
-            menuSystem.render(window, game->getMenu());
-            window.display();
-        } else {
-            printf("not Paused\n");
+        const auto currentState = ecs.getComponent<CurrentState>(game->getMenu());
+
+        if (currentState == CurrentState::playing) {
             inputSystem.update(window, *game);
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
@@ -102,6 +94,15 @@ void Application::Run()
 
             entityCollisionSystem.update(dt, *game, ecs);
 
+        } else {
+            inputSystem.update(window, *game);
+            menuSystem.update(ecs);
+
+            window.clear();
+            renderSystem.update(window, game->getPlayer());
+            debugRenderSystem.update(window, game->debug);
+            menuSystem.render(window, game->getMenu());
+            window.display();
         }
     }
 }

@@ -40,7 +40,7 @@ class Game {
     void createEntities();
 
     void addCollider(ecs::EntityId collider);
-    void addColliders(const std::vector<ecs::EntityId>& colliders);void addEnemy(ecs::EntityId enemy);
+    void addColliders(const std::vector<ecs::EntityId>& colliders);
 
     void clearLevel();
     SaveSlot slot = SaveSlot::slot1;
@@ -52,9 +52,9 @@ class Game {
     ecs::EntityId getPlayer() const {return player;};
     ecs::EntityId getMenu() const {return menu;}
     sf::Vector2i getLevelSize() {return levelSize; };
-    void initializeGame();
     void switchLevel(std::string uuid);
     std::vector<ecs::EntityId> getColliders() {return colliders;};
+    void removeEnemy(ecs::EntityId enemy);
     bool debug = false;
     void save();
     void load();
