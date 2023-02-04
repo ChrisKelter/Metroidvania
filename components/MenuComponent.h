@@ -4,6 +4,8 @@
 
 #pragma once
 
+#include <string>
+#include<sstream> 
 #include "../components/components.h"
 #include "../components/MenuGraphical.h"
 #include "../ecs/ECS.h"
@@ -24,5 +26,25 @@ class MenuComponent : public MenuElement {
     sf::RectangleShape menuComponent;
     const CurrentState state;
     CurrentState currentState;
+    sf::Font font;
+};
+
+class StatsMenuComponent : public MenuElement {
+  public:
+    StatsMenuComponent(ecs::EntityId menuEntity, ecs::EntityId playerEntity, const CurrentState state, const sf::RectangleShape menuComponent);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+    void addButton(sf::RectangleShape button);
+    void addButtonText(sf::Text text); 
+
+  private:
+    std::vector<sf::RectangleShape> buttons;
+    std::vector<sf::Text> buttonText;
+    const ecs::EntityId menu;
+    const ecs::EntityId player; 
+    sf::RectangleShape menuComponent;
+    const CurrentState state;
+    CurrentState currentState;
+    std::string health; 
     sf::Font font;
 };

@@ -43,3 +43,51 @@ void MenuComponent::addButtonText(sf::Text text) {
     buttonText.push_back(text);
 }
 
+
+
+StatsMenuComponent::StatsMenuComponent(const ecs::EntityId menu, const ecs::EntityId player, CurrentState state, const sf::RectangleShape menuWindow)
+    : menu(menu), player (player), state (state)
+{ 
+    menuComponent = menuWindow; 
+    if (!font.loadFromFile("../resources/fonts/impact.ttf")) {
+        std::cout << "Font could not be loaded" << std::endl;
+    }
+    
+}
+
+void StatsMenuComponent::update(const ecs::ECS &ecs)
+{
+    currentState = ecs.getComponent<CurrentState>(menu);
+    int playerHealth = static_cast<int>(ecs.getComponent<Health>(player).current); 
+    health = std::to_string(playerHealth); 
+    
+
+}
+
+
+void StatsMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const 
+{
+    if (currentState == state) {
+        target.draw(menuComponent, states);
+        for (auto button : buttons) {
+            target.draw(button, states);
+        } 
+        for (auto text : buttonText) {
+            if(text.getString() == "HEALTH") { 
+                text.setString(text.getString() + ":    " + health); 
+            }
+
+            text.setFont(font); 
+            
+            target.draw(text, states); 
+        }
+    }
+}
+
+void StatsMenuComponent::addButton(sf::RectangleShape btnShape) {
+    buttons.push_back(btnShape);
+}
+
+void StatsMenuComponent::addButtonText(sf::Text text) { 
+    buttonText.push_back(text);
+}

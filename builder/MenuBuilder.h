@@ -16,7 +16,7 @@
 
 class MenuBuilder : public Builder {
   public:
-    ecs::EntityId build();
+    ecs::EntityId build(ecs::EntityId player);
     MenuBuilder(ecs::ECS &ecs, TextureManager &textureManager);
 
   private:
@@ -25,7 +25,7 @@ class MenuBuilder : public Builder {
     std::unique_ptr<MenuElement> buildMain(ecs::EntityId menu); 
     std::unique_ptr<MenuElement> buildGameWon(ecs::EntityId menu); 
     std::unique_ptr<MenuElement> buildGameLost(ecs::EntityId menu); 
-    std::unique_ptr<MenuElement> buildStats(ecs::EntityId menu); 
+    std::unique_ptr<MenuElement> buildStats(ecs::EntityId menu, ecs::EntityId player); 
 };
 
 

@@ -81,7 +81,7 @@ void Game::loadLevelFromTileMap()
     // on level 0 no player has been added therefore it will be created
     if (!initialized) {
         createPlayer();
-        menu = menuBuilder.build();
+        menu = menuBuilder.build(player);
         initialized = true;
     }
 
