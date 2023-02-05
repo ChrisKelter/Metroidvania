@@ -11,7 +11,7 @@
 	"iid": "11cc2e30-7820-11ed-b346-2ddf15d46fd8",
 	"jsonVersion": "1.2.5",
 	"appBuildId": 464870,
-	"nextUid": 58,
+	"nextUid": 60,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -673,6 +673,68 @@
 			"pivotX": 0.5,
 			"pivotY": 0.5,
 			"fieldDefs": []
+		},
+		{
+			"identifier": "Key",
+			"uid": 58,
+			"tags": [],
+			"exportToToc": false,
+			"doc": null,
+			"width": 16,
+			"height": 16,
+			"resizableX": false,
+			"resizableY": false,
+			"keepAspectRatio": false,
+			"tileOpacity": 1,
+			"fillOpacity": 0.08,
+			"lineOpacity": 0,
+			"hollow": false,
+			"color": "#BE4A2F",
+			"renderMode": "Tile",
+			"showName": true,
+			"tilesetId": 32,
+			"tileRenderMode": "FitInside",
+			"tileRect": { "tilesetUid": 32, "x": 64, "y": 0, "w": 32, "h": 32 },
+			"nineSliceBorders": [],
+			"maxCount": 0,
+			"limitScope": "PerLevel",
+			"limitBehavior": "MoveLastOne",
+			"pivotX": 0.5,
+			"pivotY": 0.5,
+			"fieldDefs": [
+				{
+					"identifier": "Door",
+					"doc": null,
+					"__type": "EntityRef",
+					"uid": 59,
+					"type": "F_EntityRef",
+					"isArray": false,
+					"canBeNull": true,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "CurvedArrow",
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefTags": [],
+					"tilesetUid": null
+				}
+			]
 		}
 	], "tilesets": [
 		{
@@ -853,7 +915,7 @@
 									"entityIid": "da969670-7820-11ed-8b71-25e04306e27b",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "b7cdf3c0-7820-11ed-896a-7d5dbda47885"
+									"worldIid": "d2bc5cf0-9f30-11ed-866d-8dd01f06ffde"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["da969670-7820-11ed-8b71-25e04306e27b"]
@@ -996,6 +1058,28 @@
 							"defUid": 37,
 							"px": [776,32],
 							"fieldInstances": [{ "__identifier": "type", "__value": "savepoint", "__type": "String", "__tile": null, "defUid": 48, "realEditorValues": [] }]
+						},
+						{
+							"__identifier": "Key",
+							"__grid": [30,8],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": { "tilesetUid": 32, "x": 64, "y": 0, "w": 32, "h": 32 },
+							"__smartColor": "#BE4A2F",
+							"iid": "1178d950-9f30-11ed-866d-c502930cd640",
+							"width": 16,
+							"height": 16,
+							"defUid": 58,
+							"px": [488,136],
+							"fieldInstances": [{ "__identifier": "Door", "__value": {
+								"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
+								"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
+								"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
+								"worldIid": "d2bc5cf0-9f30-11ed-866d-8dd01f06ffde"
+							}, "__type": "EntityRef", "__tile": null, "defUid": 59, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
+							}] }]
 						}
 					]
 				},
@@ -3069,7 +3153,7 @@
 									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
 									"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
 									"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
-									"worldIid": "b7cdf3c0-7820-11ed-896a-7d5dbda47885"
+									"worldIid": "d2bc5cf0-9f30-11ed-866d-8dd01f06ffde"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]

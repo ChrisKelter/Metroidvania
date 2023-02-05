@@ -138,6 +138,9 @@ void Game::createEntities() {
         else if (textureEntity.name == "Chest") {
             entityBuilder.buildChest(textureEntity, {2,2});
         }
+        else if (textureEntity.name == "Key") {
+            entityBuilder.buildKey(textureEntity, {2,2});
+        }
     }
 }
 
