@@ -51,7 +51,8 @@ ecs::EntityId EntityBuilder::buildDoor(TextureEntity textureEntity, sf::Vector2f
     Door door {
         textureEntity.fields.at("Link"),
         textureEntity.fields.at("open") == "1",
-        linkPosition
+        linkPosition,
+        textureEntity.iid
     };
     ecs.addComponent(entity, std::move(door));
     /*if (textureEntity.containsField("Link")) {

@@ -119,7 +119,8 @@ void Tilemap::addTextureEntity(const std::string& layer, const ldtk::Entity &ent
         textureRect,
         entity.hasSprite() ? path + "/" + entity.getTexturePath() : "",
         sf::Vector2<bool>{false, false},
-        getColliderType(entity.getName())
+        getColliderType(entity.getName()),
+        entity.iid.str()
     };
     addFieldsToEntity(entity, newEntity);
     addTextureEntityToMap(layer, newEntity);

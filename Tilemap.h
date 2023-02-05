@@ -29,6 +29,7 @@ struct TextureEntity {
     std::string texture;
     sf::Vector2<bool> flip;
     ColliderType colliderType;
+    std::string iid;
     std::map<std::string, std::string> fields{};
     bool containsField(const std::string& key);
 };

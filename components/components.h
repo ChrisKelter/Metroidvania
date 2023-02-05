@@ -145,4 +145,5 @@ struct Door {
     std::string link;
     bool open;
     sf::Vector2f linkPosition{};
+    std::string iid;
 };
