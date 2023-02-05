@@ -12,7 +12,7 @@
 class Item {
   public:
     virtual ~Item() = default;
-    virtual bool canUnlockDoor(const std::string& iid); // TODO: pure virtual!? does not work, do not know why
+    virtual bool canUnlockDoor(const std::string& iid) = 0; // TODO: pure virtual!? does not work, do not know why
 };
 
 class Key : public Item {
