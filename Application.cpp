@@ -3,10 +3,11 @@
 //
 
 #include "Application.h"
+#include "components/ActionState.h"
+#include "components/Item.h"
+#include "systems/EntityCollisionSystem.h"
 #include "systems/PersistenceSystem.h"
 #include "systems/ProjectileSystem.h"
-#include "systems/EntityCollisionSystem.h"
-#include "components/ActionState.h"
 Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
@@ -40,6 +41,9 @@ Application::Application()
     ecs.createSystem<StateSystem, StateMachine>();
     ecs.registerComponent<MenuComponent>();
     ecs.registerComponent<MenuGraphical>();
+    ecs.registerComponent<Item>();
+    ecs.registerComponent<Items>();
+    ecs.registerComponent<Key>();
 
 
     ecs.createSystem<EntityCollisionSystem, Collider, Position>();

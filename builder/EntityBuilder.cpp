@@ -4,6 +4,7 @@
 
 #include "EntityBuilder.h"
 #include "../Tilemap.h"
+#include "../components/Item.h"
 EntityBuilder::EntityBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager) { }
 
 std::shared_ptr<sf::Sprite> EntityBuilder::buildSprite(TextureEntity textureEntity,sf::Vector2f scale) {
@@ -66,6 +67,8 @@ ecs::EntityId EntityBuilder::buildDoor(TextureEntity textureEntity, sf::Vector2f
 
 ecs::EntityId EntityBuilder::buildKey(const TextureEntity& textureEntity, sf::Vector2f scale) {
     auto entity = build(textureEntity, scale);
+    Key key{"test"};    // TODO: get door iid
+    ecs.addComponent(entity, std::move(key));
     /*if (textureEntity.containsField("Link")) {
         ecs.addComponent(entity, DoorLink{textureEntity.fields.at("Link")});
     }

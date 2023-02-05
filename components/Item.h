@@ -2,12 +2,27 @@
 // Created by chris on 05.02.2023.
 //
 
-#ifndef CPP_METROIDVANIA_ITEM_H
-#define CPP_METROIDVANIA_ITEM_H
+#pragma once
+#include <string>
+#include <vector>
+#include <algorithm>
 
 class Item {
   public:
-
+    virtual ~Item() = default;
 };
 
-#endif // CPP_METROIDVANIA_ITEM_H
+class Key : public Item {
+  public:
+    Key(std::string iid) : doorIid(iid) {}
+    std::string getDoorIid() {return doorIid; }
+  private:
+    std::string doorIid;
+};
+
+class Items {
+  private:
+    std::vector<Item> items;
+  public:
+    bool hasKeyForDoor(const std::string& iid);
+};
