@@ -67,7 +67,7 @@ ecs::EntityId EntityBuilder::buildDoor(TextureEntity textureEntity, sf::Vector2f
 
 ecs::EntityId EntityBuilder::buildKey(const TextureEntity& textureEntity, sf::Vector2f scale) {
     auto entity = build(textureEntity, scale);
-    Key key{"test"};    // TODO: get door iid
+    Key key{textureEntity.fields.at("Door")}; // get iid of door (the key can open)
     ecs.addComponent(entity, std::move(key));
     /*if (textureEntity.containsField("Link")) {
         ecs.addComponent(entity, DoorLink{textureEntity.fields.at("Link")});

@@ -137,6 +137,10 @@ ColliderType Tilemap::getColliderType(const std::string& entityName) {
     else if (entityName == "Chest") {
         return ColliderType::chest;
     }
+
+    else if (entityName == "Key") {
+        return ColliderType::key;
+    }
     return ColliderType::none;
 }
 
@@ -153,6 +157,13 @@ void Tilemap::addFieldsToEntity(const ldtk::Entity& entity, TextureEntity& textu
         if (hasField(entity, "open")) {
             auto openField = entity.getField<bool>("open");
             fields.insert(std::pair("open", std::to_string(openField.value())));
+        }
+    }
+
+    else if (textureEntity.colliderType == ColliderType::key) {
+        if (hasField(entity, "Door")) {
+            auto linkField = entity.getField<ldtk::FieldType::EntityRef>("Door");
+            fields.insert(std::pair("Door", linkField.value()->iid.str())); // get door iid
         }
     }
 }

@@ -19,7 +19,7 @@
 #include <toml.hpp>
 #include <utility>
 
-enum class ColliderType { player, ground, ladder, projectile, door, save, chest, none };
+enum class ColliderType { player, ground, ladder, projectile, door, save, chest, none, key };
 
 struct Position : std::shared_ptr<sf::Transformable> {};
 

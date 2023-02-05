@@ -37,6 +37,9 @@ void DebugRenderSystem::update(sf::RenderWindow &window, bool debug)
         case ColliderType::door:
             color = sf::Color::Green;
             break;
+        case ColliderType::key:
+            color = sf::Color::Green;
+            break ;
         case ColliderType::save:
             color = sf::Color::Green;
             break;
