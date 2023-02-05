@@ -6,11 +6,13 @@
 #include "../components/ActionState.h"
 
 #include <utility>
+#include "../components/Item.h"
 void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
     const auto player = game.getPlayer();
     const auto playerCollider = ecs.getComponent<Collider>(player);
     const auto playerGlobalBounds = playerCollider->getGlobalBounds();
     auto &actionState = ecs.getComponent<ActionState>(player);
+    auto &playerItems = ecs.getComponent<Items>(player);
 
     // execute new key pressed
     if (actionState.currentInteractionTimer > sf::Time::Zero) {
@@ -32,13 +34,27 @@ void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
 
         if (playerGlobalBounds.intersects(entityGlobalBounds)) {
             if (entityCollider.type == ColliderType::door) {
-                const auto door = ecs.getComponent<Door>(entity);
+                auto& door = ecs.getComponent<Door>(entity);
+                // open door if it is closed in case key is in inventory
+                if (!door.open && playerItems.anyItemCanUnlockDoor(door.iid)) {
+                    door.open = true;
+                }
+
                 if (door.open) {
                     switchLevel(game, ecs, door);
                     actionState.removeAction(Action::interact);
                     return ;
                 }
                 break ;
+            }
+
+            else if (entityCollider.type == ColliderType::item) {
+                std::cout << "key interaction" << std::endl;
+                if (ecs.hasComponent<Key>(entity)) {
+                    Key key = ecs.getComponent<Key>(entity);
+                    playerItems.addItem(std::make_shared<Key>(key)); // copy key and add to items
+                    ecs.deleteEntity(entity);
+                }
             }
 
             else if (entityCollider.type == ColliderType::save) {

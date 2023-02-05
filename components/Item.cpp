@@ -3,13 +3,20 @@
 //
 
 #include "Item.h"
+#include <iostream>
 
-bool Items::hasKeyForDoor(const std::string& iid) {
-    return std::any_of(items.cbegin(), items.cend(), [&iid](Item item){
-        // item is type of key
-        if (Key* key = dynamic_cast<Key*>(&item)) {
-            return key->getDoorIid() == iid;    // key door iid is equal to request iid
-        }
-        return false;
+bool Key::canUnlockDoor(const std::string &iid)
+{
+    return doorIid == iid;
+}
+
+bool Items::anyItemCanUnlockDoor(const std::string& iid) {
+    return std::any_of(items.cbegin(), items.cend(), [&iid](const std::shared_ptr<Item>& item){
+        return item->canUnlockDoor(iid);
     });
+}
+
+void Items::addItem(const std::shared_ptr<Item>& item)
+{
+    items.push_back(item);
 }

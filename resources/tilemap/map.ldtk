@@ -907,15 +907,15 @@
 							"defUid": 18,
 							"px": [984,176],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
 									"id": "V_Bool",
-									"params": [ true ]
+									"params": [ false ]
 								}] },
 								{ "__identifier": "Link", "__value": {
 									"entityIid": "da969670-7820-11ed-8b71-25e04306e27b",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "d2bc5cf0-9f30-11ed-866d-8dd01f06ffde"
+									"worldIid": "29406580-9f30-11ed-9e8f-9120df6064cc"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["da969670-7820-11ed-8b71-25e04306e27b"]
@@ -1075,7 +1075,7 @@
 								"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
 								"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
 								"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
-								"worldIid": "d2bc5cf0-9f30-11ed-866d-8dd01f06ffde"
+								"worldIid": "29406580-9f30-11ed-9e8f-9120df6064cc"
 							}, "__type": "EntityRef", "__tile": null, "defUid": 59, "realEditorValues": [{
 								"id": "V_String",
 								"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
@@ -3153,7 +3153,7 @@
 									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
 									"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
 									"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
-									"worldIid": "d2bc5cf0-9f30-11ed-866d-8dd01f06ffde"
+									"worldIid": "29406580-9f30-11ed-9e8f-9120df6064cc"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
