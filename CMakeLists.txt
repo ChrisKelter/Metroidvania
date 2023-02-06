@@ -33,12 +33,19 @@ FetchContent_MakeAvailable(SFML)
 
 FetchContent_Declare(LDtkLoader
         GIT_REPOSITORY https://github.com/Madour/LDtkLoader.git
+        GIT_TAG 1.2.1
 )
-FetchContent_MakeAvailable(LDtkLoader)
+
+FetchContent_Declare(toml11
+        GIT_REPOSITORY https://github.com/ToruNiina/toml11.git
+        GIT_TAG v3.7.1
+)
+
+FetchContent_MakeAvailable(SFML LDtkLoader toml11)
 
 
 # include toml11 from submodule
-add_subdirectory(include/toml11)
+#add_subdirectory(include/toml11)
 
 set(SOURCE_FILES main.cpp
         ecs/ECS.h ecs/ECS.ipp ecs/ECS.cpp
