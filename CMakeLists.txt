@@ -77,6 +77,13 @@ target_link_libraries(cpp_metroidvania PRIVATE
         toml11::toml11)
 
 
+# needed for dlls on windows
+if (WIN32 AND BUILD_SHARED_LIBS)
+  add_custom_command(TARGET cpp_metroidvania POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_RUNTIME_DLLS:cpp_metroidvania> $<TARGET_FILE_DIR:cpp_metroidvania> COMMAND_EXPAND_LISTS)
+endif ()
+
+
 set_property(TARGET cpp_metroidvania PROPERTY COMPILE_WARNING_AS_ERROR ON)
 
 if (MSVC)
