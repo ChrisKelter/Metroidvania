@@ -4,9 +4,6 @@ project(cpp_metroidvania)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
-# copy resources to build dir
-file(COPY resources DESTINATION "${CMAKE_CURRENT_BINARY_DIR}")
-
 # release as default release mode if unspecified otherwise
 if (NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
@@ -67,7 +64,7 @@ set(SOURCE_FILES main.cpp
         components/Persistable.h
         builder/EntityBuilder.cpp builder/EntityBuilder.h
         systems/EntityCollisionSystem.cpp systems/EntityCollisionSystem.h
-        components/ActionState.cpp components/ActionState.h)
+        components/ActionState.cpp components/ActionState.h statemachine/BossEnemy.cpp)
 
 add_executable(cpp_metroidvania ${SOURCE_FILES})
 
@@ -83,6 +80,15 @@ if (WIN32 AND BUILD_SHARED_LIBS)
   COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_RUNTIME_DLLS:cpp_metroidvania> $<TARGET_FILE_DIR:cpp_metroidvania> COMMAND_EXPAND_LISTS)
 endif ()
 
+
+# copy resources to build directory every time
+add_custom_target(copy_resources ALL
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${PROJECT_SOURCE_DIR}/resources
+        ${PROJECT_BINARY_DIR}/resources
+        COMMENT "Copying resources into binary directory")
+
+add_dependencies(cpp_metroidvania copy_resources)
 
 set_property(TARGET cpp_metroidvania PROPERTY COMPILE_WARNING_AS_ERROR ON)
 
