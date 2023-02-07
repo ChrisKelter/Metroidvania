@@ -618,7 +618,7 @@
 					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
-					"editorDisplayMode": "Hidden",
+					"editorDisplayMode": "ValueOnly",
 					"editorDisplayPos": "Above",
 					"editorLinkStyle": "StraightArrow",
 					"editorAlwaysShow": false,
@@ -853,7 +853,7 @@
 									"entityIid": "da969670-7820-11ed-8b71-25e04306e27b",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "b7cdf3c0-7820-11ed-896a-7d5dbda47885"
+									"worldIid": "d9e66920-9f30-11ed-9f5c-25bbc6c5794c"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["da969670-7820-11ed-8b71-25e04306e27b"]
@@ -934,7 +934,7 @@
 						},
 						{
 							"__identifier": "Player",
-							"__grid": [4,12],
+							"__grid": [4,14],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": null,
@@ -943,7 +943,7 @@
 							"width": 32,
 							"height": 32,
 							"defUid": 42,
-							"px": [72,200],
+							"px": [72,232],
 							"fieldInstances": []
 						},
 						{
@@ -996,6 +996,26 @@
 							"defUid": 37,
 							"px": [776,32],
 							"fieldInstances": [{ "__identifier": "type", "__value": "savepoint", "__type": "String", "__tile": null, "defUid": 48, "realEditorValues": [] }]
+						},
+						{
+							"__identifier": "Enemy",
+							"__grid": [18,10],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#94D9B3",
+							"iid": "ea665940-9f30-11ed-9f5c-7120d51fc4e2",
+							"width": 32,
+							"height": 32,
+							"defUid": 38,
+							"px": [296,168],
+							"fieldInstances": [
+								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
+								{ "__identifier": "Name", "__value": "Boss", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Boss"]
+								}] }
+							]
 						}
 					]
 				},
@@ -3069,7 +3089,7 @@
 									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
 									"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
 									"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
-									"worldIid": "b7cdf3c0-7820-11ed-896a-7d5dbda47885"
+									"worldIid": "d9e66920-9f30-11ed-9f5c-25bbc6c5794c"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]

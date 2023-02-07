@@ -119,10 +119,15 @@ void Game::createEnemies() {
         if (name == "Melee") {
             enemyBuilder.buildMelee(player, enemy.instanceId, enemy.position, {2, 2});
         }
-
         else if (name == "Ranged") {
             enemyBuilder.buildRanged(player, enemy.instanceId, enemy.position, projectileBuilder, {2, 2});
         }
+        else if (name == "Boss") {
+            enemyBuilder.buildBoss(player, enemy.instanceId, enemy.position, projectileBuilder, {4, 4});
+        } else {
+            std::cerr << "Unknown enemy type: " << name << std::endl;
+        }
+
     }
 
 }
