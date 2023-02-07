@@ -41,7 +41,6 @@ Application::Application()
     ecs.createSystem<StateSystem, StateMachine>();
     ecs.registerComponent<MenuComponent>();
     ecs.registerComponent<MenuGraphical>();
-    ecs.registerComponent<Item>();
     ecs.registerComponent<Items>();
     ecs.registerComponent<Key>();
 
