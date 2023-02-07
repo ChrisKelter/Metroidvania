@@ -161,6 +161,7 @@ void Game::newGame() {
     // as the slot system is not integrated into the menu, we only use slot 1
     persistenceSystem.clear(slot);
     ecs.clearExcept({menu});
+    colliders.clear();
     initialized = false;
 
     int level = 0;
