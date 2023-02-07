@@ -168,52 +168,50 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target,  const std::string
 ecs::EntityId EnemyBuilder::buildBoss(ecs::EntityId target, const std::string &instanceId, sf::Vector2f position,
                                       const ProjectileBuilder &projectileBuilder, sf::Vector2f scale)
 {
-    const ecs::EntityId boss = ecs.createEntity();
+    const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/boss_1/Walk.png");
-    auto walkTextureRect = std::vector<sf::IntRect>{
-        {4, 13, 21, 32},
-        {52, 13, 21, 32},
-        {99, 13, 21, 32},
-        {147, 13, 21, 32},
-        {195, 13, 21, 32},
-        {243, 13, 21, 32}
-    };
-    auto walkAnimation =
-        AnimationTexture{walkTexture, sf::seconds(1), walkTextureRect};
 
-    auto runAnimation =
-        AnimationTexture{walkTexture, sf::seconds(0.7), walkTextureRect};
+    auto walkTextureRects = std::vector<sf::IntRect>{
+        {4,16, 20,32},
+        {52,16, 22,33},
+        {99,16,25,33},
+        {147, 16, 26,32},
+        {195, 16,23,33},
+        {243, 16, 21,33}
+    };
+    auto walkAnimation = AnimationTexture{walkTexture, sf::seconds(1), walkTextureRects};
+    auto runAnimation = AnimationTexture{walkTexture, sf::seconds(0.7), walkTextureRects};
 
     auto idleTexture = textureManager.loadTexture("graphics/boss_1/Idle2.png");
-    auto idleTextureRect = std::vector<sf::IntRect>{
+    auto idleTextureRects = std::vector<sf::IntRect>{
+        {3, 16, 23, 32},
+        {51, 16, 23, 32},
+        {99, 16, 23, 32},
+        {146, 16, 24,32}
+    };
+
+    auto idleAnimation = AnimationTexture{idleTexture, sf::seconds(1), idleTextureRects};
+
+    auto attackTexture = textureManager.loadTexture("graphics/boss_1/Walk_attack.png");
+    auto attackTextureRects = std::vector<sf::IntRect>{
+        {3, 13,23,32},
+        {51, 13,23,32},
+        {99, 13,23,32},
+        {147, 13,34,32},
+        {195, 13,37,32},
+        {243, 13,26,32}
+    };
+
+    auto attackAnimation = AnimationTexture{attackTexture, sf::seconds(1), attackTextureRects};
+
+    auto spellTexture = textureManager.loadTexture("graphics/boss_1/Angry.png");
+    auto spellTextureRects = std::vector<sf::IntRect>{
         {3, 13, 21, 32},
         {51, 13, 21, 32},
         {99, 13, 21, 32},
         {147, 13, 21, 32}
     };
-
-    auto idleAnimation = AnimationTexture{idleTexture, sf::seconds(1), idleTextureRect};
-
-    auto attackTexture = textureManager.loadTexture("graphics/boss_1/Walk_attack.png");
-    auto attackTextureRect = std::vector<sf::IntRect>{
-        {3, 13, 21, 32},
-        {51, 13, 21, 32},
-        {99, 13, 21, 32}
-    };
-
-    auto attackAnimation =
-        AnimationTexture{attackTexture, sf::seconds(1), attackTextureRect};
-
-    auto spellTexture = textureManager.loadTexture("graphics/boss_1/Angry.png");
-    auto spellTextureRect = std::vector<sf::IntRect>{
-        {3, 13, 21, 32},
-        {51, 13, 21, 32},
-        {99, 13, 21, 32}
-    };
-
-    auto spellAnimation =
-        AnimationTexture{spellTexture, sf::seconds(1), spellTextureRect};
-
+    auto spellAnimation = AnimationTexture{spellTexture, sf::seconds(1), spellTextureRects};
 
     auto animatedSprite = AnimatedSprite{};
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
@@ -229,26 +227,24 @@ ecs::EntityId EnemyBuilder::buildBoss(ecs::EntityId target, const std::string &i
     //define start animation AFTER POSITION AND SCALE
     animatedSprite.startAnimation(Animations::Attack, ecs);
 
+    ecs.addComponent(enemy, StateMachine(new BossEnemy::PatrolState(target, enemy)));
 
-    ecs.addComponent(boss, StateMachine(new BossEnemy::PatrolState(target, boss)));
+    ecs.addComponent(enemy, Position{animatedSprite.shape});
+    ecs.addComponent(enemy, Drawable{animatedSprite.shape});
+    ecs.addComponent(enemy, Collider{animatedSprite.shape, ColliderType::player});
+    ecs.addComponent(enemy, std::move(animatedSprite));
+    ecs.addComponent(enemy, Velocity{sf::Vector2f(0, 0)});
+    ecs.addComponent(enemy, ActionState{});
+    ecs.addComponent(enemy, Physics{80.0f, sf::Vector2f{0, 0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
+    ecs.addComponent(enemy, CollisionState{});
 
-    ecs.addComponent(boss, Position{animatedSprite.shape});
-    ecs.addComponent(boss, Drawable{animatedSprite.shape});
-    ecs.addComponent(boss, Collider{animatedSprite.shape, ColliderType::player});
-    ecs.addComponent(boss, std::move(animatedSprite));
-    ecs.addComponent(boss, Velocity{sf::Vector2f(0, 0)});
-    ecs.addComponent(boss, ActionState{});
-    ecs.addComponent(boss, Physics{80.0f, sf::Vector2f{0, 0}, sf::Vector2f{2000, 2000}, sf::milliseconds(100)});
-    ecs.addComponent(boss, CollisionState{});
+    ecs.addComponent(enemy, Patrol{300, 30, sf::seconds(3)});
+    ecs.addComponent(enemy, MeleeAttack{20, 32});
+    ecs.addComponent(enemy, Chase{100, 500});
+    ecs.addComponent(enemy, Health{});
+    ecs.addComponent(enemy, RespawnPoint{noRespawn});
 
-    ecs.addComponent(boss, Patrol{300, 20, sf::seconds(3)});
-    ecs.addComponent(boss, MeleeAttack{10, 5});
-    ecs.addComponent(boss, RangedAttack{512, 25, 300});
-    ecs.addComponent(boss, Chase{80, 500});
-    ecs.addComponent(boss, Health{});
-    ecs.addComponent(boss, RespawnPoint{noRespawn});
+    ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 
-    ecs.addComponent(boss, Persistable::create<Health, Position>(instanceId, ecs, boss));
-
-    return boss;
+    return enemy;
 }

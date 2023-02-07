@@ -8,7 +8,7 @@ void SpriteSystem::update(sf::Time dt, const ecs::ECS &ecs, std::vector<ecs::Ent
 {
     for (auto entity : entities) {
         auto &sprite = getComponent<AnimatedSprite>(entity);
-        auto actionState = getComponent<ActionState>(entity);
+        const auto actionState = getComponent<ActionState>(entity);
 
         if (actionState.isInAction(Action::moveRight) || actionState.isInAction(Action::moveLeft)) {
             sprite.startAnimation(Animations::Walk, ecs, tiles);
