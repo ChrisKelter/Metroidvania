@@ -39,10 +39,6 @@ void InputSystem::update(sf::RenderWindow &window, Game &game)
             case sf::Keyboard::Up:
                 startAttack(playerId);
                 break;
-            case sf::Keyboard::L:
-                // TODO: remove when integrated with menu
-                game.load();
-                break;
             case sf::Keyboard::I:
                 startInteraction(playerId);
                 break ;
