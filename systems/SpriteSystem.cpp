@@ -26,6 +26,10 @@ void SpriteSystem::update(sf::Time dt, const ecs::ECS &ecs, std::vector<ecs::Ent
             sprite.startAnimation(Animations::Attack, ecs, tiles);
         }
 
+        else if (actionState.isInAction(Action::spell)) {
+            sprite.startAnimation(Animations::Spell, ecs, tiles);
+        }
+
         sprite.update(dt, ecs, tiles);
     }
 }

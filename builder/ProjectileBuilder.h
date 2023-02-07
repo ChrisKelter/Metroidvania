@@ -12,6 +12,8 @@ class ProjectileBuilder {
   public:
     ProjectileBuilder(ecs::ECS &ecs, TextureManager &textureManager) : ecs(ecs), textureManager(textureManager) {}
     ecs::EntityId buildBullet(sf::Vector2f startPosition, sf::Vector2f targetPosition, RangedAttack attack, ecs::EntityId shooter) const;
+    ecs::EntityId buildFireball(sf::Vector2f startPosition, sf::Vector2f targetPosition, RangedAttack attack, ecs::EntityId shooter) const;
+
 
   private:
     ecs::ECS &ecs;

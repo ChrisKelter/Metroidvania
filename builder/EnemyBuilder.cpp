@@ -149,13 +149,12 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target,  const std::string
     ecs.addComponent(enemy, Flee{90, 250});
     ecs.addComponent(enemy, Patrol{600, 5, sf::seconds(3)});
 
-    const BulletGenerator &bulletGenerator =
-        BulletGenerator{[&projectileBuilder, enemy](const sf::Vector2f startPosition, const sf::Vector2f targetPosition,
+    const ProjectileGenerator &bulletGenerator = {[&projectileBuilder, enemy](const sf::Vector2f startPosition, const sf::Vector2f targetPosition,
                                                     const RangedAttack attack) {
             return projectileBuilder.buildBullet(startPosition, targetPosition, attack, enemy);
         }};
 
-    ecs.addComponent(enemy, BulletGenerator{bulletGenerator});
+    ecs.addComponent(enemy, ProjectileGenerator{bulletGenerator});
     ecs.addComponent(enemy, RangedAttack{512, 25, 400});
 
     ecs.addComponent(enemy, Health{});
@@ -241,6 +240,15 @@ ecs::EntityId EnemyBuilder::buildBoss(ecs::EntityId target, const std::string &i
     ecs.addComponent(enemy, Patrol{300, 30, sf::seconds(3)});
     ecs.addComponent(enemy, MeleeAttack{20, 32});
     ecs.addComponent(enemy, Chase{100, 500});
+
+    const ProjectileGenerator &bulletGenerator = {[&projectileBuilder, enemy](const sf::Vector2f startPosition, const sf::Vector2f targetPosition,
+                                                                              const RangedAttack attack) {
+        return projectileBuilder.buildFireball(startPosition, targetPosition, attack, enemy);
+    }};
+
+    ecs.addComponent(enemy, ProjectileGenerator{bulletGenerator});
+    ecs.addComponent(enemy, RangedAttack{256, 25, 400});
+
     ecs.addComponent(enemy, Health{});
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
 

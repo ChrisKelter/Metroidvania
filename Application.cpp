@@ -34,7 +34,7 @@ Application::Application()
     ecs.registerComponent<RangedAttack>();
     ecs.registerComponent<Chase>();
     ecs.registerComponent<Flee>();
-    ecs.registerComponent<BulletGenerator>();
+    ecs.registerComponent<ProjectileGenerator>();
     ecs.registerComponent<FiredProjectile>();
     ecs.registerComponent<Door>();
     ecs.createSystem<StateSystem, StateMachine>();

@@ -50,10 +50,9 @@ std::unique_ptr<State> ChaseState::update(const ecs::ECS &ecs, sf::Time dt)
     auto attack = ecs.getComponent<MeleeAttack>(enemy);
     if (MathUtil::isInRange(attack.range, enemyBounds, targetBounds)) {
         // randomize attack
-        std::default_random_engine generator;
+        std::default_random_engine generator{std::random_device{}()};
         std::uniform_real_distribution<float> distribution(0, 1);
         auto random = distribution(generator);
-
         if (random < 0.8) {
             printf("ChaseState: Start to melee attack\n");
             return std::make_unique<MeleeAttackState>(target, enemy);
@@ -100,7 +99,6 @@ std::unique_ptr<State> MeleeAttackState::update(const ecs::ECS &ecs, sf::Time dt
     }
 
     // otherwise attack
-    printf("attacking\n");
     ecs.getComponent<ActionState>(enemy).clearAndAddAction(Action::attack);
     auto &velocity = ecs.getComponent<Velocity>(enemy);
     velocity.x = 0;
@@ -114,13 +112,51 @@ std::unique_ptr<State> MeleeAttackState::update(const ecs::ECS &ecs, sf::Time dt
     auto &targetHealth = ecs.getComponent<Health>(target);
     targetHealth.current -= attack.damage;
     std::cout << "Attacking -> Player current: " << targetHealth.current << std::endl;
-    return std::make_unique<MeleeAttackState>(*this);
+    return std::make_unique<ChaseState>(target, enemy);
 }
 
 std::unique_ptr<State> SpellAttackState::update(const ecs::ECS &ecs, sf::Time dt)
 {
-    //TODO: implement spell attack
-    return std::make_unique<MeleeAttackState>(enemy, target);
+    const auto enemyBounds = ecs.getComponent<Collider>(enemy)->getGlobalBounds();
+    const auto targetBounds = ecs.getComponent<Collider>(target)->getGlobalBounds();
+
+    // if not in attack range, start to follow
+    auto &attack = ecs.getComponent<MeleeAttack>(enemy);
+    if (!MathUtil::isInRange(attack.range, enemyBounds, targetBounds)) {
+        printf("Not in range anymore, start to follow\n");
+        return std::make_unique<ChaseState>(target, enemy);
+    }
+
+    ecs.getComponent<ActionState>(enemy).clearAndAddAction(Action::spell);
+
+
+    // turn to target
+    auto &velocity = ecs.getComponent<Velocity>(enemy);
+    const auto enemyCenter = enemyBounds.left + enemyBounds.width / 2;
+    const auto targetCenter = targetBounds.left + targetBounds.width / 2;
+    bool lookRight = enemyCenter < targetCenter;
+    if (lookRight) {
+        velocity.x = 0.01;
+    } else {
+        velocity.x = -0.01;
+    }
+
+    // check cooldown
+
+    attack.currentCooldown -= dt;
+    if (attack.currentCooldown > sf::Time::Zero) {
+        return std::make_unique<SpellAttackState>(*this);
+    }
+    attack.currentCooldown = attack.cooldown;
+
+    // create projectile
+    const auto &projectile = ecs.getComponent<RangedAttack>(enemy);
+    const auto &bulletGenerator = ecs.getComponent<ProjectileGenerator>(enemy);
+    const sf::Vector2f &targetPosition = MathUtil::center(targetBounds);
+    const sf::Vector2f &startPosition = targetPosition + sf::Vector2f(0, -200);
+    bulletGenerator.generate(startPosition, targetPosition, projectile);
+
+    return std::make_unique<ChaseState>(target, enemy);
 }
 
 } // namespace BossEnemy
