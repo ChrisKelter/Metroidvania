@@ -853,7 +853,7 @@
 									"entityIid": "da969670-7820-11ed-8b71-25e04306e27b",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "d9e66920-9f30-11ed-9f5c-25bbc6c5794c"
+									"worldIid": "cbdaf240-9f30-11ed-b0e5-8b95f9bbb97d"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["da969670-7820-11ed-8b71-25e04306e27b"]
@@ -999,16 +999,16 @@
 						},
 						{
 							"__identifier": "Enemy",
-							"__grid": [18,10],
+							"__grid": [12,4],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#94D9B3",
-							"iid": "ea665940-9f30-11ed-9f5c-7120d51fc4e2",
+							"iid": "9bc8ed40-9f30-11ed-b0e5-7d251076021a",
 							"width": 32,
 							"height": 32,
 							"defUid": 38,
-							"px": [296,168],
+							"px": [200,72],
 							"fieldInstances": [
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
 								{ "__identifier": "Name", "__value": "Boss", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
@@ -3089,7 +3089,7 @@
 									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
 									"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
 									"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
-									"worldIid": "d9e66920-9f30-11ed-9f5c-25bbc6c5794c"
+									"worldIid": "cbdaf240-9f30-11ed-b0e5-8b95f9bbb97d"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
@@ -3118,46 +3118,6 @@
 							]
 						},
 						{
-							"__identifier": "Enemy",
-							"__grid": [38,8],
-							"__pivot": [0.5,0.5],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#94D9B3",
-							"iid": "4a0a8950-7820-11ed-afcd-67d6d70a8522",
-							"width": 32,
-							"height": 32,
-							"defUid": 38,
-							"px": [616,136],
-							"fieldInstances": [
-								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
-								{ "__identifier": "Name", "__value": "Melee", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Melee"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Enemy",
-							"__grid": [47,10],
-							"__pivot": [0.5,0.5],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#94D9B3",
-							"iid": "ab0c3300-7820-11ed-afcd-8d3e080cfea2",
-							"width": 32,
-							"height": 32,
-							"defUid": 38,
-							"px": [760,168],
-							"fieldInstances": [
-								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
-								{ "__identifier": "Name", "__value": "Ranged", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Ranged"]
-								}] }
-							]
-						},
-						{
 							"__identifier": "Player",
 							"__grid": [5,10],
 							"__pivot": [0.5,0.5],
@@ -3170,6 +3130,63 @@
 							"defUid": 42,
 							"px": [88,168],
 							"fieldInstances": []
+						},
+						{
+							"__identifier": "Enemy",
+							"__grid": [37,7],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#94D9B3",
+							"iid": "98e1dd70-9f30-11ed-b0e5-37704db9b8b2",
+							"width": 32,
+							"height": 32,
+							"defUid": 38,
+							"px": [600,120],
+							"fieldInstances": [
+								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
+								{ "__identifier": "Name", "__value": "Melee", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [] }
+							]
+						},
+						{
+							"__identifier": "Enemy",
+							"__grid": [21,5],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#94D9B3",
+							"iid": "9ae638f0-9f30-11ed-b0e5-adb55a3a2f39",
+							"width": 32,
+							"height": 32,
+							"defUid": 38,
+							"px": [344,88],
+							"fieldInstances": [
+								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
+								{ "__identifier": "Name", "__value": "Ranged", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Ranged"]
+								}] }
+							]
+						},
+						{
+							"__identifier": "Enemy",
+							"__grid": [25,1],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": null,
+							"__smartColor": "#94D9B3",
+							"iid": "fb791f70-9f30-11ed-b0e5-53af2fe76ed3",
+							"width": 32,
+							"height": 32,
+							"defUid": 38,
+							"px": [408,24],
+							"fieldInstances": [
+								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
+								{ "__identifier": "Name", "__value": "Boss", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
+									"id": "V_String",
+									"params": ["Boss"]
+								}] }
+							]
 						}
 					]
 				},
@@ -3708,7 +3725,7 @@
 					"layerDefUid": 7,
 					"pxOffsetX": 0,
 					"pxOffsetY": 0,
-					"visible": true,
+					"visible": false,
 					"optionalRules": [],
 					"intGridCsv": [],
 					"autoLayerTiles": [],

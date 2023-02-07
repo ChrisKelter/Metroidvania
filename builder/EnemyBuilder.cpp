@@ -208,7 +208,9 @@ ecs::EntityId EnemyBuilder::buildBoss(ecs::EntityId target, const std::string &i
         {3, 13, 21, 32},
         {51, 13, 21, 32},
         {99, 13, 21, 32},
-        {147, 13, 21, 32}
+        {147, 13, 21, 32},
+        {195, 13,37,32},
+        {243, 13,26,32}
     };
     auto spellAnimation = AnimationTexture{spellTexture, sf::seconds(1), spellTextureRects};
 
