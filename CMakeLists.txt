@@ -51,6 +51,7 @@ add_executable(cpp_metroidvania main.cpp
         components/AnimatedSprite.cpp components/AnimatedSprite.h
         components/MenuComponent.cpp components/MenuComponent.h
         components/InventoryWindow.cpp components/InventoryWindow.h
+        components/Minimap.h components/Minimap.cpp
         systems/PositionSystem.cpp systems/PositionSystem.h
         systems/RenderSystem.cpp systems/RenderSystem.h
         Application.cpp Application.h
@@ -64,6 +65,8 @@ add_executable(cpp_metroidvania main.cpp
         builder/MenuBuilder.cpp builder/MenuBuilder.h
         statemachine/StateMachine.h
         systems/StateSystem.cpp systems/StateSystem.h
+        systems/MinimapSystem.h systems/MinimapSystem.cpp
+        builder/MinimapBuilder.h builder/MinimapBuilder.cpp
         statemachine/EnemyStates.h statemachine/MeleeEnemy.cpp statemachine/RangedEnemy.cpp
         MathUtil.h
         builder/EnemyBuilder.cpp builder/EnemyBuilder.h

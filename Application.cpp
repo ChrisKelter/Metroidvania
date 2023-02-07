@@ -28,6 +28,7 @@ Application::Application()
     ecs.createSystem<BoundsSystem, Position, Health>();
     ecs.createSystem<AttackSystem, Collider, Health>();
     ecs.createSystem<MenuSystem, MenuGraphical, std::vector<std::unique_ptr<MenuElement>>>();
+    ecs.createSystem<MinimapSystem, MinimapState, MinimapGraphical, std::unique_ptr<MinimapElement>>();
 
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<MeleeAttack>();
@@ -39,6 +40,7 @@ Application::Application()
     ecs.registerComponent<Door>();
     ecs.createSystem<StateSystem, StateMachine>();
     ecs.registerComponent<MenuComponent>();
+    ecs.registerComponent<Minimap>(); 
     ecs.registerComponent<MenuGraphical>();
 
 
@@ -65,6 +67,7 @@ void Application::Run()
     auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
     auto &menuSystem = ecs.getSystem<MenuSystem>();
     auto &entityCollisionSystem = ecs.getSystem<EntityCollisionSystem>();
+    auto &minimapSystem = ecs.getSystem<MinimapSystem>(); 
 
     sf::Clock clock;
     while (window.isOpen()) {
@@ -85,11 +88,13 @@ void Application::Run()
             spriteSystem.update(dt, ecs, game->getColliders());
             hudSystem.update(ecs);
             menuSystem.update(ecs);
+            minimapSystem.update(ecs); 
 
             window.clear();
             renderSystem.update(window, game->getPlayer());
             debugRenderSystem.update(window, game->debug);
             hudSystem.render(window);
+            minimapSystem.render(window); 
             window.display();
 
             entityCollisionSystem.update(dt, *game, ecs);

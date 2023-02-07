@@ -14,6 +14,7 @@
 #include "builder/TileBuilder.h"
 #include "builder/MenuBuilder.h"
 #include "builder/EntityBuilder.h"
+#include "builder/MinimapBuilder.h"
 #include "systems/MenuSystem.h"
 #include "systems/PersistenceSystem.h"
 
@@ -33,6 +34,7 @@ class Game {
     ProjectileBuilder projectileBuilder{ecs, textureManager};
     EntityBuilder entityBuilder{ecs, textureManager};
     PersistenceSystem &persistenceSystem = ecs.getSystem<PersistenceSystem>();
+    MinimapBuilder minimapBuilder{ecs}; 
     bool initialized = false;
     // func
     void createPlayer();

@@ -146,3 +146,10 @@ struct Door {
     bool open;
     sf::Vector2f linkPosition{};
 };
+
+struct MinimapGraphical{
+    sf::Vector2f minimapPosition{680, 90}; 
+    sf::Vector2f minimapSize{300, 100}; 
+}; 
+
+enum MinimapState{visible, hidden};

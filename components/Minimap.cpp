@@ -6,7 +6,7 @@
 
 
 Minimap::Minimap(const ecs::EntityId map, const sf::Vector2f &position,
-                       const sf::Vector2f &size, const std::vector<TextureTile>& tiles)
+                       const sf::Vector2f &size)
     : map(map)
 {
     mapWindow = sf::RectangleShape(size);
@@ -19,7 +19,7 @@ void Minimap::update(const ecs::ECS &ecs)
 {
     auto &state = ecs.getComponent<MinimapState>(map);
     if (state == MinimapState::visible) {
-        mapWindow.setFillColor(sf::Color::White);
+        mapWindow.setFillColor(sf::Color::Black);
     }
 }
 
