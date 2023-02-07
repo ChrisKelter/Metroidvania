@@ -53,7 +53,7 @@ std::unique_ptr<State> ChaseState::update(const ecs::ECS &ecs, sf::Time dt)
         std::default_random_engine generator{std::random_device{}()};
         std::uniform_real_distribution<float> distribution(0, 1);
         auto random = distribution(generator);
-        if (random < 0.8) {
+        if (random < 0.5) {
             printf("ChaseState: Start to melee attack\n");
             return std::make_unique<MeleeAttackState>(target, enemy);
         }else{
@@ -61,8 +61,6 @@ std::unique_ptr<State> ChaseState::update(const ecs::ECS &ecs, sf::Time dt)
             return std::make_unique<SpellAttackState>(target, enemy);
         }
     }
-
-
 
     // otherwise move towards the target
     ecs.getComponent<ActionState>(enemy).clearAndAddAction(Action::run);
