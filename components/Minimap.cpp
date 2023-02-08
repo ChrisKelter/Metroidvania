@@ -4,11 +4,11 @@
 
 #include "Minimap.h"
 
-// TODO: similar to debug system?
 Minimap::Minimap(const ecs::EntityId map, const sf::Vector2f &position, const sf::Vector2f &size,
-                 const std::vector<TextureTile> tiles)
-    : map(map), tiles(tiles)
+                 const std::vector<TextureTile> tiles, const std::vector<TextureEntity> entities)
+    : map(map), tiles(tiles), entities(entities)
 {
+    // TODO: fix size of rectangle
     const auto borderWidth = 2;
     mapWindow = sf::RectangleShape(size);
     mapWindow.setFillColor(sf::Color::Transparent);
@@ -16,32 +16,43 @@ Minimap::Minimap(const ecs::EntityId map, const sf::Vector2f &position, const sf
     mapWindow.setPosition(position);
     mapWindow.setOutlineThickness(borderWidth);
     createMinimapBlocks();
+    createEntities(); 
     
 }
 
-// TODO: scale to size of minimap window, maybe use a view for that?
-// TODO: add entities
 void Minimap::createMinimapBlocks()
 {
     for (const auto &tile : tiles) {
-        const auto colliderType = tile.colliderType;
 
         sf::RectangleShape shape({tile.size.x, tile.size.y});
         shape.setPosition(tile.position.x, tile.position.y);
+        shape.setFillColor(sf::Color::Black);
+        minimapBlocks.push_back(shape);
+    }
+}
+
+// TODO: add shape entities (player + enemies)
+void Minimap::createEntities()
+{
+    for (const auto &entity : entities) {
+        const auto colliderType = entity.colliderType;
+
+        sf::RectangleShape shape({entity.size.x, entity.size.y});
+        shape.setPosition(entity.position.x, entity.position.y);
 
         sf::Color color;
         switch (colliderType) {
-        case ColliderType::ground:
-            color = sf::Color::Blue;
-            break;
+        case ColliderType::player: 
+            color = sf::Color::Cyan;
+            break; 
         case ColliderType::ladder:
-            color = sf::Color::Yellow;
+            color = sf::Color::Green;
             break;
         case ColliderType::door:
-            color = sf::Color::Yellow;
+            color = sf::Color::Green;
             break;
         case ColliderType::save:
-            color = sf::Color::Yellow;
+            color = sf::Color::Magenta;
             break;
         case ColliderType::chest:
             color = sf::Color::Yellow;
