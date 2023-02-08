@@ -94,6 +94,14 @@ void PersistenceSystem::saveEntity(ecs::ECS &ecs, const ecs::EntityId entity)
         std::cerr << "Could not save entity " << e.what() << std::endl;
     }
 }
+
+void PersistenceSystem::clear(SaveSlot slot) {
+
+    const SaveData &empty = toml::table{};
+    writeSaveData(SaveSlot::temp, empty);
+    writeSaveData(slot, empty);
+}
+
 template <typename T>
 std::optional<T> PersistenceSystem::getValue(SaveSlot slot, const std::string &key) const
 {

@@ -58,6 +58,7 @@ class Game {
     bool debug = false;
     void save();
     void load();
+    void newGame();
 };
 
 #endif // CPP_METROIDVANIA_GAME_H
