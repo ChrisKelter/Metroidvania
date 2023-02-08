@@ -24,8 +24,8 @@ class Game {
     ecs::EntityId menu;
     sf::Vector2i levelSize{};
     std::vector<ecs::EntityId> colliders{};
-    Tilemap _tileMap{"../resources", "tilemap", "map.ldtk"};
-    TextureManager textureManager{"../resources"};
+    Tilemap _tileMap{"resources", "tilemap", "map.ldtk"};
+    TextureManager textureManager{"resources"};
     PlayerBuilder playerBuilder{ecs, textureManager};
     TileBuilder tileBuilder{ecs, textureManager};
     EnemyBuilder enemyBuilder{ecs, textureManager};

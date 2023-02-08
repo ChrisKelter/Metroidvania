@@ -1,10 +1,9 @@
 build:
   image: gcc
   before_script:
-    - git submodule update --init --recursive
     - apt-get update -yq
-    - apt-get install -yq cmake
-    - apt-get install -yq libsfml-dev
+    - apt-get install -yq cmake libudev-dev libopenal-dev libvorbis-dev libflac-dev
+    - apt-get install -yq libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype6-dev
   script:
     - cmake -B build
     - cmake --build build
@@ -16,7 +15,6 @@ build:
 package:
   image: bitnami/git
   needs: [ build ]
-  before_script: git submodule update --init --recursive
   script: git archive --prefix=team_03_assignment/ --format=zip HEAD > team_03_assignment.zip
   artifacts:
     expose_as: team_03_assignment

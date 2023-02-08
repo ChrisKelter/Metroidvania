@@ -9,7 +9,7 @@ MenuComponent::MenuComponent(const ecs::EntityId menu, const CurrentState state,
     : menu(menu), state (state)
 { 
     menuComponent = menuWindow; 
-    if (!font.loadFromFile("../resources/fonts/impact.ttf")) {
+    if (!font.loadFromFile("resources/fonts/impact.ttf")) {
         std::cout << "Font could not be loaded" << std::endl;
     }
     

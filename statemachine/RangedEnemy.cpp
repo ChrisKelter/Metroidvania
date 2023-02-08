@@ -51,7 +51,7 @@ std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt)
     return std::make_unique<AttackState>(*this);
 }
 
-std::unique_ptr<State> FleeState::update(const ecs::ECS &ecs, sf::Time dt __attribute__((unused)))
+std::unique_ptr<State> FleeState::update(const ecs::ECS &ecs, [[maybe_unused]] sf::Time dt)
 {
     ecs.getComponent<ActionState>(enemy).clearAndAddAction(Action::run);
 
