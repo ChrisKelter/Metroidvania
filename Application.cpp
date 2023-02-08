@@ -7,6 +7,7 @@
 #include "systems/ProjectileSystem.h"
 #include "systems/EntityCollisionSystem.h"
 #include "components/ActionState.h"
+#include <SFML/Audio.hpp>
 Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
@@ -65,6 +66,17 @@ void Application::Run()
     auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
     auto &menuSystem = ecs.getSystem<MenuSystem>();
     auto &entityCollisionSystem = ecs.getSystem<EntityCollisionSystem>();
+
+
+    // Just here for test submission to see if audio works
+    sf::SoundBuffer buffer;
+    if (!buffer.loadFromFile("resources/sound/jump.wav")) {
+        std::cout << "Error loading sound" << std::endl;
+    }
+    sf::Sound sound;
+    sound.setBuffer(buffer);
+    sound.play();
+    // End of test submission code
 
     sf::Clock clock;
     while (window.isOpen()) {
