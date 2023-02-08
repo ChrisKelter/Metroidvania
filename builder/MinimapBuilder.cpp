@@ -6,7 +6,7 @@
 
 MinimapBuilder::MinimapBuilder(ecs::ECS &ecs) : Builder(ecs) {}
 
-ecs::EntityId MinimapBuilder::build()
+ecs::EntityId MinimapBuilder::build(const std::vector<TextureTile> collisions)
 {
     ecs::EntityId minimap = ecs.createEntity(); 
     ecs.addComponent(minimap, MinimapState{MinimapState::visible}); 
@@ -14,7 +14,7 @@ ecs::EntityId MinimapBuilder::build()
 
     auto &minimapGraphical = ecs.getComponent<MinimapGraphical>(minimap);
     std::unique_ptr<MinimapElement> minimapWindow =
-        std::make_unique<Minimap>(minimap, minimapGraphical.minimapPosition, minimapGraphical.minimapSize);
+        std::make_unique<Minimap>(minimap, minimapGraphical.minimapPosition, minimapGraphical.minimapSize, collisions);
     ecs.addComponent(minimap, std::move(minimapWindow));
 
     return minimap;

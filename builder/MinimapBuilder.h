@@ -10,9 +10,10 @@
 #include "TileBuilder.h"
 #include "../components/components.h"
 #include "../ecs/ECS.h"
+#include "../Tilemap.h"
 
 class MinimapBuilder :public Builder{
 public:
-    ecs::EntityId build();
+    ecs::EntityId build(const std::vector<TextureTile> collisions);
     MinimapBuilder(ecs::ECS &ecs);
 };

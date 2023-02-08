@@ -8,17 +8,21 @@
 #include "../components/components.h"
 #include "../systems/MinimapSystem.h"
 #include "../builder/TileBuilder.h"
+#include "../Tilemap.h"
 
 
 class Minimap : public MinimapElement {
   public:
-    Minimap(ecs::EntityId mapEntity, const sf::Vector2f &position, const sf::Vector2f &size);
+    Minimap(ecs::EntityId mapEntity, const sf::Vector2f &position, const sf::Vector2f &size, const std::vector<TextureTile> tiles);
     void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
     void update(const ecs::ECS &ecs) override;
+    void createMinimapBlocks(); 
 
   private:
     const ecs::EntityId map;
+    const std::vector<TextureTile> tiles; 
     sf::RectangleShape mapWindow;
+    std::vector<sf::RectangleShape> minimapBlocks;
 }; 
 
 
