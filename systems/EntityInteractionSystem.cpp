@@ -59,6 +59,7 @@ void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
 
             else if (entityCollider.type == ColliderType::save) {
                 std::cout << "savepoint collision" << std::endl;
+                game.save();
             }
 
             else if (entityCollider.type == ColliderType::chest) {

@@ -43,6 +43,7 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     levelSize = _tileMap.getLevelSize() * 2;
     HudBuilder hudBuilder(ecs);
     hudBuilder.build(player);
+    menu = menuBuilder.build();
 }
 
 void Game::switchLevel(std::string iid)
@@ -81,7 +82,6 @@ void Game::loadLevelFromTileMap()
     // on level 0 no player has been added therefore it will be created
     if (!initialized) {
         createPlayer();
-        menu = menuBuilder.build();
         initialized = true;
     }
 
@@ -158,4 +158,22 @@ void Game::load() {
     loadLevelFromTileMap();
 
     persistenceSystem.load(ecs, slot);
+}
+
+void Game::newGame() {
+    // as the slot system is not integrated into the menu, we only use slot 1
+    persistenceSystem.clear(slot);
+    ecs.clearExcept({menu});
+    colliders.clear();
+    initialized = false;
+
+    int level = 0;
+    _tileMap.setLevel(level);
+    loadLevelFromTileMap();
+    persistenceSystem.setLevel(level, slot);
+    persistenceSystem.save(Game::ecs, slot);
+
+    levelSize = _tileMap.getLevelSize() * 2;
+    HudBuilder hudBuilder(ecs);
+    hudBuilder.build(player);
 }
