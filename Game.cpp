@@ -94,7 +94,7 @@ void Game::loadLevelFromTileMap()
 
     std::vector<TextureEntity> entities = _tileMap.getTextureEntities("Entities"); 
     MinimapBuilder minimapBuilder(ecs); 
-    minimapBuilder.build(collisions, entities); 
+    minimapBuilder.build(player, collisions, entities); 
 }
 
 void Game::clearLevel()

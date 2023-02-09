@@ -14,6 +14,6 @@
 
 class MinimapBuilder :public Builder{
 public:
-    ecs::EntityId build(const std::vector<TextureTile> collisions, const std::vector<TextureEntity> entities);
+    ecs::EntityId build(const ecs::EntityId player, std::vector<TextureTile> collisions, const std::vector<TextureEntity> entities);
     MinimapBuilder(ecs::ECS &ecs);
 };
