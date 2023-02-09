@@ -17,6 +17,7 @@ class Item {
     explicit Item(std::string entityIid) : entityIid(std::move(entityIid)) {}
     virtual ~Item() = default;
     virtual bool canUnlockDoor(const std::string& iid)= 0;
+    std::string getEntityIid() { return entityIid; }
 };
 
 class Key : public Item {
