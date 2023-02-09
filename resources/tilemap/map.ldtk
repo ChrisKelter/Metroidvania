@@ -446,7 +446,10 @@
 					"max": null,
 					"regex": null,
 					"acceptFileTypes": null,
-					"defaultOverride": null,
+					"defaultOverride": {
+						"id": "V_Bool",
+						"params": [ true ]
+					},
 					"textLanguageMode": null,
 					"symmetricalRef": false,
 					"autoChainRef": true,
@@ -991,7 +994,7 @@
 									"entityIid": "da969670-7820-11ed-8b71-25e04306e27b",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "d69ef8a0-9f30-11ed-843a-59730fa4ce17"
+									"worldIid": "03719f30-9f30-11ed-9437-e5d43ebe5311"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["da969670-7820-11ed-8b71-25e04306e27b"]
@@ -3951,7 +3954,7 @@
 									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
 									"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
 									"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
-									"worldIid": "d69ef8a0-9f30-11ed-843a-59730fa4ce17"
+									"worldIid": "03719f30-9f30-11ed-9437-e5d43ebe5311"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
@@ -4046,12 +4049,15 @@
 							"defUid": 18,
 							"px": [968,224],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "Link", "__value": {
 									"entityIid": "af1a8590-9f30-11ed-8c5f-65bb3ec8fbd3",
 									"layerIid": "0b732fb1-9f30-11ed-8c5f-dbc2181170cc",
 									"levelIid": "0b732fb0-9f30-11ed-8c5f-3d975e20548f",
-									"worldIid": "d69ef8a0-9f30-11ed-843a-59730fa4ce17"
+									"worldIid": "03719f30-9f30-11ed-9437-e5d43ebe5311"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["af1a8590-9f30-11ed-8c5f-65bb3ec8fbd3"]
@@ -7105,7 +7111,7 @@
 							"defUid": 18,
 							"px": [24,208],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
 								{ "__identifier": "Link", "__value": null, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [] },
 								{ "__identifier": "type", "__value": "door", "__type": "String", "__tile": null, "defUid": 47, "realEditorValues": [] }
 							]
@@ -7123,7 +7129,7 @@
 							"defUid": 18,
 							"px": [24,208],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
 								{ "__identifier": "Link", "__value": null, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [null] },
 								{ "__identifier": "type", "__value": "door", "__type": "String", "__tile": null, "defUid": 47, "realEditorValues": [] }
 							]
@@ -7141,7 +7147,7 @@
 							"defUid": 18,
 							"px": [24,208],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
 								{ "__identifier": "Link", "__value": null, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [] },
 								{ "__identifier": "type", "__value": "door", "__type": "String", "__tile": null, "defUid": 47, "realEditorValues": [] }
 							]
@@ -7159,16 +7165,11 @@
 							"defUid": 18,
 							"px": [24,208],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
-								{ "__identifier": "Link", "__value": {
-									"entityIid": "0335e4d0-9f30-11ed-8c5f-c5e0a30deeb4",
-									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
-									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "d69ef8a0-9f30-11ed-843a-59730fa4ce17"
-								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["0335e4d0-9f30-11ed-8c5f-c5e0a30deeb4"]
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
 								}] },
+								{ "__identifier": "Link", "__value": null, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [] },
 								{ "__identifier": "type", "__value": "door", "__type": "String", "__tile": null, "defUid": 47, "realEditorValues": [] }
 							]
 						},
@@ -7185,12 +7186,15 @@
 							"defUid": 18,
 							"px": [984,96],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "Link", "__value": {
 									"entityIid": "f446ed90-9f30-11ed-8c5f-03e17f1def4f",
 									"layerIid": "bc006990-9f30-11ed-8c5f-d11a65fbe955",
 									"levelIid": "bc004280-9f30-11ed-8c5f-398ff62e5987",
-									"worldIid": "d69ef8a0-9f30-11ed-843a-59730fa4ce17"
+									"worldIid": "03719f30-9f30-11ed-9437-e5d43ebe5311"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["f446ed90-9f30-11ed-8c5f-03e17f1def4f"]
@@ -10143,7 +10147,10 @@
 							"defUid": 18,
 							"px": [40,112],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "Link", "__value": null, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [] },
 								{ "__identifier": "type", "__value": "door", "__type": "String", "__tile": null, "defUid": 47, "realEditorValues": [] }
 							]
@@ -10212,7 +10219,10 @@
 							"defUid": 18,
 							"px": [952,240],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "Link", "__value": null, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [] },
 								{ "__identifier": "type", "__value": "door", "__type": "String", "__tile": null, "defUid": 47, "realEditorValues": [] }
 							]
@@ -12146,12 +12156,15 @@
 							"defUid": 18,
 							"px": [24,80],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "Link", "__value": {
 									"entityIid": "455194f0-9f30-11ed-8c5f-5539cfbc7c58",
 									"layerIid": "15fb5b50-9f30-11ed-8c5f-6f6749bae77a",
 									"levelIid": "15fb3440-9f30-11ed-8c5f-3541bbb46b3c",
-									"worldIid": "d69ef8a0-9f30-11ed-843a-59730fa4ce17"
+									"worldIid": "03719f30-9f30-11ed-9437-e5d43ebe5311"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["455194f0-9f30-11ed-8c5f-5539cfbc7c58"]
@@ -12172,12 +12185,15 @@
 							"defUid": 18,
 							"px": [984,80],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "Link", "__value": {
 									"entityIid": "4ddff090-9f30-11ed-8c5f-d3503b035ce2",
 									"layerIid": "bc006990-9f30-11ed-8c5f-d11a65fbe955",
 									"levelIid": "bc004280-9f30-11ed-8c5f-398ff62e5987",
-									"worldIid": "d69ef8a0-9f30-11ed-843a-59730fa4ce17"
+									"worldIid": "03719f30-9f30-11ed-9437-e5d43ebe5311"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["4ddff090-9f30-11ed-8c5f-d3503b035ce2"]
@@ -14134,12 +14150,15 @@
 							"defUid": 18,
 							"px": [1000,112],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [] },
+								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+									"id": "V_Bool",
+									"params": [ true ]
+								}] },
 								{ "__identifier": "Link", "__value": {
 									"entityIid": "d3d6fbd0-9f30-11ed-8c5f-57d6a97d01ca",
 									"layerIid": "480fc001-9f30-11ed-8c5f-1fcc977c77ec",
 									"levelIid": "480fc000-9f30-11ed-8c5f-65c0d3cf2f44",
-									"worldIid": "d69ef8a0-9f30-11ed-843a-59730fa4ce17"
+									"worldIid": "03719f30-9f30-11ed-9437-e5d43ebe5311"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["d3d6fbd0-9f30-11ed-8c5f-57d6a97d01ca"]
