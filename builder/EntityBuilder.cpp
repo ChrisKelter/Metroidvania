@@ -68,7 +68,7 @@ ecs::EntityId EntityBuilder::buildDoor(TextureEntity textureEntity, sf::Vector2f
 
 ecs::EntityId EntityBuilder::buildKey(const TextureEntity& textureEntity, sf::Vector2f scale) {
     auto entity = build(textureEntity, scale);
-    Key key{textureEntity.fields.at("Door")}; // get iid of door (the key can open)
+    Key key{textureEntity.iid, textureEntity.fields.at("Door")}; // get iid of door (the key can open)
     ecs.addComponent(entity, std::move(key));
     return entity;
 }

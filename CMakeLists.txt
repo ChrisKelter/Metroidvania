@@ -84,7 +84,7 @@ add_executable(cpp_metroidvania main.cpp
         systems/PersistenceSystem.cpp systems/PersistenceSystem.h
         components/Persistable.h
         builder/EntityBuilder.cpp builder/EntityBuilder.h
-        systems/EntityCollisionSystem.cpp systems/EntityCollisionSystem.h
+        systems/EntityInteractionSystem.cpp systems/EntityInteractionSystem.h
         components/ActionState.cpp components/ActionState.h
         components/Item.h components/Item.cpp)
 

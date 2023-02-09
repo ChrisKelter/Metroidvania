@@ -8,22 +8,26 @@
 #include <vector>
 #include <algorithm>
 #include <memory>
+#include <typeinfo>
 
 class Item {
+  private:
+    std::string entityIid;
   public:
+    explicit Item(std::string entityIid) : entityIid(std::move(entityIid)) {}
     virtual ~Item() = default;
-    virtual bool canUnlockDoor(const std::string& iid) = 0; // TODO: pure virtual!? does not work, do not know why
+    virtual bool canUnlockDoor(const std::string& iid)= 0;
 };
 
 class Key : public Item {
   public:
-    explicit Key(std::string iid) : doorIid(std::move(iid)) {}
+    explicit Key(std::string entityIid, std::string doorIid) : Item(std::move(entityIid)), doorIid(std::move(doorIid)) {}
     bool canUnlockDoor(const std::string& iid) override;
   private:
     std::string doorIid;
 };
 
-class Items {
+class Inventory {
   private:
     std::vector<std::shared_ptr<Item>> items{};
   public:

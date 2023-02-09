@@ -5,7 +5,7 @@
 #include "Application.h"
 #include "components/ActionState.h"
 #include "components/Item.h"
-#include "systems/EntityCollisionSystem.h"
+#include "systems/EntityInteractionSystem.h"
 #include "systems/PersistenceSystem.h"
 #include "systems/ProjectileSystem.h"
 Application::Application()
@@ -41,11 +41,11 @@ Application::Application()
     ecs.createSystem<StateSystem, StateMachine>();
     ecs.registerComponent<MenuComponent>();
     ecs.registerComponent<MenuGraphical>();
-    ecs.registerComponent<Items>();
+    ecs.registerComponent<Inventory>();
     ecs.registerComponent<Key>();
 
 
-    ecs.createSystem<EntityCollisionSystem, Collider, Position>();
+    ecs.createSystem<EntityInteractionSystem, Collider, Position>();
     ecs.createSystem<PersistenceSystem, Persistable>();
 
     game = std::make_unique<Game>(ecs);
@@ -67,7 +67,7 @@ void Application::Run()
     auto &renderSystem = ecs.getSystem<RenderSystem>();
     auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
     auto &menuSystem = ecs.getSystem<MenuSystem>();
-    auto &entityCollisionSystem = ecs.getSystem<EntityCollisionSystem>();
+    auto &entityCollisionSystem = ecs.getSystem<EntityInteractionSystem>();
 
     sf::Clock clock;
     while (window.isOpen()) {

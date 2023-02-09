@@ -2,17 +2,17 @@
 // Created by chris on 21.01.2023.
 //
 
-#include "EntityCollisionSystem.h"
 #include "../components/ActionState.h"
+#include "EntityInteractionSystem.h"
 
 #include <utility>
 #include "../components/Item.h"
-void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
+void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
     const auto player = game.getPlayer();
     const auto playerCollider = ecs.getComponent<Collider>(player);
     const auto playerGlobalBounds = playerCollider->getGlobalBounds();
     auto &actionState = ecs.getComponent<ActionState>(player);
-    auto &playerItems = ecs.getComponent<Items>(player);
+    auto &playerItems = ecs.getComponent<Inventory>(player);
 
     // execute new key pressed
     if (actionState.currentInteractionTimer > sf::Time::Zero) {
@@ -68,7 +68,7 @@ void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
     }
 }
 
-void EntityCollisionSystem::switchLevel(Game& game, ecs::ECS &ecs, Door door) {
+void EntityInteractionSystem::switchLevel(Game& game, ecs::ECS &ecs, Door door) {
     // delete all textures except player and load new data from tilemap
     game.switchLevel(std::move(door.link));
 
