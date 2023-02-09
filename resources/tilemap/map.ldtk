@@ -10399,7 +10399,7 @@
 						},
 						{
 							"__identifier": "Enemy",
-							"__grid": [36,8],
+							"__grid": [36,7],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": null,
@@ -10408,7 +10408,7 @@
 							"width": 32,
 							"height": 32,
 							"defUid": 38,
-							"px": [584,136],
+							"px": [584,120],
 							"fieldInstances": [
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
 								{ "__identifier": "Name", "__value": "Ranged", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
@@ -12603,7 +12603,7 @@
 						},
 						{
 							"__identifier": "Enemy",
-							"__grid": [35,8],
+							"__grid": [35,7],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": null,
@@ -12612,7 +12612,7 @@
 							"width": 32,
 							"height": 32,
 							"defUid": 38,
-							"px": [568,136],
+							"px": [568,120],
 							"fieldInstances": [
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
 								{ "__identifier": "Name", "__value": "Ranged", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
@@ -12623,7 +12623,7 @@
 						},
 						{
 							"__identifier": "Enemy",
-							"__grid": [13,16],
+							"__grid": [13,15],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": null,
@@ -12632,7 +12632,7 @@
 							"width": 32,
 							"height": 32,
 							"defUid": 38,
-							"px": [216,264],
+							"px": [216,248],
 							"fieldInstances": [
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
 								{ "__identifier": "Name", "__value": "Ranged", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
