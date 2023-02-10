@@ -30,8 +30,8 @@ class Key : public Item {
 
 class Inventory {
   private:
-    std::vector<std::shared_ptr<Item>> items{};
+    std::vector<std::unique_ptr<Item>> items{};
   public:
-    void addItem(const std::shared_ptr<Item>& item);
+    void addItem(std::unique_ptr<Item> item);
     bool anyItemCanUnlockDoor(const std::string& iid);
 };

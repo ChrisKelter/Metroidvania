@@ -52,7 +52,7 @@ void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
                 std::cout << "key interaction" << std::endl;
                 if (ecs.hasComponent<Key>(entity)) {
                     Key key = ecs.getComponent<Key>(entity);
-                    playerItems.addItem(std::make_shared<Key>(key)); // copy key and add to items
+                    playerItems.addItem(std::make_unique<Key>(key)); // and key to items
                     ecs.deleteEntity(entity);
                 }
             }
