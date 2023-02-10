@@ -18,5 +18,12 @@ bool Inventory::anyItemCanUnlockDoor(const std::string& iid) {
 
 void Inventory::addItem(std::unique_ptr<Item> item)
 {
+    bool alreadyCollected = std::any_of(items.begin(), items.end(), [&item](const auto& i){
+        return i->entityIid == item->entityIid;
+    });
+    if(alreadyCollected) {
+        std::cout << "Item already collected" << std::endl;
+        return;
+    }
     items.push_back(std::move(item));
 }

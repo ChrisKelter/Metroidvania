@@ -37,7 +37,9 @@ void PersistenceSystem::save(const ecs::ECS &ecs, const SaveSlot slot)
 
     for (const auto entity : entities) {
         const auto persistable = ecs.getComponent<Persistable>(entity);
-        saveData[persistable.iid] = persistable.createSaveData();
+        const auto &data = persistable.createSaveData();
+//        std::cout <<"vv" << toml::value(data) <<  "^^" << std::endl<< std::endl;
+        saveData[persistable.iid] = data;
     }
 
     writeSaveData(slot, saveData);
