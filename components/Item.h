@@ -15,6 +15,7 @@
 class Item {
   public:
     std::string entityIid;
+    bool pickedUp = false;
     explicit Item(std::string entityIid) : entityIid(std::move(entityIid)) {}
     virtual ~Item() = default;
     virtual bool canUnlockDoor(const std::string &iid) = 0;
@@ -38,17 +39,20 @@ class Inventory {
 
 template <>
 struct serializable<Key> {
-    static std::string key() { return "Key"; }
+    static std::string key() { return "key"; }
     static void apply(Key &p, const toml::value &value)
     {
         p.entityIid = value.at("entityIid").as_string();
         p.doorIid = value.at("doorIid").as_string();
+        p.pickedUp = value.at("pickedUp").as_boolean();
     }
+
     static toml::value create(const Key &p)
     {
         auto table = toml::table{};
         table["doorIid"] = p.doorIid;
         table["entityIid"] = p.entityIid;
+        table["pickedUp"] = p.pickedUp;
         return table;
     }
 };
@@ -71,11 +75,11 @@ struct serializable<Inventory> {
             }
         }
     }
+
     static toml::value create(const Inventory &p)
     {
         auto array = toml::array{};
         for (const auto &item : p.items) {
-
             auto key = dynamic_cast<Key *>(item.get());
             if(key != nullptr) {
                 auto table = serializable<Key>::create(*key);
