@@ -8,7 +8,8 @@
 void MinimapSystem::render(sf::RenderWindow &window)
 {
     auto currentView = window.getView();
-    view.setViewport(sf::FloatRect(0.55f, 0.1f, 0.40f, 0.40f));
+    view.reset(sf::FloatRect(0.f, 0.f, 1000, 600));
+    view.setViewport(sf::FloatRect(0.57f, 0.05f, 0.4f, 0.4f));
     window.setView(view);
     for (auto entity : entities) {
         const auto &element = getComponent<std::unique_ptr<MinimapElement>>(entity);

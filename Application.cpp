@@ -28,7 +28,7 @@ Application::Application()
     ecs.createSystem<BoundsSystem, Position, Health>();
     ecs.createSystem<AttackSystem, Collider, Health>();
     ecs.createSystem<MenuSystem, MenuGraphical, std::vector<std::unique_ptr<MenuElement>>>();
-    ecs.createSystem<MinimapSystem, MinimapState, MinimapGraphical, std::unique_ptr<MinimapElement>>();
+    ecs.createSystem<MinimapSystem, MinimapState, std::unique_ptr<MinimapElement>>();
 
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<MeleeAttack>();

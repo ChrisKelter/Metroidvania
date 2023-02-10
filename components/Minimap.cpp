@@ -4,17 +4,17 @@
 
 #include "Minimap.h"
 
-Minimap::Minimap(const ecs::EntityId map, const ecs::EntityId player, const sf::Vector2f &position, const sf::Vector2f &size,
+Minimap::Minimap(const ecs::EntityId map, const ecs::EntityId player, 
                  const std::vector<TextureTile> tiles, const std::vector<TextureEntity> entities)
     : map(map), player(player), tiles(tiles), entities(entities)
 {
-    // TODO: fix size of rectangle
-    const auto borderWidth = 2;
-    mapWindow = sf::RectangleShape(size);
-    mapWindow.setFillColor(sf::Color::Transparent);
-    mapWindow.setSize(size);
-    mapWindow.setPosition(position);
-    mapWindow.setOutlineThickness(borderWidth);
+    
+    mapWindow.setFillColor(sf::Color(255, 255, 255, 150));
+    mapWindow.setSize({1000, 300});
+    mapWindow.setPosition({0, 0});
+    mapWindow.setOutlineThickness(-4);
+    mapWindow.setOutlineColor(sf::Color::Black);
+
     createMinimapBlocks();
     createEntities(); 
     createPlayer(); 
@@ -70,14 +70,11 @@ void Minimap::createPlayer() {
 void Minimap::update(const ecs::ECS &ecs)
 {
     auto &state = ecs.getComponent<MinimapState>(map);
-    if (state == MinimapState::visible) {
-        //mapWindow.setFillColor(sf::Color::White);
-        //mapWindow.setOutlineColor(sf::Color::Black);
 
+    if (state == MinimapState::visible) {
         auto &transformable = ecs.getComponent<Position>(player); 
         auto position = transformable->getPosition();
-        // TODO: player position is offset in a weird way, fix this 
-        playerShape.setPosition(position.x - 30, position.y - 240);
+        playerShape.setPosition(position.x / 2,  position.y / 2);
     }
 }
 
@@ -87,5 +84,5 @@ void Minimap::draw(sf::RenderTarget &target, sf::RenderStates states) const
     for (auto block : minimapBlocks) {
             target.draw(block, states);
         } 
-    target.draw(playerShape); 
+    target.draw(playerShape, states); 
 }
