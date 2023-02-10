@@ -20,6 +20,8 @@ class MinimapSystem : public ecs::System {
   public:
     void update(const ecs::ECS &ecs);
     void render(sf::RenderWindow &window);
+  private:
+    std::vector<sf::Sprite> minimapSprites;
 };
 
 struct MinimapElement : public sf::Drawable {

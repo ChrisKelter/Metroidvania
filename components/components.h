@@ -148,3 +148,4 @@ struct Door {
 };
 
 enum MinimapState{visible, hidden};
+
