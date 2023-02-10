@@ -27,6 +27,7 @@ void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
 
 
     actionState.currentInteractionTimer = actionState.interactionDuration;
+    std::vector<ecs::EntityId> toDelete;
 
     for (auto entity : entities) {
         const auto entityCollider = ecs.getComponent<Collider>(entity);
@@ -53,7 +54,7 @@ void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
                 if (ecs.hasComponent<Key>(entity)) {
                     Key key = ecs.getComponent<Key>(entity);
                     playerItems.addItem(std::make_unique<Key>(key)); // and key to items
-                    ecs.deleteEntity(entity);
+                    toDelete.push_back(entity);
                 }
             }
 
@@ -66,6 +67,9 @@ void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
                 std::cout << "chest collision" << std::endl;
             }
         }
+    }
+    for (const auto &item : toDelete) {
+        ecs.deleteEntity(item);
     }
 }
 
