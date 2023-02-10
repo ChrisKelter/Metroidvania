@@ -73,3 +73,13 @@ ecs::EntityId EntityBuilder::buildChest(const TextureEntity& textureEntity, sf::
     auto entity = build(textureEntity, scale);;
     return entity;
 }
+
+ecs::EntityId EntityBuilder::buildHeart(const TextureEntity& textureEntity, sf::Vector2f scale) {
+    auto entity = build(textureEntity, scale);;
+    return entity;
+}
+
+ecs::EntityId EntityBuilder::buildShoes(const TextureEntity& textureEntity, sf::Vector2f scale) {
+    auto entity = build(textureEntity, scale);;
+    return entity;
+}

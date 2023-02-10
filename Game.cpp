@@ -138,6 +138,12 @@ void Game::createEntities() {
         else if (textureEntity.name == "Chest") {
             entityBuilder.buildChest(textureEntity, {2,2});
         }
+        else if (textureEntity.name == "Heart") {
+            entityBuilder.buildHeart(textureEntity, {2,2});
+        }
+        else if (textureEntity.name == "Jump") {
+            entityBuilder.buildShoes(textureEntity, {2,2});
+        }
     }
 }
 

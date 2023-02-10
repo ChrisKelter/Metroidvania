@@ -136,7 +136,14 @@ ColliderType Tilemap::getColliderType(const std::string& entityName) {
 
     else if (entityName == "Chest") {
         return ColliderType::chest;
+
+    } else if (entityName == "Heart") {
+        return ColliderType::heart;
+
+    } else if (entityName == "Jump") {
+        return ColliderType::shoes; 
     }
+    
     return ColliderType::none;
 }
 
@@ -236,9 +243,9 @@ ColliderType Tilemap::getColliderType(const ldtk::Layer &layer, const ldtk::Tile
     switch (value) {
     case 1:
         return ColliderType::ground;
-    case 3:
-        return ColliderType::ground;
     case 2:
+        return ColliderType::ground;
+    case 3:
         return ColliderType::ladder;
     default:
         return ColliderType::none;
