@@ -35,6 +35,7 @@ struct TextureEntity {
 
 struct ShapeEntity {
     std::string name;
+    std::string instanceId;
     sf::Vector2f position;
     sf::Vector2f size;
     std::map<std::string, std::string> fields{};

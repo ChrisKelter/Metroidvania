@@ -3,8 +3,7 @@
 //
 
 #include "RespawnSystem.h"
-#include "../components/components.h"
-
+#include "PersistenceSystem.h"
 
 void RespawnSystem::update(ecs::ECS &ecs, Game& game)
 {

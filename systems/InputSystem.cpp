@@ -4,9 +4,9 @@
 
 #include "InputSystem.h"
 
-void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::EntityId menu, bool &debug,
-                         ecs::ECS &ecs)
+void InputSystem::update(sf::RenderWindow &window, Game &game)
 {
+    auto playerId = game.getPlayer();
     static sf::Vector2i posMouse = {0, 0};
     sf::Vector2f mouseCoord = {0, 0};
     sf::Event event{};
@@ -39,14 +39,6 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
             case sf::Keyboard::Up:
                 startAttack(playerId);
                 break;
-            case sf::Keyboard::K:
-                // TODO: remove when integrated with menu
-                saveGame(ecs);
-                break;
-            case sf::Keyboard::L:
-                // TODO: remove when integrated with menu
-                loadGame(ecs);
-                break;
             case sf::Keyboard::I:
                 startInteraction(playerId);
                 break ;
@@ -63,10 +55,10 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 moveRight(Move::stop, playerId);
                 break;
             case sf::Keyboard::Tab:
-                debug = !debug;
+                game.debug = !game.debug;
                 break;
             case sf::Keyboard::Escape:
-                pauseGame(menu);
+                pauseGame(game.getMenu());
                 break ;
             case sf::Keyboard::Up:
                 stopAttack(playerId);
@@ -78,16 +70,17 @@ void InputSystem::update(sf::RenderWindow &window, ecs::EntityId playerId, ecs::
                 break;
             }
         } break;
-        case sf::Event::MouseButtonPressed:
+        case sf::Event::MouseButtonPressed: {
             switch (event.mouseButton.button) {
             case (sf::Mouse::Left):
                 posMouse = sf::Mouse::getPosition(window);
-                mouseCoord = window.mapPixelToCoords(posMouse);
-                clickButton(menu, mouseCoord, window);
+                mouseCoord = window.mapPixelToCoords(posMouse, getComponent<MenuGraphical>(game.getMenu()).view);
+                clickButton(game.getMenu(), mouseCoord, window, game);
                 break;
             default:
                 break;
             }
+        } break;
         default:
             break;
         }
@@ -99,28 +92,72 @@ void InputSystem::pauseGame(ecs::EntityId menu)
     std::cout << "Game paused" << std::endl;
 
     auto &state = getComponent<CurrentState>(menu);
-    state = state == CurrentState::paused ? CurrentState::playing : CurrentState::paused;
+
+    switch (state) {
+    case (CurrentState::playing):
+        state = CurrentState::paused;
+        break;
+    case (CurrentState::gameWon):
+        state = CurrentState::playing;
+        break;
+    case (CurrentState::playerDead):
+        state = CurrentState::playing;
+        break;
+    default:
+        break;
+    }
 }
 
-void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window)
+void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window, Game &game)
 {
     auto &state = getComponent<CurrentState>(menu);
     auto &menuGraphical = getComponent<MenuGraphical>(menu);
-    if (state == CurrentState::paused) {
 
-        if (menuGraphical.exitButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Exit button clicked" << std::endl;
-            window.close();
-
-        } else if (menuGraphical.pauseButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Pause button clicked" << std::endl;
+    switch (state) {
+    case (CurrentState::paused):
+        if (menuGraphical.continueButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Continue button clicked" << std::endl;
             state = CurrentState::playing;
+
+        } else if (menuGraphical.goMainButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Main menu button clicked" << std::endl;
+            state = CurrentState::mainMenu;
+
+        } else if (menuGraphical.inventoryButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Inventory button clicked" << std::endl;
+            // TODO: implement inventory
+
+        } else if (menuGraphical.statsButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Stats button clicked" << std::endl;
+            state = CurrentState::statsMenu;
 
         } else {
             std::cout << "Clicked outside of menu" << std::endl;
         }
+        break;
+    case (CurrentState::mainMenu):
+        if (menuGraphical.exitButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Exit button clicked" << std::endl;
+            window.close();
+        } else if (menuGraphical.newGameButton.getGlobalBounds().contains(mouseCoord)) {
+            game.newGame();
+            state = CurrentState::playing;
+        } else if (menuGraphical.loadGameButton.getGlobalBounds().contains(mouseCoord)) {
+            game.load();
+            state = CurrentState::playing;
+        }
+            break;
+    case (CurrentState::statsMenu):
+        if (menuGraphical.backButton.getGlobalBounds().contains(mouseCoord)) {
+            std::cout << "Back button clicked" << std::endl;
+            state = CurrentState::paused;
+        }
+        break;
+    default:
+        break;
     }
 }
+
 
 void InputSystem::moveLeft(Move move, ecs::EntityId playerId)
 {
@@ -185,14 +222,7 @@ void InputSystem::stopAttack(ecs::EntityId playerId) {
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.removeAction(Action::attack);
 }
-void InputSystem::saveGame(ecs::ECS &ecs)
-{
-    ecs.getSystem<PersistenceSystem>().save(ecs);
-}
-void InputSystem::loadGame(ecs::ECS &ecs)
-{
-    ecs.getSystem<PersistenceSystem>().load(ecs);
-}
+
 void InputSystem::startInteraction(ecs::EntityId playerId) {
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.addAction(Action::interact);

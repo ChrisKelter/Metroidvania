@@ -3,18 +3,11 @@
 //
 
 #include "EnemyBuilder.h"
-#include "../components/ActionState.h"
-#include "../SerializationUtil.h"
-#include "../components/AnimatedSprite.h"
-#include "../components/Persistable.h"
-#include "../components/components.h"
-#include "../statemachine/EnemyStates.h"
-
 EnemyBuilder::EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager)
 {
 }
 
-ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f position, sf::Vector2f scale = {1,1})
+ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, const std::string& instanceId, sf::Vector2f position, sf::Vector2f scale = {1,1})
 {
     const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/enemy_1/Walk.png");
@@ -53,7 +46,6 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     auto attackAnimation = AnimationTexture{attackTexture, sf::seconds(1), attackTextureRects};
 
 
-    // TODO: MeleeAttack animation is bigger than the others, looks cut of beacuse of single fixed size
     auto animatedSprite = AnimatedSprite{};
     animatedSprite.addTexture(Animations::Walk, std::move(walkAnimation));
     animatedSprite.addTexture(Animations::Idle, std::move(idleAnimation));
@@ -84,12 +76,11 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, sf::Vector2f positi
     ecs.addComponent(enemy, Health{});
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
 
-    const std::string instanceId =  std::to_string(enemy); // TODO Load from tilemap
     ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 
     return enemy;
 }
-ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f position,
+ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target,  const std::string &instanceId, sf::Vector2f position,
                                         const ProjectileBuilder &projectileBuilder, sf::Vector2f scale = {1,1})
 {
     const ecs::EntityId enemy = ecs.createEntity();
@@ -170,8 +161,6 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target, sf::Vector2f posit
     ecs.addComponent(enemy, Health{});
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
 
-
-    const std::string instanceId =  std::to_string(enemy); // TODO Load from tilemap
     ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 
     return enemy;

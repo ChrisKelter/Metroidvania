@@ -1,0 +1,28 @@
+//
+// Created by Kristina Magnussen on 20.01.2023
+//
+
+#pragma once
+
+#include "../components/components.h"
+#include "../components/MenuGraphical.h"
+#include "../ecs/ECS.h"
+#include "../systems/MenuSystem.h"
+
+class MenuComponent : public MenuElement {
+  public:
+    MenuComponent(ecs::EntityId menuEntity, const CurrentState state, const sf::RectangleShape menuComponent);
+    void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
+    void update(const ecs::ECS &ecs) override;
+    void addButton(sf::RectangleShape button);
+    void addButtonText(sf::Text text); 
+
+  private:
+    std::vector<sf::RectangleShape> buttons;
+    std::vector<sf::Text> buttonText;
+    const ecs::EntityId menu;
+    sf::RectangleShape menuComponent;
+    const CurrentState state;
+    CurrentState currentState;
+    sf::Font font;
+};

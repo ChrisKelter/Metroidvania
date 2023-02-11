@@ -28,6 +28,7 @@ Application::Application()
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     ecs.createSystem<BoundsSystem, Position, Health>();
     ecs.createSystem<AttackSystem, Collider, Health>();
+    ecs.createSystem<MenuSystem, MenuGraphical, std::vector<std::unique_ptr<MenuElement>>>();
 
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<MeleeAttack>();
@@ -38,11 +39,10 @@ Application::Application()
     ecs.registerComponent<FiredProjectile>();
     ecs.registerComponent<Door>();
     ecs.createSystem<StateSystem, StateMachine>();
-
-    ecs.registerComponent<MenuWindow>();
-    ecs.registerComponent<MenuButton>();
+    ecs.registerComponent<MenuComponent>();
     ecs.registerComponent<MenuGraphical>();
-    ecs.createSystem<MenuSystem, std::unique_ptr<MenuElement>>();
+
+
     ecs.createSystem<EntityCollisionSystem, Collider, Position>();
     ecs.createSystem<SoundSystem, SoundComponent, ActionState>();
 
@@ -74,16 +74,10 @@ void Application::Run()
     while (window.isOpen()) {
         auto dt = clock.restart();
 
-        const auto isPaused = ecs.getComponent<CurrentState>(game->getMenu()) == CurrentState::paused;
-        if (isPaused) {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug, ecs);
-            stateSystem.update(dt, ecs);
-            renderSystem.update(window, game->getPlayer());
-            debugRenderSystem.update(window, game->debug);
-            menuSystem.render(window);
-            window.display();
-        } else {
-            inputSystem.update(window, game->getPlayer(), game->getMenu(), game->debug, ecs);
+        const auto currentState = ecs.getComponent<CurrentState>(game->getMenu());
+
+        if (currentState == CurrentState::playing) {
+            inputSystem.update(window, *game);
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
             attackSystem.update(game->getPlayer(), ecs, dt);
@@ -104,7 +98,16 @@ void Application::Run()
             window.display();
 
             entityCollisionSystem.update(dt, *game, ecs);
+
+        } else {
+            inputSystem.update(window, *game);
+            menuSystem.update(ecs);
+
+            window.clear();
+            renderSystem.update(window, game->getPlayer());
+            debugRenderSystem.update(window, game->debug);
+            menuSystem.render(window, game->getMenu());
+            window.display();
         }
-        //^
     }
 }

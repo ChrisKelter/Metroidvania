@@ -28,7 +28,6 @@
 #include "systems/RespawnSystem.h"
 #include "systems/SpriteSystem.h"
 #include "systems/StateSystem.h"
-#include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <iostream>

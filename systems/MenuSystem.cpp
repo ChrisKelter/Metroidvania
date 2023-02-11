@@ -5,19 +5,31 @@
 #include "MenuSystem.h"
 
 
-void MenuSystem::render(sf::RenderWindow &window)
-{
+void MenuSystem::render(sf::RenderWindow &window, ecs::EntityId menu)
+{   
+    
+    auto currentView = window.getView();
+    
+    auto &menuGraphical = getComponent<MenuGraphical>(menu);
+    window.setView(menuGraphical.view);
+
     for (auto entity : entities) {
-        const auto &element = getComponent<std::unique_ptr<MenuElement>>(entity);
-        window.draw(*element);
+        const auto &elements = getComponent<std::vector<std::unique_ptr<MenuElement>>>(entity);
+        for (auto &element: elements) {
+            window.draw(*element);
+        }
     }
+    window.setView(currentView);
+
 }
 
 
 void MenuSystem::update(const ecs::ECS &ecs)
 {
     for (auto entity : entities) {
-        auto &menuElement = getComponent<std::unique_ptr<MenuElement>>(entity);
-        menuElement->update(ecs);
+        const auto &elements = getComponent<std::vector<std::unique_ptr<MenuElement>>>(entity);
+        for (auto &element: elements) {
+            element->update(ecs); 
+        }
     }
 }

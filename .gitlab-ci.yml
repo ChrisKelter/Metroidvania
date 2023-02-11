@@ -1,23 +1,22 @@
 build:
   image: gcc
   before_script:
-    - git submodule update --init --recursive
     - apt-get update -yq
-    - apt-get install -yq cmake
-    - apt-get install -yq libsfml-dev
+    - apt-get install -yq cmake libudev-dev libopenal-dev libvorbis-dev libflac-dev
+    - apt-get install -yq libglew-dev libsdl2-dev libsdl2-image-dev libglm-dev libfreetype6-dev
   script:
     - cmake -B build
     - cmake --build build
   artifacts:
-    expose_as: team_3_binary
+    expose_as: team_03_binary
     paths: [ build/cpp_metroidvania ]
     expire_in: 1 day
 
 package:
   image: bitnami/git
   needs: [ build ]
-  script: git archive --prefix=team_3_assignment/ --format=zip HEAD > team_3_assignment.zip
+  script: git archive --prefix=team_03_assignment/ --format=zip HEAD > team_03_assignment.zip
   artifacts:
-    expose_as: team_3_assignment
-    paths: [ team_3_assignment.zip ]
+    expose_as: team_03_assignment
+    paths: [ team_03_assignment.zip ]
     expire_in: 1 day

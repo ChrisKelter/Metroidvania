@@ -1,6 +1,21 @@
 # CPP metroidvania
 
-LDtkLoader was used. In order to integrate this into the _project, clone the git repository from https://github.com/Madour/LDtkLoader and follow the build instruction given in the README.
+
+## How to play
+
+`A` : Move left
+
+`D` : Move right
+
+`W` : Jump
+
+`Up Arrow` : Start attack
+
+`I` : Interaction (e.g. picking up items, opening doors, saving the game)
+
+`Esc` : Pause game
+
+
 
 # Requirements on windows
 - OpenAL32.dll
