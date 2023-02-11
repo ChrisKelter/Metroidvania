@@ -147,7 +147,7 @@ struct Door {
     sf::Vector2f linkPosition{};
 };
 
-enum MinimapState{visible, hidden};
+enum WorldmapState{visible, hidden};
 
 //std::map<std::string, sf::Texture> textureEntities{};
 

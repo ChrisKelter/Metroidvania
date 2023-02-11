@@ -4,9 +4,9 @@
 
 #include "Minimap.h"
 
-Minimap::Minimap(const ecs::EntityId map, const ecs::EntityId player, 
+Minimap::Minimap(const ecs::EntityId player, 
                  const std::vector<TextureTile> tiles, const std::vector<TextureEntity> entities)
-    : map(map), player(player), tiles(tiles), entities(entities)
+    : player(player), tiles(tiles), entities(entities)
 {
     
     mapWindow.setFillColor(sf::Color(255, 255, 255, 150));
@@ -37,7 +37,6 @@ void Minimap::createEntities()
         const auto colliderType = entity.colliderType;
 
         sf::RectangleShape shape({entity.size.x, entity.size.y});
-        std::cout << entity.name << std::endl; 
         shape.setPosition(entity.position.x, entity.position.y);
 
         sf::Color color;
@@ -66,13 +65,10 @@ void Minimap::createPlayer() {
 
 void Minimap::update(const ecs::ECS &ecs)
 {
-    auto &state = ecs.getComponent<MinimapState>(map);
+    auto &transformable = ecs.getComponent<Position>(player); 
+    auto position = transformable->getPosition();
+    playerShape.setPosition(position.x / 2,  position.y / 2);
 
-    if (state == MinimapState::visible) {
-        auto &transformable = ecs.getComponent<Position>(player); 
-        auto position = transformable->getPosition();
-        playerShape.setPosition(position.x / 2,  position.y / 2);
-    }
 }
 
 void Minimap::draw(sf::RenderTarget &target, sf::RenderStates states) const

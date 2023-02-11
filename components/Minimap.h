@@ -13,18 +13,18 @@
 
 class Minimap : public MinimapElement {
   public:
-    Minimap(const ecs::EntityId mapEntity, const ecs::EntityId player, const std::vector<TextureTile> tiles, const std::vector<TextureEntity> entities);
+    Minimap(const ecs::EntityId player, const std::vector<TextureTile> tiles, const std::vector<TextureEntity> entities);
     void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
     void update(const ecs::ECS &ecs) override;
+    std::vector<sf::RectangleShape> getMinimapBlocks() { return minimapBlocks; };
 
   private:
-    const ecs::EntityId map;
     const ecs::EntityId player; 
     const std::vector<TextureTile> tiles; 
     const std::vector<TextureEntity> entities; 
     sf::RectangleShape mapWindow;
-    std::vector<sf::RectangleShape> minimapBlocks;
     sf::RectangleShape playerShape; 
+    std::vector<sf::RectangleShape> minimapBlocks;
 
     void createMinimapBlocks(); 
     void createEntities(); 

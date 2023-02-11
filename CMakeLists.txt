@@ -50,6 +50,8 @@ set(SOURCE_FILES main.cpp
         systems/StateSystem.cpp systems/StateSystem.h
         systems/MinimapSystem.h systems/MinimapSystem.cpp
         builder/MinimapBuilder.h builder/MinimapBuilder.cpp
+        systems/WorldmapSystem.h systems/WorldmapSystem.cpp
+        builder/WorldmapBuilder.h builder/WorldmapBuilder.cpp
         statemachine/EnemyStates.h statemachine/MeleeEnemy.cpp statemachine/RangedEnemy.cpp
         MathUtil.h
         builder/EnemyBuilder.cpp builder/EnemyBuilder.h

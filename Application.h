@@ -30,6 +30,7 @@
 #include "systems/SpriteSystem.h"
 #include "systems/StateSystem.h"
 #include "systems/MinimapSystem.h"
+#include "systems/WorldmapSystem.h"
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
