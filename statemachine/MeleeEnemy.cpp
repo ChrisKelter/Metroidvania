@@ -68,7 +68,7 @@ std::unique_ptr<State> ChaseState::update(const ecs::ECS &ecs, [[maybe_unused]] 
     }
 
     // prevent spinning if the target is directly above or below the enemy
-    if (enemyCenter < targetCenter + 1 && enemyCenter > targetCenter - 1) {
+    if (enemyCenter < targetCenter + 15 && enemyCenter > targetCenter - 15) {
         velocity.x = 0;
         ecs.getComponent<ActionState>(enemy).clear();
     }
