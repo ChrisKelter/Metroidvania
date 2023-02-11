@@ -40,7 +40,7 @@ set(SOURCE_FILES main.cpp
         systems/SpriteSystem.cpp systems/SpriteSystem.h
         systems/PhysicsSystem.cpp systems/PhysicsSystem.h
         systems/MenuSystem.cpp systems/MenuSystem.h
-        TextureManager.cpp TextureManager.h
+        manager/TextureManager.cpp manager/TextureManager.h
         builder/Builder.cpp builder/Builder.h
         builder/PlayerBuilder.cpp builder/PlayerBuilder.h
         builder/MenuBuilder.cpp builder/MenuBuilder.h
@@ -68,7 +68,9 @@ set(SOURCE_FILES main.cpp
         builder/EntityBuilder.cpp builder/EntityBuilder.h
         systems/EntityCollisionSystem.cpp systems/EntityCollisionSystem.h
         components/ActionState.cpp components/ActionState.h
-        systems/SoundSystem.cpp systems/SoundSystem.h SoundManager.cpp SoundManager.h)
+        systems/SoundSystem.cpp systems/SoundSystem.h
+        manager/SoundManager.cpp manager/SoundManager.h
+        manager/TextureManager.cpp manager/TextureManager.h manager/MusicManager.cpp manager/MusicManager.h)
 
 add_executable(cpp_metroidvania ${SOURCE_FILES})
 

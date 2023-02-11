@@ -5,11 +5,11 @@
 #ifndef CPP_METROIDVANIA_PLAYERBUILDER_H
 #define CPP_METROIDVANIA_PLAYERBUILDER_H
 
-#include "../TextureManager.h"
-#include "../components/components.h"
+
 #include "../components/AnimatedSprite.h"
 #include "../components/Persistable.h"
-#include "../SerializationUtil.h"
+#include "../components/components.h"
+#include "../manager/TextureManager.h"
 
 #include "Builder.h"
 

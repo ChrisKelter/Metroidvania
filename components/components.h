@@ -5,8 +5,8 @@
 #pragma once
 
 #include "../SerializationUtil.h"
-#include "../SoundManager.h"
 #include "../ecs/ECS.h"
+#include "../manager/SoundManager.h"
 #include "../serializable.h"
 #include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>

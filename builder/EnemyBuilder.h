@@ -4,10 +4,10 @@
 
 #pragma once
 
-#include "../TextureManager.h"
 #include "../components/ActionState.h"
 #include "../components/AnimatedSprite.h"
 #include "../components/Persistable.h"
+#include "../manager/TextureManager.h"
 #include "../statemachine/EnemyStates.h"
 #include "Builder.h"
 #include "ProjectileBuilder.h"
