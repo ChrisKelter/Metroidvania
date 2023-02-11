@@ -49,7 +49,6 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     levelSize = _tileMap.getLevelSize() * 2;
     HudBuilder hudBuilder(ecs);
     hudBuilder.build(player);
-    menu = menuBuilder.build();
 }
 
 void Game::switchLevel(std::string iid)
