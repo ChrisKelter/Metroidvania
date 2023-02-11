@@ -13,14 +13,15 @@
 #include <iostream>
 
 struct Item {
+    std::string iid;
+    Item(std::string iid) : iid(std::move(iid)) {}
     virtual ~Item() = default;
 };
 
 struct Key : public Item {
   public:
     std::string doorIid;
-    explicit Key(std::string doorIid) : doorIid(std::move(doorIid))
-    {
+    explicit Key(std::string iid, std::string doorIid) : Item(std::move(iid)), doorIid(std::move(doorIid)) {
     }
     bool canUnlockDoor(const std::string &iid);
 };
@@ -58,7 +59,7 @@ struct serializable<Inventory> {
         for (const auto &item : array) {
             auto type = item.at("type").as_string();
             if (type == serializable<Key>::key()) {
-                auto key = Key("");
+                auto key = Key(std::string(), "");
                 serializable<Key>::apply(key, item);
                 inventory.items.emplace_back(std::make_unique<Key>(key));
             } else {
