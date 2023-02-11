@@ -20,6 +20,8 @@ class PersistenceSystem : public ecs::System {
 
     void saveEntity(ecs::ECS &ecs, ecs::EntityId id);
 
+    void clear(SaveSlot slot);
+
   private:
     using SaveData = toml::basic_value<toml::discard_comments>;
     SaveData readSaveData(SaveSlot slot) const;
