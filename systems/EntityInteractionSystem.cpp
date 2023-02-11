@@ -12,7 +12,7 @@ void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
     const auto playerCollider = ecs.getComponent<Collider>(player);
     const auto playerGlobalBounds = playerCollider->getGlobalBounds();
     auto &actionState = ecs.getComponent<ActionState>(player);
-    auto &playerItems = ecs.getComponent<Inventory>(player);
+    auto &inventory = ecs.getComponent<Inventory>(player);
 
     // execute new key pressed
     if (actionState.currentInteractionTimer > sf::Time::Zero) {
@@ -37,7 +37,7 @@ void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
             if (entityCollider.type == ColliderType::door) {
                 auto& door = ecs.getComponent<Door>(entity);
                 // open door if it is closed in case key is in inventory
-                if (!door.open && playerItems.anyItemCanUnlockDoor(door.iid)) {
+                if (!door.open && inventory.canUnlockDoor(door.iid)) {
                     door.open = true;
                 }
 
@@ -53,8 +53,7 @@ void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
                 std::cout << "key interaction" << std::endl;
                 if (ecs.hasComponent<Key>(entity)) {
                     auto &key = ecs.getComponent<Key>(entity);
-                    key.pickedUp = true;
-                    playerItems.addItem(std::make_unique<Key>(key)); // and key to items
+                    inventory.items.emplace_back(std::make_unique<Key>(key)); // and key to items
                     toRemove.push_back(entity);
                 }
             }

@@ -12,47 +12,37 @@
 #include "../serializable.h"
 #include <iostream>
 
-class Item {
-  public:
-    std::string entityIid;
-    bool pickedUp = false;
-    explicit Item(std::string entityIid) : entityIid(std::move(entityIid)) {}
+struct Item {
     virtual ~Item() = default;
-    virtual bool canUnlockDoor(const std::string &iid) = 0;
 };
 
-class Key : public Item {
+struct Key : public Item {
   public:
-    explicit Key(std::string entityIid, std::string doorIid) : Item(std::move(entityIid)), doorIid(std::move(doorIid))
+    std::string doorIid;
+    explicit Key(std::string doorIid) : doorIid(std::move(doorIid))
     {
     }
-    bool canUnlockDoor(const std::string &iid) override;
-    std::string doorIid;
+    bool canUnlockDoor(const std::string &iid);
 };
 
 class Inventory {
-  public:
+public:
     std::vector<std::unique_ptr<Item>> items{};
-    void addItem(std::unique_ptr<Item> item);
-    bool anyItemCanUnlockDoor(const std::string &iid);
+    bool canUnlockDoor(const std::string &iid) const;
 };
 
 template <>
 struct serializable<Key> {
     static std::string key() { return "key"; }
-    static void apply(Key &p, const toml::value &value)
+    static void apply(Key &key, const toml::value &value)
     {
-        p.entityIid = value.at("entityIid").as_string();
-        p.doorIid = value.at("doorIid").as_string();
-        p.pickedUp = value.at("pickedUp").as_boolean();
+        key.doorIid = value.at("doorIid").as_string();
     }
 
     static toml::value create(const Key &p)
     {
         auto table = toml::table{};
         table["doorIid"] = p.doorIid;
-        table["entityIid"] = p.entityIid;
-        table["pickedUp"] = p.pickedUp;
         return table;
     }
 };
@@ -60,16 +50,17 @@ struct serializable<Key> {
 template <>
 struct serializable<Inventory> {
     static std::string key() { return "inventory"; }
-    static void apply(Inventory &p, const toml::value &value)
+    static void apply(Inventory &inventory, const toml::value &value)
     {
         const auto &array = value.as_array();
+        inventory.items.clear();
 
         for (const auto &item : array) {
             auto type = item.at("type").as_string();
             if (type == serializable<Key>::key()) {
-                auto key = Key("", "");
+                auto key = Key("");
                 serializable<Key>::apply(key, item);
-                p.addItem(std::make_unique<Key>(key));
+                inventory.items.emplace_back(std::make_unique<Key>(key));
             } else {
                 std::cerr << "Unknown item type: " << type << std::endl;
             }
@@ -81,7 +72,7 @@ struct serializable<Inventory> {
         auto array = toml::array{};
         printf("Inventory size: %zu\n", p.items.size());
         for (const auto &item : p.items) {
-            auto key = dynamic_cast<Key *>(item.get());
+            auto key = dynamic_cast<Key*>(item.get());
             if(key != nullptr) {
                 auto table = serializable<Key>::create(*key);
                 table["type"] = serializable<Key>::key();

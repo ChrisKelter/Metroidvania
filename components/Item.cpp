@@ -10,20 +10,10 @@ bool Key::canUnlockDoor(const std::string &iid)
     return doorIid == iid;
 }
 
-bool Inventory::anyItemCanUnlockDoor(const std::string& iid) {
-    return std::any_of(items.cbegin(), items.cend(), [&iid](const auto& item){
-        return item->canUnlockDoor(iid);
-    });
-}
-
-void Inventory::addItem(std::unique_ptr<Item> item)
+bool Inventory::canUnlockDoor(const std::string &iid) const
 {
-    bool alreadyCollected = std::any_of(items.begin(), items.end(), [&item](const auto& i){
-        return i->entityIid == item->entityIid;
+    return std::any_of(items.cbegin(), items.cend(), [&iid](const auto &item) {
+        Key *key = dynamic_cast<Key *>(item.get());
+        return key != nullptr && key->canUnlockDoor(iid);
     });
-    if(alreadyCollected) {
-        std::cout << "Item already collected" << std::endl;
-        return;
-    }
-    items.push_back(std::move(item));
 }
