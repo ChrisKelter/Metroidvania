@@ -70,7 +70,6 @@ struct serializable<Inventory> {
     static toml::value create(const Inventory &p)
     {
         auto array = toml::array{};
-        printf("Inventory size: %zu\n", p.items.size());
         for (const auto &item : p.items) {
             auto key = dynamic_cast<Key*>(item.get());
             if(key != nullptr) {
