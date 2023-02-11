@@ -34,6 +34,7 @@ set(SOURCE_FILES main.cpp
         components/MenuComponent.cpp components/MenuComponent.h
         components/InventoryWindow.cpp components/InventoryWindow.h
         components/Minimap.h components/Minimap.cpp
+        components/Worldmap.h components/Worldmap.cpp
         systems/PositionSystem.cpp systems/PositionSystem.h
         systems/RenderSystem.cpp systems/RenderSystem.h
         Application.cpp Application.h

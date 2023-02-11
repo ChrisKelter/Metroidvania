@@ -9,6 +9,7 @@
 #include "../ecs/ECS.h"
 #include <SFML/Graphics/Drawable.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <utility>
 
 /**
  * Renders the minimap by drawing all entities with a MinimapComponent
@@ -20,6 +21,8 @@ class MinimapSystem : public ecs::System {
   public:
     void update(const ecs::ECS &ecs);
     void render(sf::RenderWindow &window);
+  private:
+    std::vector<sf::Sprite> minimapSprites;
 };
 
 struct MinimapElement : public sf::Drawable {
