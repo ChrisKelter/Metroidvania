@@ -42,9 +42,6 @@ void Minimap::createEntities()
 
         sf::Color color;
         switch (colliderType) {
-        case ColliderType::ladder:
-            color =  sf::Color(206, 127, 25);
-            break;
         case ColliderType::door:
             color = sf::Color(206, 127, 25);
             break;
