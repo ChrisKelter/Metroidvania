@@ -17,6 +17,9 @@ class EntityBuilder : public Builder {
     ecs::EntityId buildSave(const TextureEntity& textureEntity, sf::Vector2f scale);
     ecs::EntityId buildDoor(TextureEntity textureEntity, sf::Vector2f scale);
     ecs::EntityId buildKey(const TextureEntity& textureEntity, sf::Vector2f scale);
+    ecs::EntityId buildHeart(const TextureEntity& textureEntity, sf::Vector2f scale);
+    ecs::EntityId buildShoes(const TextureEntity& textureEntity, sf::Vector2f scale);
+
     EntityBuilder(ecs::ECS &ecs, TextureManager &textureManager);
   private:
     TextureManager &textureManager;

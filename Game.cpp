@@ -4,6 +4,7 @@
 
 #include "Game.h"
 
+#include <utility>
 #include "builder/HudBuilder.h"
 #include "components/HealthBar.h"
 #include "components/Item.h"
@@ -156,6 +157,12 @@ void Game::createEntities() {
         }
         else if (textureEntity.name == "Key") {
             entityBuilder.buildKey(textureEntity, {2,2});
+        }
+        else if (textureEntity.name == "Heart") {
+            entityBuilder.buildHeart(textureEntity, {2,2});
+        }
+        else if (textureEntity.name == "Jump") {
+            entityBuilder.buildShoes(textureEntity, {2,2});
         }
     }
 }
