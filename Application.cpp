@@ -42,6 +42,8 @@ Application::Application()
     ecs.createSystem<StateSystem, StateMachine>();
     ecs.registerComponent<MenuComponent>();
     ecs.registerComponent<Minimap>(); 
+    ecs.registerComponent<Worldmap>(); 
+    ecs.registerComponent<Submaps>();
     ecs.registerComponent<MenuGraphical>();
 
 

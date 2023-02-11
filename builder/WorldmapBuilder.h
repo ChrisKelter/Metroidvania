@@ -4,17 +4,19 @@
 
 #pragma once
 
-#include "Builder.h"
-#include <SFML/System/Vector2.hpp>
+#include "../Tilemap.h"
 #include "../components/Worldmap.h"
-#include "TileBuilder.h"
 #include "../components/components.h"
 #include "../ecs/ECS.h"
+#include "Builder.h"
+#include "TileBuilder.h"
+#include <SFML/System/Vector2.hpp>
 #include "../Tilemap.h"
 
-class WorldmapBuilder :public Builder{
-public:
+class WorldmapBuilder : public Builder {
+  public:
     ecs::EntityId build(ecs::EntityId player);
     WorldmapBuilder(ecs::ECS &ecs);
-    void addNewMap(ecs::EntityId worldmap, std::vector<sf::RectangleShape> minimapBlocks, int level); 
+    bool hasSubmap(ecs::EntityId worldmap, int level);
+    //void addSubmap(ecs::EntityId worldmap, const std::vector<TextureEntity> entities, const std::vector<TextureTile> tiles, int level);
 };

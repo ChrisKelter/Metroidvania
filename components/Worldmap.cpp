@@ -6,17 +6,6 @@
 
 Worldmap::Worldmap(const ecs::EntityId player) : player(player) {}
 
-bool Worldmap::hasSubmap(int level)
-{
-    return submaps.contains(level);
-}
-
-void Worldmap::addSubmap(int level, std::vector<sf::RectangleShape> minimapBlocks)
-{
-    if (!hasSubmap(level)) {
-        submaps.insert(std::pair{level, minimapBlocks});
-    }
-}
 
 void Worldmap::update(const ecs::ECS &ecs) {}
 

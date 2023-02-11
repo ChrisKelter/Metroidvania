@@ -24,6 +24,7 @@ class Game {
     ecs::ECS &ecs;
     ecs::EntityId player;
     ecs::EntityId menu;
+    ecs::EntityId minimap;
     ecs::EntityId worldmap; 
     sf::Vector2i levelSize{};
     std::vector<ecs::EntityId> colliders{};
