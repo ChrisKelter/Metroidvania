@@ -29,7 +29,7 @@ Application::Application()
     ecs.createSystem<AttackSystem, Collider, Health>();
     ecs.createSystem<MenuSystem, MenuGraphical, std::vector<std::unique_ptr<MenuElement>>>();
     ecs.createSystem<MinimapSystem, std::unique_ptr<MinimapElement>>();
-    ecs.createSystem<WorldmapSystem, WorldmapState, Submaps, std::unique_ptr<WorldmapElement>>(); 
+    ecs.createSystem<WorldmapSystem, Submaps, WorldmapState, std::unique_ptr<WorldmapElement>>(); 
 
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<MeleeAttack>();

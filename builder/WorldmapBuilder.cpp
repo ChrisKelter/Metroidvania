@@ -33,7 +33,7 @@ void WorldmapBuilder::addSubmap(ecs::EntityId worldmap, const std::vector<Textur
     std::vector<sf::RectangleShape> blocks;
 
     
-    if (!(hasSubmap(level, worldmap))) {
+    if (!(hasSubmap(worldmap, level))) {
 
         for (const auto &entity : entities) {
             const auto colliderType = entity.colliderType;
