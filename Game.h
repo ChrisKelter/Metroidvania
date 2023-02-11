@@ -29,7 +29,7 @@ class Game {
     SoundManager soundManager{"resources/sound"};
     PlayerBuilder playerBuilder{ecs, textureManager, soundManager};
     TileBuilder tileBuilder{ecs, textureManager};
-    EnemyBuilder enemyBuilder{ecs, textureManager};
+    EnemyBuilder enemyBuilder{ecs, textureManager, soundManager};
     MenuBuilder menuBuilder{ecs, textureManager};
     ProjectileBuilder projectileBuilder{ecs, textureManager};
     EntityBuilder entityBuilder{ecs, textureManager};
