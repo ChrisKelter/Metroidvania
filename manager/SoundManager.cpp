@@ -3,6 +3,7 @@
 //
 
 #include "SoundManager.h"
+#include <cassert>
 
 #include <utility>
 sf::SoundBuffer &SoundManager::getSoundBuffer(const std::string& file)
