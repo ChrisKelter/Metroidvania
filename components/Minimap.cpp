@@ -10,7 +10,7 @@ Minimap::Minimap(const ecs::EntityId map, const ecs::EntityId player,
 {
     
     mapWindow.setFillColor(sf::Color(255, 255, 255, 150));
-    mapWindow.setSize({1000, 300});
+    mapWindow.setSize({1000, 340});
     mapWindow.setPosition({0, 0});
     mapWindow.setOutlineThickness(-4);
     mapWindow.setOutlineColor(sf::Color::Black);
