@@ -86,7 +86,7 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
 
     const std::unordered_map<const Action, std::string> sounds = {
         {Action::jump, "jump.wav"},
-      //  {Action::attack, "bounce.wav"},
+        {Action::attack, "punch.wav"},
     };
     ecs.addComponent(player, SoundComponent(soundManager, sounds));
 

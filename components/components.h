@@ -154,8 +154,10 @@ struct SoundComponent {
     SoundComponent(SoundManager &soundManager, const std::unordered_map<const Action, std::string>& sounds)
     {
         for (auto &[action, path] : sounds) {
-            this->sounds[action] = sf::Sound();
-            this->sounds[action].setBuffer(soundManager.getSoundBuffer(path));
+            auto sound = sf::Sound();
+            sound.setBuffer(soundManager.getSoundBuffer(path));
+            sound.setLoop(true);
+            this->sounds[action] = sound;
         }
     }
 };
