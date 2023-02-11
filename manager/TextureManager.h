@@ -5,7 +5,7 @@
 #ifndef CPP_METROIDVANIA_TEXTUREMANAGER_H
 #define CPP_METROIDVANIA_TEXTUREMANAGER_H
 
-#include "SFML/Graphics.hpp"
+#include <SFML/Graphics.hpp>
 #include <filesystem>
 #include <iostream>
 #include <map>
