@@ -5,18 +5,18 @@
 #include "SoundManager.h"
 
 #include <utility>
-sf::SoundBuffer &SoundManager::getSoundBuffer(std::string file)
+sf::SoundBuffer &SoundManager::getSoundBuffer(const std::string& file)
 {
-    if (soundBuffers.find(file) == soundBuffers.end()) {
+    if (!soundBuffers.contains(file)) {
         loadSoundBuffer(file);
     }
     return soundBuffers.at(file);
 }
 
-void SoundManager::loadSoundBuffer(std::string file) {
+void SoundManager::loadSoundBuffer(const std::string& file) {
     soundBuffers.insert(std::make_pair(file, sf::SoundBuffer()));
-    auto soundBuffer = soundBuffers.at(file);
-    soundBuffer.loadFromFile(resourcesPath + "/" + file);
-    assert(soundBuffer.getSampleCount() > 0);
+    auto &soundBuffer = soundBuffers.at(file);
+    auto loaded = soundBuffer.loadFromFile(resourcesPath + "/" + file);
+    assert(loaded && soundBuffer.getSampleCount() > 0);
 }
 SoundManager::SoundManager(std::string resourcesPath) : resourcesPath(std::move(resourcesPath)) {}

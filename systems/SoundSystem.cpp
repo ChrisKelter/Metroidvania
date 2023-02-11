@@ -6,32 +6,31 @@
 void SoundSystem::update()
 {
     for (const auto entity : entities) {
-        SoundComponent &soundComponent = getComponent<SoundComponent>(entity);
+        auto &soundComponent = getComponent<SoundComponent>(entity);
         auto &sounds = soundComponent.sounds;
         const auto &actions = getComponent<ActionState>(entity).getActions();
 
         for (const auto action : actions) {
-            if (sounds.find(action) == sounds.end())
+            if(!sounds.contains(action))
                 continue; // no sound for this action
+
+            if(soundComponent.started.contains(action))
+                continue; // sound already started
 
             auto &sound = sounds.at(action);
 
-            std::cout << "offset ms " << sound.getPlayingOffset().asMilliseconds() << std::endl;
-
             if (sound.getStatus() != sf::Sound::Status::Playing) {
-                std::cout << "play sound " << &sound << " ewith " << sound.getBuffer()->getSampleCount() << std::endl;
+                std::cout << "play sound " << &sound << " with " << sound.getBuffer()->getSampleCount() << std::endl;
                 sound.play();
+                soundComponent.started.insert(action);
             }
         }
 
         // stop sounds that are not in the action state anymore
-        for (auto &[action, pair] : sounds) {
-            if (actions.find(action) == actions.end()) {
-                auto& sound = sounds.at(action);
-                if (sound.getStatus() == sf::Sound::Status::Playing){
-                    std::cout << " stop sound" << std::endl;
-                    sound.stop();
-                }
+        for (auto &[action, sound] : sounds) {
+            if (!actions.contains(action)) {
+                sound.stop();
+                soundComponent.started.erase(action);
             }
         }
     }

@@ -11,8 +11,8 @@ class SoundManager {
   private:
     std::string resourcesPath;
     std::unordered_map<std::string, sf::SoundBuffer> soundBuffers;
-    void loadSoundBuffer(std::string file);
+    void loadSoundBuffer(const std::string& file);
 public:
   explicit SoundManager(std::string resourcesPath);
-  sf::SoundBuffer &getSoundBuffer(std::string file);
+  sf::SoundBuffer &getSoundBuffer(const std::string& file);
 };

@@ -150,6 +150,7 @@ struct Door {
 
 struct SoundComponent {
     std::unordered_map<const Action, sf::Sound> sounds;
+    std::set<const Action> started = {}; // keeps track of started sounds, because sound.getStatus doesn't change fast enough
     SoundComponent(SoundManager &soundManager, const std::unordered_map<const Action, std::string>& sounds)
     {
         for (auto &[action, path] : sounds) {
