@@ -5,10 +5,10 @@
 #include "MenuComponent.h"
 
 MenuComponent::MenuComponent(const ecs::EntityId menu, const CurrentState state, const sf::RectangleShape menuWindow)
-    : menu(menu), state(state)
-{
-    menuComponent = menuWindow;
-    if (!font.loadFromFile("../resources/fonts/impact.ttf")) {
+    : menu(menu), state (state)
+{ 
+    menuComponent = menuWindow; 
+    if (!font.loadFromFile("resources/fonts/impact.ttf")) {
         std::cout << "Font could not be loaded" << std::endl;
     }
 }

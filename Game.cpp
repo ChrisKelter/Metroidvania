@@ -7,13 +7,18 @@
 #include <utility>
 #include "builder/HudBuilder.h"
 #include "components/HealthBar.h"
+#include "components/Item.h"
 #include "systems/HudSystem.h"
+#include <utility>
 
-
-void Game::removeEnemy(ecs::EntityId enemy) {
-    // save entity so it stays dead
-    persistenceSystem.saveEntity(ecs, enemy);
-    ecs.deleteEntity(enemy);
+void Game::removePersistently(const ecs::EntityId entity) {
+    // save entity to be deleted and not restored on load again
+    if (ecs.hasComponent<Persistable>(entity)) {
+        const auto iid = ecs.getComponent<Persistable>(entity).iid;
+        persistenceSystem.saveEntity(ecs, entity);
+        persistenceSystem.addSkippedInstance(SaveSlot::temp, iid);
+    }
+    ecs.deleteEntity(entity);
 }
 
 void Game::addCollider(ecs::EntityId collider) {
@@ -26,6 +31,7 @@ void Game::addColliders(const std::vector<ecs::EntityId>& newColliders) {
         addCollider(collider);
     }
 }
+
 Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     // start with last saved level, 0 if no save exists
     const auto savedLevel = persistenceSystem.getLevel(slot);
@@ -43,6 +49,7 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     levelSize = _tileMap.getLevelSize() * 2;
     HudBuilder hudBuilder(ecs);
     hudBuilder.build(player);
+    menu = menuBuilder.build();
 }
 
 void Game::switchLevel(std::string iid)
@@ -110,8 +117,14 @@ void Game::createPlayer()
 }
 
 void Game::createEnemies() {
+    const auto &toSkip = persistenceSystem.getSkippedInstances(slot);
+
     auto enemyShapes = _tileMap.getShapeEntities("Entities", "Enemy");
     for (const auto& enemy : enemyShapes) {
+        if (toSkip.contains(enemy.instanceId)) {
+            continue;
+        }
+
         // TODO load other parameters from tilemap
         auto fields = enemy.fields;
         auto name = fields.at("Name");
@@ -128,7 +141,12 @@ void Game::createEnemies() {
 }
 
 void Game::createEntities() {
-    for (const auto& textureEntity : _tileMap.getTextureEntities("Entities")) {
+    const auto &toSkip = persistenceSystem.getSkippedInstances(slot);
+
+    for (const auto &textureEntity : _tileMap.getTextureEntities("Entities")) {
+        if (toSkip.contains(textureEntity.iid)) {
+            continue;
+        }
         if (textureEntity.name == "Door") {
             entityBuilder.buildDoor(textureEntity, {2,2});
         }
@@ -137,6 +155,15 @@ void Game::createEntities() {
         }
         else if (textureEntity.name == "Chest") {
             entityBuilder.buildChest(textureEntity, {2,2});
+        }
+        else if (textureEntity.name == "Key") {
+            entityBuilder.buildKey(textureEntity, {2,2});
+        }
+        else if (textureEntity.name == "Heart") {
+            entityBuilder.buildHeart(textureEntity, {2,2});
+        }
+        else if (textureEntity.name == "Jump") {
+            entityBuilder.buildShoes(textureEntity, {2,2});
         }
     }
 }
@@ -155,4 +182,22 @@ void Game::load() {
     loadLevelFromTileMap();
 
     persistenceSystem.load(ecs, slot);
+}
+
+void Game::newGame() {
+    // as the slot system is not integrated into the menu, we only use slot 1
+    persistenceSystem.clear(slot);
+    ecs.clearExcept({menu});
+    colliders.clear();
+    initialized = false;
+
+    int level = 0;
+    _tileMap.setLevel(level);
+    loadLevelFromTileMap();
+    persistenceSystem.setLevel(level, slot);
+    persistenceSystem.save(Game::ecs, slot);
+
+    levelSize = _tileMap.getLevelSize() * 2;
+    HudBuilder hudBuilder(ecs);
+    hudBuilder.build(player);
 }

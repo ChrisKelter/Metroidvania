@@ -37,7 +37,9 @@ void PersistenceSystem::save(const ecs::ECS &ecs, const SaveSlot slot)
 
     for (const auto entity : entities) {
         const auto persistable = ecs.getComponent<Persistable>(entity);
-        saveData[persistable.iid] = persistable.createSaveData();
+        const auto &data = persistable.createSaveData();
+//        std::cout <<"vv" << toml::value(data) <<  "^^" << std::endl<< std::endl;
+        saveData[persistable.iid] = data;
     }
 
     writeSaveData(slot, saveData);
@@ -47,7 +49,7 @@ void PersistenceSystem::save(const ecs::ECS &ecs, const SaveSlot slot)
     }
 }
 
-void PersistenceSystem::writeSaveData(const SaveSlot &slot, const toml::basic_value<toml::discard_comments> &saveData) const
+void PersistenceSystem::writeSaveData(const SaveSlot &slot, const SaveData &saveData) const
 {
     try {
         std::ofstream file(filenames.at(slot));
@@ -68,7 +70,7 @@ std::optional<int> PersistenceSystem::getLevel(const SaveSlot slot) const
     return getValue<int>(slot, "level");
 }
 
-toml::basic_value<toml::discard_comments> PersistenceSystem::readSaveData(SaveSlot slot) const
+PersistenceSystem::SaveData PersistenceSystem::readSaveData(SaveSlot slot) const
 {
     try {
         return toml::parse(filenames.at(slot));
@@ -85,19 +87,36 @@ void PersistenceSystem::saveEntity(ecs::ECS &ecs, const ecs::EntityId entity)
     const auto persistable = ecs.getComponent<Persistable>(entity);
     auto saveFile = readSaveData(SaveSlot::temp);
     saveFile[persistable.iid] = persistable.createSaveData();
-    try {
-        std::ofstream tempFile(filenames.at(SaveSlot::temp));
-        tempFile << toml::value(saveFile);
-        tempFile.close();
-        std::cout << "Saved entity to " << filenames.at(SaveSlot::temp) << std::endl;
-    } catch (const std::exception &e) {
-        std::cerr << "Could not save entity " << e.what() << std::endl;
-    }
+    writeSaveData(SaveSlot::temp, saveFile);
 }
+
+void PersistenceSystem::clear(SaveSlot slot) {
+
+    const SaveData &empty = toml::table{};
+    writeSaveData(SaveSlot::temp, empty);
+    writeSaveData(slot, empty);
+}
+
+void PersistenceSystem::addSkippedInstance(SaveSlot slot, const std::string& instanceId) {
+    auto skippedInstances = getValue<toml::array>(slot, "skippedInstances").value_or(toml::array{});
+    skippedInstances.emplace_back(instanceId);
+    setValue(slot, "skippedInstances", skippedInstances);
+}
+
+std::unordered_set<std::string> PersistenceSystem::getSkippedInstances(SaveSlot slot) const
+{
+    auto skippedInstances = getValue<toml::array>(slot, "skippedInstances").value_or(toml::array{});
+    std::unordered_set<std::string> result;
+
+    for (const auto& instanceId : skippedInstances) {
+        result.emplace(instanceId.as_string());
+    }
+    return result;
+}
+
 template <typename T>
 std::optional<T> PersistenceSystem::getValue(SaveSlot slot, const std::string &key) const
 {
-    assert(slot != SaveSlot::temp);
     try {
         return std::optional{toml::find<T>(readSaveData(slot), key)};
     } catch (const std::exception &e) {
@@ -105,6 +124,7 @@ std::optional<T> PersistenceSystem::getValue(SaveSlot slot, const std::string &k
         return std::nullopt;
     }
 }
+
 template <typename T>
 void PersistenceSystem::setValue(SaveSlot slot, const std::string &key, T value)
 {
