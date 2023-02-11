@@ -170,13 +170,17 @@ ecs::EntityId EnemyBuilder::buildBoss(ecs::EntityId target, const std::string &i
     const ecs::EntityId enemy = ecs.createEntity();
     const auto walkTexture = textureManager.loadTexture("graphics/boss_1/Walk.png");
 
+    auto textureHeight = 50;
+    auto top = 8;
+    auto height = textureHeight - top;
+
     auto walkTextureRects = std::vector<sf::IntRect>{
-        {4,16, 20,32},
-        {52,16, 22,33},
-        {99,16,25,33},
-        {147, 16, 26,32},
-        {195, 16,23,33},
-        {243, 16, 21,33}
+        {4,top, 20, height},
+        {52,top, 22, height},
+        {99,top,25, height},
+        {147, top, 26, height},
+        {195, top,23, height},
+        {243, top, 21, height}
     };
     auto walkAnimation = AnimationTexture{walkTexture, sf::seconds(1), walkTextureRects};
     auto runAnimation = AnimationTexture{walkTexture, sf::seconds(0.7), walkTextureRects};
@@ -186,31 +190,32 @@ ecs::EntityId EnemyBuilder::buildBoss(ecs::EntityId target, const std::string &i
         {3, 16, 23, 32},
         {51, 16, 23, 32},
         {99, 16, 23, 32},
-        {146, 16, 24,32}
+        {146, 16, 24, 32}
     };
 
     auto idleAnimation = AnimationTexture{idleTexture, sf::seconds(1), idleTextureRects};
 
     auto attackTexture = textureManager.loadTexture("graphics/boss_1/Walk_attack.png");
+
     auto attackTextureRects = std::vector<sf::IntRect>{
-        {3, 13,23,32},
-        {51, 13,23,32},
-        {99, 13,23,32},
-        {147, 13,34,32},
-        {195, 13,37,32},
-        {243, 13,26,32}
+        {3, top,23, height},
+        {51, top,23, height},
+        {99, top,23, height},
+        {147, top,38, height},
+        {195, top,42, height},
+        {243, top,26, height}
     };
 
     auto attackAnimation = AnimationTexture{attackTexture, sf::seconds(1), attackTextureRects};
 
     auto spellTexture = textureManager.loadTexture("graphics/boss_1/Angry.png");
     auto spellTextureRects = std::vector<sf::IntRect>{
-        {3, 13, 21, 32},
-        {51, 13, 21, 32},
-        {99, 13, 21, 32},
-        {147, 13, 21, 32},
-        {195, 13,37,32},
-        {243, 13,26,32}
+        {1, top, 27, height},
+        {49, top, 27, height},
+        {97, top, 27, height},
+        {145, top, 27, height},
+        {193, top,27, height},
+        {241, top,27, height}
     };
     auto spellAnimation = AnimationTexture{spellTexture, sf::seconds(1), spellTextureRects};
 
