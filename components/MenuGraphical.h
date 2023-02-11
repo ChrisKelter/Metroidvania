@@ -62,6 +62,8 @@ class MenuGraphical {
     sf::RectangleShape level = sf::RectangleShape(narrowButtonSize);
     sf::RectangleShape backButton = sf::RectangleShape(smallButtonSize);
 
+    sf::RectangleShape mainButton = sf::RectangleShape(mainMenuButtonSize);
+
     MenuGraphical()
     {
         menuWindow.setPosition({320, 40});
@@ -80,6 +82,8 @@ class MenuGraphical {
         health.setPosition({370, 110});
         level.setPosition({370, 190});
         backButton.setPosition({340, 450});
+
+        mainButton.setPosition({300, 430});  
 
         buttonMain.push_back({"LOAD GAME", loadGameButton});
         buttonMain.push_back({"NEW GAME", newGameButton});

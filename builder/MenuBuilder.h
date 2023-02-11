@@ -26,6 +26,8 @@ class MenuBuilder : public Builder {
     std::unique_ptr<MenuElement> buildGameWon(ecs::EntityId menu); 
     std::unique_ptr<MenuElement> buildGameLost(ecs::EntityId menu); 
     std::unique_ptr<MenuElement> buildStats(ecs::EntityId menu, ecs::EntityId player); 
+    sf::Text createText(sf::String textContent, int textSize, sf::Vector2f size, sf::Vector2f pos, int yOffset, int xOffset); 
+    sf::Text createText(sf::String textContent, int textSize, sf::RectangleShape, int yOffset, int xOffset); 
 };
 
 

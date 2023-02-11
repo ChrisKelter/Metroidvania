@@ -60,8 +60,6 @@ void StatsMenuComponent::update(const ecs::ECS &ecs)
     currentState = ecs.getComponent<CurrentState>(menu);
     int playerHealth = static_cast<int>(ecs.getComponent<Health>(player).current); 
     health = std::to_string(playerHealth); 
-    
-
 }
 
 
@@ -76,9 +74,7 @@ void StatsMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states)
             if(text.getString() == "HEALTH") { 
                 text.setString(text.getString() + ":    " + health); 
             }
-
-            text.setFont(font); 
-            
+            text.setFont(font);    
             target.draw(text, states); 
         }
     }

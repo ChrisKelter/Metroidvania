@@ -49,7 +49,7 @@ void InputSystem::update(sf::RenderWindow &window, Game &game)
                 break;
             case sf::Keyboard::I:
                 startInteraction(playerId);
-                break ;
+                break;
             default:
                 break;
             }
@@ -67,13 +67,13 @@ void InputSystem::update(sf::RenderWindow &window, Game &game)
                 break;
             case sf::Keyboard::Escape:
                 pauseGame(game.getMenu());
-                break ;
+                break;
             case sf::Keyboard::Up:
                 stopAttack(playerId);
-                break ;
+                break;
             case sf::Keyboard::I:
                 stopInteraction(playerId);
-                break ;
+                break;
             default:
                 break;
             }
@@ -124,11 +124,9 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
     switch (state) {
     case (CurrentState::paused):
         if (menuGraphical.continueButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Continue button clicked" << std::endl;
             state = CurrentState::playing;
 
         } else if (menuGraphical.goMainButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Main menu button clicked" << std::endl;
             state = CurrentState::mainMenu;
 
         } else if (menuGraphical.inventoryButton.getGlobalBounds().contains(mouseCoord)) {
@@ -136,36 +134,38 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
             // TODO: implement inventory
 
         } else if (menuGraphical.statsButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Stats button clicked" << std::endl;
             state = CurrentState::statsMenu;
-
-        } else {
-            std::cout << "Clicked outside of menu" << std::endl;
         }
         break;
     case (CurrentState::mainMenu):
         if (menuGraphical.exitButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Exit button clicked" << std::endl;
             window.close();
         } else if (menuGraphical.newGameButton.getGlobalBounds().contains(mouseCoord)) {
             state = CurrentState::playing;
-            // TODO: Here, the actual loading of new game still needs to happen
         } else if (menuGraphical.loadGameButton.getGlobalBounds().contains(mouseCoord)) {
             state = CurrentState::playing;
-            // TODO: Here, the actual loading still needs to happen
         }
         break;
     case (CurrentState::statsMenu):
         if (menuGraphical.backButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Back button clicked" << std::endl;
             state = CurrentState::paused;
         }
         break;
+    case (CurrentState::gameWon):
+        if (menuGraphical.mainButton.getGlobalBounds().contains(mouseCoord)) {
+            state = CurrentState::mainMenu;
+        }
+        break;
+    case (CurrentState::playerDead):
+        if (menuGraphical.mainButton.getGlobalBounds().contains(mouseCoord)) {
+            state = CurrentState::mainMenu;
+        }
+        break;
+
     default:
         break;
     }
 }
-
 
 void InputSystem::moveLeft(Move move, ecs::EntityId playerId)
 {
@@ -205,15 +205,18 @@ void InputSystem::jump(ecs::EntityId playerId)
     auto &actionState = getComponent<ActionState>(playerId);
     auto collisionState = getComponent<CollisionState>(playerId);
 
-    if (!actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && collisionState.groundCollision) {
+    if (!actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump)
+        && collisionState.groundCollision) {
         physics.force.y = -1.0f * physics.movingForce.y;
         physics.jumpCurrentForceDuration = sf::Time::Zero;
         physics.currentDoubleJumpTimer = physics.doubleJumpDuration;
         actionState.addAction(Action::jump);
     }
 
-    //else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && physics.jumpCount > 1)
-    else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && physics.currentDoubleJumpTimer > sf::Time::Zero) {
+    // else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && physics.jumpCount
+    // > 1)
+    else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump)
+             && physics.currentDoubleJumpTimer > sf::Time::Zero) {
         physics.force.y = -1.0f * physics.movingForce.y;
         physics.jumpCurrentForceDuration = sf::Time::Zero;
         actionState.addAction(Action::doubleJump);
@@ -226,16 +229,19 @@ void InputSystem::startAttack(ecs::EntityId playerId)
     actionState.addAction(Action::attack);
 }
 
-void InputSystem::stopAttack(ecs::EntityId playerId) {
+void InputSystem::stopAttack(ecs::EntityId playerId)
+{
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.removeAction(Action::attack);
 }
 
-void InputSystem::startInteraction(ecs::EntityId playerId) {
+void InputSystem::startInteraction(ecs::EntityId playerId)
+{
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.addAction(Action::interact);
 }
-void InputSystem::stopInteraction(ecs::EntityId playerId) {
+void InputSystem::stopInteraction(ecs::EntityId playerId)
+{
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.removeAction(Action::interact);
 }
