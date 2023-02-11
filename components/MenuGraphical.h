@@ -39,6 +39,7 @@ class MenuGraphical {
     std::vector<ButtonSpecification> buttonMain;
     std::vector<ButtonSpecification> buttonPause;
     std::vector<ButtonSpecialSpecification> buttonStats;
+    std::vector<ButtonSpecialSpecification> buttonInventory;
 
     sf::Vector2f mainMenuButtonSize{350, 100};
     sf::Vector2f narrowButtonSize{250, 50};
@@ -97,5 +98,7 @@ class MenuGraphical {
         buttonStats.push_back({"HEALTH", health, "graphics/menu/Heart_BTN.png"});
         buttonStats.push_back({"LEVEL", level, "graphics/menu/Level_BTN.png"});
         buttonStats.push_back({" ", backButton, "graphics/menu/Backward_BTN.png"});
+
+        buttonInventory.push_back({" ", backButton, "graphics/menu/Backward_BTN.png"});
     }
 };

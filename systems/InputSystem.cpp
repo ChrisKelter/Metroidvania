@@ -130,8 +130,7 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
             state = CurrentState::mainMenu;
 
         } else if (menuGraphical.inventoryButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Inventory button clicked" << std::endl;
-            // TODO: implement inventory
+            state = CurrentState::inventoryMenu; 
 
         } else if (menuGraphical.statsButton.getGlobalBounds().contains(mouseCoord)) {
             state = CurrentState::statsMenu;
@@ -147,6 +146,11 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
         }
         break;
     case (CurrentState::statsMenu):
+        if (menuGraphical.backButton.getGlobalBounds().contains(mouseCoord)) {
+            state = CurrentState::paused;
+        }
+        break;
+    case (CurrentState::inventoryMenu):
         if (menuGraphical.backButton.getGlobalBounds().contains(mouseCoord)) {
             state = CurrentState::paused;
         }

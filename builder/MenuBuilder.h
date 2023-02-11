@@ -9,7 +9,6 @@
 #include "../components/components.h"
 #include "../components/MenuComponent.h"
 #include "../components/MenuGraphical.h"
-#include "../components/InventoryWindow.h"
 #include "../ecs/ECS.h"
 #include <SFML/System/Vector2.hpp>
 #include "../TextureManager.h"
@@ -26,6 +25,7 @@ class MenuBuilder : public Builder {
     std::unique_ptr<MenuElement> buildGameWon(ecs::EntityId menu); 
     std::unique_ptr<MenuElement> buildGameLost(ecs::EntityId menu); 
     std::unique_ptr<MenuElement> buildStats(ecs::EntityId menu, ecs::EntityId player); 
+    std::unique_ptr<MenuElement> buildInventory(ecs::EntityId menu, ecs::EntityId player); 
     sf::Text createText(sf::String textContent, int textSize, sf::Vector2f size, sf::Vector2f pos, int yOffset, int xOffset); 
     sf::Text createText(sf::String textContent, int textSize, sf::RectangleShape, int yOffset, int xOffset); 
 };

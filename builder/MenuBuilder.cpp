@@ -13,20 +13,23 @@ ecs::EntityId MenuBuilder::build(ecs::EntityId player)
     ecs::EntityId menu = ecs.createEntity();
 
     std::vector<std::unique_ptr<MenuElement>> menuElements;
-    ecs.addComponent(menu, CurrentState{CurrentState::gameWon});
+    ecs.addComponent(menu, CurrentState{CurrentState::mainMenu});
     ecs.addComponent(menu, MenuGraphical{});
 
     auto pauseWindow = buildPauseMenu(menu);
     auto statsWindow = buildStats(menu, player);
+    auto inventoryWindow = buildInventory(menu, player);
     auto gameWon = buildGameWon(menu);
     auto gameLost = buildGameLost(menu);
     auto mainMenuWindow = buildMain(menu);
+
 
     menuElements.push_back(std::move(pauseWindow));
     menuElements.push_back(std::move(statsWindow));
     menuElements.push_back(std::move(gameWon));
     menuElements.push_back(std::move(gameLost));
     menuElements.push_back(std::move(mainMenuWindow));
+    menuElements.push_back(std::move(inventoryWindow)); 
     ecs.addComponent(menu, std::move(menuElements));
     return menu;
 }
@@ -185,4 +188,28 @@ std::unique_ptr<MenuElement> MenuBuilder::buildStats(ecs::EntityId menu, ecs::En
         menuComponent.addButtonText(text);
     }
     return std::make_unique<StatsMenuComponent>(menuComponent);
+}
+
+std::unique_ptr<MenuElement> MenuBuilder::buildInventory(ecs::EntityId menu, ecs::EntityId player)
+{
+    const auto bgTexture = textureManager.loadTexture("graphics/menu/Stats.png");
+
+    auto &menuGraphical = ecs.getComponent<MenuGraphical>(menu);
+    menuGraphical.statsWindow.setTexture(bgTexture.get());
+
+    sf::Text text; 
+    int textSize = 36; 
+
+    InventoryMenuComponent menuComponent(menu, player, CurrentState::inventoryMenu, menuGraphical.statsWindow);
+
+    for (auto spec : menuGraphical.buttonInventory) {
+    
+        const auto texture = textureManager.loadTexture(spec.texture);
+        spec.button.setTexture(texture.get());
+        menuComponent.addButton(spec.button);
+
+        text = createText(spec.name, textSize, spec.button, 19, 10);
+        menuComponent.addButtonText(text);
+    }
+    return std::make_unique<InventoryMenuComponent>(menuComponent);
 }

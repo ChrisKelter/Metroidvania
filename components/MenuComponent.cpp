@@ -4,15 +4,13 @@
 
 #include "MenuComponent.h"
 
-
 MenuComponent::MenuComponent(const ecs::EntityId menu, const CurrentState state, const sf::RectangleShape menuWindow)
-    : menu(menu), state (state)
-{ 
-    menuComponent = menuWindow; 
+    : menu(menu), state(state)
+{
+    menuComponent = menuWindow;
     if (!font.loadFromFile("../resources/fonts/impact.ttf")) {
         std::cout << "Font could not be loaded" << std::endl;
     }
-    
 }
 
 void MenuComponent::update(const ecs::ECS &ecs)
@@ -20,70 +18,110 @@ void MenuComponent::update(const ecs::ECS &ecs)
     currentState = ecs.getComponent<CurrentState>(menu);
 }
 
-
-void MenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const 
+void MenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const
 {
     if (currentState == state) {
         target.draw(menuComponent, states);
         for (auto button : buttons) {
             target.draw(button, states);
-        } 
+        }
         for (auto text : buttonText) {
-            text.setFont(font); 
-            target.draw(text, states); 
+            text.setFont(font);
+            target.draw(text, states);
         }
     }
 }
 
-void MenuComponent::addButton(sf::RectangleShape btnShape) {
+void MenuComponent::addButton(sf::RectangleShape btnShape)
+{
     buttons.push_back(btnShape);
 }
 
-void MenuComponent::addButtonText(sf::Text text) { 
+void MenuComponent::addButtonText(sf::Text text)
+{
     buttonText.push_back(text);
 }
 
-
-
-StatsMenuComponent::StatsMenuComponent(const ecs::EntityId menu, const ecs::EntityId player, CurrentState state, const sf::RectangleShape menuWindow)
-    : menu(menu), player (player), state (state)
-{ 
-    menuComponent = menuWindow; 
+StatsMenuComponent::StatsMenuComponent(const ecs::EntityId menu, const ecs::EntityId player, CurrentState state,
+                                       const sf::RectangleShape menuWindow)
+    : menu(menu), player(player), state(state)
+{
+    menuComponent = menuWindow;
     if (!font.loadFromFile("../resources/fonts/impact.ttf")) {
         std::cout << "Font could not be loaded" << std::endl;
     }
-    
 }
 
 void StatsMenuComponent::update(const ecs::ECS &ecs)
 {
     currentState = ecs.getComponent<CurrentState>(menu);
-    int playerHealth = static_cast<int>(ecs.getComponent<Health>(player).current); 
-    health = std::to_string(playerHealth); 
+    int playerHealth = static_cast<int>(ecs.getComponent<Health>(player).current);
+    health = std::to_string(playerHealth);
 }
 
-
-void StatsMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const 
+void StatsMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const
 {
     if (currentState == state) {
         target.draw(menuComponent, states);
         for (auto button : buttons) {
             target.draw(button, states);
-        } 
+        }
         for (auto text : buttonText) {
-            if(text.getString() == "HEALTH") { 
-                text.setString(text.getString() + ":    " + health); 
+            if (text.getString() == "HEALTH") {
+                text.setString(text.getString() + ":    " + health);
             }
-            text.setFont(font);    
-            target.draw(text, states); 
+            text.setFont(font);
+            target.draw(text, states);
         }
     }
 }
 
-void StatsMenuComponent::addButton(sf::RectangleShape btnShape) {
+void StatsMenuComponent::addButton(sf::RectangleShape btnShape)
+{
     buttons.push_back(btnShape);
 }
 
-void StatsMenuComponent::addButtonText(sf::Text text) { 
+void StatsMenuComponent::addButtonText(sf::Text text)
+{
+    buttonText.push_back(text);
+}
+
+InventoryMenuComponent::InventoryMenuComponent(const ecs::EntityId menu, const ecs::EntityId player, CurrentState state,
+                                               const sf::RectangleShape menuWindow)
+    : menu(menu), player(player), state(state)
+{
+    menuComponent = menuWindow;
+    if (!font.loadFromFile("../resources/fonts/impact.ttf")) {
+        std::cout << "Font could not be loaded" << std::endl;
+    }
+}
+
+void InventoryMenuComponent::update(const ecs::ECS &ecs)
+{
+    currentState = ecs.getComponent<CurrentState>(menu);
+    // TODO: implement the actual item handling
+}
+
+void InventoryMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const
+{
+    if (currentState == state) {
+        target.draw(menuComponent, states);
+        for (auto button : buttons) {
+            target.draw(button, states);
+        }
+        for (auto text : buttonText) {
+            text.setFont(font);
+            target.draw(text, states);
+        }
+    }
+}
+
+void InventoryMenuComponent::addButton(sf::RectangleShape btnShape)
+{
+    buttons.push_back(btnShape);
+}
+
+void InventoryMenuComponent::addButtonText(sf::Text text)
+{
     buttonText.push_back(text);
 }
