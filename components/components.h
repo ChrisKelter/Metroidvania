@@ -18,7 +18,6 @@
 #include <memory>
 #include <toml.hpp>
 #include <utility>
-#include "../Tilemap.h"
 
 enum class ColliderType { player, ground, ladder, projectile, door, save, chest, heart, shoes, none};
 

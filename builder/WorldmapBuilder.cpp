@@ -25,7 +25,7 @@ bool WorldmapBuilder::hasSubmap(ecs::EntityId worldmap, int level)
     return submabComponent.submaps.contains(level);
 }
 
-/*
+
 void WorldmapBuilder::addSubmap(ecs::EntityId worldmap, const std::vector<TextureEntity> entities,
                                      const std::vector<TextureTile> tiles, int level)
 {
@@ -64,6 +64,6 @@ void WorldmapBuilder::addSubmap(ecs::EntityId worldmap, const std::vector<Textur
             blocks.push_back(shape);
         }   
     }
-    submapComponent.minimapBlocks.insert(std::pair{level, blocks});
+    submabComponent.submaps.insert(std::pair{level, blocks});
 }
-*/
+

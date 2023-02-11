@@ -18,5 +18,5 @@ class WorldmapBuilder : public Builder {
     ecs::EntityId build(ecs::EntityId player);
     WorldmapBuilder(ecs::ECS &ecs);
     bool hasSubmap(ecs::EntityId worldmap, int level);
-    //void addSubmap(ecs::EntityId worldmap, const std::vector<TextureEntity> entities, const std::vector<TextureTile> tiles, int level);
+    void addSubmap(ecs::EntityId worldmap, const std::vector<TextureEntity> entities, const std::vector<TextureTile> tiles, int level);
 };
