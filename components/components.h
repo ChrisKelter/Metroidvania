@@ -7,7 +7,7 @@
 #include "../SerializationUtil.h"
 #include "../ecs/ECS.h"
 #include "../serializable.h"
-#include <SFML/Audio/Sound.hpp>
+#include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/Shape.hpp>
 #include <SFML/Graphics/Texture.hpp>
