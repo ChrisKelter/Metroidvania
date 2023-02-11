@@ -5,13 +5,13 @@
 		"doc": "https://ldtk.io/json",
 		"schema": "https://ldtk.io/files/JSON_SCHEMA.json",
 		"appAuthor": "Sebastien 'deepnight' Benard",
-		"appVersion": "1.2.4",
+		"appVersion": "1.2.5",
 		"url": "https://ldtk.io"
 	},
 	"iid": "08128110-9f30-11ed-a150-65af6fb3048f",
-	"jsonVersion": "1.2.4",
-	"appBuildId": 464840,
-	"nextUid": 73,
+	"jsonVersion": "1.2.5",
+	"appBuildId": 464870,
+	"nextUid": 75,
 	"identifierStyle": "Capitalize",
 	"toc": [],
 	"worldLayout": "Free",
@@ -43,6 +43,7 @@
 			"identifier": "Entities",
 			"type": "Entities",
 			"uid": 1,
+			"doc": null,
 			"gridSize": 16,
 			"guideGridWid": 0,
 			"guideGridHei": 0,
@@ -70,6 +71,7 @@
 			"identifier": "Collisions_invisible",
 			"type": "IntGrid",
 			"uid": 36,
+			"doc": null,
 			"gridSize": 16,
 			"guideGridWid": 0,
 			"guideGridHei": 0,
@@ -122,6 +124,7 @@
 			"identifier": "Collisions",
 			"type": "IntGrid",
 			"uid": 2,
+			"doc": null,
 			"gridSize": 16,
 			"guideGridWid": 0,
 			"guideGridHei": 0,
@@ -250,6 +253,7 @@
 			"identifier": "Foreground",
 			"type": "AutoLayer",
 			"uid": 4,
+			"doc": null,
 			"gridSize": 16,
 			"guideGridWid": 0,
 			"guideGridHei": 0,
@@ -277,6 +281,7 @@
 			"identifier": "Background",
 			"type": "Tiles",
 			"uid": 7,
+			"doc": null,
 			"gridSize": 16,
 			"guideGridWid": 0,
 			"guideGridHei": 0,
@@ -305,6 +310,7 @@
 			"uid": 15,
 			"tags": [],
 			"exportToToc": false,
+			"doc": null,
 			"width": 24,
 			"height": 24,
 			"resizableX": true,
@@ -401,6 +407,7 @@
 			"uid": 18,
 			"tags": [],
 			"exportToToc": false,
+			"doc": null,
 			"width": 32,
 			"height": 48,
 			"resizableX": true,
@@ -532,6 +539,7 @@
 			"uid": 37,
 			"tags": [],
 			"exportToToc": false,
+			"doc": null,
 			"width": 48,
 			"height": 48,
 			"resizableX": false,
@@ -596,6 +604,7 @@
 			"uid": 38,
 			"tags": [],
 			"exportToToc": false,
+			"doc": null,
 			"width": 32,
 			"height": 32,
 			"resizableX": false,
@@ -692,6 +701,7 @@
 			"uid": 42,
 			"tags": [],
 			"exportToToc": false,
+			"doc": null,
 			"width": 32,
 			"height": 32,
 			"resizableX": false,
@@ -720,6 +730,7 @@
 			"uid": 66,
 			"tags": [],
 			"exportToToc": false,
+			"doc": null,
 			"width": 48,
 			"height": 48,
 			"resizableX": false,
@@ -748,6 +759,7 @@
 			"uid": 67,
 			"tags": [],
 			"exportToToc": false,
+			"doc": null,
 			"width": 48,
 			"height": 48,
 			"resizableX": false,
@@ -770,6 +782,68 @@
 			"pivotX": 0.5,
 			"pivotY": 0.5,
 			"fieldDefs": []
+		},
+		{
+			"identifier": "Key",
+			"uid": 73,
+			"tags": [],
+			"exportToToc": false,
+			"doc": null,
+			"width": 16,
+			"height": 16,
+			"resizableX": false,
+			"resizableY": false,
+			"keepAspectRatio": false,
+			"tileOpacity": 1,
+			"fillOpacity": 0.08,
+			"lineOpacity": 0,
+			"hollow": false,
+			"color": "#BE4A2F",
+			"renderMode": "Tile",
+			"showName": true,
+			"tilesetId": 32,
+			"tileRenderMode": "FitInside",
+			"tileRect": { "tilesetUid": 32, "x": 64, "y": 0, "w": 32, "h": 32 },
+			"nineSliceBorders": [],
+			"maxCount": 0,
+			"limitScope": "PerLevel",
+			"limitBehavior": "MoveLastOne",
+			"pivotX": 0.5,
+			"pivotY": 0.5,
+			"fieldDefs": [
+				{
+					"identifier": "Door",
+					"doc": null,
+					"__type": "EntityRef",
+					"uid": 74,
+					"type": "F_EntityRef",
+					"isArray": false,
+					"canBeNull": false,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "CurvedArrow",
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefTags": [],
+					"tilesetUid": null
+				}
+			]
 		}
 	], "tilesets": [
 		{
@@ -986,15 +1060,15 @@
 							"defUid": 18,
 							"px": [984,176],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
 									"id": "V_Bool",
-									"params": [ true ]
+									"params": [ false ]
 								}] },
 								{ "__identifier": "Link", "__value": {
 									"entityIid": "da969670-7820-11ed-8b71-25e04306e27b",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "f880e750-9f30-11ed-a1b8-d3d0a84863cf"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["da969670-7820-11ed-8b71-25e04306e27b"]
@@ -1072,6 +1146,28 @@
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
 								{ "__identifier": "Name", "__value": "Melee", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [] }
 							]
+						},
+						{
+							"__identifier": "Key",
+							"__grid": [45,6],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": { "tilesetUid": 32, "x": 64, "y": 0, "w": 32, "h": 32 },
+							"__smartColor": "#BE4A2F",
+							"iid": "e740f3f0-9f30-11ed-8ac5-8da573a6b89d",
+							"width": 16,
+							"height": 16,
+							"defUid": 73,
+							"px": [728,104],
+							"fieldInstances": [{ "__identifier": "Door", "__value": {
+								"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
+								"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
+								"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
+								"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
+							}, "__type": "EntityRef", "__tile": null, "defUid": 74, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
+							}] }]
 						}
 					]
 				},
@@ -3179,7 +3275,7 @@
 									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
 									"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
 									"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
-									"worldIid": "f880e750-9f30-11ed-a1b8-d3d0a84863cf"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
@@ -3268,7 +3364,7 @@
 									"entityIid": "187dbd40-9f30-11ed-8c5f-dfbac7c345bf",
 									"layerIid": "0b732fb1-9f30-11ed-8c5f-dbc2181170cc",
 									"levelIid": "0b732fb0-9f30-11ed-8c5f-3d975e20548f",
-									"worldIid": "f880e750-9f30-11ed-a1b8-d3d0a84863cf"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["187dbd40-9f30-11ed-8c5f-dfbac7c345bf"]
@@ -5444,7 +5540,7 @@
 									"entityIid": "0335e4d0-9f30-11ed-8c5f-c5e0a30deeb4",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "f880e750-9f30-11ed-a1b8-d3d0a84863cf"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["0335e4d0-9f30-11ed-8c5f-c5e0a30deeb4"]
@@ -5473,7 +5569,7 @@
 									"entityIid": "f446ed90-9f30-11ed-8c5f-03e17f1def4f",
 									"layerIid": "bc006990-9f30-11ed-8c5f-d11a65fbe955",
 									"levelIid": "bc004280-9f30-11ed-8c5f-398ff62e5987",
-									"worldIid": "f880e750-9f30-11ed-a1b8-d3d0a84863cf"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["f446ed90-9f30-11ed-8c5f-03e17f1def4f"]
@@ -7518,7 +7614,7 @@
 									"entityIid": "01a24520-9f30-11ed-8c5f-d99f278e2512",
 									"layerIid": "0b732fb1-9f30-11ed-8c5f-dbc2181170cc",
 									"levelIid": "0b732fb0-9f30-11ed-8c5f-3d975e20548f",
-									"worldIid": "f880e750-9f30-11ed-a1b8-d3d0a84863cf"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["01a24520-9f30-11ed-8c5f-d99f278e2512"]
@@ -7598,7 +7694,7 @@
 									"entityIid": "d6edd8c0-9f30-11ed-8c5f-613e7d1dcdfc",
 									"layerIid": "480fc001-9f30-11ed-8c5f-1fcc977c77ec",
 									"levelIid": "480fc000-9f30-11ed-8c5f-65c0d3cf2f44",
-									"worldIid": "f880e750-9f30-11ed-a1b8-d3d0a84863cf"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["d6edd8c0-9f30-11ed-8c5f-613e7d1dcdfc"]
@@ -9724,7 +9820,7 @@
 									"entityIid": "455194f0-9f30-11ed-8c5f-5539cfbc7c58",
 									"layerIid": "15fb5b50-9f30-11ed-8c5f-6f6749bae77a",
 									"levelIid": "15fb3440-9f30-11ed-8c5f-3541bbb46b3c",
-									"worldIid": "f880e750-9f30-11ed-a1b8-d3d0a84863cf"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["455194f0-9f30-11ed-8c5f-5539cfbc7c58"]
@@ -9753,7 +9849,7 @@
 									"entityIid": "4ddff090-9f30-11ed-8c5f-d3503b035ce2",
 									"layerIid": "bc006990-9f30-11ed-8c5f-d11a65fbe955",
 									"levelIid": "bc004280-9f30-11ed-8c5f-398ff62e5987",
-									"worldIid": "f880e750-9f30-11ed-a1b8-d3d0a84863cf"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["4ddff090-9f30-11ed-8c5f-d3503b035ce2"]
@@ -12011,7 +12107,7 @@
 									"entityIid": "d3d6fbd0-9f30-11ed-8c5f-57d6a97d01ca",
 									"layerIid": "480fc001-9f30-11ed-8c5f-1fcc977c77ec",
 									"levelIid": "480fc000-9f30-11ed-8c5f-65c0d3cf2f44",
-									"worldIid": "f880e750-9f30-11ed-a1b8-d3d0a84863cf"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["d3d6fbd0-9f30-11ed-8c5f-57d6a97d01ca"]

@@ -171,8 +171,7 @@ void Tilemap::addFieldsToEntity(const ldtk::Entity& entity, TextureEntity& textu
     else if (textureEntity.colliderType == ColliderType::item) {
         if (hasField(entity, "Door")) {
             auto linkField = entity.getField<ldtk::FieldType::EntityRef>("Door");
-            fields.insert(std::pair("Door", linkField.value()->iid.str())); // get door iid
-            std::cout << "Door Link: " << linkField.value()->iid.str() << std::endl;
+            fields.insert(std::pair("Door", linkField.value()->iid.str())); // get door iidy
         }
     }
 }
