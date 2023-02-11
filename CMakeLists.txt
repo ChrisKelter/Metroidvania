@@ -26,45 +26,57 @@ FetchContent_MakeAvailable(SFML LDtkLoader toml11)
 
 set(SOURCE_FILES main.cpp
         ecs/ECS.h ecs/ECS.ipp ecs/ECS.cpp
+
         components/components.h
+        components/Persistable.h
         components/AnimatedSprite.cpp components/AnimatedSprite.h
         components/MenuComponent.cpp components/MenuComponent.h
         components/InventoryWindow.cpp components/InventoryWindow.h
+        components/HealthBar.cpp components/HealthBar.h
+        components/ActionState.cpp components/ActionState.h
+        components/Item.cpp components/Item.h
+
         systems/PositionSystem.cpp systems/PositionSystem.h
         systems/RenderSystem.cpp systems/RenderSystem.h
-        Application.cpp Application.h
         systems/InputSystem.cpp systems/InputSystem.h
         systems/SpriteSystem.cpp systems/SpriteSystem.h
         systems/PhysicsSystem.cpp systems/PhysicsSystem.h
         systems/MenuSystem.cpp systems/MenuSystem.h
-        TextureManager.cpp TextureManager.h
-        builder/Builder.cpp builder/Builder.h
-        builder/PlayerBuilder.cpp builder/PlayerBuilder.h
-        builder/MenuBuilder.cpp builder/MenuBuilder.h
-        statemachine/StateMachine.h
         systems/StateSystem.cpp systems/StateSystem.h
-        statemachine/EnemyStates.h statemachine/MeleeEnemy.cpp statemachine/RangedEnemy.cpp
-        MathUtil.h
-        builder/EnemyBuilder.cpp builder/EnemyBuilder.h
-        Tilemap.cpp Tilemap.h
-        builder/TileBuilder.cpp builder/TileBuilder.h
-        Game.cpp Game.h
         systems/CameraSystem.h systems/CameraSystem.cpp
         systems/HudSystem.cpp systems/HudSystem.h
-        components/HealthBar.cpp components/HealthBar.h
-        builder/HudBuilder.cpp builder/HudBuilder.h
         systems/RespawnSystem.cpp systems/RespawnSystem.h
         systems/BoundsSystem.cpp systems/BoundsSystem.h
         systems/AttackSystem.cpp systems/AttackSystem.h
         systems/DebugRenderSystem.cpp systems/DebugRenderSystem.h
-        builder/ProjectileBuilder.cpp builder/ProjectileBuilder.h
         systems/ProjectileSystem.cpp systems/ProjectileSystem.h
-        SerializationUtil.h serializable.h
         systems/PersistenceSystem.cpp systems/PersistenceSystem.h
-        components/Persistable.h
+        systems/EntityInteractionSystem.cpp systems/EntityInteractionSystem.h
+
+        TextureManager.cpp TextureManager.h
+
+        builder/Builder.cpp builder/Builder.h
+        builder/PlayerBuilder.cpp builder/PlayerBuilder.h
+        builder/MenuBuilder.cpp builder/MenuBuilder.h
+        builder/EnemyBuilder.cpp builder/EnemyBuilder.h
+        builder/TileBuilder.cpp builder/TileBuilder.h
+        builder/HudBuilder.cpp builder/HudBuilder.h
+        builder/ProjectileBuilder.cpp builder/ProjectileBuilder.h
         builder/EntityBuilder.cpp builder/EntityBuilder.h
-        systems/EntityCollisionSystem.cpp systems/EntityCollisionSystem.h
-        components/ActionState.cpp components/ActionState.h statemachine/BossEnemy.cpp)
+
+        statemachine/StateMachine.h
+        statemachine/EnemyStates.h
+        statemachine/MeleeEnemy.cpp
+        statemachine/RangedEnemy.cpp
+        statemachine/BossEnemy.cpp
+
+        MathUtil.h
+        SerializationUtil.h serializable.h
+
+        Application.cpp Application.h
+        Tilemap.cpp Tilemap.h
+        Game.cpp Game.h
+        )
 
 add_executable(cpp_metroidvania ${SOURCE_FILES})
 

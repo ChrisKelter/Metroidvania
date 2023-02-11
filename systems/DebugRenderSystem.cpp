@@ -35,6 +35,7 @@ void DebugRenderSystem::update(sf::RenderWindow &window, bool debug)
             color = sf::Color::Magenta;
             break;
         case ColliderType::door:
+        case ColliderType::item:
         case ColliderType::save:
         case ColliderType::chest:
         case ColliderType::heart:

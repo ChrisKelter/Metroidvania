@@ -18,6 +18,9 @@ class PersistenceSystem : public ecs::System {
     void setLevel(int level, SaveSlot slot);
     std::optional<int> getLevel(SaveSlot slot) const;
 
+    void addSkippedInstance(SaveSlot saveSlot, const std::string& instanceId);
+    std::unordered_set<std::string> getSkippedInstances(SaveSlot slot) const;
+
     void saveEntity(ecs::ECS &ecs, ecs::EntityId id);
 
     void clear(SaveSlot slot);

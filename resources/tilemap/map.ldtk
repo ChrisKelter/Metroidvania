@@ -5,13 +5,15 @@
 		"doc": "https://ldtk.io/json",
 		"schema": "https://ldtk.io/files/JSON_SCHEMA.json",
 		"appAuthor": "Sebastien 'deepnight' Benard",
-		"appVersion": "1.1.3",
+		"appVersion": "1.2.5",
 		"url": "https://ldtk.io"
 	},
-	"jsonVersion": "1.1.3",
-	"appBuildId": 458364,
-	"nextUid": 73,
+	"iid": "08128110-9f30-11ed-a150-65af6fb3048f",
+	"jsonVersion": "1.2.5",
+	"appBuildId": 464870,
+	"nextUid": 75,
 	"identifierStyle": "Capitalize",
+	"toc": [],
 	"worldLayout": "Free",
 	"worldGridWidth": 256,
 	"worldGridHeight": 256,
@@ -27,11 +29,13 @@
 	"exportTiled": false,
 	"simplifiedExport": false,
 	"imageExportMode": "None",
+	"exportLevelBg": true,
 	"pngFilePattern": null,
 	"backupOnSave": false,
 	"backupLimit": 10,
 	"levelNamePattern": "Level_%idx",
 	"tutorialDesc": null,
+	"customCommands": [],
 	"flags": [],
 	"defs": { "layers": [
 		{
@@ -39,6 +43,7 @@
 			"identifier": "Entities",
 			"type": "Entities",
 			"uid": 1,
+			"doc": null,
 			"gridSize": 16,
 			"guideGridWid": 0,
 			"guideGridHei": 0,
@@ -46,6 +51,7 @@
 			"inactiveOpacity": 0.6,
 			"hideInList": false,
 			"hideFieldsWhenInactive": true,
+			"canSelectWhenInactive": true,
 			"pxOffsetX": 0,
 			"pxOffsetY": 0,
 			"parallaxFactorX": 0,
@@ -54,7 +60,6 @@
 			"requiredTags": [],
 			"excludedTags": [],
 			"intGridValues": [],
-			"autoTilesetDefUid": null,
 			"autoRuleGroups": [],
 			"autoSourceLayerDefUid": null,
 			"tilesetDefUid": null,
@@ -66,6 +71,7 @@
 			"identifier": "Collisions_invisible",
 			"type": "IntGrid",
 			"uid": 36,
+			"doc": null,
 			"gridSize": 16,
 			"guideGridWid": 0,
 			"guideGridHei": 0,
@@ -73,6 +79,7 @@
 			"inactiveOpacity": 1,
 			"hideInList": false,
 			"hideFieldsWhenInactive": false,
+			"canSelectWhenInactive": true,
 			"pxOffsetX": 0,
 			"pxOffsetY": 0,
 			"parallaxFactorX": 0,
@@ -81,18 +88,140 @@
 			"requiredTags": [],
 			"excludedTags": [],
 			"intGridValues": [{ "value": 1, "identifier": "collisions", "color": "#740000" }],
-			"autoTilesetDefUid": 5,
-			"autoRuleGroups": [{
-				"uid": 55,
-				"name": "New group",
-				"active": true,
-				"isOptional": false,
-				"rules": [
+			"autoRuleGroups": [{ "uid": 55, "name": "New group", "active": true, "isOptional": false, "rules": [
+				{
+					"uid": 57,
+					"active": true,
+					"size": 1,
+					"tileIds": [0],
+					"chance": 1,
+					"breakOnMatch": true,
+					"pattern": [1],
+					"flipX": false,
+					"flipY": false,
+					"xModulo": 1,
+					"yModulo": 1,
+					"xOffset": 0,
+					"yOffset": 0,
+					"checker": "None",
+					"tileMode": "Stamp",
+					"pivotX": 0,
+					"pivotY": 0,
+					"outOfBoundsValue": null,
+					"perlinActive": false,
+					"perlinSeed": 8023117,
+					"perlinScale": 0.2,
+					"perlinOctaves": 2
+				}
+			], "usesWizard": false }],
+			"autoSourceLayerDefUid": null,
+			"tilesetDefUid": 5,
+			"tilePivotX": 0,
+			"tilePivotY": 0
+		},
+		{
+			"__type": "IntGrid",
+			"identifier": "Collisions",
+			"type": "IntGrid",
+			"uid": 2,
+			"doc": null,
+			"gridSize": 16,
+			"guideGridWid": 0,
+			"guideGridHei": 0,
+			"displayOpacity": 1,
+			"inactiveOpacity": 1,
+			"hideInList": false,
+			"hideFieldsWhenInactive": false,
+			"canSelectWhenInactive": true,
+			"pxOffsetX": 0,
+			"pxOffsetY": 0,
+			"parallaxFactorX": 0,
+			"parallaxFactorY": 0,
+			"parallaxScaling": true,
+			"requiredTags": [],
+			"excludedTags": [],
+			"intGridValues": [ { "value": 1, "identifier": "Stone", "color": "#000000" }, { "value": 2, "identifier": "Pipe", "color": "#D95F43" } ],
+			"autoRuleGroups": [
+				{ "uid": 23, "name": "Red", "active": false, "isOptional": false, "rules": [
 					{
-						"uid": 57,
+						"uid": 26,
 						"active": true,
 						"size": 1,
-						"tileIds": [0],
+						"tileIds": [208,240,272,304,336,368,209,241,273,305,337,369],
+						"chance": 1,
+						"breakOnMatch": true,
+						"pattern": [0],
+						"flipX": false,
+						"flipY": false,
+						"xModulo": 1,
+						"yModulo": 1,
+						"xOffset": 0,
+						"yOffset": 0,
+						"checker": "None",
+						"tileMode": "Stamp",
+						"pivotX": 0,
+						"pivotY": 0,
+						"outOfBoundsValue": null,
+						"perlinActive": false,
+						"perlinSeed": 8651052,
+						"perlinScale": 0.2,
+						"perlinOctaves": 2
+					}
+				], "usesWizard": false },
+				{ "uid": 8, "name": "New group", "active": true, "isOptional": false, "rules": [
+					{
+						"uid": 70,
+						"active": true,
+						"size": 1,
+						"tileIds": [448,480,449,481],
+						"chance": 1,
+						"breakOnMatch": true,
+						"pattern": [2],
+						"flipX": false,
+						"flipY": false,
+						"xModulo": 2,
+						"yModulo": 2,
+						"xOffset": 0,
+						"yOffset": 0,
+						"checker": "None",
+						"tileMode": "Stamp",
+						"pivotX": 0,
+						"pivotY": 0,
+						"outOfBoundsValue": null,
+						"perlinActive": false,
+						"perlinSeed": 343650,
+						"perlinScale": 0.2,
+						"perlinOctaves": 2
+					},
+					{
+						"uid": 61,
+						"active": true,
+						"size": 3,
+						"tileIds": [8],
+						"chance": 1,
+						"breakOnMatch": true,
+						"pattern": [0,-1,0,0,1,0,0,0,0],
+						"flipX": false,
+						"flipY": false,
+						"xModulo": 1,
+						"yModulo": 1,
+						"xOffset": 0,
+						"yOffset": 0,
+						"checker": "None",
+						"tileMode": "Stamp",
+						"pivotX": 0,
+						"pivotY": 0,
+						"outOfBoundsValue": null,
+						"perlinActive": false,
+						"perlinSeed": 3659089,
+						"perlinScale": 0.2,
+						"perlinOctaves": 2
+					},
+					{
+						"uid": 62,
+						"active": true,
+						"size": 1,
+						"tileIds": [40],
 						"chance": 1,
 						"breakOnMatch": true,
 						"pattern": [1],
@@ -108,151 +237,11 @@
 						"pivotY": 0,
 						"outOfBoundsValue": null,
 						"perlinActive": false,
-						"perlinSeed": 8023117,
+						"perlinSeed": 636528,
 						"perlinScale": 0.2,
 						"perlinOctaves": 2
 					}
-				]
-			}],
-			"autoSourceLayerDefUid": null,
-			"tilesetDefUid": 5,
-			"tilePivotX": 0,
-			"tilePivotY": 0
-		},
-		{
-			"__type": "IntGrid",
-			"identifier": "Collisions",
-			"type": "IntGrid",
-			"uid": 2,
-			"gridSize": 16,
-			"guideGridWid": 0,
-			"guideGridHei": 0,
-			"displayOpacity": 1,
-			"inactiveOpacity": 1,
-			"hideInList": false,
-			"hideFieldsWhenInactive": false,
-			"pxOffsetX": 0,
-			"pxOffsetY": 0,
-			"parallaxFactorX": 0,
-			"parallaxFactorY": 0,
-			"parallaxScaling": true,
-			"requiredTags": [],
-			"excludedTags": [],
-			"intGridValues": [ { "value": 1, "identifier": "Stone", "color": "#000000" }, { "value": 2, "identifier": "Pipe", "color": "#D95F43" } ],
-			"autoTilesetDefUid": 6,
-			"autoRuleGroups": [
-				{
-					"uid": 23,
-					"name": "Red",
-					"active": false,
-					"isOptional": false,
-					"rules": [
-						{
-							"uid": 26,
-							"active": true,
-							"size": 1,
-							"tileIds": [208,240,272,304,336,368,209,241,273,305,337,369],
-							"chance": 1,
-							"breakOnMatch": true,
-							"pattern": [0],
-							"flipX": false,
-							"flipY": false,
-							"xModulo": 1,
-							"yModulo": 1,
-							"xOffset": 0,
-							"yOffset": 0,
-							"checker": "None",
-							"tileMode": "Stamp",
-							"pivotX": 0,
-							"pivotY": 0,
-							"outOfBoundsValue": null,
-							"perlinActive": false,
-							"perlinSeed": 8651052,
-							"perlinScale": 0.2,
-							"perlinOctaves": 2
-						}
-					]
-				},
-				{
-					"uid": 8,
-					"name": "New group",
-					"active": true,
-					"isOptional": false,
-					"rules": [
-						{
-							"uid": 70,
-							"active": true,
-							"size": 1,
-							"tileIds": [448,480,449,481],
-							"chance": 1,
-							"breakOnMatch": true,
-							"pattern": [2],
-							"flipX": false,
-							"flipY": false,
-							"xModulo": 2,
-							"yModulo": 2,
-							"xOffset": 0,
-							"yOffset": 0,
-							"checker": "None",
-							"tileMode": "Stamp",
-							"pivotX": 0,
-							"pivotY": 0,
-							"outOfBoundsValue": null,
-							"perlinActive": false,
-							"perlinSeed": 343650,
-							"perlinScale": 0.2,
-							"perlinOctaves": 2
-						},
-						{
-							"uid": 61,
-							"active": true,
-							"size": 3,
-							"tileIds": [8],
-							"chance": 1,
-							"breakOnMatch": true,
-							"pattern": [0,-1,0,0,1,0,0,0,0],
-							"flipX": false,
-							"flipY": false,
-							"xModulo": 1,
-							"yModulo": 1,
-							"xOffset": 0,
-							"yOffset": 0,
-							"checker": "None",
-							"tileMode": "Stamp",
-							"pivotX": 0,
-							"pivotY": 0,
-							"outOfBoundsValue": null,
-							"perlinActive": false,
-							"perlinSeed": 3659089,
-							"perlinScale": 0.2,
-							"perlinOctaves": 2
-						},
-						{
-							"uid": 62,
-							"active": true,
-							"size": 1,
-							"tileIds": [40],
-							"chance": 1,
-							"breakOnMatch": true,
-							"pattern": [1],
-							"flipX": false,
-							"flipY": false,
-							"xModulo": 1,
-							"yModulo": 1,
-							"xOffset": 0,
-							"yOffset": 0,
-							"checker": "None",
-							"tileMode": "Stamp",
-							"pivotX": 0,
-							"pivotY": 0,
-							"outOfBoundsValue": null,
-							"perlinActive": false,
-							"perlinSeed": 636528,
-							"perlinScale": 0.2,
-							"perlinOctaves": 2
-						}
-					]
-				}
+				], "usesWizard": false }
 			],
 			"autoSourceLayerDefUid": null,
 			"tilesetDefUid": 6,
@@ -264,6 +253,7 @@
 			"identifier": "Foreground",
 			"type": "AutoLayer",
 			"uid": 4,
+			"doc": null,
 			"gridSize": 16,
 			"guideGridWid": 0,
 			"guideGridHei": 0,
@@ -271,6 +261,7 @@
 			"inactiveOpacity": 1,
 			"hideInList": false,
 			"hideFieldsWhenInactive": false,
+			"canSelectWhenInactive": true,
 			"pxOffsetX": 0,
 			"pxOffsetY": 0,
 			"parallaxFactorX": 0,
@@ -279,7 +270,6 @@
 			"requiredTags": [],
 			"excludedTags": [],
 			"intGridValues": [],
-			"autoTilesetDefUid": null,
 			"autoRuleGroups": [],
 			"autoSourceLayerDefUid": null,
 			"tilesetDefUid": null,
@@ -291,6 +281,7 @@
 			"identifier": "Background",
 			"type": "Tiles",
 			"uid": 7,
+			"doc": null,
 			"gridSize": 16,
 			"guideGridWid": 0,
 			"guideGridHei": 0,
@@ -298,6 +289,7 @@
 			"inactiveOpacity": 1,
 			"hideInList": false,
 			"hideFieldsWhenInactive": false,
+			"canSelectWhenInactive": true,
 			"pxOffsetX": 0,
 			"pxOffsetY": 0,
 			"parallaxFactorX": 0,
@@ -306,7 +298,6 @@
 			"requiredTags": [],
 			"excludedTags": [],
 			"intGridValues": [],
-			"autoTilesetDefUid": 5,
 			"autoRuleGroups": [],
 			"autoSourceLayerDefUid": null,
 			"tilesetDefUid": 5,
@@ -318,6 +309,8 @@
 			"identifier": "Chest",
 			"uid": 15,
 			"tags": [],
+			"exportToToc": false,
+			"doc": null,
 			"width": 24,
 			"height": 24,
 			"resizableX": true,
@@ -331,7 +324,6 @@
 			"renderMode": "Tile",
 			"showName": true,
 			"tilesetId": 32,
-			"tileId": 15,
 			"tileRenderMode": "FitInside",
 			"tileRect": { "tilesetUid": 32, "x": 32, "y": 32, "w": 32, "h": 32 },
 			"nineSliceBorders": [],
@@ -343,6 +335,7 @@
 			"fieldDefs": [
 				{
 					"identifier": "Chest_state",
+					"doc": null,
 					"__type": "LocalEnum.Chest_state",
 					"uid": 34,
 					"type": "F_Enum(20)",
@@ -352,7 +345,9 @@
 					"arrayMaxLength": null,
 					"editorDisplayMode": "Hidden",
 					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
 					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
 					"editorCutLongValues": true,
 					"editorTextSuffix": null,
 					"editorTextPrefix": null,
@@ -372,6 +367,7 @@
 				},
 				{
 					"identifier": "type",
+					"doc": null,
 					"__type": "String",
 					"uid": 46,
 					"type": "F_String",
@@ -381,7 +377,9 @@
 					"arrayMaxLength": null,
 					"editorDisplayMode": "Hidden",
 					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
 					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
 					"editorCutLongValues": true,
 					"editorTextSuffix": null,
 					"editorTextPrefix": null,
@@ -408,6 +406,8 @@
 			"identifier": "Door",
 			"uid": 18,
 			"tags": [],
+			"exportToToc": false,
+			"doc": null,
 			"width": 32,
 			"height": 48,
 			"resizableX": true,
@@ -421,7 +421,6 @@
 			"renderMode": "Tile",
 			"showName": true,
 			"tilesetId": 29,
-			"tileId": 21,
 			"tileRenderMode": "FitInside",
 			"tileRect": { "tilesetUid": 29, "x": 336, "y": 0, "w": 32, "h": 48 },
 			"nineSliceBorders": [],
@@ -433,6 +432,7 @@
 			"fieldDefs": [
 				{
 					"identifier": "open",
+					"doc": null,
 					"__type": "Bool",
 					"uid": 19,
 					"type": "F_Bool",
@@ -442,7 +442,9 @@
 					"arrayMaxLength": null,
 					"editorDisplayMode": "ValueOnly",
 					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
 					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
 					"editorCutLongValues": true,
 					"editorTextSuffix": null,
 					"editorTextPrefix": null,
@@ -465,6 +467,7 @@
 				},
 				{
 					"identifier": "Link",
+					"doc": null,
 					"__type": "EntityRef",
 					"uid": 27,
 					"type": "F_EntityRef",
@@ -474,7 +477,9 @@
 					"arrayMaxLength": null,
 					"editorDisplayMode": "RefLinkBetweenCenters",
 					"editorDisplayPos": "Above",
+					"editorLinkStyle": "CurvedArrow",
 					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
 					"editorCutLongValues": true,
 					"editorTextSuffix": null,
 					"editorTextPrefix": null,
@@ -494,6 +499,7 @@
 				},
 				{
 					"identifier": "type",
+					"doc": null,
 					"__type": "String",
 					"uid": 47,
 					"type": "F_String",
@@ -503,7 +509,9 @@
 					"arrayMaxLength": null,
 					"editorDisplayMode": "Hidden",
 					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
 					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
 					"editorCutLongValues": true,
 					"editorTextSuffix": null,
 					"editorTextPrefix": null,
@@ -530,6 +538,8 @@
 			"identifier": "Save",
 			"uid": 37,
 			"tags": [],
+			"exportToToc": false,
+			"doc": null,
 			"width": 48,
 			"height": 48,
 			"resizableX": false,
@@ -543,7 +553,6 @@
 			"renderMode": "Tile",
 			"showName": true,
 			"tilesetId": 32,
-			"tileId": 51,
 			"tileRenderMode": "FitInside",
 			"tileRect": { "tilesetUid": 32, "x": 288, "y": 96, "w": 32, "h": 32 },
 			"nineSliceBorders": [],
@@ -555,6 +564,7 @@
 			"fieldDefs": [
 				{
 					"identifier": "type",
+					"doc": null,
 					"__type": "String",
 					"uid": 48,
 					"type": "F_String",
@@ -564,7 +574,9 @@
 					"arrayMaxLength": null,
 					"editorDisplayMode": "Hidden",
 					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
 					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
 					"editorCutLongValues": true,
 					"editorTextSuffix": null,
 					"editorTextPrefix": null,
@@ -591,6 +603,8 @@
 			"identifier": "Enemy",
 			"uid": 38,
 			"tags": [],
+			"exportToToc": false,
+			"doc": null,
 			"width": 32,
 			"height": 32,
 			"resizableX": false,
@@ -604,7 +618,6 @@
 			"renderMode": "Rectangle",
 			"showName": true,
 			"tilesetId": null,
-			"tileId": null,
 			"tileRenderMode": "FitInside",
 			"tileRect": null,
 			"nineSliceBorders": [],
@@ -616,6 +629,7 @@
 			"fieldDefs": [
 				{
 					"identifier": "Health",
+					"doc": null,
 					"__type": "Int",
 					"uid": 40,
 					"type": "F_Int",
@@ -625,7 +639,9 @@
 					"arrayMaxLength": null,
 					"editorDisplayMode": "Hidden",
 					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
 					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
 					"editorCutLongValues": true,
 					"editorTextSuffix": null,
 					"editorTextPrefix": null,
@@ -645,6 +661,7 @@
 				},
 				{
 					"identifier": "Name",
+					"doc": null,
 					"__type": "String",
 					"uid": 41,
 					"type": "F_String",
@@ -652,9 +669,11 @@
 					"canBeNull": true,
 					"arrayMinLength": null,
 					"arrayMaxLength": null,
-					"editorDisplayMode": "ValueOnly",
+					"editorDisplayMode": "Hidden",
 					"editorDisplayPos": "Above",
+					"editorLinkStyle": "StraightArrow",
 					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
 					"editorCutLongValues": true,
 					"editorTextSuffix": null,
 					"editorTextPrefix": null,
@@ -681,6 +700,8 @@
 			"identifier": "Player",
 			"uid": 42,
 			"tags": [],
+			"exportToToc": false,
+			"doc": null,
 			"width": 32,
 			"height": 32,
 			"resizableX": false,
@@ -694,7 +715,6 @@
 			"renderMode": "Rectangle",
 			"showName": true,
 			"tilesetId": null,
-			"tileId": null,
 			"tileRenderMode": "FitInside",
 			"tileRect": null,
 			"nineSliceBorders": [],
@@ -709,6 +729,8 @@
 			"identifier": "Heart",
 			"uid": 66,
 			"tags": [],
+			"exportToToc": false,
+			"doc": null,
 			"width": 48,
 			"height": 48,
 			"resizableX": false,
@@ -722,7 +744,6 @@
 			"renderMode": "Tile",
 			"showName": true,
 			"tilesetId": 32,
-			"tileId": 213,
 			"tileRenderMode": "FitInside",
 			"tileRect": { "tilesetUid": 32, "x": 96, "y": 480, "w": 32, "h": 32 },
 			"nineSliceBorders": [],
@@ -737,6 +758,8 @@
 			"identifier": "Jump",
 			"uid": 67,
 			"tags": [],
+			"exportToToc": false,
+			"doc": null,
 			"width": 48,
 			"height": 48,
 			"resizableX": false,
@@ -750,7 +773,6 @@
 			"renderMode": "Tile",
 			"showName": true,
 			"tilesetId": 32,
-			"tileId": 44,
 			"tileRenderMode": "FitInside",
 			"tileRect": { "tilesetUid": 32, "x": 64, "y": 96, "w": 32, "h": 32 },
 			"nineSliceBorders": [],
@@ -760,6 +782,68 @@
 			"pivotX": 0.5,
 			"pivotY": 0.5,
 			"fieldDefs": []
+		},
+		{
+			"identifier": "Key",
+			"uid": 73,
+			"tags": [],
+			"exportToToc": false,
+			"doc": null,
+			"width": 16,
+			"height": 16,
+			"resizableX": false,
+			"resizableY": false,
+			"keepAspectRatio": false,
+			"tileOpacity": 1,
+			"fillOpacity": 0.08,
+			"lineOpacity": 0,
+			"hollow": false,
+			"color": "#BE4A2F",
+			"renderMode": "Tile",
+			"showName": true,
+			"tilesetId": 32,
+			"tileRenderMode": "FitInside",
+			"tileRect": { "tilesetUid": 32, "x": 64, "y": 0, "w": 32, "h": 32 },
+			"nineSliceBorders": [],
+			"maxCount": 0,
+			"limitScope": "PerLevel",
+			"limitBehavior": "MoveLastOne",
+			"pivotX": 0.5,
+			"pivotY": 0.5,
+			"fieldDefs": [
+				{
+					"identifier": "Door",
+					"doc": null,
+					"__type": "EntityRef",
+					"uid": 74,
+					"type": "F_EntityRef",
+					"isArray": false,
+					"canBeNull": false,
+					"arrayMinLength": null,
+					"arrayMaxLength": null,
+					"editorDisplayMode": "RefLinkBetweenCenters",
+					"editorDisplayPos": "Above",
+					"editorLinkStyle": "CurvedArrow",
+					"editorAlwaysShow": false,
+					"editorShowInWorld": true,
+					"editorCutLongValues": true,
+					"editorTextSuffix": null,
+					"editorTextPrefix": null,
+					"useForSmartColor": false,
+					"min": null,
+					"max": null,
+					"regex": null,
+					"acceptFileTypes": null,
+					"defaultOverride": null,
+					"textLanguageMode": null,
+					"symmetricalRef": false,
+					"autoChainRef": true,
+					"allowOutOfLevelRef": true,
+					"allowedRefs": "Any",
+					"allowedRefTags": [],
+					"tilesetUid": null
+				}
+			]
 		}
 	], "tilesets": [
 		{
@@ -851,13 +935,13 @@
 			}
 		},
 		{
-			"__cWid": 16,
+			"__cWid": 32,
 			"__cHei": 64,
 			"identifier": "Internal_Icons",
 			"uid": 39,
 			"relPath": null,
 			"embedAtlas": "LdtkIcons",
-			"pxWid": 256,
+			"pxWid": 512,
 			"pxHei": 1024,
 			"tileGridSize": 16,
 			"spacing": 0,
@@ -868,8 +952,8 @@
 			"customData": [],
 			"savedSelections": [],
 			"cachedPixelData": {
-				"opaqueTiles": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-				"averageColors": "00004b344233459b423349a959a9379c688769758ca4bc9489aab9aa58cc58bc69a969a97a99999999989a85998699767a7579667ccc7ccc7bcb7caa7ccc7ccc59764b97599868ac679a69ab4a84477756787688475347532a932a934a837a8359aa49aa59996999699969aa489949995999799a499949992999299948997889189919991999199939994778166727772889289948993aaa389949a959a959a98aaa8aaa8aaa8aaa8aaa7bbb8aaa7bbb8bcb7aaa8bcb7bcb69aa8aaa8aaa69aa6c526c426c926c91659b649c66a566a46a7b6a7b667766776aba6abb676367636ba5579a6689598658875cb66abb9aa989aa98ac7abc6678968a88877c87cba93ec63da76db79dc7554885498969b4377fa29e8289cdb9ce5ade5ade49ce49ce5d745d867da87e75448c458b86ad76ae68ac679c779b78ce3c9378867ca6adb757a668b899b8449396534493858364836853697769436667755667776c7349886bba79b87d9679ad776a7b988abc8abc4aceaace4bba4bba6b8c4c9c4cac5b7c59aaada7a9bdcdbd59aaada7a9bdcdbd8cb8a9b98ac889b8aabaacc79ea498bd57ac596b55946abb5abb8ca65d8677ac437b5a3368886934547a595897a57b23799a5c817b9b3a886abb8464676a7a967a857a857977898889882a954a956b95499977997868799579875a6465995a8957a66a735ba53a935969479a576a46775744985596659b747a659a76768a7a567675477738873566597698779445946588668a66868a9b8577666a4467846987778a7789797a87888b8676667a767ca5449374934c957c9574847a438475a3958695768565956853b9447a777493a49379547a838394689a49547a6357636975786383848997b38465587374897458847da48ca769768b554b976cba3a824a82696259526a758c986963694268478b85696559555579557458598674573353635677575579667a8758538b848a44838b385437883b95534549555a855877997598772b953b9529a939a95aa84b949a84897687898776878578998485878b789a847b8b6579998a55886998788a879b976ba97988897469646b987a876a997a987b987955766777765c958a85877786775a747b947b967866a855788928884566578879a98864a57923343334333463346a747b846a844997598669987bb8b8aabaa96ba67cba9854687669864a864b8638ab389b48ab47ac49ab48ac579b48ac49ab38ab58bc4b8659aa5c8457ac586a299b2999389a379b38893955589a79bc8c9588bc7a8c599a689a5b8558ac597a2888378936773975579b389a579b488938884b74469a465747785b75568b586a38553865285428444755566455763a64356746743779397445674c63469b585a284437643a7629641555297938874879385438664665355536775a85569a785a5789789b779b6a75668a897b64558555876576798855845694749b74a68a986a47776766678867667799798698768866976685673755387638763b74358b387a5777686569874944498846774677685568646987677778775a456a65ab66ca55355656666656455546455345634558655854aa749854775577737b64777a7a795955895598546c758c75ba76b88797749b75a98967888789978857888788a7886977897799776a748a749a747987ba97aa998ba8a78bab75a87ab89cbb74b97b59645788598858546a7569996a767a766887649c767476797a5476697766797678887a75796577777a869976987799865777667787668a53857a885a9865954687559877a96586779788b9769866888899877576777879647759a8659888a744785477887a55747b7585795b7999a9667456878889aa58997888797b5677685548545854617b644557448744537b85565899899a39994a7a58998999a555898889659744a6559555a55698889486a57aab43a96b9556a665a854a579a744a555596587556677777777778578876687778974867787668876988897779876a74467536556875448225922415851595456654587459456947b48997a8676458556a854a89989998556a7559766a7779976a975997596749a64968a9779a5559545674487549854885594558445a777a7778373579b5a32675584456975958b994477449754b674b469b964b658a766a864a777a975a566a754a677a875b777b96577557754744575567655874469737763776678533455656657785975587788762789287328772a7436793a9457795a84368a3334323364555a757b856aaa9a555888516b5a3349a95964797778987a5375696a536668796577887a847a7479757b537a53767b6769748775767a9a7988759c768a7b957a84777577647864785498999788988998889b879a869a869a8669656567696566776744685467787788678a77997ba647887a7589999ca59ba889aa9999655667bd6ba979a967bc6c736aaa6556518566775965485438985888576546854ca547775999699989997a996678526466335644769c5a7888547a785c4454a658885c946285627b6c54674a33843b33359c337c395c3b853899355653745a33558b536b585b5a755788544526551566274525664a85486546564656377756664655465545454656516a65674964696468553a86485437443645896588548856895477446a7569547a75795436678566399988993b968b955ba658995566588859645a986ca7796477887ca619562a554c665c55156a256a468c557b1a8429744a845a83196b285a496b595b1486248645a7549615782578469a5689187629764a875a861a692a694b7a5b791777277748985888155525554666555619952885488458841112211241125112"
+				"opaqueTiles": "00000000000000000000000000000000000000000000000000000000000000000000000000000000111111111000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+				"averageColors": "00004b344233459b423349a959a9379c688769758ca4bc9489aab9aa58cc58bc42d74d2244ce428f4c7e4fb34abb45564ffe000000000000000000000000000069a969a97a99999999989a85998699767a7579667ccc7ccc7bcb7caa7ccc7ccc22d72d2224ce228f2c7e2fb32abb25562ffe000000000000000000000000000059764b97599868ac679a69ab4a84477756787688475347532a932a934a837a83f2b6fb22f3acf15afa6cfc93f899f334fccc000000000000000000000000000059aa49aa59996999699969aa489949995999799a499949992999299948997889a385a823a379a248a749a864a667a223a8880000000000000000000000000000189919991999199939994778166727772889289948993aaa389949a959a959a932b63b2233ad315a395c3c83389933343ccc00000000000000000000000000008aaa8aaa8aaa8aaa8aaa7bbb8aaa7bbb8bcb7aaa8bcb7bcb69aa8aaa8aaa69aa6abb6abb6abb6abb6a226a226a226a2261a661a661a661a600000000000000006c526c426c926c91659b649c66a566a46a7b6a7b667766776aba6abb676367636b746b746b746b74616c616c616c616c8abb8abb8abb8abb00000000000000006ba5579a6689598658875cb66abb9aa989aa98ac7abc6678968a88877c87cba952755823536952475648586354455223599900000000000000000000000000003ec63da76db79dc7554885498969b4377fa29e8289cdb9ce5ade5ade49ce49ce82a68a22839b8259885b8b73855683238aab00000000000000000000000000005d745d867da87e75448c458b86ad76ae68ac679c779b78ce3c9378867ca6adb7000000000000000000000000000000000000000000000000000000000000000057a668b899b8449396534493858364836853697769436667755667776c73498800000000000000000000000000000000000000000000000000000000000000006bba79b87d9679ad776a7b988abc8abc4aceaace4bba4bba6b8c4c9c4cac5b7c000000000000000000000000000000000000000000000000000000000000000059aaada7a9bdcdbd59aaada7a9bdcdbd8cb8a9b98ac889b8aabaacc79ea498bd000000000000000000000000000000000000000000000000000000000000000057ac596b55946abb5abb8ca65d8677ac437b5a3368886934547a595897a57b230000000000000000000000000000000000000000000000000000000000000000799a5c817b9b3a886abb8464676a7a967a857a857977898889882a954a956b950000000000000000000000000000000000000000000000000000000000000000499977997868799579875a6465995a8957a66a735ba53a935969479a576a467700000000000000000000000000000000000000000000000000000000000000005744985596659b747a659a76768a7a5676754777388735665976987794459465000000000000000000000000000000000000000000000000000000000000000088668a66868a9b8577666a4467846987778a7789797a87888b8676667a767ca50000000000000000000000000000000000000000000000000000000000000000449374934c957c9574847a438475a3958695768565956853b9447a777493a493000000000000000000000000000000000000000000000000000000000000000079547a838394689a49547a6357636975786383848997b384655873748974588400000000000000000000000000000000000000000000000000000000000000007da48ca769768b554b976cba3a824a82696259526a758c986963694268478b850000000000000000000000000000000000000000000000000000000000000000696559555579557458598674573353635677575579667a8758538b848a44838b0000000000000000000000000000000000000000000000000000000000000000385437883b95534549555a855877997598772b953b9529a939a95aa84b949a840000000000000000000000000000000000000000000000000000000000000000897687898776878578998485878b789a847b8b6579998a55886998788a879b9700000000000000000000000000000000000000000000000000000000000000006ba97988897469646b987a876a997a987b987955766777765c958a858777867700000000000000000000000000000000000000000000000000000000000000005a747b947b967866a855788928884566578879a98864a579233433343334633400000000000000000000000000000000000000000000000000000000000000006a747b846a844997598669987bb8b8aabaa96ba67cba9854687669864a864b86000000000000000000000000000000000000000000000000000000000000000038ab389b48ab47ac49ab48ac579b48ac49ab38ab58bc4b8659aa5c8457ac586a0000000000000000000000000000000000000000000000000000000000000000299b2999389a379b38893955589a79bc8c9588bc7a8c599a689a5b8558ac597a00000000000000000000000000000000000000000000000000000000000000002888378936773975579b389a579b488938884b74469a465747785b75568b586a000000000000000000000000000000000000000000000000000000000000000038553865285428444755566455763a64356746743779397445674c63469b585a0000000000000000000000000000000000000000000000000000000000000000284437643a7629641555297938874879385438664665355536775a85569a785a00000000000000000000000000000000000000000000000000000000000000005789789b779b6a75668a897b64558555876576798855845694749b74a68a986a000000000000000000000000000000000000000000000000000000000000000047776766678867667799798698768866976685673755387638763b74358b387a00000000000000000000000000000000000000000000000000000000000000005777686569874944498846774677685568646987677778775a456a65ab66ca550000000000000000000000000000000000000000000000000000000000000000355656666656455546455345634558655854aa749854775577737b64777a7a7900000000000000000000000000000000000000000000000000000000000000005955895598546c758c75ba76b88797749b75a98967888789978857888788a78800000000000000000000000000000000000000000000000000000000000000006977897799776a748a749a747987ba97aa998ba8a78bab75a87ab89cbb74b97b000000000000000000000000000000000000000000000000000000000000000059645788598858546a7569996a767a766887649c767476797a54766977667976000000000000000000000000000000000000000000000000000000000000000078887a75796577777a869976987799865777667787668a53857a885a98659546000000000000000000000000000000000000000000000000000000000000000087559877a96586779788b9769866888899877576777879647759a8659888a7440000000000000000000000000000000000000000000000000000000000000000785477887a55747b7585795b7999a9667456878889aa58997888797b56776855000000000000000000000000000000000000000000000000000000000000000048545854617b644557448744537b85565899899a39994a7a58998999a5558988000000000000000000000000000000000000000000000000000000000000000089659744a6559555a55698889486a57aab43a96b9556a665a854a579a744a5550000000000000000000000000000000000000000000000000000000000000000596587556677777777778578876687778974867787668876988897779876a744000000000000000000000000000000000000000000000000000000000000000067536556875448225922415851595456654587459456947b48997a86764585560000000000000000000000000000000000000000000000000000000000000000a854a89989998556a7559766a7779976a975997596749a64968a9779a55595450000000000000000000000000000000000000000000000000000000000000000674487549854885594558445a777a7778373579b5a32675584456975958b9944000000000000000000000000000000000000000000000000000000000000000077449754b674b469b964b658a766a864a777a975a566a754a677a875b777b9650000000000000000000000000000000000000000000000000000000000000000775577547445755676558744697377637766785334556566577859755877887600000000000000000000000000000000000000000000000000000000000000002789287328772a7436793a9457795a84368a3334323364555a757b856aaa9a5500000000000000000000000000000000000000000000000000000000000000005888516b5a3349a95964797778987a5375696a536668796577887a847a74797500000000000000000000000000000000000000000000000000000000000000007b537a53767b6769748775767a9a7988759c768a7b957a847775776478647854000000000000000000000000000000000000000000000000000000000000000098999788988998889b879a869a869a86696565676965667767446854677877880000000000000000000000000000000000000000000000000000000000000000678a77997ba647887a7589999ca59ba889aa9999655667bd6ba979a967bc6c7300000000000000000000000000000000000000000000000000000000000000006aaa6556518566775965485438985888576546854ca547775999699989997a9900000000000000000000000000000000000000000000000000000000000000006678526466335644769c5a7888547a785c4454a658885c946285627b6c54674a000000000000000000000000000000000000000000000000000000000000000033843b33359c337c395c3b853899355653745a33558b536b585b5a7557885445000000000000000000000000000000000000000000000000000000000000000026551566274525664a85486546564656377756664655465545454656516a656700000000000000000000000000000000000000000000000000000000000000004964696468553a86485437443645896588548856895477446a7569547a757954000000000000000000000000000000000000000000000000000000000000000036678566399988993b968b955ba658995566588859645a986ca7796477887ca6000000000000000000000000000000000000000000000000000000000000000019562a554c665c55156a256a468c557b1a8429744a845a83196b285a496b595b00000000000000000000000000000000000000000000000000000000000000001486248645a7549615782578469a5689187629764a875a861a692a694b7a5b79000000000000000000000000000000000000000000000000000000000000000017772777489858881555255546665556199528854884588411122112411251120000000000000000000000000000000000000000000000000000000000000000"
 			}
 		},
 		{
@@ -976,15 +1060,15 @@
 							"defUid": 18,
 							"px": [984,176],
 							"fieldInstances": [
-								{ "__identifier": "open", "__value": true, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
+								{ "__identifier": "open", "__value": false, "__type": "Bool", "__tile": null, "defUid": 19, "realEditorValues": [{
 									"id": "V_Bool",
-									"params": [ true ]
+									"params": [ false ]
 								}] },
 								{ "__identifier": "Link", "__value": {
 									"entityIid": "da969670-7820-11ed-8b71-25e04306e27b",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "41bab6a0-9f30-11ed-9c2c-d98bdfc5ff1e"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["da969670-7820-11ed-8b71-25e04306e27b"]
@@ -1062,6 +1146,28 @@
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
 								{ "__identifier": "Name", "__value": "Melee", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [] }
 							]
+						},
+						{
+							"__identifier": "Key",
+							"__grid": [45,6],
+							"__pivot": [0.5,0.5],
+							"__tags": [],
+							"__tile": { "tilesetUid": 32, "x": 64, "y": 0, "w": 32, "h": 32 },
+							"__smartColor": "#BE4A2F",
+							"iid": "e740f3f0-9f30-11ed-8ac5-8da573a6b89d",
+							"width": 16,
+							"height": 16,
+							"defUid": 73,
+							"px": [728,104],
+							"fieldInstances": [{ "__identifier": "Door", "__value": {
+								"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
+								"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
+								"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
+								"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
+							}, "__type": "EntityRef", "__tile": null, "defUid": 74, "realEditorValues": [{
+								"id": "V_String",
+								"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
+							}] }]
 						}
 					]
 				},
@@ -3169,7 +3275,7 @@
 									"entityIid": "72f9fb70-7820-11ed-b78b-191bdfb3ad6a",
 									"layerIid": "a074f890-7820-11ed-8b71-03460134ebc9",
 									"levelIid": "15a75f00-7820-11ed-8b71-21216dd3c310",
-									"worldIid": "41bab6a0-9f30-11ed-9c2c-d98bdfc5ff1e"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["72f9fb70-7820-11ed-b78b-191bdfb3ad6a"]
@@ -3258,7 +3364,7 @@
 									"entityIid": "187dbd40-9f30-11ed-8c5f-dfbac7c345bf",
 									"layerIid": "0b732fb1-9f30-11ed-8c5f-dbc2181170cc",
 									"levelIid": "0b732fb0-9f30-11ed-8c5f-3d975e20548f",
-									"worldIid": "41bab6a0-9f30-11ed-9c2c-d98bdfc5ff1e"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["187dbd40-9f30-11ed-8c5f-dfbac7c345bf"]
@@ -5367,7 +5473,7 @@
 					"entityInstances": [
 						{
 							"__identifier": "Enemy",
-							"__grid": [11,4],
+							"__grid": [32,15],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": null,
@@ -5376,7 +5482,7 @@
 							"width": 32,
 							"height": 32,
 							"defUid": 38,
-							"px": [184,72],
+							"px": [520,248],
 							"fieldInstances": [
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
 								{ "__identifier": "Name", "__value": "Boss", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
@@ -5434,7 +5540,7 @@
 									"entityIid": "0335e4d0-9f30-11ed-8c5f-c5e0a30deeb4",
 									"layerIid": "dbaa8960-7820-11ed-8b71-f9a7623f18d8",
 									"levelIid": "dbaa6250-7820-11ed-8b71-c94c576455be",
-									"worldIid": "41bab6a0-9f30-11ed-9c2c-d98bdfc5ff1e"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["0335e4d0-9f30-11ed-8c5f-c5e0a30deeb4"]
@@ -5463,7 +5569,7 @@
 									"entityIid": "f446ed90-9f30-11ed-8c5f-03e17f1def4f",
 									"layerIid": "bc006990-9f30-11ed-8c5f-d11a65fbe955",
 									"levelIid": "bc004280-9f30-11ed-8c5f-398ff62e5987",
-									"worldIid": "41bab6a0-9f30-11ed-9c2c-d98bdfc5ff1e"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["f446ed90-9f30-11ed-8c5f-03e17f1def4f"]
@@ -7508,7 +7614,7 @@
 									"entityIid": "01a24520-9f30-11ed-8c5f-d99f278e2512",
 									"layerIid": "0b732fb1-9f30-11ed-8c5f-dbc2181170cc",
 									"levelIid": "0b732fb0-9f30-11ed-8c5f-3d975e20548f",
-									"worldIid": "41bab6a0-9f30-11ed-9c2c-d98bdfc5ff1e"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["01a24520-9f30-11ed-8c5f-d99f278e2512"]
@@ -7588,7 +7694,7 @@
 									"entityIid": "d6edd8c0-9f30-11ed-8c5f-613e7d1dcdfc",
 									"layerIid": "480fc001-9f30-11ed-8c5f-1fcc977c77ec",
 									"levelIid": "480fc000-9f30-11ed-8c5f-65c0d3cf2f44",
-									"worldIid": "41bab6a0-9f30-11ed-9c2c-d98bdfc5ff1e"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["d6edd8c0-9f30-11ed-8c5f-613e7d1dcdfc"]
@@ -9714,7 +9820,7 @@
 									"entityIid": "455194f0-9f30-11ed-8c5f-5539cfbc7c58",
 									"layerIid": "15fb5b50-9f30-11ed-8c5f-6f6749bae77a",
 									"levelIid": "15fb3440-9f30-11ed-8c5f-3541bbb46b3c",
-									"worldIid": "41bab6a0-9f30-11ed-9c2c-d98bdfc5ff1e"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["455194f0-9f30-11ed-8c5f-5539cfbc7c58"]
@@ -9743,7 +9849,7 @@
 									"entityIid": "4ddff090-9f30-11ed-8c5f-d3503b035ce2",
 									"layerIid": "bc006990-9f30-11ed-8c5f-d11a65fbe955",
 									"levelIid": "bc004280-9f30-11ed-8c5f-398ff62e5987",
-									"worldIid": "41bab6a0-9f30-11ed-9c2c-d98bdfc5ff1e"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["4ddff090-9f30-11ed-8c5f-d3503b035ce2"]
@@ -12001,7 +12107,7 @@
 									"entityIid": "d3d6fbd0-9f30-11ed-8c5f-57d6a97d01ca",
 									"layerIid": "480fc001-9f30-11ed-8c5f-1fcc977c77ec",
 									"levelIid": "480fc000-9f30-11ed-8c5f-65c0d3cf2f44",
-									"worldIid": "41bab6a0-9f30-11ed-9c2c-d98bdfc5ff1e"
+									"worldIid": "4b066e00-9f30-11ed-a15c-671c632de065"
 								}, "__type": "EntityRef", "__tile": null, "defUid": 27, "realEditorValues": [{
 									"id": "V_String",
 									"params": ["d3d6fbd0-9f30-11ed-8c5f-57d6a97d01ca"]
@@ -12039,36 +12145,16 @@
 						},
 						{
 							"__identifier": "Enemy",
-							"__grid": [5,4],
+							"__grid": [24,15],
 							"__pivot": [0.5,0.5],
 							"__tags": [],
 							"__tile": null,
 							"__smartColor": "#94D9B3",
-							"iid": "1732b170-9f30-11ed-9c2c-a1f2003ccacb",
+							"iid": "616710c0-9f30-11ed-8c5f-5fdfe88f0e9b",
 							"width": 32,
 							"height": 32,
 							"defUid": 38,
-							"px": [88,72],
-							"fieldInstances": [
-								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
-								{ "__identifier": "Name", "__value": "Boss", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
-									"id": "V_String",
-									"params": ["Boss"]
-								}] }
-							]
-						},
-						{
-							"__identifier": "Enemy",
-							"__grid": [15,4],
-							"__pivot": [0.5,0.5],
-							"__tags": [],
-							"__tile": null,
-							"__smartColor": "#94D9B3",
-							"iid": "1bf36dd0-9f30-11ed-9c2c-af591307955a",
-							"width": 32,
-							"height": 32,
-							"defUid": 38,
-							"px": [248,72],
+							"px": [392,248],
 							"fieldInstances": [
 								{ "__identifier": "Health", "__value": 100, "__type": "Int", "__tile": null, "defUid": 40, "realEditorValues": [] },
 								{ "__identifier": "Name", "__value": "Boss", "__type": "String", "__tile": null, "defUid": 41, "realEditorValues": [{
