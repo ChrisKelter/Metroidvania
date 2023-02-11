@@ -8,7 +8,6 @@ void SoundSystem::update()
     for (const auto entity : entities) {
         SoundComponent &soundComponent = getComponent<SoundComponent>(entity);
         auto &sounds = soundComponent.sounds;
-        auto &paths = soundComponent.paths;
         const auto &actions = getComponent<ActionState>(entity).getActions();
 
         for (const auto action : actions) {
@@ -16,15 +15,8 @@ void SoundSystem::update()
                 continue; // no sound for this action
 
             auto &sound = sounds.at(action);
-            auto &path = paths.at(action);
 
             std::cout << "offset ms " << sound.getPlayingOffset().asMilliseconds() << std::endl;
-
-            if (sound.getBuffer() == nullptr){
-                auto &buffer = soundManager.getSoundBuffer(path);
-                sound.setBuffer(buffer);
-                std::cout << "initialized sound " << &sound << " with buffer " << &buffer << std::endl;
-            }
 
             if (sound.getStatus() != sf::Sound::Status::Playing) {
                 std::cout << "play sound " << &sound << " ewith " << sound.getBuffer()->getSampleCount() << std::endl;

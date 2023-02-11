@@ -6,7 +6,7 @@
 #include "../components/ActionState.h"
 #include <SFML/Audio/SoundBuffer.hpp>
 
-PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager) { }
+PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager, SoundManager &soundManager) : Builder(ecs), textureManager(textureManager), soundManager(soundManager) { }
 
 ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1,1})
 {
@@ -85,11 +85,11 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     ecs.addComponent(player, MeleeAttack{30, 15});
 
 
-    ecs.addComponent(player, SoundComponent{{
-                                 {Action::jump, {"jump.wav", sf::Sound{}}},
-                                    {Action::attack, {"bounce.wav", sf::Sound{}}},
-                                 },
-                             });
+    const std::unordered_map<const Action, std::string> sounds = {
+        {Action::jump, "jump.wav"},
+      //  {Action::attack, "bounce.wav"},
+    };
+    ecs.addComponent(player, SoundComponent(soundManager, sounds));
 
     const std::string instanceId = std::to_string(player); // TODO Load from tilemap
     ecs.addComponent(player, Persistable::create<Position, Health, CameraPosition>(instanceId, ecs, player));

@@ -28,7 +28,8 @@ class Game {
     std::vector<ecs::EntityId> entities{};
     Tilemap _tileMap{"../resources", "tilemap", "map.ldtk"};
     TextureManager textureManager{"../resources"};
-    PlayerBuilder playerBuilder{ecs, textureManager};
+    SoundManager soundManager{"../resources"};
+    PlayerBuilder playerBuilder{ecs, textureManager, soundManager};
     TileBuilder tileBuilder{ecs, textureManager};
     EnemyBuilder enemyBuilder{ecs, textureManager};
     MenuBuilder menuBuilder{ecs, textureManager};
