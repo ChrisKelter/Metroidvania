@@ -4,12 +4,14 @@
 
 #include "EntityBuilder.h"
 #include "../Tilemap.h"
+#include "../components/Item.h"
+#include "../components/Persistable.h"
 EntityBuilder::EntityBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager) { }
 
 std::shared_ptr<sf::Sprite> EntityBuilder::buildSprite(TextureEntity textureEntity,sf::Vector2f scale) {
     auto tx = textureManager.loadTexture(std::move(textureEntity.texture));
     sf::Vector2f position = {textureEntity.position};
-    
+
 
     auto sprite = std::make_shared<sf::Sprite>();
     if (textureEntity.flip.x) {
@@ -50,7 +52,8 @@ ecs::EntityId EntityBuilder::buildDoor(TextureEntity textureEntity, sf::Vector2f
     Door door {
         textureEntity.fields.at("Link"),
         textureEntity.fields.at("open") == "1",
-        linkPosition
+        linkPosition,
+        textureEntity.iid
     };
     ecs.addComponent(entity, std::move(door));
     /*if (textureEntity.containsField("Link")) {
@@ -61,6 +64,14 @@ ecs::EntityId EntityBuilder::buildDoor(TextureEntity textureEntity, sf::Vector2f
         ecs.addComponent(entity, DoorLink{"NO LINK"});
     }*/
 
+    return entity;
+}
+
+ecs::EntityId EntityBuilder::buildKey(const TextureEntity& textureEntity, sf::Vector2f scale) {
+    auto entity = build(textureEntity, scale);
+    Key key{textureEntity.fields.at("Door")}; // get iid of door (the key can open)
+    ecs.addComponent(entity, std::move(key));
+    ecs.addComponent(entity, Persistable::create<Position, Key>(textureEntity.iid, ecs, entity));
     return entity;
 }
 

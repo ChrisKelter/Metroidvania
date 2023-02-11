@@ -119,7 +119,8 @@ void Tilemap::addTextureEntity(const std::string& layer, const ldtk::Entity &ent
         textureRect,
         entity.hasSprite() ? path + "/" + entity.getTexturePath() : "",
         sf::Vector2<bool>{false, false},
-        getColliderType(entity.getName())
+        getColliderType(entity.getName()),
+        entity.iid.str()
     };
     addFieldsToEntity(entity, newEntity);
     addTextureEntityToMap(layer, newEntity);
@@ -141,9 +142,13 @@ ColliderType Tilemap::getColliderType(const std::string& entityName) {
         return ColliderType::heart;
 
     } else if (entityName == "Jump") {
-        return ColliderType::shoes; 
+        return ColliderType::shoes;
     }
-    
+
+    else if (entityName == "Key") {
+        return ColliderType::item;
+    }
+
     return ColliderType::none;
 }
 
@@ -160,6 +165,14 @@ void Tilemap::addFieldsToEntity(const ldtk::Entity& entity, TextureEntity& textu
         if (hasField(entity, "open")) {
             auto openField = entity.getField<bool>("open");
             fields.insert(std::pair("open", std::to_string(openField.value())));
+        }
+    }
+
+    else if (textureEntity.colliderType == ColliderType::item) {
+        if (hasField(entity, "Door")) {
+            auto linkField = entity.getField<ldtk::FieldType::EntityRef>("Door");
+            fields.insert(std::pair("Door", linkField.value()->iid.str())); // get door iid
+            std::cout << "Door Link: " << linkField.value()->iid.str() << std::endl;
         }
     }
 }

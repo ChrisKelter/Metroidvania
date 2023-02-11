@@ -66,8 +66,9 @@ set(SOURCE_FILES main.cpp
         systems/PersistenceSystem.cpp systems/PersistenceSystem.h
         components/Persistable.h
         builder/EntityBuilder.cpp builder/EntityBuilder.h
-        systems/EntityCollisionSystem.cpp systems/EntityCollisionSystem.h
-        components/ActionState.cpp components/ActionState.h)
+        systems/EntityInteractionSystem.cpp systems/EntityInteractionSystem.h
+        components/ActionState.cpp components/ActionState.h
+        components/Item.h components/Item.cpp)
 
 add_executable(cpp_metroidvania ${SOURCE_FILES})
 
