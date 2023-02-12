@@ -38,12 +38,14 @@ struct serializable<Key> {
     static void apply(Key &key, const toml::value &value)
     {
         key.doorIid = value.at("doorIid").as_string();
+        key.iid = value.at("iid").as_string();
     }
 
     static toml::value create(const Key &p)
     {
         auto table = toml::table{};
         table["doorIid"] = p.doorIid;
+        table["iid"] = p.iid;
         return table;
     }
 };
