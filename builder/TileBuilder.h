@@ -5,10 +5,10 @@
 #ifndef CPP_METROIDVANIA_TILEBUILDER_H
 #define CPP_METROIDVANIA_TILEBUILDER_H
 
-#include "../TextureManager.h"
 #include "../Tilemap.h"
 #include "../components/components.h"
 #include "../ecs/ECS.h"
+#include "../manager/TextureManager.h"
 #include "Builder.h"
 
 class TileBuilder : public Builder {

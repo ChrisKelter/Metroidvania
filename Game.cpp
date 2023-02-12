@@ -97,6 +97,8 @@ void Game::loadLevelFromTileMap()
 
     HudBuilder hudBuilder(ecs);
     hudBuilder.build(player);
+
+    musicManager.startMusic(_tileMap.getMusic());
 }
 
 void Game::clearLevel()

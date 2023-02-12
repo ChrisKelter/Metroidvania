@@ -5,7 +5,6 @@
 #pragma once
 
 #include "Game.h"
-#include "TextureManager.h"
 #include "Tilemap.h"
 #include "builder/EnemyBuilder.h"
 #include "builder/MenuBuilder.h"
@@ -14,6 +13,7 @@
 #include "components/Persistable.h"
 #include "components/components.h"
 #include "ecs/ECS.h"
+#include "manager/TextureManager.h"
 #include "statemachine/StateMachine.h"
 #include "systems/AttackSystem.h"
 #include "systems/BoundsSystem.h"

@@ -5,15 +5,14 @@
 #ifndef CPP_METROIDVANIA_GAME_H
 #define CPP_METROIDVANIA_GAME_H
 
-#include "TextureManager.h"
 #include "Tilemap.h"
 #include "builder/EnemyBuilder.h"
 #include "builder/EntityBuilder.h"
 #include "builder/MenuBuilder.h"
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
-#include "builder/MenuBuilder.h"
-#include "builder/EntityBuilder.h"
+#include "manager/MusicManager.h"
+#include "manager/TextureManager.h"
 #include "systems/MenuSystem.h"
 #include "systems/PersistenceSystem.h"
 
@@ -26,9 +25,11 @@ class Game {
     std::vector<ecs::EntityId> colliders{};
     Tilemap _tileMap{"resources", "tilemap", "map.ldtk"};
     TextureManager textureManager{"resources"};
-    PlayerBuilder playerBuilder{ecs, textureManager};
+    SoundManager soundManager{"resources/sound"};
+    MusicManager musicManager{"resources/music"};
+    PlayerBuilder playerBuilder{ecs, textureManager, soundManager};
     TileBuilder tileBuilder{ecs, textureManager};
-    EnemyBuilder enemyBuilder{ecs, textureManager};
+    EnemyBuilder enemyBuilder{ecs, textureManager, soundManager};
     MenuBuilder menuBuilder{ecs, textureManager};
     ProjectileBuilder projectileBuilder{ecs, textureManager};
     EntityBuilder entityBuilder{ecs, textureManager};

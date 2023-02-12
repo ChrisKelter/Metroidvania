@@ -8,6 +8,7 @@
 #include "systems/EntityInteractionSystem.h"
 #include "systems/PersistenceSystem.h"
 #include "systems/ProjectileSystem.h"
+#include "systems/SoundSystem.h"
 Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
@@ -46,6 +47,7 @@ Application::Application()
 
 
     ecs.createSystem<EntityInteractionSystem, Collider, Position>();
+    ecs.createSystem<SoundSystem, SoundComponent, ActionState>();
     ecs.createSystem<PersistenceSystem, Persistable>();
 
     game = std::make_unique<Game>(ecs);
@@ -68,6 +70,7 @@ void Application::Run()
     auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
     auto &menuSystem = ecs.getSystem<MenuSystem>();
     auto &entityCollisionSystem = ecs.getSystem<EntityInteractionSystem>();
+    auto &soundSystem = ecs.getSystem<SoundSystem>();
 
     sf::Clock clock;
     while (window.isOpen()) {
@@ -86,6 +89,7 @@ void Application::Run()
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
             cameraSystem.update(game->getPlayer(), game->getLevelSize(), window);
             spriteSystem.update(dt, ecs, game->getColliders());
+            soundSystem.update();
             hudSystem.update(ecs);
             menuSystem.update(ecs);
 

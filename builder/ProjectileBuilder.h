@@ -4,8 +4,9 @@
 
 #pragma once
 
-#include "../TextureManager.h"
 #include "../components/components.h"
+#include "../ecs/ECS.h"
+#include "../manager/TextureManager.h"
 #include "../ecs/ECS.h"
 
 class ProjectileBuilder {

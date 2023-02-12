@@ -27,6 +27,7 @@ class ActionState {
     sf::Time currentInteractionTimer = sf::Time::Zero;
     ActionState() {};
     explicit ActionState(Action action) {actions.insert(action);}
+    const std::set<Action>& getActions() const {return actions;}
     void addAction(Action action);
     void removeAction(Action action);
     bool isInAction(Action action) const;
