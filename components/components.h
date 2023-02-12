@@ -149,19 +149,12 @@ struct Door {
 
 enum WorldmapState{visible, hidden};
 
-//std::map<std::string, sf::Texture> textureEntities{};
-
-
-/*
-struct Minimap {
-        int level; 
-        std::vector<TextureTile> collisions; 
-        std::vector<TextureEntity> entities; 
-    }
-    */
 
 struct Submaps {
     std::map<int, std::vector<sf::RectangleShape>> submaps;
+    std::vector<int> levels; 
+    int currentLevel; 
 }; 
+
 
 

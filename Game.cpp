@@ -83,8 +83,8 @@ void Game::loadLevelFromTileMap()
     if (!initialized) {
         createPlayer();
         initialized = true;
+        worldmap = worldmapBuilder.build(player);
     }
-    worldmap = worldmapBuilder.build(player);
 
     // creates the enemies of a level
     createEnemies();
@@ -96,17 +96,18 @@ void Game::loadLevelFromTileMap()
     std::vector<TextureEntity> entities = _tileMap.getTextureEntities("Entities"); 
 
     minimapBuilder.build(player, collisions, entities);
-
-
     
     if (!(worldmapBuilder.hasSubmap(worldmap, _tileMap.getLevel()))) {
+        int level = _tileMap.getLevel(); 
+        std::cout << "Adding submap" << std::endl; 
+        std::cout <<  level << std::endl; 
         worldmapBuilder.addSubmap(worldmap, entities, collisions, _tileMap.getLevel()); 
     }
 }
 
 void Game::clearLevel()
 {
-    ecs.clearExcept({player, menu});
+    ecs.clearExcept({player, menu, worldmap});
     colliders.clear();
 }
 

@@ -21,7 +21,7 @@ Application::Application()
     ecs.createSystem<SpriteSystem, AnimatedSprite, ActionState>();
     ecs.createSystem<RenderSystem, Drawable, Position>();
     ecs.createSystem<DebugRenderSystem, Collider>();
-    ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, AnimatedSprite, CurrentState,
+    ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, AnimatedSprite, CurrentState, WorldmapState, 
                      MenuGraphical, ActionState>();
     ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
@@ -29,7 +29,7 @@ Application::Application()
     ecs.createSystem<AttackSystem, Collider, Health>();
     ecs.createSystem<MenuSystem, MenuGraphical, std::vector<std::unique_ptr<MenuElement>>>();
     ecs.createSystem<MinimapSystem, std::unique_ptr<MinimapElement>>();
-    ecs.createSystem<WorldmapSystem, Submaps, WorldmapState, std::unique_ptr<WorldmapElement>>(); 
+    ecs.createSystem<WorldmapSystem, Submaps, std::unique_ptr<WorldmapElement>>(); 
 
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<MeleeAttack>();

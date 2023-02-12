@@ -57,6 +57,7 @@ class Game {
     explicit Game(ecs::ECS &ecs);
     ecs::EntityId getPlayer() const {return player;};
     ecs::EntityId getMenu() const {return menu;}
+    ecs::EntityId getWorldmap() const {return worldmap;}
     sf::Vector2i getLevelSize() {return levelSize; };
     void switchLevel(std::string uuid);
     std::vector<ecs::EntityId> getColliders() {return colliders;};

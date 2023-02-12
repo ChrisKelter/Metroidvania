@@ -66,6 +66,9 @@ void InputSystem::update(sf::RenderWindow &window, Game &game)
             case sf::Keyboard::I:
                 stopInteraction(playerId);
                 break ;
+            case sf::Keyboard::M:
+                callMap(game.getWorldmap());
+                break ;
             default:
                 break;
             }
@@ -107,6 +110,23 @@ void InputSystem::pauseGame(ecs::EntityId menu)
         break;
     }
 }
+
+void InputSystem::callMap(ecs::EntityId worldmap)
+{
+    auto &state = getComponent<WorldmapState>(worldmap);
+
+    switch (state) {
+    case (WorldmapState::hidden):
+        state = WorldmapState::visible;
+        break;
+    case (WorldmapState::visible):
+        state = WorldmapState::hidden;
+        break;
+    default:
+        break;
+    }
+}
+
 
 void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window, Game &game)
 {
