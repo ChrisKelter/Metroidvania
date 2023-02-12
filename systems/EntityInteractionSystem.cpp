@@ -82,4 +82,5 @@ void EntityInteractionSystem::switchLevel(Game& game, ecs::ECS &ecs, Door door) 
     auto &cameraPosition = ecs.getComponent<CameraPosition>(player);
     position->setPosition(door.linkPosition);
     cameraPosition->setPosition(door.linkPosition);
+    ecs.getComponent<RespawnPoint>(player) = {door.linkPosition};
 }
