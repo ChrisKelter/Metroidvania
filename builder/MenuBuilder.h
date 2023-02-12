@@ -4,7 +4,6 @@
 
 #pragma once
 
-#include "../components/InventoryWindow.h"
 #include "../components/MenuComponent.h"
 #include "../components/MenuGraphical.h"
 #include "../components/Item.h"

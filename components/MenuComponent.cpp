@@ -113,7 +113,7 @@ void InventoryMenuComponent::update(const ecs::ECS &ecs)
     items.clear(); 
 
     for (auto &item : inv.items) {
-        std::cout << "item found" << std::endl;
+
         std::string name = item->entityName;
         if (auto search = itemNumber.find(name); search != itemNumber.end()) {
             int num = itemNumber.at(name);
@@ -122,8 +122,6 @@ void InventoryMenuComponent::update(const ecs::ECS &ecs)
             itemNumber.insert(std::pair{name, 1});
             items.push_back(name);
         }
-        // TODO: add string to list of items here?
-        std::cout << name << std::endl;
     }
 }
 
