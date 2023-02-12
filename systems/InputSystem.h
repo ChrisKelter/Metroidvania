@@ -41,9 +41,6 @@ class InputSystem : public ecs::System {
     void stopAttack(ecs::EntityId playerId);
     void startInteraction(ecs::EntityId playerId);
     void stopInteraction(ecs::EntityId playerId);
-
-    template <typename T>
-    T findFirstItem(const Inventory& inventory);
 };
 
 #endif // CPP_METROIDVANIA_INPUTSYSTEM_H

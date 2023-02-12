@@ -187,8 +187,6 @@ void InputSystem::clickButton(ecs::ECS &ecs, ecs::EntityId menu, ecs::EntityId p
                     return pi->entityName == "Heart" && eraseCount-- > 0;
                 });
             }
-
-
         }
 
         break;
@@ -204,17 +202,6 @@ void InputSystem::clickButton(ecs::ECS &ecs, ecs::EntityId menu, ecs::EntityId p
         break;
     default:
         break;
-    }
-}
-
-template <typename T>
-T InputSystem::findFirstItem(const Inventory& inventory) {
-    for (auto & item : inventory.items) {
-
-        auto i = dynamic_cast<T*>(item.get());
-        if (i != nullptr) {
-            return i;
-        }
     }
 }
 
