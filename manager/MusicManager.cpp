@@ -9,7 +9,7 @@ void MusicManager::startMusic(const std::string &name)
 {
     if (!musics.contains(name)) {
         musics.insert(std::make_pair(name, std::make_unique<sf::Music>()));
-        bool opened = musics.at(name)->openFromFile(resourcesPath + "/" + name + ".mp3");
+        bool opened = musics.at(name)->openFromFile(resourcesPath + "/" + name + ".ogg");
         if(!opened) {
          std::cerr << "Could not open music name " << name << std::endl;
          return ;
