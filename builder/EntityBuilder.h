@@ -5,8 +5,8 @@
 #ifndef CPP_METROIDVANIA_ENTITYBUILDER_H
 #define CPP_METROIDVANIA_ENTITYBUILDER_H
 
-#include "../TextureManager.h"
 #include "../Tilemap.h"
+#include "../manager/TextureManager.h"
 #include "Builder.h"
 #include "LDtkLoader/Entity.hpp"
 #include <SFML/System/Vector2.hpp>

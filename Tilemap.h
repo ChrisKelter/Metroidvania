@@ -53,6 +53,7 @@ class Tilemap {
     std::map<std::string, std::vector<ShapeEntity>> shapeEntities{};
     sf::Vector2i levelSize{};
     int level = 0;
+    std::string music;
     // func
     void addTextureEntityToMap(const std::string& layer, TextureEntity& textureEntity);
     void addTextureEntity(const std::string&  layer, const ldtk::Entity& entity);
@@ -78,6 +79,8 @@ class Tilemap {
     std::vector<TextureEntity> getTextureEntities(const std::string& layer);
     std::vector<TextureEntity> getTextureEntities(const std::string& layer, const std::string& name);
     int getLevel() {return level;};
+    std::string getMusic();
+
 };
 
 #endif // CPP_METROIDVANIA_TILEMAP_H

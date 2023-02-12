@@ -7,6 +7,7 @@
 
 void RespawnSystem::update(ecs::ECS &ecs, Game& game)
 {
+    auto &currentState = ecs.getComponent<CurrentState>(game.getMenu()); 
     auto player = game.getPlayer();
     std::vector<ecs::EntityId> dead;
     std::copy_if (entities.begin(), entities.end(), std::back_inserter(dead), [&ecs ](ecs::EntityId e){
@@ -25,6 +26,7 @@ void RespawnSystem::update(ecs::ECS &ecs, Game& game)
             auto &position = getComponent<Position>(entity);
             position->setPosition(respawnPoint);
             if(entity == player) {
+                currentState = CurrentState::playerDead;
                 auto &cameraPosition = ecs.getComponent<CameraPosition>(entity);
                 cameraPosition->setPosition(respawnPoint);
             }

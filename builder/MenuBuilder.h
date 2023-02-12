@@ -4,15 +4,16 @@
 
 #pragma once
 
-#include "Builder.h"
-#include <SFML/Graphics.hpp>
-#include "../components/components.h"
+#include "../components/InventoryWindow.h"
 #include "../components/MenuComponent.h"
 #include "../components/MenuGraphical.h"
 #include "../components/Item.h"
+#include "../components/components.h"
 #include "../ecs/ECS.h"
+#include "../manager/TextureManager.h"
+#include "Builder.h"
+#include <SFML/Graphics.hpp>
 #include <SFML/System/Vector2.hpp>
-#include "../TextureManager.h"
 
 class MenuBuilder : public Builder {
   public:
