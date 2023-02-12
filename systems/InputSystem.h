@@ -25,7 +25,7 @@ enum Move {
 
 class InputSystem : public ecs::System {
   public:
-    void update(sf::RenderWindow &window, Game& game);
+    void update(ecs::ECS &ecs, sf::RenderWindow &window, Game& game);
 
   private:
     // methods
@@ -33,12 +33,15 @@ class InputSystem : public ecs::System {
     void moveRight(Move move, ecs::EntityId playerId);
     void jump(ecs::EntityId playerId);
     void pauseGame(ecs::EntityId menu);
-    void clickButton(ecs::EntityId menu, ecs::EntityId player, sf::Vector2f mouseCoord, sf::RenderWindow &window, Game &game);
+    void clickButton(ecs::ECS &ecs, ecs::EntityId menu, ecs::EntityId player, sf::Vector2f mouseCoord, sf::RenderWindow &window, Game &game);
 
     void startAttack(ecs::EntityId playerId);
     void stopAttack(ecs::EntityId playerId);
     void startInteraction(ecs::EntityId playerId);
     void stopInteraction(ecs::EntityId playerId);
+
+    template <typename T>
+    T findFirstItem(const Inventory& inventory);
 };
 
 #endif // CPP_METROIDVANIA_INPUTSYSTEM_H

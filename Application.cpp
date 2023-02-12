@@ -78,7 +78,7 @@ void Application::Run()
         const auto currentState = ecs.getComponent<CurrentState>(game->getMenu());
 
         if (currentState == CurrentState::playing) {
-            inputSystem.update(window, *game);
+            inputSystem.update(ecs, window, *game);
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
             attackSystem.update(game->getPlayer(), ecs, dt);
@@ -100,7 +100,7 @@ void Application::Run()
             entityCollisionSystem.update(dt, *game, ecs);
 
         } else {
-            inputSystem.update(window, *game);
+            inputSystem.update(ecs, window, *game);
             menuSystem.update(ecs);
 
             window.clear();
