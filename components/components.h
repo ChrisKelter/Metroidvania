@@ -19,7 +19,7 @@
 #include <toml.hpp>
 #include <utility>
 
-enum class ColliderType { player, ground, ladder, projectile, door, save, chest, heart, shoes,none, item };
+enum class ColliderType { player, ground, ladder, projectile, door, save, chest, heart, shoes, none, item };
 
 struct Position : std::shared_ptr<sf::Transformable> {};
 
@@ -35,7 +35,6 @@ struct serializable<Position> {
         return toml::table{{"x", p->getPosition().x}, {"y", p->getPosition().y}};
     }
 };
-
 
 struct CameraPosition : std::shared_ptr<sf::Transformable> {};
 
@@ -99,7 +98,6 @@ struct serializable<Health> {
     static toml::value create(const Health &h) { return toml::table{{"current", h.current}}; }
 };
 
-
 struct Patrol {
     float visionRange;
     float speed;
@@ -136,7 +134,7 @@ struct ProjectileGenerator {
         generate;
 };
 
-enum CurrentState{paused, playing, mainMenu, gameWon, playerDead, statsMenu, inventoryMenu};
+enum CurrentState { paused, playing, mainMenu, gameWon, playerDead, statsMenu, inventoryMenu };
 
 struct RespawnPoint : sf::Vector2f {};
 const RespawnPoint noRespawn = {sf::Vector2f{INFINITY, INFINITY}};
@@ -148,14 +146,13 @@ struct Door {
     std::string iid;
 };
 
-enum WorldmapState{visible, hidden};
-
+enum WorldmapState { visible, hidden };
 
 struct Submaps {
     std::map<int, std::vector<sf::RectangleShape>> submaps;
-    std::vector<int> levels; 
-    int currentLevel; 
-}; 
+    std::vector<int> levels;
+    int currentLevel;
+};
 
 
 
