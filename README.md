@@ -13,6 +13,8 @@
 
 `I` : Interaction (e.g. picking up items, opening doors, saving the game)
 
+'M' : Open world map
+
 `Esc` : Pause game 
 
 
