@@ -7,13 +7,18 @@
 #include <utility>
 #include "builder/HudBuilder.h"
 #include "components/HealthBar.h"
+#include "components/Item.h"
 #include "systems/HudSystem.h"
+#include <utility>
 
-
-void Game::removeEnemy(ecs::EntityId enemy) {
-    // save entity so it stays dead
-    persistenceSystem.saveEntity(ecs, enemy);
-    ecs.deleteEntity(enemy);
+void Game::removePersistently(const ecs::EntityId entity) {
+    // save entity to be deleted and not restored on load again
+    if (ecs.hasComponent<Persistable>(entity)) {
+        const auto iid = ecs.getComponent<Persistable>(entity).iid;
+        persistenceSystem.saveEntity(ecs, entity);
+        persistenceSystem.addSkippedInstance(SaveSlot::temp, iid);
+    }
+    ecs.deleteEntity(entity);
 }
 
 void Game::addCollider(ecs::EntityId collider) {
@@ -26,6 +31,7 @@ void Game::addColliders(const std::vector<ecs::EntityId>& newColliders) {
         addCollider(collider);
     }
 }
+
 Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     // start with last saved level, 0 if no save exists
     const auto savedLevel = persistenceSystem.getLevel(slot);
@@ -122,8 +128,14 @@ void Game::createPlayer()
 }
 
 void Game::createEnemies() {
+    const auto &toSkip = persistenceSystem.getSkippedInstances(slot);
+
     auto enemyShapes = _tileMap.getShapeEntities("Entities", "Enemy");
     for (const auto& enemy : enemyShapes) {
+        if (toSkip.contains(enemy.instanceId)) {
+            continue;
+        }
+
         // TODO load other parameters from tilemap
         auto fields = enemy.fields;
         auto name = fields.at("Name");
@@ -131,16 +143,26 @@ void Game::createEnemies() {
         if (name == "Melee") {
             enemyBuilder.buildMelee(player, enemy.instanceId, enemy.position, {2, 2});
         }
-
         else if (name == "Ranged") {
             enemyBuilder.buildRanged(player, enemy.instanceId, enemy.position, projectileBuilder, {2, 2});
         }
+        else if (name == "Boss") {
+            enemyBuilder.buildBoss(player, enemy.instanceId, enemy.position, projectileBuilder, {4, 4});
+        } else {
+            std::cerr << "Unknown enemy type: " << name << std::endl;
+        }
+
     }
 
 }
 
 void Game::createEntities() {
-    for (const auto& textureEntity : _tileMap.getTextureEntities("Entities")) {
+    const auto &toSkip = persistenceSystem.getSkippedInstances(slot);
+
+    for (const auto &textureEntity : _tileMap.getTextureEntities("Entities")) {
+        if (toSkip.contains(textureEntity.iid)) {
+            continue;
+        }
         if (textureEntity.name == "Door") {
             entityBuilder.buildDoor(textureEntity, {2,2});
         }
@@ -149,6 +171,9 @@ void Game::createEntities() {
         }
         else if (textureEntity.name == "Chest") {
             entityBuilder.buildChest(textureEntity, {2,2});
+        }
+        else if (textureEntity.name == "Key") {
+            entityBuilder.buildKey(textureEntity, {2,2});
         }
         else if (textureEntity.name == "Heart") {
             entityBuilder.buildHeart(textureEntity, {2,2});

@@ -7,44 +7,63 @@
 #include "../components/ActionState.h"
 #include "../components/AnimatedSprite.h"
 
-ecs::EntityId ProjectileBuilder::buildBullet(const sf::Vector2f startPosition, const sf::Vector2f targetPosition, const RangedAttack attack, const ecs::EntityId shooter) const
+ecs::EntityId ProjectileBuilder::buildBullet(const sf::Vector2f startPosition, const sf::Vector2f targetPosition,
+                                             const RangedAttack attack, const ecs::EntityId shooter) const
 {
-    auto bullet = ecs.createEntity();
+    auto scale = sf::Vector2f{2, 2};
+    const std::string texturePath = "graphics/Bullet.png";
+    auto textureRect = sf::IntRect{0, 0, 11, 4};
 
-    const auto bulletTexture = textureManager.loadTexture("graphics/Bullet.png");
+    return buildProjectile({startPosition, targetPosition, attack, shooter, scale, texturePath, textureRect});
+}
+
+ecs::EntityId ProjectileBuilder::buildFireball(sf::Vector2f startPosition, sf::Vector2f targetPosition,
+                                               RangedAttack attack, ecs::EntityId shooter) const
+{
+    auto scale = sf::Vector2f{0.125, 0.125};
+    const std::string texturePath = "graphics/Fireball.png";
+    auto textureRect = sf::IntRect{0, 0, 512, 270};
+
+    return buildProjectile({startPosition, targetPosition, attack, shooter, scale, texturePath, textureRect});
+}
+
+ecs::EntityId ProjectileBuilder::buildProjectile(const ProjectileOptions &po) const
+{
+    auto projectile = ecs.createEntity();
+
+    const auto texture = textureManager.loadTexture(po.texturePath);
     auto sprite = AnimatedSprite{};
 
-    auto texture = AnimationTexture{bulletTexture, sf::seconds(INFINITY), std::vector<sf::IntRect>{{0, 0, 11,4}}};
-    sprite.addTexture(Animations::Attack, std::move(texture));
+    auto animationTexture = AnimationTexture{texture, sf::seconds(INFINITY), std::vector<sf::IntRect>{po.textureRect}};
+    sprite.addTexture(Animations::Attack, std::move(animationTexture));
 
-    sprite.shape->setScale(2, 2);
+    sprite.shape->setScale(po.scale);
     sprite.startAnimation(Animations::Attack, ecs);
 
-    const auto angle = MathUtil::angleDegrees(targetPosition - startPosition);
+    const auto angle = MathUtil::angleDegrees(po.targetPosition - po.startPosition);
     sprite.shape->setRotation(angle);
 
-    const sf::FloatRect &bulletSize = sprite.shape->getGlobalBounds();
-    const auto yOffset = bulletSize.height;
-    const auto xOffset = startPosition.x > targetPosition.x ? bulletSize.width * 2 : 0;
-    sprite.shape->setPosition(startPosition - sf::Vector2f{xOffset, yOffset});
+    const sf::FloatRect &size = sprite.shape->getGlobalBounds();
+    const auto yOffset = size.height;
+    const auto xOffset = po.startPosition.x > po.targetPosition.x ? size.width * 2 : 0;
+    sprite.shape->setPosition(po.startPosition - sf::Vector2f{xOffset, yOffset});
 
-    ecs.addComponent(bullet, Position{sprite.shape});
-    ecs.addComponent(bullet, Drawable{sprite.shape});
-    ecs.addComponent(bullet, Collider{sprite.shape, ColliderType::projectile});
-    ecs.addComponent(bullet, std::move(sprite));
+    ecs.addComponent(projectile, Position{sprite.shape});
+    ecs.addComponent(projectile, Drawable{sprite.shape});
+    ecs.addComponent(projectile, Collider{sprite.shape, ColliderType::projectile});
+    ecs.addComponent(projectile, std::move(sprite));
 
-    sf::Vector2<float> direction = MathUtil::normalize(targetPosition - startPosition);
-    ecs.addComponent(bullet, Velocity{direction * attack.speed});
+    sf::Vector2<float> direction = MathUtil::normalize(po.targetPosition - po.startPosition);
+    ecs.addComponent(projectile, Velocity{direction * po.attack.speed});
 
-    ecs.addComponent(bullet, FiredProjectile{shooter, attack.damage});
+    ecs.addComponent(projectile, FiredProjectile{po.shooter, po.attack.damage});
 
-    // these are only necessary to make the bullet be affected by the position system
-    ecs.addComponent(bullet, ActionState{Action::attack});
-    ecs.addComponent(bullet, CollisionState{});
+    // these are only necessary to make the projectile be affected by the position system
+    ecs.addComponent(projectile, ActionState{Action::attack});
+    ecs.addComponent(projectile, CollisionState{});
 
-    // give the bullet health, so it can be destroyed on collision or out of bounds
-    ecs.addComponent(bullet, Health{1,1});
-    ecs.addComponent(bullet, RespawnPoint{noRespawn});
-
-    return 0;
+    // give the projectile health, so it can be destroyed on collision or out of bounds
+    ecs.addComponent(projectile, Health{1, 1});
+    ecs.addComponent(projectile, RespawnPoint{noRespawn});
+    return projectile;
 }

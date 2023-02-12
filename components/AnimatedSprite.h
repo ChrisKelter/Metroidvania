@@ -21,6 +21,7 @@ enum class Animations {
     Walk,
     Attack,
     Run,
+    Spell,
     noAnimation
 };
 

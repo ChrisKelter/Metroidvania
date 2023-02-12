@@ -3,10 +3,11 @@
 //
 
 #include "Application.h"
+#include "components/ActionState.h"
+#include "components/Item.h"
+#include "systems/EntityInteractionSystem.h"
 #include "systems/PersistenceSystem.h"
 #include "systems/ProjectileSystem.h"
-#include "systems/EntityCollisionSystem.h"
-#include "components/ActionState.h"
 Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
@@ -36,7 +37,7 @@ Application::Application()
     ecs.registerComponent<RangedAttack>();
     ecs.registerComponent<Chase>();
     ecs.registerComponent<Flee>();
-    ecs.registerComponent<BulletGenerator>();
+    ecs.registerComponent<ProjectileGenerator>();
     ecs.registerComponent<FiredProjectile>();
     ecs.registerComponent<Door>();
     ecs.createSystem<StateSystem, StateMachine>();
@@ -44,9 +45,11 @@ Application::Application()
     ecs.registerComponent<Minimap>(); 
     ecs.registerComponent<Worldmap>(); 
     ecs.registerComponent<MenuGraphical>();
+    ecs.registerComponent<Inventory>();
+    ecs.registerComponent<Key>();
 
 
-    ecs.createSystem<EntityCollisionSystem, Collider, Position>();
+    ecs.createSystem<EntityInteractionSystem, Collider, Position>();
     ecs.createSystem<PersistenceSystem, Persistable>();
 
     game = std::make_unique<Game>(ecs);
@@ -68,7 +71,7 @@ void Application::Run()
     auto &renderSystem = ecs.getSystem<RenderSystem>();
     auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
     auto &menuSystem = ecs.getSystem<MenuSystem>();
-    auto &entityCollisionSystem = ecs.getSystem<EntityCollisionSystem>();
+    auto &entityCollisionSystem = ecs.getSystem<EntityInteractionSystem>();
     auto &minimapSystem = ecs.getSystem<MinimapSystem>(); 
     auto &worldmapSystem = ecs.getSystem<WorldmapSystem>(); 
 
