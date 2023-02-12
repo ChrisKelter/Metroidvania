@@ -1,0 +1,64 @@
+//
+// Created by Kristina Magnussen on 11.01.2023
+//
+
+#include "WorldmapBuilder.h"
+
+WorldmapBuilder::WorldmapBuilder(ecs::ECS &ecs) : Builder(ecs) {}
+
+ecs::EntityId WorldmapBuilder::build(ecs::EntityId player)
+{
+    // TODO: create minimap outside of build
+    ecs::EntityId worldmap = ecs.createEntity();
+    ecs.addComponent(worldmap, WorldmapState{WorldmapState::hidden});
+    ecs.addComponent(worldmap, Submaps{});
+
+    std::unique_ptr<WorldmapElement> worldmapWindow = std::make_unique<Worldmap>(worldmap, player);
+    ecs.addComponent(worldmap, std::move(worldmapWindow));
+
+    return worldmap;
+}
+
+bool WorldmapBuilder::hasSubmap(ecs::EntityId worldmap, int level)
+{
+    auto &submabComponent = ecs.getComponent<Submaps>(worldmap);
+    return submabComponent.submaps.contains(level);
+}
+
+void WorldmapBuilder::addSubmap(ecs::EntityId worldmap, const std::vector<TextureEntity>& entities,
+                                const std::vector<TextureTile>& tiles, int level)
+{
+    auto &submabComponent = ecs.getComponent<Submaps>(worldmap);
+    std::vector<sf::RectangleShape> blocks;
+
+    for (const auto &entity : entities) {
+        const auto colliderType = entity.colliderType;
+
+        sf::RectangleShape shape({entity.size.x/5, entity.size.y/5});
+        shape.setPosition(entity.position.x/5, entity.position.y/5);
+
+        sf::Color color;
+        switch (colliderType) {
+        case ColliderType::door:
+            color = sf::Color(206, 127, 25);
+            break;
+        case ColliderType::save:
+            color = sf::Color(8, 217, 69);
+            break;
+        default:
+            color = sf::Color::Transparent;
+            break;
+        }
+        shape.setFillColor(color);
+        blocks.push_back(shape);
+    }
+
+    for (const auto &tile : tiles) {
+        sf::RectangleShape shape({tile.size.x/5, tile.size.y/5});
+        shape.setPosition(tile.position.x/5, tile.position.y/5);
+        shape.setFillColor(sf::Color::Black);
+        blocks.push_back(shape);
+    }
+    submabComponent.submaps.insert(std::pair{level, blocks});
+    submabComponent.levels.push_back(level);
+}

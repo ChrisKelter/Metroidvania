@@ -35,6 +35,7 @@ void Tilemap::setLevel(int newLevel)
 
     const ldtk::Level &currentLevel = world.getLevel(level);
     levelSize = sf::Vector2i{currentLevel.size.x, currentLevel.size.y};
+    music = currentLevel.getField<std::string>("music").value_or("none");
 
     for (const ldtk::Layer &layer : currentLevel.allLayers()) {
         for (const auto &entity : layer.allEntities()) {
@@ -294,7 +295,10 @@ bool Tilemap::hasField(const ldtk::Entity& entity, const std::string& field) {
     return it != fields.end();
 
 }
-
+std::string Tilemap::getMusic()
+{
+    return music;
+}
 
 // ++++++++++++++++++++++++
 bool TextureEntity::containsField(const std::string& key) {
