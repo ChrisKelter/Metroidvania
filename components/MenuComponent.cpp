@@ -5,9 +5,9 @@
 #include "MenuComponent.h"
 
 MenuComponent::MenuComponent(const ecs::EntityId menu, const CurrentState state, const sf::RectangleShape menuWindow)
-    : menu(menu), state (state)
-{ 
-    menuComponent = menuWindow; 
+    : menu(menu), state(state)
+{
+    menuComponent = menuWindow;
     if (!font.loadFromFile("resources/fonts/impact.ttf")) {
         std::cout << "Font could not be loaded" << std::endl;
     }
@@ -57,7 +57,7 @@ void StatsMenuComponent::update(const ecs::ECS &ecs)
     currentState = ecs.getComponent<CurrentState>(menu);
     int playerHealth = static_cast<int>(ecs.getComponent<Health>(player).current);
     health = std::to_string(playerHealth);
-    doubleJump = ecs.getComponent<DoubleJump>(menu).doubleJump; 
+    doubleJump = ecs.getComponent<DoubleJump>(menu).doubleJump;
 }
 
 void StatsMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const
@@ -69,16 +69,15 @@ void StatsMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states)
         }
         for (auto text : buttonText) {
             if (text.getString() == "HEALTH") {
-                text.setString(text.getString() + ":   "  + health);
-            }
-            else if (text.getString() == "DOUBLE JUMP") {
-                if(!doubleJump) {
-                   text.setString(text.getString() + ":    " + "NO"); 
+                text.setString(text.getString() + ":   " + health);
+            } else if (text.getString() == "DOUBLE JUMP") {
+                if (!doubleJump) {
+                    text.setString(text.getString() + ":    " + "NO");
                 } else {
-                    text.setString(text.getString() + ":    " + "YES"); 
+                    text.setString(text.getString() + ":    " + "YES");
                 }
             }
-            
+
             text.setFont(font);
             target.draw(text, states);
         }
@@ -107,36 +106,65 @@ InventoryMenuComponent::InventoryMenuComponent(const ecs::EntityId menu, const e
 
 void InventoryMenuComponent::update(const ecs::ECS &ecs)
 {
-    currentState = ecs.getComponent<CurrentState>(menu); 
-    auto &inv = ecs.getComponent<Inventory>(menu); 
+    currentState = ecs.getComponent<CurrentState>(menu);
+
+    // TODO: implement actual item handling
+    auto &inv = ecs.getComponent<Inventory>(menu);
 
     for (auto &item : inv.items) {
-        std::cout << "item found" << std::endl; 
-        std::string name = item->iid; 
-        std::cout << name << std::endl; 
+        std::cout << "item found" << std::endl;
+        std::string name = item->iid;
+        // TODO: add string to list of items here?
+        std::cout << name << std::endl;
     }
 }
 
 void InventoryMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const
 {
+    // TODO: This vector simulates the iids of the inventory items in inventory
+    std::vector<std::string> itemId = {"heart", "key", "shoes"};
     if (currentState == state) {
         target.draw(menuComponent, states);
-        for (auto button : buttons) {
+
+        auto &shapes = buttons.at("fixed");
+        for (auto button : shapes) {
             target.draw(button, states);
         }
-        for (auto text : buttonText) {
-            text.setFont(font);
-            target.draw(text, states);
+
+        for (auto name : itemId) {
+            auto &shapes = buttons.at(name);
+            auto &texts = buttonText.at(name);
+
+            for (auto button : shapes) {
+                target.draw(button, states);
+            }
+
+            for (auto text : texts) {
+                text.setFont(font);
+                target.draw(text, states);
+            }
         }
     }
 }
 
-void InventoryMenuComponent::addButton(sf::RectangleShape btnShape)
+void InventoryMenuComponent::addButton(std::string name, sf::RectangleShape btnShape)
 {
-    buttons.push_back(btnShape);
+    if (auto search = buttons.find(name); search != buttons.end()) {
+        auto &shapes = buttons.at(name);
+        shapes.push_back(btnShape);
+
+    } else {
+        buttons.insert(std::pair{name, std::vector<sf::RectangleShape>{btnShape}});
+    }
 }
 
-void InventoryMenuComponent::addButtonText(sf::Text text)
+void InventoryMenuComponent::addButtonText(std::string name, sf::Text text)
 {
-    buttonText.push_back(text);
+    if (auto search = buttonText.find(name); search != buttonText.end()) {
+        auto &texts = buttonText.at(name);
+        texts.push_back(text);
+
+    } else {
+        buttonText.insert(std::pair{name, std::vector<sf::Text>{text}});
+    }
 }

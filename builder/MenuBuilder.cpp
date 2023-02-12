@@ -89,7 +89,7 @@ std::unique_ptr<MenuElement> MenuBuilder::buildPauseMenu(ecs::EntityId menu)
         spec.button.setTexture(buttonTexture.get());
         menuComponent.addButton(spec.button);
 
-        text = createText(spec.name, textSize, spec.button, 25, 25);
+        text = createText(spec.text, textSize, spec.button, 25, 25);
         menuComponent.addButtonText(text);
     }
     return std::make_unique<MenuComponent>(menuComponent);
@@ -113,7 +113,7 @@ std::unique_ptr<MenuElement> MenuBuilder::buildMain(ecs::EntityId menu)
         spec.button.setTexture(buttonTexture.get());
         menuComponent.addButton(spec.button);
 
-        text = createText(spec.name, textSize, spec.button, 40, 30);
+        text = createText(spec.text, textSize, spec.button, 40, 30);
         menuComponent.addButtonText(text);
     }
     return std::make_unique<MenuComponent>(menuComponent);
@@ -186,7 +186,7 @@ std::unique_ptr<MenuElement> MenuBuilder::buildStats(ecs::EntityId menu, ecs::En
         spec.button.setTexture(texture.get());
         menuComponent.addButton(spec.button);
 
-        text = createText(spec.name, textSize, spec.button, 13, 20);
+        text = createText(spec.text, textSize, spec.button, 13, 20);
         menuComponent.addButtonText(text);
     }
     return std::make_unique<StatsMenuComponent>(menuComponent);
@@ -208,10 +208,10 @@ std::unique_ptr<MenuElement> MenuBuilder::buildInventory(ecs::EntityId menu, ecs
     
         const auto texture = textureManager.loadTexture(spec.texture);
         spec.button.setTexture(texture.get());
-        menuComponent.addButton(spec.button);
+        menuComponent.addButton(spec.name, spec.button);
 
-        text = createText(spec.name, textSize, spec.button, 13, 35);
-        menuComponent.addButtonText(text);
+        text = createText(spec.text, textSize, spec.button, 13, 35);
+        menuComponent.addButtonText(spec.name, text);
     }
     return std::make_unique<InventoryMenuComponent>(menuComponent);
 }

@@ -58,12 +58,12 @@ class InventoryMenuComponent : public MenuElement {
                        const sf::RectangleShape menuComponent);
     void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
     void update(const ecs::ECS &ecs) override;
-    void addButton(sf::RectangleShape button);
-    void addButtonText(sf::Text text);
+    void addButton(std::string name, sf::RectangleShape button);
+    void addButtonText(std::string name, sf::Text text);
 
   private:
-    std::vector<sf::RectangleShape> buttons;
-    std::vector<sf::Text> buttonText;
+    std::map<std::string, std::vector<sf::RectangleShape>> buttons{};
+    std::map<std::string, std::vector<sf::Text>> buttonText{};
     const ecs::EntityId menu;
     const ecs::EntityId player;
     sf::RectangleShape menuComponent;
