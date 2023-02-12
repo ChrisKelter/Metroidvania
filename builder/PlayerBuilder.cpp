@@ -94,7 +94,7 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     ecs.addComponent(player, SoundComponent(soundManager, sounds));
 
     // only ever one player, so we can use a static string
-    ecs.addComponent(player, Persistable::create<Position, Health, CameraPosition, Inventory>("player", ecs, player));
+    ecs.addComponent(player, Persistable::create<Position, Health, CameraPosition, Inventory, DoubleJump>("player", ecs, player));
 
     return player;
 }
