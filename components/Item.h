@@ -3,14 +3,14 @@
 //
 
 #pragma once
+#include "../serializable.h"
 #include <algorithm>
+#include <iostream>
 #include <memory>
 #include <string>
 #include <typeinfo>
 #include <utility>
 #include <vector>
-#include "../serializable.h"
-#include <iostream>
 
 struct Item {
     std::string iid;
@@ -24,6 +24,15 @@ struct Key : public Item {
     explicit Key(std::string iid, std::string doorIid) : Item(std::move(iid)), doorIid(std::move(doorIid)) {
     }
     bool canUnlockDoor(const std::string &iid);
+};
+
+struct Heart : public Item {
+    Heart(std::string iid) : Item(std::move(iid)) {}
+    float health = 20; //
+};
+
+struct JumpItem : public Item {
+    JumpItem(std::string iid) : Item(std::move(iid)) {}
 };
 
 class Inventory {
@@ -45,6 +54,40 @@ struct serializable<Key> {
     {
         auto table = toml::table{};
         table["doorIid"] = p.doorIid;
+        table["iid"] = p.iid;
+        return table;
+    }
+};
+
+template <>
+struct serializable<Heart> {
+    static std::string key() { return "heart"; }
+    static void apply(Heart &heart, const toml::value &value)
+    {
+        heart.iid = value.at("iid").as_string();
+        heart.health = value.at("health").as_floating();
+    }
+
+    static toml::value create(const Heart &p)
+    {
+        auto table = toml::table{};
+        table["iid"] = p.iid;
+        table["health"] = p.health;
+        return table;
+    }
+};
+
+template <>
+struct serializable<JumpItem> {
+    static std::string key() { return "double_jump"; }
+    static void apply(JumpItem &jump, const toml::value &value)
+    {
+        jump.iid = value.at("iid").as_string();
+    }
+
+    static toml::value create(const JumpItem &p)
+    {
+        auto table = toml::table{};
         table["iid"] = p.iid;
         return table;
     }

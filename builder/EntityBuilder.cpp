@@ -81,16 +81,22 @@ ecs::EntityId EntityBuilder::buildSave(const TextureEntity& textureEntity, sf::V
 }
 
 ecs::EntityId EntityBuilder::buildChest(const TextureEntity& textureEntity, sf::Vector2f scale) {
-    auto entity = build(textureEntity, scale);;
+    auto entity = build(textureEntity, scale);
     return entity;
 }
 
 ecs::EntityId EntityBuilder::buildHeart(const TextureEntity& textureEntity, sf::Vector2f scale) {
-    auto entity = build(textureEntity, scale);;
+    auto entity = build(textureEntity, scale);
+    Heart heart{textureEntity.iid};
+    ecs.addComponent(entity, std::move(heart));
+    ecs.addComponent(entity, Persistable::create<Position, Heart>(textureEntity.iid, ecs, entity));
     return entity;
 }
 
 ecs::EntityId EntityBuilder::buildShoes(const TextureEntity& textureEntity, sf::Vector2f scale) {
-    auto entity = build(textureEntity, scale);;
+    auto entity = build(textureEntity, scale);
+    JumpItem jumpItem{textureEntity.iid};
+    ecs.addComponent(entity, std::move(jumpItem));
+    ecs.addComponent(entity, Persistable::create<Position, JumpItem>(textureEntity.iid, ecs, entity));
     return entity;
 }

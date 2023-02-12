@@ -43,6 +43,8 @@ Application::Application()
     ecs.registerComponent<MenuGraphical>();
     ecs.registerComponent<Inventory>();
     ecs.registerComponent<Key>();
+    ecs.registerComponent<JumpItem>();
+    ecs.registerComponent<Heart>();
 
 
     ecs.createSystem<EntityInteractionSystem, Collider, Position>();
