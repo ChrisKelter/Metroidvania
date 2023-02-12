@@ -187,6 +187,8 @@ void Game::createEntities() {
 }
 
 void Game::save() {
+    const auto respawnPoint = ecs.getComponent<Position>(player)->getPosition();
+    ecs.getComponent<RespawnPoint>(player) = {respawnPoint};
     persistenceSystem.save(ecs, slot);
     persistenceSystem.setLevel(_tileMap.getLevel(), slot);
 }
