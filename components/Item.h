@@ -65,7 +65,7 @@ struct serializable<Heart> {
     static void apply(Heart &heart, const toml::value &value)
     {
         heart.entityName = value.at("entityName").as_string();
-        heart.health = value.at("health").as_floating();    // TODO: @Oskar: SerializationUtil::asFloat(value.at("health"))
+        heart.health = value.at("health").as_floating();
     }
 
     static toml::value create(const Heart &p)
