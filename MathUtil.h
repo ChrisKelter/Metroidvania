@@ -76,4 +76,13 @@ bool intersects(const sf::CircleShape &circle, const sf::Rect<T> &rect)
     return distanceSquared < square(circle.getRadius());
 }
 
+template <typename T>
+bool isInRange(T radius, const sf::Rect<T> &enemyBounds, const sf::Rect<T> &targetBounds)
+{
+    auto vision = sf::CircleShape(radius);
+    vision.setPosition(MathUtil::center(enemyBounds) - sf::Vector2f(radius, radius));
+
+    return MathUtil::intersects(vision, targetBounds);
+}
+
 } // namespace MathUtil

@@ -43,7 +43,7 @@ std::unique_ptr<State> AttackState::update(const ecs::ECS &ecs, sf::Time dt)
 
     // create projectile
     const auto &projectile = ecs.getComponent<RangedAttack>(enemy);
-    const auto &bulletGenerator = ecs.getComponent<BulletGenerator>(enemy);
+    const auto &bulletGenerator = ecs.getComponent<ProjectileGenerator>(enemy);
     const sf::Vector2f &startPosition = MathUtil::center(enemyBounds) + sf::Vector2f((lookRight ? enemyBounds.width/2 : - enemyBounds.width/2),0);
     const sf::Vector2f &targetPosition = MathUtil::center(targetBounds);
     bulletGenerator.generate(startPosition, targetPosition, projectile);

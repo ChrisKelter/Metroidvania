@@ -29,9 +29,9 @@ class ActionState {
     explicit ActionState(Action action) {actions.insert(action);}
     void addAction(Action action);
     void removeAction(Action action);
-    bool isInAction(Action action);
-    bool isInAction(std::vector<Action> action);
-    bool hasNoAction();
+    bool isInAction(Action action) const;
+    bool isInAction(std::vector<Action> action) const;
+    bool hasNoAction() const;
     void clear();
     void clearAndAddAction(Action action);
 };
