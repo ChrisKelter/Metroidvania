@@ -12,7 +12,5 @@ struct SerializationUtil {
     {
         return value.is_floating() ? value.as_floating() : value.as_integer();
     }
-
-
 };
 

@@ -5,12 +5,12 @@
 #ifndef CPP_METROIDVANIA_TEXTUREMANAGER_H
 #define CPP_METROIDVANIA_TEXTUREMANAGER_H
 
+#include <SFML/Graphics.hpp>
+#include <filesystem>
 #include <iostream>
 #include <map>
 #include <string>
-#include <SFML/Graphics.hpp>
 #include <utility>
-#include <filesystem>
 
 class TextureManager {
   private:

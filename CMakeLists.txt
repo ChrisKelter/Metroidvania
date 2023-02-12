@@ -29,40 +29,50 @@ set(SOURCE_FILES main.cpp
 
         components/components.h
         components/Persistable.h
-        components/AnimatedSprite.cpp components/AnimatedSprite.h
-        components/MenuComponent.cpp components/MenuComponent.h
-        components/InventoryWindow.cpp components/InventoryWindow.h
-        components/HealthBar.cpp components/HealthBar.h
         components/ActionState.cpp components/ActionState.h
+        components/AnimatedSprite.cpp components/AnimatedSprite.h
+        components/InventoryWindow.cpp components/InventoryWindow.h
+        components/Minimap.h components/Minimap.cpp
+        components/Worldmap.h components/Worldmap.cpp
+        components/HealthBar.cpp components/HealthBar.h
         components/Item.cpp components/Item.h
+        components/MenuComponent.cpp components/MenuComponent.h
 
-        systems/PositionSystem.cpp systems/PositionSystem.h
-        systems/RenderSystem.cpp systems/RenderSystem.h
-        systems/InputSystem.cpp systems/InputSystem.h
-        systems/SpriteSystem.cpp systems/SpriteSystem.h
-        systems/PhysicsSystem.cpp systems/PhysicsSystem.h
-        systems/MenuSystem.cpp systems/MenuSystem.h
-        systems/StateSystem.cpp systems/StateSystem.h
-        systems/CameraSystem.h systems/CameraSystem.cpp
-        systems/HudSystem.cpp systems/HudSystem.h
-        systems/RespawnSystem.cpp systems/RespawnSystem.h
-        systems/BoundsSystem.cpp systems/BoundsSystem.h
         systems/AttackSystem.cpp systems/AttackSystem.h
+        systems/BoundsSystem.cpp systems/BoundsSystem.h
+        systems/CameraSystem.h systems/CameraSystem.cpp
         systems/DebugRenderSystem.cpp systems/DebugRenderSystem.h
-        systems/ProjectileSystem.cpp systems/ProjectileSystem.h
-        systems/PersistenceSystem.cpp systems/PersistenceSystem.h
         systems/EntityInteractionSystem.cpp systems/EntityInteractionSystem.h
-
-        TextureManager.cpp TextureManager.h
+        systems/HudSystem.cpp systems/HudSystem.h
+        systems/InputSystem.cpp systems/InputSystem.h
+        systems/MenuSystem.cpp systems/MenuSystem.h
+        systems/PhysicsSystem.cpp systems/PhysicsSystem.h
+        systems/PersistenceSystem.cpp systems/PersistenceSystem.h
+        systems/PositionSystem.cpp systems/PositionSystem.h
+        systems/ProjectileSystem.cpp systems/ProjectileSystem.h
+        systems/RenderSystem.cpp systems/RenderSystem.h
+        systems/RespawnSystem.cpp systems/RespawnSystem.h
+        systems/SoundSystem.cpp systems/SoundSystem.h
+        systems/SpriteSystem.cpp systems/SpriteSystem.h
+        systems/StateSystem.cpp systems/StateSystem.h
+        systems/MinimapSystem.h systems/MinimapSystem.cpp
+        builder/MinimapBuilder.h builder/MinimapBuilder.cpp
+        systems/WorldmapSystem.h systems/WorldmapSystem.cpp
+        builder/WorldmapBuilder.h builder/WorldmapBuilder.cpp
+        statemachine/EnemyStates.h statemachine/MeleeEnemy.cpp statemachine/RangedEnemy.cpp
 
         builder/Builder.cpp builder/Builder.h
-        builder/PlayerBuilder.cpp builder/PlayerBuilder.h
-        builder/MenuBuilder.cpp builder/MenuBuilder.h
         builder/EnemyBuilder.cpp builder/EnemyBuilder.h
-        builder/TileBuilder.cpp builder/TileBuilder.h
-        builder/HudBuilder.cpp builder/HudBuilder.h
-        builder/ProjectileBuilder.cpp builder/ProjectileBuilder.h
         builder/EntityBuilder.cpp builder/EntityBuilder.h
+        builder/HudBuilder.cpp builder/HudBuilder.h
+        builder/MenuBuilder.cpp builder/MenuBuilder.h
+        builder/PlayerBuilder.cpp builder/PlayerBuilder.h
+        builder/ProjectileBuilder.cpp builder/ProjectileBuilder.h
+        builder/TileBuilder.cpp builder/TileBuilder.h
+
+        manager/MusicManager.cpp manager/MusicManager.h
+        manager/SoundManager.cpp manager/SoundManager.h
+        manager/TextureManager.cpp manager/TextureManager.h
 
         statemachine/StateMachine.h
         statemachine/EnemyStates.h
@@ -75,8 +85,7 @@ set(SOURCE_FILES main.cpp
 
         Application.cpp Application.h
         Tilemap.cpp Tilemap.h
-        Game.cpp Game.h
-        )
+        Game.cpp Game.h)
 
 add_executable(cpp_metroidvania ${SOURCE_FILES})
 

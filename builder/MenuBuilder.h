@@ -4,15 +4,15 @@
 
 #pragma once
 
-#include "Builder.h"
-#include <SFML/Graphics.hpp>
-#include "../components/components.h"
+#include "../components/InventoryWindow.h"
 #include "../components/MenuComponent.h"
 #include "../components/MenuGraphical.h"
-#include "../components/InventoryWindow.h"
+#include "../components/components.h"
 #include "../ecs/ECS.h"
+#include "../manager/TextureManager.h"
+#include "Builder.h"
+#include <SFML/Graphics.hpp>
 #include <SFML/System/Vector2.hpp>
-#include "../TextureManager.h"
 
 class MenuBuilder : public Builder {
   public:
@@ -22,10 +22,10 @@ class MenuBuilder : public Builder {
   private:
     TextureManager &textureManager;
     std::unique_ptr<MenuElement> buildPauseMenu(ecs::EntityId menu);
-    std::unique_ptr<MenuElement> buildMain(ecs::EntityId menu); 
-    std::unique_ptr<MenuElement> buildGameWon(ecs::EntityId menu); 
-    std::unique_ptr<MenuElement> buildGameLost(ecs::EntityId menu); 
-    std::unique_ptr<MenuElement> buildStats(ecs::EntityId menu); 
+    std::unique_ptr<MenuElement> buildMain(ecs::EntityId menu);
+    std::unique_ptr<MenuElement> buildGameWon(ecs::EntityId menu);
+    std::unique_ptr<MenuElement> buildGameLost(ecs::EntityId menu);
+    std::unique_ptr<MenuElement> buildStats(ecs::EntityId menu);
 };
 
 
