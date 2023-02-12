@@ -65,7 +65,7 @@ struct serializable<Heart> {
     static void apply(Heart &heart, const toml::value &value)
     {
         heart.iid = value.at("iid").as_string();
-        heart.health = value.at("health").as_floating();
+        heart.health = value.at("health").as_floating();    // TODO: @Oskar: SerializationUtil::asFloat(value.at("health"))
     }
 
     static toml::value create(const Heart &p)
@@ -107,7 +107,17 @@ struct serializable<Inventory> {
                 auto key = Key(std::string(), "");
                 serializable<Key>::apply(key, item);
                 inventory.items.emplace_back(std::make_unique<Key>(key));
-            } else {
+            } else  if (type == serializable<Heart>::key()) {
+                auto heart = Heart(std::string());
+                serializable<Heart>::apply(heart, item);
+                inventory.items.emplace_back(std::make_unique<Heart>(heart));
+            } else  if (type == serializable<JumpItem>::key()) {
+                auto jumpItem = JumpItem(std::string());
+                serializable<JumpItem>::apply(jumpItem, item);
+                inventory.items.emplace_back(std::make_unique<JumpItem>(jumpItem));
+            }
+
+            else {
                 std::cerr << "Unknown item type: " << type << std::endl;
             }
         }
@@ -118,11 +128,24 @@ struct serializable<Inventory> {
         auto array = toml::array{};
         for (const auto &item : p.items) {
             auto key = dynamic_cast<Key*>(item.get());
+            auto heart = dynamic_cast<Heart*>(item.get());
+            auto jumpItem = dynamic_cast<JumpItem*>(item.get());
             if(key != nullptr) {
                 auto table = serializable<Key>::create(*key);
                 table["type"] = serializable<Key>::key();
                 array.push_back(table);
-            }else{
+            } else if (heart != nullptr) {
+                auto table = serializable<Heart>::create(*heart);
+                table["type"] = serializable<Heart>::key();
+                array.push_back(table);
+            } else if (jumpItem != nullptr) {
+                auto table = serializable<JumpItem>::create(*jumpItem);
+                table["type"] = serializable<JumpItem>::key();
+                array.push_back(table);
+            }
+
+
+            else{
                 std::cerr << "Unknown item type: " << typeid(item).name() << std::endl;
             }
         }

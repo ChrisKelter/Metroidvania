@@ -50,16 +50,24 @@ void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
             }
 
             else if (entityCollider.type == ColliderType::item) {
-                std::cout << "key interaction" << std::endl;
+                std::cout << "Item interaction" << std::endl;
                 if (ecs.hasComponent<Key>(entity)) {
                     auto &key = ecs.getComponent<Key>(entity);
                     inventory.items.emplace_back(std::make_unique<Key>(key)); // and key to items
+                    toRemove.push_back(entity);
+                } else if (ecs.hasComponent<Heart>(entity)) {
+                    auto &heart = ecs.getComponent<Heart>(entity);
+                    inventory.items.emplace_back(std::make_unique<Heart>(heart));
+                    toRemove.push_back(entity);
+                } else if (ecs.hasComponent<JumpItem>(entity)) {
+                    auto &jumpItem = ecs.getComponent<JumpItem>(entity);
+                    inventory.items.emplace_back(std::make_unique<JumpItem>(jumpItem));
                     toRemove.push_back(entity);
                 }
             }
 
             else if (entityCollider.type == ColliderType::save) {
-                std::cout << "savepoint collision" << std::endl;
+                std::cout << "savepoint interaction" << std::endl;
                 game.save();
             }
 
