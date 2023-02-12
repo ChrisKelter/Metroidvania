@@ -13,7 +13,7 @@ void ActionState::removeAction(Action action) {
     }
 }
 
-bool ActionState::isInAction(std::vector<Action> action) {
+bool ActionState::isInAction(std::vector<Action> action) const {
     auto end = std::remove_if(action.begin(), action.end(), [this](const Action a) {
                     return this->isInAction(a);
                 });
@@ -22,13 +22,13 @@ bool ActionState::isInAction(std::vector<Action> action) {
     return action.empty();
 }
 
-bool ActionState::isInAction(Action action)
+bool ActionState::isInAction(Action action) const
 {
     auto it = actions.find(action);
     return it != actions.end();
 }
 
-bool ActionState::hasNoAction()
+bool ActionState::hasNoAction() const
 {
     return actions.empty();
 }

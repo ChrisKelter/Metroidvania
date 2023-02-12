@@ -21,7 +21,7 @@
 #include <toml.hpp>
 #include <utility>
 
-enum class ColliderType { player, ground, ladder, projectile, door, save, chest, heart, shoes, none};
+enum class ColliderType { player, ground, ladder, projectile, door, save, chest, heart, shoes,none, item };
 
 struct Position : std::shared_ptr<sf::Transformable> {};
 
@@ -61,7 +61,7 @@ struct Collider : std::shared_ptr<sf::Sprite> {
     ColliderType type = ColliderType::ground;
 };
 
-enum class Action { moveLeft, moveRight, jump, doubleJump, attack, run, interact };
+enum class Action { moveLeft, moveRight, jump, doubleJump, attack, run, interact, spell };
 
 struct Physics {
     float mass = 0.0;
@@ -130,7 +130,7 @@ struct FiredProjectile {
     float damage;
 };
 
-struct BulletGenerator {
+struct ProjectileGenerator {
     std::function<ecs::EntityId(const sf::Vector2f startPosition, const sf::Vector2f targetPosition,
                                 const RangedAttack attack)>
         generate;
@@ -146,6 +146,7 @@ struct Door {
     std::string link;
     bool open;
     sf::Vector2f linkPosition{};
+    std::string iid;
 };
 
 struct SoundComponent {

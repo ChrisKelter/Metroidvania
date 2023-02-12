@@ -18,6 +18,8 @@ class EnemyBuilder : public Builder {
                              sf::Vector2f scale);
     ecs::EntityId buildRanged(ecs::EntityId target, const std::string &instanceId, sf::Vector2f position,
                               const ProjectileBuilder &projectileBuilder, sf::Vector2f scale);
+    ecs::EntityId buildBoss(ecs::EntityId target, const std::string &instanceId, sf::Vector2f position,
+                              const ProjectileBuilder &projectileBuilder, sf::Vector2f scale);
     EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager, SoundManager &soundManager);
 
   private:

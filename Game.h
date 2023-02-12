@@ -55,7 +55,7 @@ class Game {
     sf::Vector2i getLevelSize() {return levelSize; };
     void switchLevel(std::string uuid);
     std::vector<ecs::EntityId> getColliders() {return colliders;};
-    void removeEnemy(ecs::EntityId enemy);
+    void removePersistently(ecs::EntityId entity);
     bool debug = false;
     void save();
     void load();

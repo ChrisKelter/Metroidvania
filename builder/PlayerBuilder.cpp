@@ -5,6 +5,7 @@
 #include "PlayerBuilder.h"
 #include "../components/ActionState.h"
 #include <SFML/Audio/SoundBuffer.hpp>
+#include "../components/Item.h"
 
 PlayerBuilder::PlayerBuilder(ecs::ECS &ecs, TextureManager &textureManager, SoundManager &soundManager) : Builder(ecs), textureManager(textureManager), soundManager(soundManager) { }
 
@@ -83,6 +84,7 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     ecs.addComponent(player, Health{100});
     ecs.addComponent(player, RespawnPoint{position});
     ecs.addComponent(player, MeleeAttack{30, 15});
+    ecs.addComponent(player, Inventory{});
 
     const std::unordered_map<const Action, std::string> sounds = {
         {Action::jump, "jump.wav"},
@@ -91,7 +93,7 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     ecs.addComponent(player, SoundComponent(soundManager, sounds));
 
     // only ever one player, so we can use a static string
-    ecs.addComponent(player, Persistable::create<Position, Health, CameraPosition>("player", ecs, player));
+    ecs.addComponent(player, Persistable::create<Position, Health, CameraPosition, Inventory>("player", ecs, player));
 
     return player;
 }

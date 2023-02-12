@@ -14,7 +14,7 @@ class EnemyState : public State {
     ecs::EntityId enemy;
 };
 
-namespace MeleeEnemy{
+namespace MeleeEnemy {
 class AttackState : public EnemyState {
   public:
     using EnemyState::EnemyState;
@@ -48,6 +48,32 @@ class FleeState : public EnemyState {
 };
 
 class PatrolState : public EnemyState {
+  public:
+    using EnemyState::EnemyState;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
+};
+}
+
+namespace BossEnemy {
+class MeleeAttackState : public EnemyState {
+  public:
+    using EnemyState::EnemyState;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
+};
+
+class SpellAttackState : public EnemyState {
+  public:
+    using EnemyState::EnemyState;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
+};
+
+class PatrolState : public EnemyState {
+  public:
+    using EnemyState::EnemyState;
+    std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;
+};
+
+class ChaseState : public EnemyState {
   public:
     using EnemyState::EnemyState;
     std::unique_ptr<State> update(const ecs::ECS &ecs, sf::Time dt) override;

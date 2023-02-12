@@ -2,15 +2,17 @@
 // Created by chris on 21.01.2023.
 //
 
-#include "EntityCollisionSystem.h"
 #include "../components/ActionState.h"
+#include "EntityInteractionSystem.h"
 
 #include <utility>
-void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
+#include "../components/Item.h"
+void EntityInteractionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
     const auto player = game.getPlayer();
     const auto playerCollider = ecs.getComponent<Collider>(player);
     const auto playerGlobalBounds = playerCollider->getGlobalBounds();
     auto &actionState = ecs.getComponent<ActionState>(player);
+    auto &inventory = ecs.getComponent<Inventory>(player);
 
     // execute new key pressed
     if (actionState.currentInteractionTimer > sf::Time::Zero) {
@@ -25,6 +27,7 @@ void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
 
 
     actionState.currentInteractionTimer = actionState.interactionDuration;
+    std::vector<ecs::EntityId> toRemove;
 
     for (auto entity : entities) {
         const auto entityCollider = ecs.getComponent<Collider>(entity);
@@ -32,13 +35,27 @@ void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
 
         if (playerGlobalBounds.intersects(entityGlobalBounds)) {
             if (entityCollider.type == ColliderType::door) {
-                const auto door = ecs.getComponent<Door>(entity);
+                auto& door = ecs.getComponent<Door>(entity);
+                // open door if it is closed in case key is in inventory
+                if (!door.open && inventory.canUnlockDoor(door.iid)) {
+                    door.open = true;
+                }
+
                 if (door.open) {
                     switchLevel(game, ecs, door);
                     actionState.removeAction(Action::interact);
                     return ;
                 }
                 break ;
+            }
+
+            else if (entityCollider.type == ColliderType::item) {
+                std::cout << "key interaction" << std::endl;
+                if (ecs.hasComponent<Key>(entity)) {
+                    auto &key = ecs.getComponent<Key>(entity);
+                    inventory.items.emplace_back(std::make_unique<Key>(key)); // and key to items
+                    toRemove.push_back(entity);
+                }
             }
 
             else if (entityCollider.type == ColliderType::save) {
@@ -51,9 +68,12 @@ void EntityCollisionSystem::update(sf::Time dt, Game &game, ecs::ECS &ecs) {
             }
         }
     }
+    for (const auto item : toRemove) {
+        game.removePersistently(item);
+    }
 }
 
-void EntityCollisionSystem::switchLevel(Game& game, ecs::ECS &ecs, Door door) {
+void EntityInteractionSystem::switchLevel(Game& game, ecs::ECS &ecs, Door door) {
     // delete all textures except player and load new data from tilemap
     game.switchLevel(std::move(door.link));
 

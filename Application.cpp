@@ -4,7 +4,8 @@
 
 #include "Application.h"
 #include "components/ActionState.h"
-#include "systems/EntityCollisionSystem.h"
+#include "components/Item.h"
+#include "systems/EntityInteractionSystem.h"
 #include "systems/PersistenceSystem.h"
 #include "systems/ProjectileSystem.h"
 #include "systems/SoundSystem.h"
@@ -35,17 +36,18 @@ Application::Application()
     ecs.registerComponent<RangedAttack>();
     ecs.registerComponent<Chase>();
     ecs.registerComponent<Flee>();
-    ecs.registerComponent<BulletGenerator>();
+    ecs.registerComponent<ProjectileGenerator>();
     ecs.registerComponent<FiredProjectile>();
     ecs.registerComponent<Door>();
     ecs.createSystem<StateSystem, StateMachine>();
     ecs.registerComponent<MenuComponent>();
     ecs.registerComponent<MenuGraphical>();
+    ecs.registerComponent<Inventory>();
+    ecs.registerComponent<Key>();
 
 
-    ecs.createSystem<EntityCollisionSystem, Collider, Position>();
+    ecs.createSystem<EntityInteractionSystem, Collider, Position>();
     ecs.createSystem<SoundSystem, SoundComponent, ActionState>();
-
     ecs.createSystem<PersistenceSystem, Persistable>();
 
     game = std::make_unique<Game>(ecs);
@@ -67,7 +69,7 @@ void Application::Run()
     auto &renderSystem = ecs.getSystem<RenderSystem>();
     auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
     auto &menuSystem = ecs.getSystem<MenuSystem>();
-    auto &entityCollisionSystem = ecs.getSystem<EntityCollisionSystem>();
+    auto &entityCollisionSystem = ecs.getSystem<EntityInteractionSystem>();
     auto &soundSystem = ecs.getSystem<SoundSystem>();
 
     sf::Clock clock;
