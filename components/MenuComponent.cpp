@@ -107,13 +107,11 @@ InventoryMenuComponent::InventoryMenuComponent(const ecs::EntityId menu, const e
 
 void InventoryMenuComponent::update(const ecs::ECS &ecs)
 {
-    currentState = ecs.getComponent<CurrentState>(menu);
-    // TODO: implement the actual item handling
+    currentState = ecs.getComponent<CurrentState>(menu); 
 }
 
 void InventoryMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const
 {
-    // TODO: set position
     if (currentState == state) {
         target.draw(menuComponent, states);
         for (auto button : buttons) {
