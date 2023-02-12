@@ -169,16 +169,14 @@ void InputSystem::clickButton(ecs::EntityId menu, ecs::EntityId playerId, sf::Ve
         if (menuGraphical.backButton.getGlobalBounds().contains(mouseCoord)) {
             state = CurrentState::paused;
         } else if (menuGraphical.foodButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Consume food button pressed" << std::endl;
-            // TODO: this still has to be implemented, retrieving the component makes the game crash
-            /*
             auto &playerHealth = getComponent<Health>(playerId);
             if (playerHealth.current + 20 > playerHealth.max) {
                 playerHealth.current = playerHealth.max;
             } else {
                 playerHealth.current = playerHealth.current + 20;
             }
-            */
+
+        
         }
 
         break;

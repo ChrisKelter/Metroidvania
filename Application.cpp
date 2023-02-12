@@ -23,7 +23,7 @@ Application::Application()
     ecs.createSystem<SpriteSystem, AnimatedSprite, ActionState>();
     ecs.createSystem<RenderSystem, Drawable, Position>();
     ecs.createSystem<DebugRenderSystem, Collider>();
-    ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, AnimatedSprite, CurrentState, WorldmapState,
+    ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, Health, AnimatedSprite, CurrentState, WorldmapState,
                      MenuGraphical, ActionState>();
     ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
@@ -50,7 +50,7 @@ Application::Application()
     ecs.registerComponent<Inventory>();
     ecs.registerComponent<Key>();
     ecs.registerComponent<JumpItem>();
-    ecs.registerComponent<Heart>();
+    ecs.registerComponent<Heart>(); 
 
 
     ecs.createSystem<EntityInteractionSystem, Collider, Position>();
