@@ -189,6 +189,22 @@ void InputSystem::clickButton(ecs::ECS &ecs, ecs::EntityId menu, ecs::EntityId p
             }
         }
 
+        else if (menuGraphical.shoesButton.getGlobalBounds().contains(mouseCoord)) {
+            auto &inventory = ecs.getComponent<Inventory>(playerId);
+
+
+            if (std::find_if(inventory.items.begin(), inventory.items.end(), [](std::unique_ptr<Item> const& pi){return pi->entityName == "Jump";}) != inventory.items.end()) {
+                std::cout << "Consume jump" << std::endl;
+                auto &doubleJump = ecs.getComponent<DoubleJump>(playerId);
+                doubleJump.doubleJump = true;
+
+                int eraseCount = 1;
+                std::erase_if(inventory.items, [&eraseCount](std::unique_ptr<Item> const& pi){
+                    return pi->entityName == "Jump" && eraseCount-- > 0;
+                });
+            }
+        }
+
         break;
     case (CurrentState::gameWon):
         if (menuGraphical.mainButton.getGlobalBounds().contains(mouseCoord)) {
@@ -242,6 +258,8 @@ void InputSystem::jump(ecs::EntityId playerId)
     auto &physics = getComponent<Physics>(playerId);
     auto &actionState = getComponent<ActionState>(playerId);
     auto collisionState = getComponent<CollisionState>(playerId);
+    auto doubleJump = getComponent<DoubleJump>(playerId);
+
 
     if (!actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump)
         && collisionState.groundCollision) {
@@ -253,7 +271,7 @@ void InputSystem::jump(ecs::EntityId playerId)
 
     // else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && physics.jumpCount
     // > 1)
-    else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump)
+    else if (doubleJump.doubleJump && actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump)
              && physics.currentDoubleJumpTimer > sf::Time::Zero) {
         physics.force.y = -1.0f * physics.movingForce.y;
         physics.jumpCurrentForceDuration = sf::Time::Zero;

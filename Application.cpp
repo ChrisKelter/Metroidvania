@@ -24,7 +24,7 @@ Application::Application()
     ecs.createSystem<RenderSystem, Drawable, Position>();
     ecs.createSystem<DebugRenderSystem, Collider>();
     ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, Health, AnimatedSprite, CurrentState, WorldmapState,
-                     MenuGraphical, ActionState>();
+                     MenuGraphical, ActionState, DoubleJump>();
     ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     ecs.createSystem<BoundsSystem, Position, Health>();

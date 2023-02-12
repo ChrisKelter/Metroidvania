@@ -85,6 +85,7 @@ ecs::EntityId PlayerBuilder::build(sf::Vector2f position, sf::Vector2f scale= {1
     ecs.addComponent(player, RespawnPoint{position});
     ecs.addComponent(player, MeleeAttack{30, 15});
     ecs.addComponent(player, Inventory{});
+    ecs.addComponent(player, DoubleJump{false});
 
     const std::unordered_map<const Action, std::string> sounds = {
         {Action::jump, "jump.wav"},
