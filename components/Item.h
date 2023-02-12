@@ -13,26 +13,26 @@
 #include <vector>
 
 struct Item {
-    std::string iid;
-    Item(std::string iid) : iid(std::move(iid)) {}
+    std::string entityName;
+    Item(std::string entityName) : entityName(std::move(entityName)) {}
     virtual ~Item() = default;
 };
 
 struct Key : public Item {
   public:
     std::string doorIid;
-    explicit Key(std::string iid, std::string doorIid) : Item(std::move(iid)), doorIid(std::move(doorIid)) {
+    explicit Key(std::string entityName, std::string doorIid) : Item(std::move(entityName)), doorIid(std::move(doorIid)) {
     }
     bool canUnlockDoor(const std::string &iid);
 };
 
 struct Heart : public Item {
-    Heart(std::string iid) : Item(std::move(iid)) {}
+    Heart(std::string entityName) : Item(std::move(entityName)) {}
     float health = 20; //
 };
 
 struct JumpItem : public Item {
-    JumpItem(std::string iid) : Item(std::move(iid)) {}
+    JumpItem(std::string entityName) : Item(std::move(entityName)) {}
 };
 
 class Inventory {
@@ -47,14 +47,14 @@ struct serializable<Key> {
     static void apply(Key &key, const toml::value &value)
     {
         key.doorIid = value.at("doorIid").as_string();
-        key.iid = value.at("iid").as_string();
+        key.entityName = value.at("entityName").as_string();
     }
 
     static toml::value create(const Key &p)
     {
         auto table = toml::table{};
         table["doorIid"] = p.doorIid;
-        table["iid"] = p.iid;
+        table["entityName"] = p.entityName;
         return table;
     }
 };
@@ -64,14 +64,14 @@ struct serializable<Heart> {
     static std::string key() { return "heart"; }
     static void apply(Heart &heart, const toml::value &value)
     {
-        heart.iid = value.at("iid").as_string();
+        heart.entityName = value.at("entityName").as_string();
         heart.health = value.at("health").as_floating();    // TODO: @Oskar: SerializationUtil::asFloat(value.at("health"))
     }
 
     static toml::value create(const Heart &p)
     {
         auto table = toml::table{};
-        table["iid"] = p.iid;
+        table["entityName"] = p.entityName;
         table["health"] = p.health;
         return table;
     }
@@ -82,13 +82,13 @@ struct serializable<JumpItem> {
     static std::string key() { return "double_jump"; }
     static void apply(JumpItem &jump, const toml::value &value)
     {
-        jump.iid = value.at("iid").as_string();
+        jump.entityName = value.at("entityName").as_string();
     }
 
     static toml::value create(const JumpItem &p)
     {
         auto table = toml::table{};
-        table["iid"] = p.iid;
+        table["entityName"] = p.entityName;
         return table;
     }
 };

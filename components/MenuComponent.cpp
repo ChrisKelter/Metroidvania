@@ -113,7 +113,7 @@ void InventoryMenuComponent::update(const ecs::ECS &ecs)
 
     for (auto &item : inv.items) {
         std::cout << "item found" << std::endl;
-        std::string name = item->iid;
+        std::string name = item->entityName;
         // TODO: add string to list of items here?
         std::cout << name << std::endl;
     }

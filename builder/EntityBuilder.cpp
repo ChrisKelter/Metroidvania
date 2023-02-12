@@ -69,7 +69,7 @@ ecs::EntityId EntityBuilder::buildDoor(TextureEntity textureEntity, sf::Vector2f
 
 ecs::EntityId EntityBuilder::buildKey(const TextureEntity& textureEntity, sf::Vector2f scale) {
     auto entity = build(textureEntity, scale);
-    Key key{textureEntity.iid, textureEntity.fields.at("Door")}; // get iid of door (the key can open)
+    Key key{textureEntity.name, textureEntity.fields.at("Door")}; // get iid of door (the key can open)
     ecs.addComponent(entity, std::move(key));
     ecs.addComponent(entity, Persistable::create<Position, Key>(textureEntity.iid, ecs, entity));
     return entity;
@@ -87,7 +87,7 @@ ecs::EntityId EntityBuilder::buildChest(const TextureEntity& textureEntity, sf::
 
 ecs::EntityId EntityBuilder::buildHeart(const TextureEntity& textureEntity, sf::Vector2f scale) {
     auto entity = build(textureEntity, scale);
-    Heart heart{textureEntity.iid};
+    Heart heart{textureEntity.name};
     ecs.addComponent(entity, std::move(heart));
     ecs.addComponent(entity, Persistable::create<Position, Heart>(textureEntity.iid, ecs, entity));
     return entity;
@@ -95,7 +95,7 @@ ecs::EntityId EntityBuilder::buildHeart(const TextureEntity& textureEntity, sf::
 
 ecs::EntityId EntityBuilder::buildShoes(const TextureEntity& textureEntity, sf::Vector2f scale) {
     auto entity = build(textureEntity, scale);
-    JumpItem jumpItem{textureEntity.iid};
+    JumpItem jumpItem{textureEntity.name};
     ecs.addComponent(entity, std::move(jumpItem));
     ecs.addComponent(entity, Persistable::create<Position, JumpItem>(textureEntity.iid, ecs, entity));
     return entity;
