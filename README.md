@@ -1,22 +1,15 @@
 # CPP metroidvania
 
-
 ## How to play
 
-`A` : Move left
+- `A` : Move left
+- `D` : Move right
+- `W` : Jump
+- `Up Arrow` : Start attack
+- `I` : Interaction (e.g. picking up items, opening doors, saving the game)
+- `Esc` : Pause game
+- `M` : Open world map
 
-`D` : Move right
-
-`W` : Jump
-
-`Up Arrow` : Start attack
-
-`I` : Interaction (e.g. picking up items, opening doors, saving the game)
-
-`Esc` : Pause game
-
-
-
-# Requirements on windows
+## Requirements on windows
 - OpenAL32.dll
   - download installer from https://openal.org/downloads/
