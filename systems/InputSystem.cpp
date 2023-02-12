@@ -3,10 +3,12 @@
 //
 
 #include "InputSystem.h"
+#include <algorithm>
 
 void InputSystem::update(sf::RenderWindow &window, Game &game)
 {
     auto playerId = game.getPlayer();
+    auto menu = game.getMenu();
     static sf::Vector2i posMouse = {0, 0};
     sf::Vector2f mouseCoord = {0, 0};
     sf::Event event{};
@@ -41,7 +43,7 @@ void InputSystem::update(sf::RenderWindow &window, Game &game)
                 break;
             case sf::Keyboard::I:
                 startInteraction(playerId);
-                break ;
+                break;
             default:
                 break;
             }
@@ -59,16 +61,16 @@ void InputSystem::update(sf::RenderWindow &window, Game &game)
                 break;
             case sf::Keyboard::Escape:
                 pauseGame(game.getMenu());
-                break ;
+                break;
             case sf::Keyboard::Up:
                 stopAttack(playerId);
-                break ;
+                break;
             case sf::Keyboard::I:
                 stopInteraction(playerId);
-                break ;
+                break;
             case sf::Keyboard::M:
                 callMap(game.getWorldmap());
-                break ;
+                break;
             default:
                 break;
             }
@@ -77,8 +79,8 @@ void InputSystem::update(sf::RenderWindow &window, Game &game)
             switch (event.mouseButton.button) {
             case (sf::Mouse::Left):
                 posMouse = sf::Mouse::getPosition(window);
-                mouseCoord = window.mapPixelToCoords(posMouse, getComponent<MenuGraphical>(game.getMenu()).view);
-                clickButton(game.getMenu(), mouseCoord, window, game);
+                mouseCoord = window.mapPixelToCoords(posMouse, getComponent<MenuGraphical>(menu).view);
+                clickButton(menu, playerId, mouseCoord, window, game);
                 break;
             default:
                 break;
@@ -127,8 +129,8 @@ void InputSystem::callMap(ecs::EntityId worldmap)
     }
 }
 
-
-void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window, Game &game)
+void InputSystem::clickButton(ecs::EntityId menu, ecs::EntityId playerId, sf::Vector2f mouseCoord,
+                              sf::RenderWindow &window, Game &game)
 {
     auto &state = getComponent<CurrentState>(menu);
     auto &menuGraphical = getComponent<MenuGraphical>(menu);
@@ -136,28 +138,20 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
     switch (state) {
     case (CurrentState::paused):
         if (menuGraphical.continueButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Continue button clicked" << std::endl;
             state = CurrentState::playing;
 
         } else if (menuGraphical.goMainButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Main menu button clicked" << std::endl;
             state = CurrentState::mainMenu;
 
         } else if (menuGraphical.inventoryButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Inventory button clicked" << std::endl;
-            // TODO: implement inventory
+            state = CurrentState::inventoryMenu;
 
         } else if (menuGraphical.statsButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Stats button clicked" << std::endl;
             state = CurrentState::statsMenu;
-
-        } else {
-            std::cout << "Clicked outside of menu" << std::endl;
         }
         break;
     case (CurrentState::mainMenu):
         if (menuGraphical.exitButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Exit button clicked" << std::endl;
             window.close();
         } else if (menuGraphical.newGameButton.getGlobalBounds().contains(mouseCoord)) {
             game.newGame();
@@ -166,18 +160,66 @@ void InputSystem::clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::R
             game.load();
             state = CurrentState::playing;
         }
-            break;
+        break;
     case (CurrentState::statsMenu):
         if (menuGraphical.backButton.getGlobalBounds().contains(mouseCoord)) {
-            std::cout << "Back button clicked" << std::endl;
             state = CurrentState::paused;
+        }
+        break;
+    case (CurrentState::inventoryMenu):
+        if (menuGraphical.backButton.getGlobalBounds().contains(mouseCoord)) {
+            state = CurrentState::paused;
+        }
+        else if (menuGraphical.foodButton.getGlobalBounds().contains(mouseCoord)) {
+            auto &inventory = getComponent<Inventory>(playerId);
+
+            if (std::find_if(inventory.items.begin(), inventory.items.end(), [](std::unique_ptr<Item> const& pi){return pi->entityName == "Heart";}) != inventory.items.end()) {
+                std::cout << "Consume food" << std::endl;
+                auto &playerHealth = getComponent<Health>(playerId);
+                if (playerHealth.current + 20 > playerHealth.max) {
+                    playerHealth.current = playerHealth.max;
+                } else {
+                    playerHealth.current = playerHealth.current + 20;
+                }
+
+                int eraseCount = 1;
+                std::erase_if(inventory.items, [&eraseCount](std::unique_ptr<Item> const& pi){
+                    return pi->entityName == "Heart" && eraseCount-- > 0;
+                });
+            }
+        }
+
+        else if (menuGraphical.shoesButton.getGlobalBounds().contains(mouseCoord)) {
+            auto &inventory = getComponent<Inventory>(playerId);
+
+
+            if (std::find_if(inventory.items.begin(), inventory.items.end(), [](std::unique_ptr<Item> const& pi){return pi->entityName == "Jump";}) != inventory.items.end()) {
+                std::cout << "Consume jump" << std::endl;
+                auto &doubleJump = getComponent<DoubleJump>(playerId);
+                doubleJump.doubleJump = true;
+
+                int eraseCount = 1;
+                std::erase_if(inventory.items, [&eraseCount](std::unique_ptr<Item> const& pi){
+                    return pi->entityName == "Jump" && eraseCount-- > 0;
+                });
+            }
+        }
+
+        break;
+    case (CurrentState::gameWon):
+        if (menuGraphical.mainButton.getGlobalBounds().contains(mouseCoord)) {
+            state = CurrentState::mainMenu;
+        }
+        break;
+    case (CurrentState::playerDead):
+        if (menuGraphical.mainButton.getGlobalBounds().contains(mouseCoord)) {
+            state = CurrentState::mainMenu;
         }
         break;
     default:
         break;
     }
 }
-
 
 void InputSystem::moveLeft(Move move, ecs::EntityId playerId)
 {
@@ -216,16 +258,21 @@ void InputSystem::jump(ecs::EntityId playerId)
     auto &physics = getComponent<Physics>(playerId);
     auto &actionState = getComponent<ActionState>(playerId);
     auto collisionState = getComponent<CollisionState>(playerId);
+    auto doubleJump = getComponent<DoubleJump>(playerId);
 
-    if (!actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && collisionState.groundCollision) {
+
+    if (!actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump)
+        && collisionState.groundCollision) {
         physics.force.y = -1.0f * physics.movingForce.y;
         physics.jumpCurrentForceDuration = sf::Time::Zero;
         physics.currentDoubleJumpTimer = physics.doubleJumpDuration;
         actionState.addAction(Action::jump);
     }
 
-    //else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && physics.jumpCount > 1)
-    else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && physics.currentDoubleJumpTimer > sf::Time::Zero) {
+    // else if (actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump) && physics.jumpCount
+    // > 1)
+    else if (doubleJump.doubleJump && actionState.isInAction(Action::jump) && !actionState.isInAction(Action::doubleJump)
+             && physics.currentDoubleJumpTimer > sf::Time::Zero) {
         physics.force.y = -1.0f * physics.movingForce.y;
         physics.jumpCurrentForceDuration = sf::Time::Zero;
         actionState.addAction(Action::doubleJump);
@@ -238,16 +285,19 @@ void InputSystem::startAttack(ecs::EntityId playerId)
     actionState.addAction(Action::attack);
 }
 
-void InputSystem::stopAttack(ecs::EntityId playerId) {
+void InputSystem::stopAttack(ecs::EntityId playerId)
+{
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.removeAction(Action::attack);
 }
 
-void InputSystem::startInteraction(ecs::EntityId playerId) {
+void InputSystem::startInteraction(ecs::EntityId playerId)
+{
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.addAction(Action::interact);
 }
-void InputSystem::stopInteraction(ecs::EntityId playerId) {
+void InputSystem::stopInteraction(ecs::EntityId playerId)
+{
     auto &actionState = getComponent<ActionState>(playerId);
     actionState.removeAction(Action::interact);
 }

@@ -9,6 +9,7 @@
 void PersistenceSystem::load(ecs::ECS &ecs, const SaveSlot slot)
 {
     const auto saveGame = readSaveData(slot);
+    writeSaveData(SaveSlot::temp, saveGame);
 
     for (const auto entity : entities) {
         const auto persistable = ecs.getComponent<Persistable>(entity);
@@ -27,13 +28,6 @@ void PersistenceSystem::save(const ecs::ECS &ecs, const SaveSlot slot)
 {
     // use temp as base, so data of unloaded levels, and dead entities are not lost
     auto saveData = readSaveData(SaveSlot::temp);
-
-    if (slot != SaveSlot::temp) {
-        auto slotTable = readSaveData(slot).as_table();
-        for (const auto &[key, value] : slotTable) {
-            saveData[key] = value;
-        }
-    }
 
     for (const auto entity : entities) {
         const auto persistable = ecs.getComponent<Persistable>(entity);
@@ -111,6 +105,7 @@ std::unordered_set<std::string> PersistenceSystem::getSkippedInstances(SaveSlot 
     for (const auto& instanceId : skippedInstances) {
         result.emplace(instanceId.as_string());
     }
+    std::cout << "Loaded " << result.size() << " skipped instances" << std::endl;
     return result;
 }
 

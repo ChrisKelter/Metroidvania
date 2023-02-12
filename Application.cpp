@@ -23,12 +23,13 @@ Application::Application()
     ecs.createSystem<SpriteSystem, AnimatedSprite, ActionState>();
     ecs.createSystem<RenderSystem, Drawable, Position>();
     ecs.createSystem<DebugRenderSystem, Collider>();
-    ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, AnimatedSprite, CurrentState, WorldmapState,
-                     MenuGraphical, ActionState>();
+    ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, Health, AnimatedSprite, CurrentState, WorldmapState,
+                     MenuGraphical, ActionState, DoubleJump, Inventory>();
     ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     ecs.createSystem<BoundsSystem, Position, Health>();
     ecs.createSystem<AttackSystem, Collider, Health>();
+    ecs.createSystem<MenuSystem, DoubleJump, MenuGraphical, Inventory, std::vector<std::unique_ptr<MenuElement>>>();
     ecs.createSystem<MenuSystem, MenuGraphical, std::vector<std::unique_ptr<MenuElement>>>();
     ecs.createSystem<MinimapSystem, std::unique_ptr<MinimapElement>>();
     ecs.createSystem<WorldmapSystem, Submaps, std::unique_ptr<WorldmapElement>>();
@@ -48,6 +49,8 @@ Application::Application()
     ecs.registerComponent<MenuGraphical>();
     ecs.registerComponent<Inventory>();
     ecs.registerComponent<Key>();
+    ecs.registerComponent<JumpItem>();
+    ecs.registerComponent<Heart>(); 
 
 
     ecs.createSystem<EntityInteractionSystem, Collider, Position>();

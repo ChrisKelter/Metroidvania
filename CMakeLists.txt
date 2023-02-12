@@ -29,9 +29,11 @@ set(SOURCE_FILES main.cpp
 
         components/components.h
         components/Persistable.h
+        components/AnimatedSprite.cpp components/AnimatedSprite.h
+        components/MenuComponent.cpp components/MenuComponent.h
+        components/HealthBar.cpp components/HealthBar.h
         components/ActionState.cpp components/ActionState.h
         components/AnimatedSprite.cpp components/AnimatedSprite.h
-        components/InventoryWindow.cpp components/InventoryWindow.h
         components/Minimap.h components/Minimap.cpp
         components/Worldmap.h components/Worldmap.cpp
         components/HealthBar.cpp components/HealthBar.h

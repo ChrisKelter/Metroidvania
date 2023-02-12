@@ -139,14 +139,9 @@ ColliderType Tilemap::getColliderType(const std::string& entityName) {
     else if (entityName == "Chest") {
         return ColliderType::chest;
 
-    } else if (entityName == "Heart") {
-        return ColliderType::heart;
-
-    } else if (entityName == "Jump") {
-        return ColliderType::shoes;
     }
 
-    else if (entityName == "Key") {
+    else if (entityName == "Key" || entityName == "Jump" || entityName == "Heart") {
         return ColliderType::item;
     }
 

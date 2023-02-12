@@ -77,6 +77,24 @@ struct CollisionState {
     bool groundCollision = false;
 };
 
+struct DoubleJump {
+    bool doubleJump = false;
+};
+
+template <>
+struct serializable<DoubleJump> {
+    static std::string key() { return "doubleJump"; }
+    static void apply(DoubleJump &doubleJump, const toml::value &value)
+    {
+        doubleJump.doubleJump = toml::find<bool>(value, "enabled");
+    }
+
+    static toml::value create(const DoubleJump &doubleJump) {
+        return toml::table{{"enabled", doubleJump.doubleJump}};
+    }
+};
+
+
 struct MeleeAttack {
     float damage = 10;
     float range = 100;

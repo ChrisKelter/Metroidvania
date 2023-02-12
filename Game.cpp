@@ -49,7 +49,7 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     levelSize = _tileMap.getLevelSize() * 2;
     HudBuilder hudBuilder(ecs);
     hudBuilder.build(player);
-    menu = menuBuilder.build();
+    menu = menuBuilder.build(player);
 }
 
 void Game::switchLevel(std::string iid)
@@ -130,7 +130,7 @@ void Game::createPlayer()
 }
 
 void Game::createEnemies() {
-    const auto &toSkip = persistenceSystem.getSkippedInstances(slot);
+    const auto &toSkip = persistenceSystem.getSkippedInstances(SaveSlot::temp);
 
     auto enemyShapes = _tileMap.getShapeEntities("Entities", "Enemy");
     for (const auto& enemy : enemyShapes) {
@@ -159,7 +159,7 @@ void Game::createEnemies() {
 }
 
 void Game::createEntities() {
-    const auto &toSkip = persistenceSystem.getSkippedInstances(slot);
+    const auto &toSkip = persistenceSystem.getSkippedInstances(SaveSlot::temp);
 
     for (const auto &textureEntity : _tileMap.getTextureEntities("Entities")) {
         if (toSkip.contains(textureEntity.iid)) {
@@ -194,6 +194,7 @@ void Game::save() {
 }
 
 void Game::load() {
+    persistenceSystem.clear(SaveSlot::temp);
     int savedLevel = persistenceSystem.getLevel(slot).value_or(0);
 
     clearLevel();

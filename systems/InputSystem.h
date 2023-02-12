@@ -33,9 +33,9 @@ class InputSystem : public ecs::System {
     void moveRight(Move move, ecs::EntityId playerId);
     void jump(ecs::EntityId playerId);
     void pauseGame(ecs::EntityId menu);
-    void clickButton(ecs::EntityId menu, sf::Vector2f mouseCoord, sf::RenderWindow &window, Game &game);
+    void clickButton(ecs::EntityId menu, ecs::EntityId playerId, sf::Vector2f mouseCoord, sf::RenderWindow &window, Game &game);
     void hoverButton(ecs::EntityId menu, sf::Vector2f mouseCoord);
-    void callMap(ecs::EntityId worldmap); 
+    void callMap(ecs::EntityId worldmap);
 
     void startAttack(ecs::EntityId playerId);
     void stopAttack(ecs::EntityId playerId);
