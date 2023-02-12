@@ -8,6 +8,7 @@
 #include "systems/EntityInteractionSystem.h"
 #include "systems/PersistenceSystem.h"
 #include "systems/ProjectileSystem.h"
+#include "systems/SoundSystem.h"
 Application::Application()
 {
     window.create(sf::VideoMode(1000, 600), "SFML Game!");
@@ -22,7 +23,7 @@ Application::Application()
     ecs.createSystem<SpriteSystem, AnimatedSprite, ActionState>();
     ecs.createSystem<RenderSystem, Drawable, Position>();
     ecs.createSystem<DebugRenderSystem, Collider>();
-    ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, AnimatedSprite, CurrentState, WorldmapState, 
+    ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, AnimatedSprite, CurrentState, WorldmapState,
                      MenuGraphical, ActionState>();
     ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
@@ -30,7 +31,7 @@ Application::Application()
     ecs.createSystem<AttackSystem, Collider, Health>();
     ecs.createSystem<MenuSystem, MenuGraphical, std::vector<std::unique_ptr<MenuElement>>>();
     ecs.createSystem<MinimapSystem, std::unique_ptr<MinimapElement>>();
-    ecs.createSystem<WorldmapSystem, Submaps, std::unique_ptr<WorldmapElement>>(); 
+    ecs.createSystem<WorldmapSystem, Submaps, std::unique_ptr<WorldmapElement>>();
 
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<MeleeAttack>();
@@ -42,14 +43,15 @@ Application::Application()
     ecs.registerComponent<Door>();
     ecs.createSystem<StateSystem, StateMachine>();
     ecs.registerComponent<MenuComponent>();
-    ecs.registerComponent<Minimap>(); 
-    ecs.registerComponent<Worldmap>(); 
+    ecs.registerComponent<Minimap>();
+    ecs.registerComponent<Worldmap>();
     ecs.registerComponent<MenuGraphical>();
     ecs.registerComponent<Inventory>();
     ecs.registerComponent<Key>();
 
 
     ecs.createSystem<EntityInteractionSystem, Collider, Position>();
+    ecs.createSystem<SoundSystem, SoundComponent, ActionState>();
     ecs.createSystem<PersistenceSystem, Persistable>();
 
     game = std::make_unique<Game>(ecs);
@@ -72,8 +74,9 @@ void Application::Run()
     auto &debugRenderSystem = ecs.getSystem<DebugRenderSystem>();
     auto &menuSystem = ecs.getSystem<MenuSystem>();
     auto &entityCollisionSystem = ecs.getSystem<EntityInteractionSystem>();
-    auto &minimapSystem = ecs.getSystem<MinimapSystem>(); 
-    auto &worldmapSystem = ecs.getSystem<WorldmapSystem>(); 
+    auto &minimapSystem = ecs.getSystem<MinimapSystem>();
+    auto &worldmapSystem = ecs.getSystem<WorldmapSystem>();
+    auto &soundSystem = ecs.getSystem<SoundSystem>();
 
     sf::Clock clock;
     while (window.isOpen()) {
@@ -92,17 +95,18 @@ void Application::Run()
             boundsSystem.update(static_cast<sf::Vector2f>(game->getLevelSize()));
             cameraSystem.update(game->getPlayer(), game->getLevelSize(), window);
             spriteSystem.update(dt, ecs, game->getColliders());
+            soundSystem.update();
             hudSystem.update(ecs);
             menuSystem.update(ecs);
-            minimapSystem.update(ecs); 
-            worldmapSystem.update(ecs); 
+            minimapSystem.update(ecs);
+            worldmapSystem.update(ecs);
 
             window.clear();
             renderSystem.update(window, game->getPlayer());
             debugRenderSystem.update(window, game->debug);
             hudSystem.render(window);
-            minimapSystem.render(window); 
-            worldmapSystem.render(window); 
+            minimapSystem.render(window);
+            worldmapSystem.render(window);
             window.display();
 
             entityCollisionSystem.update(dt, *game, ecs);

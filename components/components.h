@@ -6,7 +6,9 @@
 
 #include "../SerializationUtil.h"
 #include "../ecs/ECS.h"
+#include "../manager/SoundManager.h"
 #include "../serializable.h"
+#include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/Graphics/Shape.hpp>
 #include <SFML/Graphics/Texture.hpp>
@@ -144,6 +146,20 @@ struct Door {
     bool open;
     sf::Vector2f linkPosition{};
     std::string iid;
+};
+
+struct SoundComponent {
+    std::unordered_map<const Action, sf::Sound> sounds;
+    std::set<Action> started = {}; // keeps track of started sounds, because sound.getStatus doesn't change fast enough
+    SoundComponent(SoundManager &soundManager, const std::unordered_map<const Action, std::string>& sounds)
+    {
+        for (auto &[action, path] : sounds) {
+            auto sound = sf::Sound();
+            sound.setBuffer(soundManager.getSoundBuffer(path));
+            sound.setLoop(true);
+            this->sounds[action] = sound;
+        }
+    }
 };
 
 enum WorldmapState { visible, hidden };

@@ -109,6 +109,8 @@ void Game::loadLevelFromTileMap()
         std::cout <<  level << std::endl;
         worldmapBuilder.addSubmap(worldmap, entities, collisions, _tileMap.getLevel());
     }
+
+    musicManager.startMusic(_tileMap.getMusic());
 }
 
 void Game::clearLevel()

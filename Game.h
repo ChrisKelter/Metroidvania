@@ -5,15 +5,14 @@
 #ifndef CPP_METROIDVANIA_GAME_H
 #define CPP_METROIDVANIA_GAME_H
 
-#include "TextureManager.h"
 #include "Tilemap.h"
 #include "builder/EnemyBuilder.h"
 #include "builder/EntityBuilder.h"
 #include "builder/MenuBuilder.h"
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
-#include "builder/MenuBuilder.h"
-#include "builder/EntityBuilder.h"
+#include "manager/MusicManager.h"
+#include "manager/TextureManager.h"
 #include "builder/MinimapBuilder.h"
 #include "builder/WorldmapBuilder.h"
 #include "systems/MenuSystem.h"
@@ -25,20 +24,22 @@ class Game {
     ecs::EntityId player;
     ecs::EntityId menu;
     ecs::EntityId minimap;
-    ecs::EntityId worldmap; 
+    ecs::EntityId worldmap;
     sf::Vector2i levelSize{};
     std::vector<ecs::EntityId> colliders{};
     Tilemap _tileMap{"resources", "tilemap", "map.ldtk"};
     TextureManager textureManager{"resources"};
-    PlayerBuilder playerBuilder{ecs, textureManager};
+    SoundManager soundManager{"resources/sound"};
+    MusicManager musicManager{"resources/music"};
+    PlayerBuilder playerBuilder{ecs, textureManager, soundManager};
     TileBuilder tileBuilder{ecs, textureManager};
-    EnemyBuilder enemyBuilder{ecs, textureManager};
+    EnemyBuilder enemyBuilder{ecs, textureManager, soundManager};
     MenuBuilder menuBuilder{ecs, textureManager};
     ProjectileBuilder projectileBuilder{ecs, textureManager};
     EntityBuilder entityBuilder{ecs, textureManager};
     PersistenceSystem &persistenceSystem = ecs.getSystem<PersistenceSystem>();
-    MinimapBuilder minimapBuilder{ecs}; 
-    WorldmapBuilder worldmapBuilder{ecs}; 
+    MinimapBuilder minimapBuilder{ecs};
+    WorldmapBuilder worldmapBuilder{ecs};
     bool initialized = false;
     // func
     void createPlayer();

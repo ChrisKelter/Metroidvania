@@ -3,7 +3,7 @@
 //
 
 #include "EnemyBuilder.h"
-EnemyBuilder::EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builder(ecs), textureManager(textureManager)
+EnemyBuilder::EnemyBuilder(ecs::ECS &ecs, TextureManager &textureManager, SoundManager &soundManager) : Builder(ecs), textureManager(textureManager), soundManager(soundManager)
 {
 }
 
@@ -75,6 +75,11 @@ ecs::EntityId EnemyBuilder::buildMelee(ecs::EntityId target, const std::string& 
     ecs.addComponent(enemy, Chase{80, 500});
     ecs.addComponent(enemy, Health{});
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
+
+    const std::unordered_map<const Action, std::string> sounds = {
+        {Action::attack, "punch.wav"},
+    };
+    ecs.addComponent(enemy, SoundComponent(soundManager, sounds));
 
     ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 
@@ -159,6 +164,11 @@ ecs::EntityId EnemyBuilder::buildRanged(ecs::EntityId target,  const std::string
 
     ecs.addComponent(enemy, Health{});
     ecs.addComponent(enemy, RespawnPoint{noRespawn});
+
+    const std::unordered_map<const Action, std::string> sounds = {
+        {Action::attack, "shoot.wav"},
+    };
+    ecs.addComponent(enemy, SoundComponent(soundManager, sounds));
 
     ecs.addComponent(enemy, Persistable::create<Health, Position>(instanceId, ecs, enemy));
 

@@ -974,7 +974,37 @@
 				"averageColors": "fcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfccdfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfbccfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddf568fbddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfabcfbcdfcddfabbf568faccfcddfcddfcddfcddfcddfcddfcddfbddfcddfcddfcddfcddfcddfcddfcddfcddfcddfbccfbccfbccfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddf8abfbcdfbccfabcf568f9abfcddfcddfcddfcddfbccfcddfcddf8abf9bbfabbfcddfcddfabcfaccfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfcddfabcf8abf9bbf678f678f568f679f679fbccfcddfbddf9bcfbddfabcf447f457f457f678fcddfabcfaccfcddfcddfcddf89af89afabcfbcdfbcdfccdfbccfcddfcddfcddfcddfbccf8abf79bf79af78af689f568f679f78af8abf9abf8abf8abfabcf568f679f679f8abf789f9aafabcfaccfcddfcddfcddf78af568fabcfbccf9bcfcddfbccfcddfcddfcddfcddfbccf8abf78af679f568f568f568f568f568f679fabbf9abf8abf9abf346f78af679f8abf9aaf779f9bcfabcfcddfcddfcddf78af568f89afbbcf9bcfbccfcddfbccfcddfcddfcddfbccf8abf8abf689f568f568f568f568f568f789fabbf9abf568f346f346f346f457f78af99af789f9bcfaccfcddfcddfabcf789f568f99afaabf9abfabbf678f678fbbcfbccfbccf9bbf8abf8abf679f568f568f568f568f568f789f9abf789f346f346f346f346f346f457f678f679fabcfabcfcddfcddfabbf79af568f99afaabf8abfabbf678f568fa9afaabf89af89af679f568f568f568f568f568f568f568f679f89af679f346f346f346f346f346f457f778f568f8abf689f9abfcddf9abf789f568f99afaabf89afaaaf678f568f779f568f568f568f79af79af689f568f568f568f568f568f578f78af568f346f346f346f346f346f457f679f568f8abf679f789fbccfaabf679f568f789f88af679f568f568f578f89af8abf889f457f78af89bf679f568f568f568f568f568f689f9abf679f346f346f346f346f346f457f568f568f78af568f568faaaf88af578f568f678f679f789f79af568f457f578f568f457f346f679f79af689f568f568f568f568f568f679f789f457f346f346f346f346f346f457f457f457f689f568f568f889f679f578f568f789f789f689f779f346f346f346f346f346f346f346f457f679f568f568f568f568f568f578f557f568f346f346f346f346f346f457f568f457f679f568f568f568f689f568f568f568f568f457f447f346f346f346f346f346f346f346f457f679f568f568f568f568f568f457f568f457f346f346f346f346f346f457f447f457f568f568f568f679f78af568f568f568f457f568f568f346f346f346f346f346f346f346f457f578f568f568f568f568f568f457f568f457f346f346f346f346f346f457f568f457f679f568f568f679f568f457f568f568f457f568f457f346f346f346f346f346f346f346f347f457f568f568f568f568f457f457f457f447f346f346f346f346f346f457f568f457f679f568f568f568f457f457f457f457f457f468f568f346f346f346f346f346f346f346f347f457f457f568f568f568f468f457f568f457f346f346f346f346f346f457f457f447f468f568f457f457f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346f346000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
 			}
 		}
-	], "enums": [{ "identifier": "Chest_state", "uid": 20, "values": [ { "id": "Chest_open", "tileId": 14, "color": 12743990, "__tileSrcRect": [0,32,32,32] }, { "id": "Chest_closed", "tileId": 15, "color": 12681021, "__tileSrcRect": [32,32,32,32] } ], "iconTilesetUid": 32, "externalRelPath": null, "externalFileChecksum": null, "tags": [] }], "externalEnums": [], "levelFields": [] },
+	], "enums": [{ "identifier": "Chest_state", "uid": 20, "values": [ { "id": "Chest_open", "tileId": 14, "color": 12743990, "__tileSrcRect": [0,32,32,32] }, { "id": "Chest_closed", "tileId": 15, "color": 12681021, "__tileSrcRect": [32,32,32,32] } ], "iconTilesetUid": 32, "externalRelPath": null, "externalFileChecksum": null, "tags": [] }], "externalEnums": [], "levelFields": [
+		{
+			"identifier": "music",
+			"__type": "String",
+			"uid": 73,
+			"type": "F_String",
+			"isArray": false,
+			"canBeNull": false,
+			"arrayMinLength": null,
+			"arrayMaxLength": null,
+			"editorDisplayMode": "NameAndValue",
+			"editorDisplayPos": "Above",
+			"editorAlwaysShow": false,
+			"editorCutLongValues": true,
+			"editorTextSuffix": null,
+			"editorTextPrefix": null,
+			"useForSmartColor": false,
+			"min": null,
+			"max": null,
+			"regex": "/.+/gi",
+			"acceptFileTypes": null,
+			"defaultOverride": null,
+			"textLanguageMode": null,
+			"symmetricalRef": false,
+			"autoChainRef": true,
+			"allowOutOfLevelRef": true,
+			"allowedRefs": "OnlySame",
+			"allowedRefTags": [],
+			"tilesetUid": null
+		}
+	] },
 	"levels": [
 		{
 			"identifier": "Level_0",
@@ -995,7 +1025,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": { "topLeftPx": [0,0], "scale": [2,2], "cropRect": [0,428,512,168] },
 			"externalRelPath": null,
-			"fieldInstances": [],
+			"fieldInstances": [{ "__identifier": "music", "__value": "ice_land", "__type": "String", "__tile": null, "defUid": 73, "realEditorValues": [{
+				"id": "V_String",
+				"params": ["ice_land"]
+			}] }],
 			"layerInstances": [
 				{
 					"__identifier": "Entities",
@@ -3202,7 +3235,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [],
+			"fieldInstances": [{ "__identifier": "music", "__value": "ice_land", "__type": "String", "__tile": null, "defUid": 73, "realEditorValues": [{
+				"id": "V_String",
+				"params": ["ice_land"]
+			}] }],
 			"layerInstances": [
 				{
 					"__identifier": "Entities",
@@ -5419,7 +5455,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [],
+			"fieldInstances": [{ "__identifier": "music", "__value": "boss", "__type": "String", "__tile": null, "defUid": 73, "realEditorValues": [{
+				"id": "V_String",
+				"params": ["boss"]
+			}] }],
 			"layerInstances": [
 				{
 					"__identifier": "Entities",
@@ -7541,7 +7580,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [],
+			"fieldInstances": [{ "__identifier": "music", "__value": "factory", "__type": "String", "__tile": null, "defUid": 73, "realEditorValues": [{
+				"id": "V_String",
+				"params": ["factory"]
+			}] }],
 			"layerInstances": [
 				{
 					"__identifier": "Entities",
@@ -9747,7 +9789,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [],
+			"fieldInstances": [{ "__identifier": "music", "__value": "factory", "__type": "String", "__tile": null, "defUid": 73, "realEditorValues": [{
+				"id": "V_String",
+				"params": ["factory"]
+			}] }],
 			"layerInstances": [
 				{
 					"__identifier": "Entities",
@@ -12034,7 +12079,10 @@
 			"__smartColor": "#ADADB5",
 			"__bgPos": null,
 			"externalRelPath": null,
-			"fieldInstances": [],
+			"fieldInstances": [{ "__identifier": "music", "__value": "boss", "__type": "String", "__tile": null, "defUid": 73, "realEditorValues": [{
+				"id": "V_String",
+				"params": ["boss"]
+			}] }],
 			"layerInstances": [
 				{
 					"__identifier": "Entities",

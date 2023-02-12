@@ -25,8 +25,8 @@ bool WorldmapBuilder::hasSubmap(ecs::EntityId worldmap, int level)
     return submabComponent.submaps.contains(level);
 }
 
-void WorldmapBuilder::addSubmap(ecs::EntityId worldmap, const std::vector<TextureEntity> entities,
-                                const std::vector<TextureTile> tiles, int level)
+void WorldmapBuilder::addSubmap(ecs::EntityId worldmap, const std::vector<TextureEntity>& entities,
+                                const std::vector<TextureTile>& tiles, int level)
 {
     auto &submabComponent = ecs.getComponent<Submaps>(worldmap);
     std::vector<sf::RectangleShape> blocks;
@@ -48,7 +48,7 @@ void WorldmapBuilder::addSubmap(ecs::EntityId worldmap, const std::vector<Textur
         default:
             color = sf::Color::Transparent;
             break;
-        } 
+        }
         shape.setFillColor(color);
         blocks.push_back(shape);
     }
@@ -60,5 +60,5 @@ void WorldmapBuilder::addSubmap(ecs::EntityId worldmap, const std::vector<Textur
         blocks.push_back(shape);
     }
     submabComponent.submaps.insert(std::pair{level, blocks});
-    submabComponent.levels.push_back(level); 
+    submabComponent.levels.push_back(level);
 }
