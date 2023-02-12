@@ -8,7 +8,7 @@ MenuBuilder::MenuBuilder(ecs::ECS &ecs, TextureManager &textureManager) : Builde
 {
 }
 
-ecs::EntityId MenuBuilder::build(ecs::EntityId player)
+ecs::EntityId MenuBuilder::build(const ecs::EntityId& player)
 {
     ecs::EntityId menu = ecs.createEntity();
 
@@ -16,7 +16,7 @@ ecs::EntityId MenuBuilder::build(ecs::EntityId player)
     ecs.addComponent(menu, CurrentState{CurrentState::mainMenu});
     ecs.addComponent(menu, MenuGraphical{});
     ecs.addComponent(menu, Inventory{});
-    ecs.addComponent(menu, DoubleJump{false}); 
+    ecs.addComponent(menu, DoubleJump{false});
 
     auto pauseWindow = buildPauseMenu(menu);
     auto statsWindow = buildStats(menu, player);
@@ -31,7 +31,7 @@ ecs::EntityId MenuBuilder::build(ecs::EntityId player)
     menuElements.push_back(std::move(gameWon));
     menuElements.push_back(std::move(gameLost));
     menuElements.push_back(std::move(mainMenuWindow));
-    menuElements.push_back(std::move(inventoryWindow)); 
+    menuElements.push_back(std::move(inventoryWindow));
     ecs.addComponent(menu, std::move(menuElements));
     return menu;
 }
@@ -151,7 +151,7 @@ std::unique_ptr<MenuElement> MenuBuilder::buildGameLost(ecs::EntityId menu)
     auto &menuGraphical = ecs.getComponent<MenuGraphical>(menu);
     menuGraphical.mainMenuWindow.setTexture(bgTexture.get());
 
-    sf::Text text; 
+    sf::Text text;
 
     MenuComponent menuComponent(menu, CurrentState::playerDead, menuGraphical.mainMenuWindow);
 
@@ -168,20 +168,20 @@ std::unique_ptr<MenuElement> MenuBuilder::buildGameLost(ecs::EntityId menu)
     return std::make_unique<MenuComponent>(menuComponent);
 }
 
-std::unique_ptr<MenuElement> MenuBuilder::buildStats(ecs::EntityId menu, ecs::EntityId player)
+std::unique_ptr<MenuElement> MenuBuilder::buildStats(ecs::EntityId menu, const ecs::EntityId &player)
 {
     const auto bgTexture = textureManager.loadTexture("graphics/menu/Stats.png");
 
     auto &menuGraphical = ecs.getComponent<MenuGraphical>(menu);
     menuGraphical.statsWindow.setTexture(bgTexture.get());
 
-    sf::Text text; 
-    int textSize = 22; 
+    sf::Text text;
+    int textSize = 22;
 
     StatsMenuComponent menuComponent(menu, player, CurrentState::statsMenu, menuGraphical.statsWindow);
 
     for (auto spec : menuGraphical.buttonStats) {
-    
+
         const auto texture = textureManager.loadTexture(spec.texture);
         spec.button.setTexture(texture.get());
         menuComponent.addButton(spec.button);
@@ -192,20 +192,20 @@ std::unique_ptr<MenuElement> MenuBuilder::buildStats(ecs::EntityId menu, ecs::En
     return std::make_unique<StatsMenuComponent>(menuComponent);
 }
 
-std::unique_ptr<MenuElement> MenuBuilder::buildInventory(ecs::EntityId menu, ecs::EntityId player)
+std::unique_ptr<MenuElement> MenuBuilder::buildInventory(ecs::EntityId menu, const ecs::EntityId &player)
 {
     const auto bgTexture = textureManager.loadTexture("graphics/menu/Stats.png");
 
     auto &menuGraphical = ecs.getComponent<MenuGraphical>(menu);
     menuGraphical.statsWindow.setTexture(bgTexture.get());
 
-    sf::Text text; 
-    int textSize = 22; 
+    sf::Text text;
+    int textSize = 22;
 
     InventoryMenuComponent menuComponent(menu, player, CurrentState::inventoryMenu, menuGraphical.statsWindow);
 
     for (auto spec : menuGraphical.buttonInventory) {
-    
+
         const auto texture = textureManager.loadTexture(spec.texture);
         spec.button.setTexture(texture.get());
         menuComponent.addButton(spec.name, spec.button);

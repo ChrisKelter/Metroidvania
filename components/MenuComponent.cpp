@@ -42,7 +42,7 @@ void MenuComponent::addButtonText(sf::Text text)
     buttonText.push_back(text);
 }
 
-StatsMenuComponent::StatsMenuComponent(const ecs::EntityId menu, const ecs::EntityId player, CurrentState state,
+StatsMenuComponent::StatsMenuComponent(const ecs::EntityId menu, const ecs::EntityId& player, CurrentState state,
                                        const sf::RectangleShape menuWindow)
     : menu(menu), player(player), state(state)
 {
@@ -94,7 +94,7 @@ void StatsMenuComponent::addButtonText(sf::Text text)
     buttonText.push_back(text);
 }
 
-InventoryMenuComponent::InventoryMenuComponent(const ecs::EntityId menu, const ecs::EntityId player, CurrentState state,
+InventoryMenuComponent::InventoryMenuComponent(const ecs::EntityId menu, const ecs::EntityId& player, CurrentState state,
                                                const sf::RectangleShape menuWindow)
     : menu(menu), player(player), state(state)
 {

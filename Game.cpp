@@ -49,6 +49,7 @@ Game::Game(ecs::ECS &ecs) : ecs(ecs) {
     levelSize = _tileMap.getLevelSize() * 2;
     HudBuilder hudBuilder(ecs);
     hudBuilder.build(player);
+    menu = menuBuilder.build(player);
 }
 
 void Game::switchLevel(std::string iid)
@@ -87,7 +88,6 @@ void Game::loadLevelFromTileMap()
     // on level 0 no player has been added therefore it will be created
     if (!initialized) {
         createPlayer();
-        menu = menuBuilder.build(player);
         initialized = true;
     }
 
