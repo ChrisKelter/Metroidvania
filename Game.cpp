@@ -83,8 +83,8 @@ void Game::loadLevelFromTileMap()
     if (!initialized) {
         createPlayer();
         initialized = true;
-        worldmap = worldmapBuilder.build(player); 
     }
+    worldmap = worldmapBuilder.build(player);
 
     // creates the enemies of a level
     createEnemies();
@@ -95,7 +95,6 @@ void Game::loadLevelFromTileMap()
 
     std::vector<TextureEntity> entities = _tileMap.getTextureEntities("Entities"); 
 
-    MinimapBuilder minimapBuilder(ecs); 
     minimapBuilder.build(player, collisions, entities);
 
 
