@@ -21,7 +21,7 @@
 #include <toml.hpp>
 #include <utility>
 
-enum class ColliderType { player, ground, ladder, projectile, door, save, chest, heart, shoes,none, item };
+enum class ColliderType { player, ground, ladder, projectile, door, save, chest, heart, shoes, none, item };
 
 struct Position : std::shared_ptr<sf::Transformable> {};
 
@@ -136,8 +136,7 @@ struct ProjectileGenerator {
         generate;
 };
 
-enum CurrentState { paused, playing , mainMenu, gameWon, playerDead, statsMenu, inventoryMenu
-};
+enum CurrentState { paused, playing, mainMenu, gameWon, playerDead, statsMenu, inventoryMenu };
 
 struct RespawnPoint : sf::Vector2f {};
 const RespawnPoint noRespawn = {sf::Vector2f{INFINITY, INFINITY}};
@@ -162,3 +161,14 @@ struct SoundComponent {
         }
     }
 };
+
+enum WorldmapState { visible, hidden };
+
+struct Submaps {
+    std::map<int, std::vector<sf::RectangleShape>> submaps;
+    std::vector<int> levels;
+    int currentLevel;
+};
+
+
+

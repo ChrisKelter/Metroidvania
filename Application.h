@@ -10,6 +10,7 @@
 #include "builder/MenuBuilder.h"
 #include "builder/PlayerBuilder.h"
 #include "builder/TileBuilder.h"
+#include "builder/MinimapBuilder.h"
 #include "components/Persistable.h"
 #include "components/components.h"
 #include "ecs/ECS.h"
@@ -28,6 +29,9 @@
 #include "systems/RespawnSystem.h"
 #include "systems/SpriteSystem.h"
 #include "systems/StateSystem.h"
+#include "systems/MinimapSystem.h"
+#include "systems/WorldmapSystem.h"
+#include <SFML/Audio.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <iostream>

@@ -31,9 +31,11 @@ set(SOURCE_FILES main.cpp
         components/Persistable.h
         components/ActionState.cpp components/ActionState.h
         components/AnimatedSprite.cpp components/AnimatedSprite.h
+        components/InventoryWindow.cpp components/InventoryWindow.h
+        components/Minimap.h components/Minimap.cpp
+        components/Worldmap.h components/Worldmap.cpp
         components/HealthBar.cpp components/HealthBar.h
         components/Item.cpp components/Item.h
-        components/InventoryWindow.cpp components/InventoryWindow.h
         components/MenuComponent.cpp components/MenuComponent.h
 
         systems/AttackSystem.cpp systems/AttackSystem.h
@@ -50,9 +52,14 @@ set(SOURCE_FILES main.cpp
         systems/ProjectileSystem.cpp systems/ProjectileSystem.h
         systems/RenderSystem.cpp systems/RenderSystem.h
         systems/RespawnSystem.cpp systems/RespawnSystem.h
+        systems/SoundSystem.cpp systems/SoundSystem.h
         systems/SpriteSystem.cpp systems/SpriteSystem.h
         systems/StateSystem.cpp systems/StateSystem.h
-        systems/SoundSystem.cpp systems/SoundSystem.h
+        systems/MinimapSystem.h systems/MinimapSystem.cpp
+        builder/MinimapBuilder.h builder/MinimapBuilder.cpp
+        systems/WorldmapSystem.h systems/WorldmapSystem.cpp
+        builder/WorldmapBuilder.h builder/WorldmapBuilder.cpp
+        statemachine/EnemyStates.h statemachine/MeleeEnemy.cpp statemachine/RangedEnemy.cpp
 
         builder/Builder.cpp builder/Builder.h
         builder/EnemyBuilder.cpp builder/EnemyBuilder.h

@@ -13,6 +13,8 @@
 #include "builder/TileBuilder.h"
 #include "manager/MusicManager.h"
 #include "manager/TextureManager.h"
+#include "builder/MinimapBuilder.h"
+#include "builder/WorldmapBuilder.h"
 #include "systems/MenuSystem.h"
 #include "systems/PersistenceSystem.h"
 
@@ -21,6 +23,8 @@ class Game {
     ecs::ECS &ecs;
     ecs::EntityId player;
     ecs::EntityId menu;
+    ecs::EntityId minimap;
+    ecs::EntityId worldmap;
     sf::Vector2i levelSize{};
     std::vector<ecs::EntityId> colliders{};
     Tilemap _tileMap{"resources", "tilemap", "map.ldtk"};
@@ -34,6 +38,8 @@ class Game {
     ProjectileBuilder projectileBuilder{ecs, textureManager};
     EntityBuilder entityBuilder{ecs, textureManager};
     PersistenceSystem &persistenceSystem = ecs.getSystem<PersistenceSystem>();
+    MinimapBuilder minimapBuilder{ecs};
+    WorldmapBuilder worldmapBuilder{ecs};
     bool initialized = false;
     // func
     void createPlayer();
@@ -52,6 +58,7 @@ class Game {
     explicit Game(ecs::ECS &ecs);
     ecs::EntityId getPlayer() const {return player;};
     ecs::EntityId getMenu() const {return menu;}
+    ecs::EntityId getWorldmap() const {return worldmap;}
     sf::Vector2i getLevelSize() {return levelSize; };
     void switchLevel(std::string uuid);
     std::vector<ecs::EntityId> getColliders() {return colliders;};
