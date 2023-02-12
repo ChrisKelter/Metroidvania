@@ -47,6 +47,7 @@ class StatsMenuComponent : public MenuElement {
     const CurrentState state;
     CurrentState currentState;
     std::string health;
+    bool doubleJump; 
     sf::Font font;
 };
 

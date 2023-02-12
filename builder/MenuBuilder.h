@@ -9,6 +9,7 @@
 #include "../components/components.h"
 #include "../components/MenuComponent.h"
 #include "../components/MenuGraphical.h"
+#include "../components/Item.h"
 #include "../ecs/ECS.h"
 #include <SFML/System/Vector2.hpp>
 #include "../TextureManager.h"

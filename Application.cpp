@@ -28,7 +28,7 @@ Application::Application()
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     ecs.createSystem<BoundsSystem, Position, Health>();
     ecs.createSystem<AttackSystem, Collider, Health>();
-    ecs.createSystem<MenuSystem, MenuGraphical, std::vector<std::unique_ptr<MenuElement>>>();
+    ecs.createSystem<MenuSystem, DoubleJump, MenuGraphical, Inventory, std::vector<std::unique_ptr<MenuElement>>>();
 
     ecs.registerComponent<Patrol>();
     ecs.registerComponent<MeleeAttack>();

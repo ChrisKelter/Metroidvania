@@ -15,6 +15,8 @@ ecs::EntityId MenuBuilder::build(ecs::EntityId player)
     std::vector<std::unique_ptr<MenuElement>> menuElements;
     ecs.addComponent(menu, CurrentState{CurrentState::mainMenu});
     ecs.addComponent(menu, MenuGraphical{});
+    ecs.addComponent(menu, Inventory{});
+    ecs.addComponent(menu, DoubleJump{false}); 
 
     auto pauseWindow = buildPauseMenu(menu);
     auto statsWindow = buildStats(menu, player);
@@ -174,7 +176,7 @@ std::unique_ptr<MenuElement> MenuBuilder::buildStats(ecs::EntityId menu, ecs::En
     menuGraphical.statsWindow.setTexture(bgTexture.get());
 
     sf::Text text; 
-    int textSize = 36; 
+    int textSize = 22; 
 
     StatsMenuComponent menuComponent(menu, player, CurrentState::statsMenu, menuGraphical.statsWindow);
 
@@ -184,7 +186,7 @@ std::unique_ptr<MenuElement> MenuBuilder::buildStats(ecs::EntityId menu, ecs::En
         spec.button.setTexture(texture.get());
         menuComponent.addButton(spec.button);
 
-        text = createText(spec.name, textSize, spec.button, 19, 10);
+        text = createText(spec.name, textSize, spec.button, 13, 20);
         menuComponent.addButtonText(text);
     }
     return std::make_unique<StatsMenuComponent>(menuComponent);
@@ -198,7 +200,7 @@ std::unique_ptr<MenuElement> MenuBuilder::buildInventory(ecs::EntityId menu, ecs
     menuGraphical.statsWindow.setTexture(bgTexture.get());
 
     sf::Text text; 
-    int textSize = 36; 
+    int textSize = 22; 
 
     InventoryMenuComponent menuComponent(menu, player, CurrentState::inventoryMenu, menuGraphical.statsWindow);
 
@@ -208,7 +210,7 @@ std::unique_ptr<MenuElement> MenuBuilder::buildInventory(ecs::EntityId menu, ecs
         spec.button.setTexture(texture.get());
         menuComponent.addButton(spec.button);
 
-        text = createText(spec.name, textSize, spec.button, 19, 10);
+        text = createText(spec.name, textSize, spec.button, 13, 35);
         menuComponent.addButtonText(text);
     }
     return std::make_unique<InventoryMenuComponent>(menuComponent);

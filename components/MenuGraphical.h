@@ -28,7 +28,7 @@ class MenuGraphical {
     };
 
   public:
-    sf::View view = sf::View(sf::Vector2f(500, 300), sf::Vector2f(1000, 600)); // TODO fix hardcoded view
+    sf::View view = sf::View(sf::Vector2f(500, 300), sf::Vector2f(1000, 600)); 
 
     sf::Vector2f menuSize{350, 500};
 
@@ -45,6 +45,7 @@ class MenuGraphical {
     sf::Vector2f narrowButtonSize{250, 50};
     sf::Vector2f buttonSize{250, 70};
     sf::Vector2f smallButtonSize{70, 70};
+    sf::Vector2f iconSize{50,50}; 
 
     sf::RectangleShape mainMenuWindow = sf::RectangleShape(mainMenuSize);
     sf::RectangleShape menuWindow = sf::RectangleShape(menuSize);
@@ -60,10 +61,19 @@ class MenuGraphical {
     sf::RectangleShape statsButton = sf::RectangleShape(buttonSize);
 
     sf::RectangleShape health = sf::RectangleShape(narrowButtonSize);
-    sf::RectangleShape level = sf::RectangleShape(narrowButtonSize);
+    sf::RectangleShape jump = sf::RectangleShape(narrowButtonSize);
     sf::RectangleShape backButton = sf::RectangleShape(smallButtonSize);
-
     sf::RectangleShape mainButton = sf::RectangleShape(mainMenuButtonSize);
+
+    sf::RectangleShape foodButton = sf::RectangleShape(narrowButtonSize);
+    sf::RectangleShape pizzaIcon = sf::RectangleShape(iconSize);
+    sf::RectangleShape shoesButton = sf::RectangleShape(narrowButtonSize);
+    sf::RectangleShape shoesIcon = sf::RectangleShape(iconSize);
+    sf::RectangleShape keyButton = sf::RectangleShape(narrowButtonSize);
+    sf::RectangleShape keyIcon = sf::RectangleShape(iconSize);
+    
+
+    
 
     MenuGraphical()
     {
@@ -81,10 +91,17 @@ class MenuGraphical {
         statsButton.setPosition({370, 440});
 
         health.setPosition({370, 110});
-        level.setPosition({370, 190});
-        backButton.setPosition({340, 450});
+        jump.setPosition({370, 190});
+        backButton.setPosition({340, 450}); 
 
-        mainButton.setPosition({300, 430});  
+        foodButton.setPosition({395,113}); 
+        pizzaIcon.setPosition({340,110});
+        keyButton.setPosition({395,193}); 
+        keyIcon.setPosition({340, 190}); 
+        shoesButton.setPosition({395,273}); 
+        shoesIcon.setPosition({340,270}); 
+        
+        mainButton.setPosition({300, 430});
 
         buttonMain.push_back({"LOAD GAME", loadGameButton});
         buttonMain.push_back({"NEW GAME", newGameButton});
@@ -96,9 +113,15 @@ class MenuGraphical {
         buttonPause.push_back({"STATS", statsButton});
 
         buttonStats.push_back({"HEALTH", health, "graphics/menu/Heart_BTN.png"});
-        buttonStats.push_back({"LEVEL", level, "graphics/menu/Level_BTN.png"});
+        buttonStats.push_back({"DOUBLE JUMP", jump, "graphics/menu/Level_BTN.png"});
         buttonStats.push_back({" ", backButton, "graphics/menu/Backward_BTN.png"});
 
         buttonInventory.push_back({" ", backButton, "graphics/menu/Backward_BTN.png"});
+        buttonInventory.push_back({"USE FOR +20 HEALTH", foodButton, "graphics/menu/Empty_BTN_2.png"});
+        buttonInventory.push_back({"", pizzaIcon, "graphics/menu/Pizza.png"});  
+        buttonInventory.push_back({"", keyIcon, "graphics/menu/Key.png"});  
+        buttonInventory.push_back({"UNLOCKS DOORS", keyButton, "graphics/menu/Empty_BTN.png"});
+        buttonInventory.push_back({"", shoesIcon, "graphics/menu/Shoes.png"});  
+        buttonInventory.push_back({"IMPROVE YOUR JUMP", shoesButton, "graphics/menu/Empty_BTN.png"});
     }
 };

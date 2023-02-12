@@ -76,6 +76,10 @@ struct CollisionState {
     bool groundCollision = false;
 };
 
+struct DoubleJump {
+    bool doubleJump = false;
+};
+
 struct MeleeAttack {
     float damage = 10;
     float range = 100;

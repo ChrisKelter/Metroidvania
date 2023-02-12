@@ -57,6 +57,7 @@ void StatsMenuComponent::update(const ecs::ECS &ecs)
     currentState = ecs.getComponent<CurrentState>(menu);
     int playerHealth = static_cast<int>(ecs.getComponent<Health>(player).current);
     health = std::to_string(playerHealth);
+    doubleJump = ecs.getComponent<DoubleJump>(menu).doubleJump; 
 }
 
 void StatsMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const
@@ -68,8 +69,16 @@ void StatsMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states)
         }
         for (auto text : buttonText) {
             if (text.getString() == "HEALTH") {
-                text.setString(text.getString() + ":    " + health);
+                text.setString(text.getString() + ":   "  + health);
             }
+            else if (text.getString() == "DOUBLE JUMP") {
+                if(!doubleJump) {
+                   text.setString(text.getString() + ":    " + "NO"); 
+                } else {
+                    text.setString(text.getString() + ":    " + "YES"); 
+                }
+            }
+            
             text.setFont(font);
             target.draw(text, states);
         }
@@ -104,6 +113,7 @@ void InventoryMenuComponent::update(const ecs::ECS &ecs)
 
 void InventoryMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const
 {
+    // TODO: set position
     if (currentState == state) {
         target.draw(menuComponent, states);
         for (auto button : buttons) {
