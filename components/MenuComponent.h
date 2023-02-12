@@ -6,6 +6,7 @@
 
 #include "../components/MenuGraphical.h"
 #include "../components/components.h"
+#include "../components/Item.h"
 #include "../ecs/ECS.h"
 #include "../systems/MenuSystem.h"
 #include <sstream>

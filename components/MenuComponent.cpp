@@ -108,6 +108,13 @@ InventoryMenuComponent::InventoryMenuComponent(const ecs::EntityId menu, const e
 void InventoryMenuComponent::update(const ecs::ECS &ecs)
 {
     currentState = ecs.getComponent<CurrentState>(menu); 
+    auto &inv = ecs.getComponent<Inventory>(menu); 
+
+    for (auto &item : inv.items) {
+        std::cout << "item found" << std::endl; 
+        std::string name = item->iid; 
+        std::cout << name << std::endl; 
+    }
 }
 
 void InventoryMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const
