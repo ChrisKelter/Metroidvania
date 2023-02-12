@@ -57,7 +57,7 @@ void StatsMenuComponent::update(const ecs::ECS &ecs)
     currentState = ecs.getComponent<CurrentState>(menu);
     int playerHealth = static_cast<int>(ecs.getComponent<Health>(player).current);
     health = std::to_string(playerHealth);
-    //doubleJump = ecs.getComponent<DoubleJump>(menu).doubleJump;
+    doubleJump = ecs.getComponent<DoubleJump>(player).doubleJump;
 }
 
 void StatsMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const

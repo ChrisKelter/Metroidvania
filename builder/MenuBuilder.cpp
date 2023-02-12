@@ -16,7 +16,6 @@ ecs::EntityId MenuBuilder::build(const ecs::EntityId& player)
     ecs.addComponent(menu, CurrentState{CurrentState::mainMenu});
     ecs.addComponent(menu, MenuGraphical{});
     ecs.addComponent(menu, Inventory{});
-    ecs.addComponent(menu, DoubleJump{false});
 
     auto pauseWindow = buildPauseMenu(menu);
     auto statsWindow = buildStats(menu, player);
