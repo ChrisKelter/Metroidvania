@@ -24,7 +24,7 @@ Application::Application()
     ecs.createSystem<RenderSystem, Drawable, Position>();
     ecs.createSystem<DebugRenderSystem, Collider>();
     ecs.createSystem<InputSystem, Velocity, Physics, CollisionState, Health, AnimatedSprite, CurrentState, WorldmapState,
-                     MenuGraphical, ActionState, DoubleJump>();
+                     MenuGraphical, ActionState, DoubleJump, Inventory>();
     ecs.createSystem<HudSystem, std::unique_ptr<HudElement>>();
     ecs.createSystem<RespawnSystem, Health, RespawnPoint, Position>();
     ecs.createSystem<BoundsSystem, Position, Health>();
@@ -88,7 +88,7 @@ void Application::Run()
         const auto currentState = ecs.getComponent<CurrentState>(game->getMenu());
 
         if (currentState == CurrentState::playing) {
-            inputSystem.update(ecs, window, *game);
+            inputSystem.update(window, *game);
             physicsSystem.update(dt);
             stateSystem.update(dt, ecs);
             attackSystem.update(game->getPlayer(), ecs, dt);
@@ -115,7 +115,7 @@ void Application::Run()
             entityCollisionSystem.update(dt, *game, ecs);
 
         } else {
-            inputSystem.update(ecs, window, *game);
+            inputSystem.update(window, *game);
             menuSystem.update(ecs);
 
             window.clear();

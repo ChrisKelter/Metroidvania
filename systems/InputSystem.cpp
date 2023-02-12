@@ -5,7 +5,7 @@
 #include "InputSystem.h"
 #include <algorithm>
 
-void InputSystem::update(ecs::ECS &ecs, sf::RenderWindow &window, Game &game)
+void InputSystem::update(sf::RenderWindow &window, Game &game)
 {
     auto playerId = game.getPlayer();
     auto menu = game.getMenu();
@@ -80,7 +80,7 @@ void InputSystem::update(ecs::ECS &ecs, sf::RenderWindow &window, Game &game)
             case (sf::Mouse::Left):
                 posMouse = sf::Mouse::getPosition(window);
                 mouseCoord = window.mapPixelToCoords(posMouse, getComponent<MenuGraphical>(menu).view);
-                clickButton(ecs, menu, playerId, mouseCoord, window, game);
+                clickButton(menu, playerId, mouseCoord, window, game);
                 break;
             default:
                 break;
@@ -129,7 +129,7 @@ void InputSystem::callMap(ecs::EntityId worldmap)
     }
 }
 
-void InputSystem::clickButton(ecs::ECS &ecs, ecs::EntityId menu, ecs::EntityId playerId, sf::Vector2f mouseCoord,
+void InputSystem::clickButton(ecs::EntityId menu, ecs::EntityId playerId, sf::Vector2f mouseCoord,
                               sf::RenderWindow &window, Game &game)
 {
     auto &state = getComponent<CurrentState>(menu);
@@ -171,11 +171,11 @@ void InputSystem::clickButton(ecs::ECS &ecs, ecs::EntityId menu, ecs::EntityId p
             state = CurrentState::paused;
         }
         else if (menuGraphical.foodButton.getGlobalBounds().contains(mouseCoord)) {
-            auto &inventory = ecs.getComponent<Inventory>(playerId);
+            auto &inventory = getComponent<Inventory>(playerId);
 
             if (std::find_if(inventory.items.begin(), inventory.items.end(), [](std::unique_ptr<Item> const& pi){return pi->entityName == "Heart";}) != inventory.items.end()) {
                 std::cout << "Consume food" << std::endl;
-                auto &playerHealth = ecs.getComponent<Health>(playerId);
+                auto &playerHealth = getComponent<Health>(playerId);
                 if (playerHealth.current + 20 > playerHealth.max) {
                     playerHealth.current = playerHealth.max;
                 } else {
@@ -190,12 +190,12 @@ void InputSystem::clickButton(ecs::ECS &ecs, ecs::EntityId menu, ecs::EntityId p
         }
 
         else if (menuGraphical.shoesButton.getGlobalBounds().contains(mouseCoord)) {
-            auto &inventory = ecs.getComponent<Inventory>(playerId);
+            auto &inventory = getComponent<Inventory>(playerId);
 
 
             if (std::find_if(inventory.items.begin(), inventory.items.end(), [](std::unique_ptr<Item> const& pi){return pi->entityName == "Jump";}) != inventory.items.end()) {
                 std::cout << "Consume jump" << std::endl;
-                auto &doubleJump = ecs.getComponent<DoubleJump>(playerId);
+                auto &doubleJump = getComponent<DoubleJump>(playerId);
                 doubleJump.doubleJump = true;
 
                 int eraseCount = 1;
