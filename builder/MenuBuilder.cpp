@@ -210,7 +210,7 @@ std::unique_ptr<MenuElement> MenuBuilder::buildInventory(ecs::EntityId menu, con
         spec.button.setTexture(texture.get());
         menuComponent.addButton(spec.name, spec.button);
 
-        text = createText(spec.text, textSize, spec.button, 13, 35);
+        text = createText(spec.text, textSize, spec.button, 13, 55);
         menuComponent.addButtonText(spec.name, text);
     }
     return std::make_unique<InventoryMenuComponent>(menuComponent);

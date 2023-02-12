@@ -42,7 +42,7 @@ void MenuComponent::addButtonText(sf::Text text)
     buttonText.push_back(text);
 }
 
-StatsMenuComponent::StatsMenuComponent(const ecs::EntityId menu, const ecs::EntityId& player, CurrentState state,
+StatsMenuComponent::StatsMenuComponent(const ecs::EntityId menu, const ecs::EntityId &player, CurrentState state,
                                        const sf::RectangleShape menuWindow)
     : menu(menu), player(player), state(state)
 {
@@ -94,8 +94,8 @@ void StatsMenuComponent::addButtonText(sf::Text text)
     buttonText.push_back(text);
 }
 
-InventoryMenuComponent::InventoryMenuComponent(const ecs::EntityId menu, const ecs::EntityId& player, CurrentState state,
-                                               const sf::RectangleShape menuWindow)
+InventoryMenuComponent::InventoryMenuComponent(const ecs::EntityId menu, const ecs::EntityId &player,
+                                               CurrentState state, const sf::RectangleShape menuWindow)
     : menu(menu), player(player), state(state)
 {
     menuComponent = menuWindow;
@@ -108,12 +108,20 @@ void InventoryMenuComponent::update(const ecs::ECS &ecs)
 {
     currentState = ecs.getComponent<CurrentState>(menu);
 
-    // TODO: implement actual item handling
-    auto &inv = ecs.getComponent<Inventory>(menu);
+    auto &inv = ecs.getComponent<Inventory>(player);
+    itemNumber.clear(); 
+    items.clear(); 
 
     for (auto &item : inv.items) {
         std::cout << "item found" << std::endl;
         std::string name = item->entityName;
+        if (auto search = itemNumber.find(name); search != itemNumber.end()) {
+            int num = itemNumber.at(name);
+            itemNumber[name] = num + 1;
+        } else {
+            itemNumber.insert(std::pair{name, 1});
+            items.push_back(name);
+        }
         // TODO: add string to list of items here?
         std::cout << name << std::endl;
     }
@@ -121,8 +129,6 @@ void InventoryMenuComponent::update(const ecs::ECS &ecs)
 
 void InventoryMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates states) const
 {
-    // TODO: This vector simulates the iids of the inventory items in inventory
-    std::vector<std::string> itemId = {"heart", "key", "shoes"};
     if (currentState == state) {
         target.draw(menuComponent, states);
 
@@ -131,16 +137,21 @@ void InventoryMenuComponent::draw(sf::RenderTarget &target, sf::RenderStates sta
             target.draw(button, states);
         }
 
-        for (auto name : itemId) {
+        for (auto name : items) {
             auto &shapes = buttons.at(name);
             auto &texts = buttonText.at(name);
 
-            for (auto button : shapes) {
+                for (auto button : shapes)
+            {
                 target.draw(button, states);
             }
 
             for (auto text : texts) {
                 text.setFont(font);
+                if (!text.getString().isEmpty()) {
+                    text.setString(std::to_string(itemNumber.at(name)) + "  :  " + text.getString());
+                }
+                
                 target.draw(text, states);
             }
         }

@@ -122,11 +122,11 @@ class MenuGraphical {
         buttonStats.push_back({" ", backButton, "graphics/menu/Backward_BTN.png"});
 
         buttonInventory.push_back({"fixed", " ", backButton, "graphics/menu/Backward_BTN.png"});
-        buttonInventory.push_back({"heart", "USE FOR +20 HEALTH", foodButton, "graphics/menu/Empty_BTN_2.png"});
-        buttonInventory.push_back({"heart", "", pizzaIcon, "graphics/menu/Pizza.png"});
-        buttonInventory.push_back({"key", "", keyIcon, "graphics/menu/Key.png"});
-        buttonInventory.push_back({"key", "UNLOCKS DOORS", keyButton, "graphics/menu/Empty_BTN.png"});
-        buttonInventory.push_back({"shoes", "", shoesIcon, "graphics/menu/Shoes.png"});
-        buttonInventory.push_back({"shoes", "IMPROVE YOUR JUMP", shoesButton, "graphics/menu/Empty_BTN.png"});
+        buttonInventory.push_back({"Heart", "USE FOR +20 HEALTH", foodButton, "graphics/menu/Empty_BTN_2.png"});
+        buttonInventory.push_back({"Heart", "", pizzaIcon, "graphics/menu/Pizza.png"});
+        buttonInventory.push_back({"Key", "", keyIcon, "graphics/menu/Key.png"});
+        buttonInventory.push_back({"Key", "UNLOCKS DOORS", keyButton, "graphics/menu/Empty_BTN.png"});
+        buttonInventory.push_back({"Jump", "", shoesIcon, "graphics/menu/Shoes.png"});
+        buttonInventory.push_back({"Jump", "IMPROVE YOUR JUMP", shoesButton, "graphics/menu/Empty_BTN.png"});
     }
 };

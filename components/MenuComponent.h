@@ -64,6 +64,8 @@ class InventoryMenuComponent : public MenuElement {
   private:
     std::map<std::string, std::vector<sf::RectangleShape>> buttons{};
     std::map<std::string, std::vector<sf::Text>> buttonText{};
+    std::vector<std::string> items; 
+    std::map<std::string, int> itemNumber; 
     const ecs::EntityId menu;
     const ecs::EntityId& player;
     sf::RectangleShape menuComponent;
