@@ -13,3 +13,33 @@
 ## Requirements on windows
 - OpenAL32.dll
   - download installer from https://openal.org/downloads/
+
+
+## Work distribution
+
+
+Kristina:
+  - map layout
+  - menus
+  - assets
+  - tilemap parsing
+
+Christopher:
+  - camera
+  - sprite management
+  - animation
+  - movement
+  - advanced movement
+  - physics
+  - item interaction
+  - level switching
+  - tilemap parsing
+
+Oskar:
+  - cmake setup
+  - entity component system
+  - save / load
+  - enemy "ai"
+  - combat
+  - sound / music
+  - debug renderer
