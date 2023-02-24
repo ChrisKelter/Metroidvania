@@ -21,7 +21,9 @@
 Kristina:
   - map layout
   - menus
+  - minimap 
   - assets
+  - LDTKLoader integration 
   - tilemap parsing
 
 Christopher:
